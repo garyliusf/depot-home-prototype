@@ -401,7 +401,8 @@ footer .fline{display:block;height:1px;margin-bottom:clamp(64px,7vw,104px);backg
 .fgrid{display:grid;grid-template-columns:minmax(240px,1.5fr) repeat(4,minmax(0,1fr));gap:48px 32px}
 .ftag{font-size:clamp(22px,2vw,30px);line-height:1.05;letter-spacing:-.02em;font-weight:500;color:var(--ink)}
 .ftag span{color:var(--grey)}
-.flogo{display:block;height:24px;width:auto;margin-bottom:26px}
+.flogo{height:clamp(40px,3.6vw,52px);aspect-ratio:4.5982;margin-bottom:30px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask:url(depot-logo-horizontal-on-dark.svg) center/100% 100% no-repeat;mask:url(depot-logo-horizontal-on-dark.svg) center/100% 100% no-repeat}
+@media(prefers-reduced-motion:reduce){.flogo{animation:none}}
 .ftag{margin:0}
 .fmark{position:relative;margin-top:clamp(64px,7vw,112px);aspect-ratio:385/112;-webkit-mask:var(--wm) center/100% 100% no-repeat;mask:var(--wm) center/100% 100% no-repeat}
 .fmark i{position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
@@ -903,7 +904,7 @@ footer a:hover{color:var(--ink)}
   <div class="wrap">
     <i class="fline" aria-hidden="true"></i>
     <div class="fgrid">
-      <div class="fbrand"><img class="flogo" src="depot-logo-horizontal-on-dark.svg" alt="Depot"><p class="ftag">Software delivery<br><span>built for machine scale.</span></p></div>
+      <div class="fbrand"><div class="flogo" role="img" aria-label="Depot"></div><p class="ftag">Software delivery<br><span>built for machine scale.</span></p></div>
       <nav aria-label="Products"><p class="mono fh">Products</p><ul><li><a href="#">Depot Registry</a></li><li><a href="#">Depot Packages</a></li><li><a href="#">Depot Code</a></li><li><a href="#">Managed Agents</a></li><li><a href="#">Sandboxes</a></li><li><a href="#">Pricing</a></li><li><a href="#">Customers</a></li><li><a href="#">Security</a></li><li><a href="#">Dockerfile Explorer</a></li></ul></nav>
       <nav aria-label="Support"><p class="mono fh">Support</p><ul><li><a href="#">Documentation</a></li><li><a href="#">Help</a></li><li><a href="#">Discord <em>[105 online]</em></a></li><li><a href="#">System status</a></li></ul></nav>
       <nav aria-label="Company"><p class="mono fh">Company</p><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li><li><a href="#">Newsletter</a></li><li><a href="#">Events</a></li><li><a href="#">Changelog</a></li><li><a href="#">Merch</a></li><li><a href="#">Brand assets</a></li></ul></nav>
