@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Depot · Home page redesign (prototype)</title>
 <meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="A home page design prototype for Depot, a software delivery platform. The dark hero shows a violet beam of light landing on a floor and fanning out into many fine strands, one of which carries six hover stops: Write, Store, Review, Test, Build, Register. Below are customer logos, product sections and quotes. Also called a landing page mockup or marketing site concept.">
 <style>
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -80,7 +81,41 @@ nav .btn{height:36px;padding:0 14px}
 
 /* Hero */
 .hero{border-top:0;padding:0;position:relative}
-.stage{position:relative;height:calc(100vh - 107px - 72px);min-height:700px;max-height:840px;overflow:hidden}
+.stage{position:relative;height:calc(100vh - 107px - 72px);min-height:700px;max-height:840px}
+/* V2 hero, "the fold": a dense bundle of lines streams in from the top right, folds at a horizon and fans out as six tracks */
+canvas.fold{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% + 140px);padding:0;border:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 92%,transparent),linear-gradient(180deg,#000 calc(100% - 260px),transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 92%,transparent),linear-gradient(180deg,#000 calc(100% - 260px),transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.foldgrain{position:absolute;inset:0;pointer-events:none;background-image:var(--grain);background-size:180px 180px;mix-blend-mode:overlay;opacity:.5;animation:vstatic .5s steps(1,end) infinite}
+@media(prefers-reduced-motion:reduce){.foldgrain{animation:none}}
+/* Stops on the six stage lines, with the hover card from the current site */
+.foldstops{position:absolute;inset:0;z-index:2;pointer-events:none}
+.foldstop{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;opacity:0;pointer-events:auto;cursor:default;font:inherit;color:inherit;--sc:1}
+.foldstop::before{content:"";position:absolute;left:-14px;top:-9px;width:150px;height:18px}
+.foldstop i{position:absolute;left:-3.5px;top:-3.5px;width:7px;height:7px;background:var(--ink);box-shadow:0 0 0 2px var(--bg);transform:scale(var(--sc));transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .25s}
+/* hovered stop: the same violet static square the guardrails tabs use */
+.foldstop:hover i,.foldstop:focus-visible i{transform:scale(calc(var(--sc)*1.5));background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+@media(prefers-reduced-motion:reduce){.foldstop:hover i,.foldstop:focus-visible i{animation:none}}
+.foldstop:focus-visible{outline:none}
+.foldname{position:absolute;left:18px;top:-7px;font-family:var(--mono);font-size:11px;line-height:14px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;color:#c4c4cc;text-shadow:0 0 5px var(--bg),0 0 3px var(--bg),0 0 2px var(--bg),0 0 8px var(--bg);transition:color .2s}
+.foldstop:hover .foldname,.foldstop:focus-visible .foldname{opacity:0}
+.foldcard{position:absolute;left:30px;top:-34px;width:284px;transform:translateX(-6px);padding:26px 22px 20px;text-align:left;background:var(--bg);border:1px solid var(--line);opacity:0;visibility:hidden;transition:opacity .25s ease,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .25s}
+/* same scan-line top edge as the guardrails cards */
+.foldcard::before{content:"";position:absolute;left:0;right:0;top:0;height:18px;pointer-events:none;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 30%,transparent 92%),linear-gradient(90deg,rgba(0,0,0,.72) 0,rgba(0,0,0,.72) 22%,transparent 78%),linear-gradient(90deg,rgba(0,0,0,.5) 0,rgba(0,0,0,.5) 16%,transparent 62%),linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 10%,transparent 46%);
+  mask-image:linear-gradient(90deg,#000 0,#000 30%,transparent 92%),linear-gradient(90deg,rgba(0,0,0,.72) 0,rgba(0,0,0,.72) 22%,transparent 78%),linear-gradient(90deg,rgba(0,0,0,.5) 0,rgba(0,0,0,.5) 16%,transparent 62%),linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 10%,transparent 46%);
+  -webkit-mask-size:100% 2px,100% 1px,100% 1px,100% 1px;mask-size:100% 2px,100% 1px,100% 1px,100% 1px;
+  -webkit-mask-position:0 0,0 6px,0 11px,0 16px;mask-position:0 0,0 6px,0 11px,0 16px;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.foldcard::after{content:"";position:absolute;right:100%;top:33px;width:20px;height:1px;background:repeating-linear-gradient(to right,var(--grey) 0 2px,transparent 2px 5px)}
+/* the nearest stop sits at the bottom edge, so its card opens up and to the left instead */
+.foldcard.up{left:auto;right:30px;top:auto;bottom:-34px;transform:translateX(6px)}
+.foldcard.up::after{right:auto;left:100%;top:auto;bottom:33px}
+.foldcard small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+.foldcard b{display:block;margin-top:12px;font-weight:500;font-size:26px;line-height:1;letter-spacing:-.02em;color:var(--ink)}
+.foldcard em{display:block;margin-top:12px;font-style:normal;font-size:15px;line-height:1.4;color:var(--body)}
+.foldstop:hover .foldcard,.foldstop:focus-visible .foldcard{opacity:1;visibility:visible;transition-delay:0s;transform:none}
+@media(prefers-reduced-motion:reduce){.foldcard::before{animation:none}}
+@media(max-width:760px){.foldgrain,.foldstops{display:none}}
+@media(max-width:760px){canvas.fold{position:static;display:block;-webkit-mask-image:none;mask-image:none;height:300px;margin-top:-24px;order:2}}
 .stage .wrap{position:relative;z-index:1;padding-top:clamp(72px,10.5vh,116px)}
 .hero .mono.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:28px}
 .dot{width:6px;height:6px;border-radius:50%;background:var(--blue);display:inline-block;flex:none}
@@ -91,14 +126,23 @@ nav .btn{height:36px;padding:0 14px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .rails{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 90%,transparent)}
 .rails path{fill:none;stroke-width:10;stroke-linecap:round}
-.rails .ghost{stroke:#1d1d21}
+.rails .ghost{fill:#1d1d21}
+.rails{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 90%,transparent),linear-gradient(#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 90%,transparent),linear-gradient(#000 82%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.railglass{-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.rails .feedv{display:none}
+.rails>g[mask],.rails .vglow,.railstatic,.railglass{display:none}
+.railcv{position:absolute;pointer-events:none}
+.rails .stops circle{opacity:0}.rails .stops rect{fill:var(--ink);stroke:var(--bg);stroke-width:2}
+.rails .flank path{stroke-width:.9;stroke-linecap:butt}
 .rails .floor,.rails path[transform]{display:none}  /* no glow under the lines, no shaded side below them */
 .rails .floor{opacity:0}.rails .floor path{stroke-width:14;stroke-opacity:.34}
 .rails .stops .post{display:none}
-.rails .thin path{stroke-width:.9;stroke-opacity:.6}
+.rails .thin path{stroke-width:.9;stroke-opacity:.6;stroke-linecap:butt}
 .rails .thin{opacity:0;animation:lighton 1.6s 1s ease-out forwards}
 @media(prefers-reduced-motion:reduce){.rails .thin{animation:none;opacity:1}}
-.rails .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s .2s cubic-bezier(.3,0,.1,1) forwards}
+.rails .draw{clip-path:inset(0 100% 0 0);animation:wipe 2.2s .2s cubic-bezier(.3,0,.1,1) forwards}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+@media(prefers-reduced-motion:reduce){.rails .draw{clip-path:none}}
 .rails .draw.b{animation-delay:.45s}
 .rails .draw.c{animation-delay:.7s}
 @keyframes draw{to{stroke-dashoffset:0}}
@@ -114,11 +158,11 @@ nav .btn{height:36px;padding:0 14px}
 .railglass{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 /* Wrapped static: grain + blue/purple streaks, clipped to the two lit lines */
 .railstatic{position:absolute;inset:0;pointer-events:none;opacity:0;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27180%27%20height%3D%27180%27%3E%3Cfilter%20id%3D%27g%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%271.1%27%20numOctaves%3D%271%27%20seed%3D%277%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200.93%200%200%200%200%200.9%200%200%200%200%201%200%200%200%203.2%20-1.45%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23g%29%27%2F%3E%3C%2Fsvg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27320%27%20height%3D%27320%27%3E%3Cfilter%20id%3D%27s%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.012%200.7%27%20numOctaves%3D%272%27%20seed%3D%273%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200.16%200%200%200%200%200.1%200%200%200%200%200.62%200%200%200%203.4%20-1.3%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23s%29%27%2F%3E%3C%2Fsvg%3E");background-size:180px 180px,320px 320px;
-  -webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%20-15%201440%20780%27%20preserveAspectRatio%3D%27xMidYMax%20slice%27%3E%3Cmask%20id%3D%27m%27%20maskUnits%3D%27userSpaceOnUse%27%20x%3D%27-40%27%20y%3D%270%27%20width%3D%271520%27%20height%3D%27780%27%3E%3Crect%20x%3D%27-40%27%20width%3D%271520%27%20height%3D%27780%27%20fill%3D%27%23fff%27%2F%3E%3Cg%20fill%3D%27%23000%27%3E%3Ccircle%20cx%3D%27130%27%20cy%3D%27650.0%27%20r%3D%279.5%27%2F%3E%3Ccircle%20cx%3D%27400%27%20cy%3D%27650.0%27%20r%3D%279.5%27%2F%3E%3Ccircle%20cx%3D%27670.6%27%20cy%3D%27648.0%27%20r%3D%279.5%27%2F%3E%3Ccircle%20cx%3D%27895.2%27%20cy%3D%27508.2%27%20r%3D%279.5%27%2F%3E%3Ccircle%20cx%3D%271085.8%27%20cy%3D%27317.8%27%20r%3D%279.5%27%2F%3E%3Ccircle%20cx%3D%271340%27%20cy%3D%27250.0%27%20r%3D%279.5%27%2F%3E%3C%2Fg%3E%3C%2Fmask%3E%3Cg%20mask%3D%27url%28%23m%29%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%2710%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-20%20650%20H640%20C890%20650%201010%20250%201260%20250%20H1460%27%2F%3E%3Cpath%20d%3D%27M-20%20672%20H640%20L651.3%20671.7%20L662.5%20671.0%20L673.5%20669.8%20L684.4%20668.1%20L695.1%20666.0%20L705.6%20663.4%20L716.0%20660.4%20L726.2%20657.0%20L736.2%20653.3%20L746.2%20649.2%20L755.9%20644.7%20L765.5%20639.9%20L775.0%20634.8%20L784.3%20629.4%20L793.5%20623.7%20L802.6%20617.8%20L811.5%20611.6%20L820.3%20605.1%20L829.1%20598.5%20L837.7%20591.6%20L846.2%20584.6%20L854.6%20577.4%20L863.0%20570.0%20L871.2%20562.4%20L879.4%20554.8%20L887.5%20547.0%20L895.6%20539.1%20L903.6%20531.0%20L911.6%20522.9%20L919.5%20514.8%20L927.3%20506.5%20L935.1%20498.3%20L942.9%20490.0%20L950.7%20481.6%20L958.4%20473.3%20L966.2%20464.9%20L973.9%20456.6%20L981.5%20448.3%20L989.2%20440.1%20L996.9%20431.9%20L1004.6%20423.8%20L1012.3%20415.7%20L1020.0%20407.8%20L1027.7%20399.9%20L1035.4%20392.2%20L1043.1%20384.6%20L1050.9%20377.1%20L1058.6%20369.9%20L1066.4%20362.7%20L1074.3%20355.8%20L1082.1%20349.1%20L1090.0%20342.5%20L1098.0%20336.2%20L1106.0%20330.1%20L1114.0%20324.3%20L1122.0%20318.7%20L1130.1%20313.4%20L1138.3%20308.4%20L1146.5%20303.6%20L1154.8%20299.2%20L1163.1%20295.0%20L1171.5%20291.2%20L1179.9%20287.6%20L1188.4%20284.5%20L1197.0%20281.6%20L1205.7%20279.1%20L1214.5%20277.0%20L1223.3%20275.2%20L1232.3%20273.8%20L1241.4%20272.8%20L1250.6%20272.2%20L1260.0%20272.0%20H1460%27%2F%3E%3Cpath%20d%3D%27M-20%20738%20H640%20L654.3%20737.7%20L668.3%20736.7%20L682.2%20735.2%20L695.9%20733.1%20L709.3%20730.4%20L722.5%20727.2%20L735.5%20723.5%20L748.1%20719.3%20L760.5%20714.7%20L772.6%20709.6%20L784.4%20704.2%20L795.9%20698.5%20L807.2%20692.4%20L818.2%20686.0%20L829.0%20679.4%20L839.5%20672.5%20L849.7%20665.4%20L859.8%20658.1%20L869.6%20650.6%20L879.3%20642.9%20L888.7%20635.1%20L898.0%20627.1%20L907.1%20619.1%20L916.0%20610.9%20L924.9%20602.6%20L933.5%20594.3%20L942.1%20585.9%20L950.5%20577.5%20L958.8%20569.0%20L967.1%20560.5%20L975.2%20552.0%20L983.2%20543.5%20L991.2%20535.0%20L999.1%20526.5%20L1006.9%20518.1%20L1014.6%20509.8%20L1022.3%20501.5%20L1029.9%20493.2%20L1037.5%20485.1%20L1045.0%20477.1%20L1052.4%20469.2%20L1059.9%20461.4%20L1067.2%20453.8%20L1074.6%20446.3%20L1081.8%20439.0%20L1089.1%20431.9%20L1096.3%20425.0%20L1103.5%20418.3%20L1110.6%20411.8%20L1117.6%20405.6%20L1124.7%20399.5%20L1131.6%20393.8%20L1138.5%20388.3%20L1145.4%20383.1%20L1152.2%20378.1%20L1158.9%20373.4%20L1165.6%20369.1%20L1172.2%20365.0%20L1178.7%20361.2%20L1185.2%20357.7%20L1191.6%20354.5%20L1197.9%20351.6%20L1204.2%20349.0%20L1210.4%20346.7%20L1216.5%20344.7%20L1222.6%20342.9%20L1228.8%20341.4%20L1234.9%20340.2%20L1241.0%20339.3%20L1247.3%20338.6%20L1253.6%20338.1%20L1260.0%20338.0%20H1460%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),linear-gradient(90deg,transparent,#000 9%,#000 90%,transparent);mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%20-15%201440%20780%27%20preserveAspectRatio%3D%27xMidYMax%20slice%27%3E%3Cmask%20id%3D%27m%27%20maskUnits%3D%27userSpaceOnUse%27%20x%3D%27-40%27%20y%3D%270%27%20width%3D%271520%27%20height%3D%27780%27%3E%3Crect%20x%3D%27-40%27%20width%3D%271520%27%20height%3D%27780%27%20fill%3D%27%23fff%27%2F%3E%3Cg%20fill%3D%27%23000%27%3E%3Ccircle%20cx%3D%27130%27%20cy%3D%27650.0%27%20r%3D%279.5%27%2F%3E%3Ccircle%20cx%3D%27400%27%20cy%3D%27650.0%27%20r%3D%279.5%27%2F%3E%3Ccircle%20cx%3D%27670.6%27%20cy%3D%27648.0%27%20r%3D%279.5%27%2F%3E%3Ccircle%20cx%3D%27895.2%27%20cy%3D%27508.2%27%20r%3D%279.5%27%2F%3E%3Ccircle%20cx%3D%271085.8%27%20cy%3D%27317.8%27%20r%3D%279.5%27%2F%3E%3Ccircle%20cx%3D%271340%27%20cy%3D%27250.0%27%20r%3D%279.5%27%2F%3E%3C%2Fg%3E%3C%2Fmask%3E%3Cg%20mask%3D%27url%28%23m%29%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%2710%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-20%20650%20H640%20C890%20650%201010%20250%201260%20250%20H1460%27%2F%3E%3Cpath%20d%3D%27M-20%20672%20H640%20L651.3%20671.7%20L662.5%20671.0%20L673.5%20669.8%20L684.4%20668.1%20L695.1%20666.0%20L705.6%20663.4%20L716.0%20660.4%20L726.2%20657.0%20L736.2%20653.3%20L746.2%20649.2%20L755.9%20644.7%20L765.5%20639.9%20L775.0%20634.8%20L784.3%20629.4%20L793.5%20623.7%20L802.6%20617.8%20L811.5%20611.6%20L820.3%20605.1%20L829.1%20598.5%20L837.7%20591.6%20L846.2%20584.6%20L854.6%20577.4%20L863.0%20570.0%20L871.2%20562.4%20L879.4%20554.8%20L887.5%20547.0%20L895.6%20539.1%20L903.6%20531.0%20L911.6%20522.9%20L919.5%20514.8%20L927.3%20506.5%20L935.1%20498.3%20L942.9%20490.0%20L950.7%20481.6%20L958.4%20473.3%20L966.2%20464.9%20L973.9%20456.6%20L981.5%20448.3%20L989.2%20440.1%20L996.9%20431.9%20L1004.6%20423.8%20L1012.3%20415.7%20L1020.0%20407.8%20L1027.7%20399.9%20L1035.4%20392.2%20L1043.1%20384.6%20L1050.9%20377.1%20L1058.6%20369.9%20L1066.4%20362.7%20L1074.3%20355.8%20L1082.1%20349.1%20L1090.0%20342.5%20L1098.0%20336.2%20L1106.0%20330.1%20L1114.0%20324.3%20L1122.0%20318.7%20L1130.1%20313.4%20L1138.3%20308.4%20L1146.5%20303.6%20L1154.8%20299.2%20L1163.1%20295.0%20L1171.5%20291.2%20L1179.9%20287.6%20L1188.4%20284.5%20L1197.0%20281.6%20L1205.7%20279.1%20L1214.5%20277.0%20L1223.3%20275.2%20L1232.3%20273.8%20L1241.4%20272.8%20L1250.6%20272.2%20L1260.0%20272.0%20H1460%27%2F%3E%3Cpath%20d%3D%27M-20%20738%20H640%20L654.3%20737.7%20L668.3%20736.7%20L682.2%20735.2%20L695.9%20733.1%20L709.3%20730.4%20L722.5%20727.2%20L735.5%20723.5%20L748.1%20719.3%20L760.5%20714.7%20L772.6%20709.6%20L784.4%20704.2%20L795.9%20698.5%20L807.2%20692.4%20L818.2%20686.0%20L829.0%20679.4%20L839.5%20672.5%20L849.7%20665.4%20L859.8%20658.1%20L869.6%20650.6%20L879.3%20642.9%20L888.7%20635.1%20L898.0%20627.1%20L907.1%20619.1%20L916.0%20610.9%20L924.9%20602.6%20L933.5%20594.3%20L942.1%20585.9%20L950.5%20577.5%20L958.8%20569.0%20L967.1%20560.5%20L975.2%20552.0%20L983.2%20543.5%20L991.2%20535.0%20L999.1%20526.5%20L1006.9%20518.1%20L1014.6%20509.8%20L1022.3%20501.5%20L1029.9%20493.2%20L1037.5%20485.1%20L1045.0%20477.1%20L1052.4%20469.2%20L1059.9%20461.4%20L1067.2%20453.8%20L1074.6%20446.3%20L1081.8%20439.0%20L1089.1%20431.9%20L1096.3%20425.0%20L1103.5%20418.3%20L1110.6%20411.8%20L1117.6%20405.6%20L1124.7%20399.5%20L1131.6%20393.8%20L1138.5%20388.3%20L1145.4%20383.1%20L1152.2%20378.1%20L1158.9%20373.4%20L1165.6%20369.1%20L1172.2%20365.0%20L1178.7%20361.2%20L1185.2%20357.7%20L1191.6%20354.5%20L1197.9%20351.6%20L1204.2%20349.0%20L1210.4%20346.7%20L1216.5%20344.7%20L1222.6%20342.9%20L1228.8%20341.4%20L1234.9%20340.2%20L1241.0%20339.3%20L1247.3%20338.6%20L1253.6%20338.1%20L1260.0%20338.0%20H1460%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),linear-gradient(90deg,transparent,#000 9%,#000 90%,transparent);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-composite:source-in;mask-composite:intersect;
+  -webkit-mask-image:linear-gradient(transparent,transparent),linear-gradient(90deg,transparent,#000 9%,#000 90%,transparent);mask-image:linear-gradient(transparent,transparent),linear-gradient(90deg,transparent,#000 9%,#000 90%,transparent);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-composite:source-in;mask-composite:intersect;
   animation:crtstatic .9s steps(1,end) infinite,staticin 1.2s 2.4s ease-out forwards}
 @keyframes staticin{to{opacity:.55}}
 @keyframes crtstatic{0%{background-position:0 0,0 0}20%{background-position:-47px 23px,61px -14px}40%{background-position:31px -58px,-92px 37px}60%{background-position:-73px 11px,18px 83px}80%{background-position:56px 69px,-41px -66px}}
-@media(max-width:760px){.railstatic,.railglass{display:none}}
+@media(max-width:980px){.railstatic,.railglass{display:none}}
 @media(prefers-reduced-motion:reduce){.railglass{display:none}.railstatic{animation:none;opacity:.55}}
 /* Hero line stops: the same card as v2, shown on hover or focus */
 .railstops{position:absolute;inset:0;z-index:2;pointer-events:none}
@@ -146,7 +190,7 @@ nav .btn{height:36px;padding:0 14px}
 .railcard.lf{left:auto;right:30px;transform:translateX(6px)}.railcard.lf::after{right:auto;left:100%}
 @media(prefers-reduced-motion:reduce){.railstop i{animation:none}}
 @media(max-width:760px){.railstops{display:none}}
-.rails .stops text{font-family:var(--mono);font-size:11px;letter-spacing:.14em;fill:var(--grey);text-anchor:middle}
+.rails .stops text{font-family:var(--mono);font-size:11px;letter-spacing:.14em;fill:var(--grey);text-anchor:end}
 .rails .stops{opacity:0;animation:settle 1s 1.8s ease-out forwards}
 @media(max-width:760px){
   .stage{height:auto;min-height:0;max-height:none;overflow:visible;display:flex;flex-direction:column}
@@ -217,7 +261,7 @@ nav .btn{height:36px;padding:0 14px}
 }
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card.on .open{animation:none}}
 /* Customers */
-.logos{padding:clamp(56px,6vw,84px) 0}
+.logos{padding:calc(clamp(56px,6vw,84px) + 64px) 0 clamp(56px,6vw,84px)}
 .logos .wrap{display:grid;grid-template-columns:220px 1fr;gap:28px 40px;align-items:center}
 .marq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .marq .track{display:flex;width:max-content;animation:marq 48s linear infinite}
@@ -432,6 +476,12 @@ footer a:hover{color:var(--ink)}
 .pick .row span{min-width:118px}
 .pick button{width:26px;height:26px;border-radius:50%;border:2px solid transparent}
 .pick button[aria-pressed=true]{border-color:var(--ink)}
+.pick .herorow{display:flex;gap:8px;align-items:center}.pick .herorow span{min-width:118px}
+.pick .herorow button{width:auto;height:26px;padding:0 12px;border-radius:13px;border:1px solid #2c2c31;background:none;color:var(--grey);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.pick .herorow button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+/* Hero toggle: the original beam, or the single band of light from v1 */
+body.hero-line canvas.fold,body.hero-line .foldgrain,body.hero-line .foldstops{display:none!important}
+body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .railstops{display:none!important}
 /* Lifecycle: sticky index (from v2) */
 .linewrap{display:grid;grid-template-columns:292px 1fr;gap:64px;align-items:start;margin-top:clamp(40px,5vw,72px)}
 .index{position:sticky;top:104px;list-style:none;border-left:4px solid rgba(255,255,255,.08)}
@@ -580,45 +630,32 @@ footer a:hover{color:var(--ink)}
 <!-- 1. Hero -->
 <section class="hero">
   <div class="stage">
-    <svg class="rails" viewBox="0 -15 1440 780" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <canvas class="fold" aria-hidden="true"></canvas>
+    <svg class="rails" aria-hidden="true">
       <defs>
-        <radialGradient id="lgPool" gradientUnits="userSpaceOnUse" cx="1190" cy="140" r="900"><stop offset="0" stop-color="#93a4ff" stop-opacity=".07"/><stop offset=".5" stop-color="#93a4ff" stop-opacity=".025"/><stop offset="1" stop-color="#93a4ff" stop-opacity="0"/></radialGradient>
-        <radialGradient id="lgHi" gradientUnits="userSpaceOnUse" cx="1190" cy="140" r="840"><stop offset="0" stop-color="#e6dcff" stop-opacity=".42"/><stop offset=".45" stop-color="#e6dcff" stop-opacity=".12"/><stop offset="1" stop-color="#e6dcff" stop-opacity="0"/></radialGradient>
-        <radialGradient id="lgSh" gradientUnits="userSpaceOnUse" cx="1190" cy="140" r="1500"><stop offset=".4" stop-color="#050508" stop-opacity="0"/><stop offset="1" stop-color="#050508" stop-opacity=".55"/></radialGradient>
-        <filter id="flr" x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+        <radialGradient id="lgHi" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e6dcff" stop-opacity=".5"/><stop offset=".45" stop-color="#e6dcff" stop-opacity=".12"/><stop offset="1" stop-color="#e6dcff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="vglow"><stop offset="0" style="stop-color:var(--violet)" stop-opacity=".32"/><stop offset="1" style="stop-color:var(--violet)" stop-opacity="0"/></radialGradient>
+        <radialGradient id="vfg" gradientUnits="userSpaceOnUse"><stop offset=".07" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>
+        <mask id="vfade" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="9000" height="9000"><rect x="-2000" y="-2000" width="9000" height="9000" fill="url(#vfg)"/></mask>
       </defs>
-      
-      <g class="lightfx floor" filter="url(#flr)" transform="translate(0,15)">
-      <path style="stroke:var(--violet)" d="M-20 650 H640 C890 650 1010 250 1260 250 H1460"/>
-      <path stroke="#00aaff" d="M-20 672 H640 L651.3 671.7 L662.5 671.0 L673.5 669.8 L684.4 668.1 L695.1 666.0 L705.6 663.4 L716.0 660.4 L726.2 657.0 L736.2 653.3 L746.2 649.2 L755.9 644.7 L765.5 639.9 L775.0 634.8 L784.3 629.4 L793.5 623.7 L802.6 617.8 L811.5 611.6 L820.3 605.1 L829.1 598.5 L837.7 591.6 L846.2 584.6 L854.6 577.4 L863.0 570.0 L871.2 562.4 L879.4 554.8 L887.5 547.0 L895.6 539.1 L903.6 531.0 L911.6 522.9 L919.5 514.8 L927.3 506.5 L935.1 498.3 L942.9 490.0 L950.7 481.6 L958.4 473.3 L966.2 464.9 L973.9 456.6 L981.5 448.3 L989.2 440.1 L996.9 431.9 L1004.6 423.8 L1012.3 415.7 L1020.0 407.8 L1027.7 399.9 L1035.4 392.2 L1043.1 384.6 L1050.9 377.1 L1058.6 369.9 L1066.4 362.7 L1074.3 355.8 L1082.1 349.1 L1090.0 342.5 L1098.0 336.2 L1106.0 330.1 L1114.0 324.3 L1122.0 318.7 L1130.1 313.4 L1138.3 308.4 L1146.5 303.6 L1154.8 299.2 L1163.1 295.0 L1171.5 291.2 L1179.9 287.6 L1188.4 284.5 L1197.0 281.6 L1205.7 279.1 L1214.5 277.0 L1223.3 275.2 L1232.3 273.8 L1241.4 272.8 L1250.6 272.2 L1260.0 272.0 H1460"/>
+      <!-- tracks in perspective: every lane runs to one vanishing point, upper right. Points are set by the layout script. -->
+      <g mask="url(#vfade)">
+        <polygon class="ghost"/>
+        <g class="thin"><path style="stroke:var(--violet)"/><path style="stroke:#00aaff"/><path style="stroke:var(--violet)"/><path style="stroke:#00aaff"/><path style="stroke:var(--violet)"/></g>
+        <g class="thin"><path style="stroke:var(--violet)"/><path style="stroke:#00aaff"/><path style="stroke:var(--violet)"/><path style="stroke:#00aaff"/><path style="stroke:var(--violet)"/></g>
+        <g opacity=".55"><g class="thin"><path style="stroke:var(--violet)"/><path style="stroke:#00aaff"/><path style="stroke:var(--violet)"/><path style="stroke:#00aaff"/><path style="stroke:var(--violet)"/></g><g class="thin"><path style="stroke:var(--violet)"/><path style="stroke:#00aaff"/><path style="stroke:var(--violet)"/><path style="stroke:#00aaff"/><path style="stroke:var(--violet)"/></g></g>
+        <!-- switches: a feeder lane merges into the purple line, another into the blue -->
+        <polygon class="feedv draw c" style="fill:var(--violet)" opacity=".55"/>
+        <polygon class="lit draw c" style="fill:var(--violet)"/>
+        <polygon class="feedb draw b" fill="#00aaff" opacity=".55"/>
+        <polygon class="lit draw" style="fill:var(--violet)"/>
+        <polygon class="lit draw b" fill="#00aaff"/>
+        <g class="flank"><g style="stroke:var(--violet)"><path opacity=".5"/><path opacity=".22"/><path opacity=".5"/><path opacity=".22"/></g><g style="stroke:var(--violet)"><path opacity=".5"/><path opacity=".22"/><path opacity=".5"/><path opacity=".22"/></g><g style="stroke:#00aaff"><path opacity=".5"/><path opacity=".22"/><path opacity=".5"/><path opacity=".22"/></g></g>
+        <g class="lightfx"><polygon fill="url(#lgHi)"/><polygon fill="url(#lgHi)"/><polygon fill="url(#lgHi)"/><polygon fill="url(#lgHi)"/></g>
       </g>
-      <path transform="translate(0,6)" class="side" stroke="#0f0f11" d="M-20 694 H640 L652.3 693.7 L664.4 692.9 L676.4 691.6 L688.2 689.8 L699.8 687.4 L711.2 684.7 L722.5 681.4 L733.5 677.8 L744.3 673.7 L755.0 669.3 L765.4 664.5 L775.7 659.4 L785.7 654.0 L795.6 648.3 L805.3 642.3 L814.9 636.0 L824.2 629.5 L833.5 622.8 L842.6 615.8 L851.5 608.7 L860.4 601.4 L869.1 594.0 L877.7 586.3 L886.2 578.6 L894.6 570.7 L902.9 562.8 L911.1 554.7 L919.2 546.5 L927.3 538.3 L935.3 530.0 L943.3 521.7 L951.2 513.3 L959.0 505.0 L966.8 496.6 L974.6 488.2 L982.3 479.9 L990.0 471.6 L997.7 463.3 L1005.3 455.1 L1012.9 447.0 L1020.5 438.9 L1028.1 430.9 L1035.7 423.1 L1043.3 415.4 L1050.9 407.8 L1058.4 400.4 L1066.0 393.1 L1073.6 386.0 L1081.2 379.1 L1088.7 372.4 L1096.3 365.9 L1103.9 359.6 L1111.5 353.6 L1119.1 347.8 L1126.7 342.2 L1134.3 337.0 L1142.0 332.0 L1149.6 327.2 L1157.3 322.8 L1164.9 318.7 L1172.6 314.8 L1180.3 311.3 L1188.0 308.1 L1195.7 305.2 L1203.5 302.6 L1211.4 300.4 L1219.2 298.5 L1227.2 296.9 L1235.2 295.6 L1243.4 294.7 L1251.6 294.2 L1260.0 294.0 H1460"/>
-      <path class="ghost" d="M-20 694 H640 L652.3 693.7 L664.4 692.9 L676.4 691.6 L688.2 689.8 L699.8 687.4 L711.2 684.7 L722.5 681.4 L733.5 677.8 L744.3 673.7 L755.0 669.3 L765.4 664.5 L775.7 659.4 L785.7 654.0 L795.6 648.3 L805.3 642.3 L814.9 636.0 L824.2 629.5 L833.5 622.8 L842.6 615.8 L851.5 608.7 L860.4 601.4 L869.1 594.0 L877.7 586.3 L886.2 578.6 L894.6 570.7 L902.9 562.8 L911.1 554.7 L919.2 546.5 L927.3 538.3 L935.3 530.0 L943.3 521.7 L951.2 513.3 L959.0 505.0 L966.8 496.6 L974.6 488.2 L982.3 479.9 L990.0 471.6 L997.7 463.3 L1005.3 455.1 L1012.9 447.0 L1020.5 438.9 L1028.1 430.9 L1035.7 423.1 L1043.3 415.4 L1050.9 407.8 L1058.4 400.4 L1066.0 393.1 L1073.6 386.0 L1081.2 379.1 L1088.7 372.4 L1096.3 365.9 L1103.9 359.6 L1111.5 353.6 L1119.1 347.8 L1126.7 342.2 L1134.3 337.0 L1142.0 332.0 L1149.6 327.2 L1157.3 322.8 L1164.9 318.7 L1172.6 314.8 L1180.3 311.3 L1188.0 308.1 L1195.7 305.2 L1203.5 302.6 L1211.4 300.4 L1219.2 298.5 L1227.2 296.9 L1235.2 295.6 L1243.4 294.7 L1251.6 294.2 L1260.0 294.0 H1460"/>
-      <g class="thin"><path style="stroke:var(--violet)" d="M-20 712 H640 L653.1 711.7 L666.0 710.8 L678.8 709.4 L691.3 707.5 L703.7 705.0 L715.9 702.1 L727.8 698.6 L739.5 694.8 L750.9 690.5 L762.2 685.8 L773.2 680.8 L784.0 675.4 L794.5 669.7 L804.9 663.7 L815.0 657.4 L824.9 650.9 L834.7 644.2 L844.2 637.2 L853.6 630.0 L862.9 622.7 L872.0 615.2 L880.9 607.5 L889.7 599.7 L898.4 591.8 L907.0 583.8 L915.4 575.7 L923.8 567.5 L932.0 559.2 L940.2 550.9 L948.3 542.5 L956.3 534.1 L964.3 525.7 L972.2 517.3 L980.0 508.8 L987.8 500.5 L995.5 492.1 L1003.2 483.8 L1010.8 475.5 L1018.5 467.4 L1026.0 459.3 L1033.6 451.3 L1041.1 443.4 L1048.6 435.7 L1056.1 428.0 L1063.5 420.6 L1071.0 413.3 L1078.4 406.2 L1085.8 399.2 L1093.2 392.5 L1100.6 386.0 L1107.9 379.7 L1115.2 373.6 L1122.6 367.8 L1129.9 362.2 L1137.1 356.9 L1144.4 351.9 L1151.6 347.1 L1158.9 342.7 L1166.0 338.5 L1173.2 334.6 L1180.4 331.1 L1187.5 327.8 L1194.6 324.9 L1201.7 322.2 L1208.8 319.8 L1216.0 317.8 L1223.1 316.0 L1230.3 314.6 L1237.6 313.5 L1245.0 312.7 L1252.4 312.2 L1260.0 312.0 H1460"/><path style="stroke:#00aaff" d="M-20 714 H640 L653.2 713.7 L666.2 712.8 L679.0 711.4 L691.7 709.4 L704.1 707.0 L716.4 704.0 L728.4 700.5 L740.1 696.6 L751.7 692.3 L763.0 687.6 L774.0 682.6 L784.9 677.2 L795.5 671.4 L805.9 665.4 L816.1 659.1 L826.0 652.6 L835.8 645.8 L845.4 638.8 L854.9 631.6 L864.1 624.3 L873.2 616.7 L882.2 609.0 L891.0 601.2 L899.8 593.3 L908.3 585.2 L916.8 577.1 L925.2 568.9 L933.5 560.6 L941.6 552.3 L949.8 543.9 L957.8 535.5 L965.7 527.0 L973.6 518.6 L981.5 510.2 L989.3 501.8 L997.0 493.5 L1004.7 485.2 L1012.3 476.9 L1019.9 468.7 L1027.5 460.7 L1035.0 452.7 L1042.6 444.8 L1050.0 437.1 L1057.5 429.5 L1064.9 422.0 L1072.4 414.7 L1079.8 407.6 L1087.2 400.7 L1094.5 394.0 L1101.9 387.5 L1109.2 381.2 L1116.5 375.1 L1123.8 369.4 L1131.1 363.8 L1138.3 358.5 L1145.5 353.5 L1152.7 348.8 L1159.9 344.4 L1167.0 340.3 L1174.1 336.4 L1181.2 332.9 L1188.3 329.6 L1195.3 326.7 L1202.4 324.1 L1209.4 321.8 L1216.5 319.7 L1223.6 318.0 L1230.7 316.6 L1237.9 315.5 L1245.1 314.7 L1252.5 314.2 L1260.0 314.0 H1460"/><path style="stroke:var(--violet)" d="M-20 716 H640 L653.3 715.7 L666.4 714.8 L679.3 713.4 L692.0 711.4 L704.6 708.9 L716.9 705.9 L729.0 702.4 L740.8 698.5 L752.4 694.2 L763.8 689.5 L774.9 684.4 L785.8 678.9 L796.5 673.2 L806.9 667.1 L817.1 660.8 L827.2 654.2 L837.0 647.4 L846.6 640.4 L856.1 633.2 L865.4 625.8 L874.5 618.3 L883.5 610.5 L892.4 602.7 L901.1 594.8 L909.7 586.7 L918.2 578.5 L926.6 570.3 L934.9 562.0 L943.1 553.7 L951.2 545.3 L959.2 536.8 L967.2 528.4 L975.1 520.0 L982.9 511.6 L990.7 503.2 L998.5 494.8 L1006.1 486.5 L1013.8 478.3 L1021.4 470.1 L1029.0 462.0 L1036.5 454.0 L1044.0 446.2 L1051.5 438.5 L1058.9 430.9 L1066.4 423.4 L1073.8 416.2 L1081.2 409.1 L1088.5 402.2 L1095.9 395.5 L1103.2 389.0 L1110.5 382.7 L1117.8 376.7 L1125.0 370.9 L1132.3 365.4 L1139.5 360.2 L1146.6 355.2 L1153.8 350.5 L1160.9 346.1 L1168.0 342.0 L1175.1 338.2 L1182.1 334.7 L1189.1 331.5 L1196.1 328.6 L1203.1 326.0 L1210.0 323.7 L1217.0 321.7 L1224.0 320.0 L1231.0 318.5 L1238.1 317.4 L1245.3 316.6 L1252.6 316.2 L1260.0 316.0 H1460"/><path style="stroke:#00aaff" d="M-20 718 H640 L653.4 717.7 L666.6 716.8 L679.6 715.4 L692.4 713.4 L705.0 710.9 L717.4 707.9 L729.5 704.4 L741.5 700.4 L753.1 696.1 L764.6 691.3 L775.8 686.2 L786.7 680.7 L797.4 674.9 L807.9 668.9 L818.2 662.5 L828.3 655.9 L838.1 649.1 L847.8 642.0 L857.3 634.8 L866.7 627.4 L875.8 619.8 L884.8 612.1 L893.7 604.2 L902.5 596.2 L911.1 588.1 L919.6 580.0 L928.0 571.7 L936.3 563.4 L944.5 555.0 L952.6 546.6 L960.7 538.2 L968.7 529.8 L976.6 521.4 L984.4 512.9 L992.2 504.5 L999.9 496.2 L1007.6 487.9 L1015.2 479.6 L1022.8 471.5 L1030.4 463.4 L1037.9 455.4 L1045.4 447.6 L1052.9 439.9 L1060.3 432.3 L1067.8 424.8 L1075.2 417.6 L1082.5 410.5 L1089.9 403.6 L1097.2 396.9 L1104.5 390.5 L1111.8 384.2 L1119.0 378.3 L1126.3 372.5 L1133.4 367.0 L1140.6 361.8 L1147.8 356.9 L1154.9 352.2 L1161.9 347.8 L1169.0 343.8 L1176.0 340.0 L1182.9 336.5 L1189.9 333.3 L1196.8 330.4 L1203.7 327.9 L1210.6 325.6 L1217.5 323.6 L1224.4 321.9 L1231.4 320.5 L1238.4 319.4 L1245.5 318.6 L1252.7 318.2 L1260.0 318.0 H1460"/><path style="stroke:var(--violet)" d="M-20 720 H640 L653.5 719.7 L666.7 718.8 L679.8 717.4 L692.7 715.4 L705.4 712.8 L717.9 709.8 L730.1 706.3 L742.1 702.3 L753.9 697.9 L765.4 693.1 L776.6 688.0 L787.6 682.5 L798.4 676.7 L809.0 670.6 L819.3 664.2 L829.4 657.6 L839.3 650.7 L849.0 643.6 L858.6 636.4 L867.9 628.9 L877.1 621.3 L886.2 613.6 L895.1 605.7 L903.8 597.7 L912.5 589.6 L921.0 581.4 L929.4 573.1 L937.7 564.8 L945.9 556.4 L954.1 548.0 L962.1 539.6 L970.1 531.2 L978.0 522.7 L985.9 514.3 L993.7 505.9 L1001.4 497.5 L1009.1 489.2 L1016.7 481.0 L1024.3 472.8 L1031.9 464.8 L1039.4 456.8 L1046.9 449.0 L1054.3 441.2 L1061.8 433.7 L1069.2 426.3 L1076.6 419.0 L1083.9 412.0 L1091.2 405.1 L1098.5 398.4 L1105.8 392.0 L1113.1 385.8 L1120.3 379.8 L1127.5 374.1 L1134.6 368.6 L1141.8 363.4 L1148.9 358.5 L1155.9 353.9 L1163.0 349.5 L1169.9 345.5 L1176.9 341.7 L1183.8 338.3 L1190.7 335.1 L1197.5 332.3 L1204.4 329.7 L1211.2 327.5 L1218.0 325.5 L1224.9 323.9 L1231.7 322.5 L1238.7 321.4 L1245.7 320.6 L1252.8 320.2 L1260.0 320.0 H1460"/></g>
-      <path transform="translate(0,6)" class="side" stroke="#0f0f11" d="M-20 738 H640 L654.3 737.7 L668.3 736.7 L682.2 735.2 L695.9 733.1 L709.3 730.4 L722.5 727.2 L735.5 723.5 L748.1 719.3 L760.5 714.7 L772.6 709.6 L784.4 704.2 L795.9 698.5 L807.2 692.4 L818.2 686.0 L829.0 679.4 L839.5 672.5 L849.7 665.4 L859.8 658.1 L869.6 650.6 L879.3 642.9 L888.7 635.1 L898.0 627.1 L907.1 619.1 L916.0 610.9 L924.9 602.6 L933.5 594.3 L942.1 585.9 L950.5 577.5 L958.8 569.0 L967.1 560.5 L975.2 552.0 L983.2 543.5 L991.2 535.0 L999.1 526.5 L1006.9 518.1 L1014.6 509.8 L1022.3 501.5 L1029.9 493.2 L1037.5 485.1 L1045.0 477.1 L1052.4 469.2 L1059.9 461.4 L1067.2 453.8 L1074.6 446.3 L1081.8 439.0 L1089.1 431.9 L1096.3 425.0 L1103.5 418.3 L1110.6 411.8 L1117.6 405.6 L1124.7 399.5 L1131.6 393.8 L1138.5 388.3 L1145.4 383.1 L1152.2 378.1 L1158.9 373.4 L1165.6 369.1 L1172.2 365.0 L1178.7 361.2 L1185.2 357.7 L1191.6 354.5 L1197.9 351.6 L1204.2 349.0 L1210.4 346.7 L1216.5 344.7 L1222.6 342.9 L1228.8 341.4 L1234.9 340.2 L1241.0 339.3 L1247.3 338.6 L1253.6 338.1 L1260.0 338.0 H1460"/>
-      <!-- switch: a lower purple feeder merges up into the purple line on the climb -->
-      <path style="stroke:var(--violet)" opacity=".55" class="draw c" pathLength="1" d="M-20 760 H640 L655.2 759.7 L670.3 758.7 L685.1 757.0 L699.7 754.7 L714.1 751.9 L728.2 748.4 L742.0 744.5 L755.4 740.0 L768.6 735.1 L781.4 729.8 L793.9 724.1 L806.1 718.0 L817.9 711.6 L829.5 704.9 L840.8 697.9 L851.8 690.7 L862.5 683.3 L872.9 675.7 L883.1 667.9 L893.1 660.0 L902.9 651.9 L912.2 643.5 L921.2 634.7 L929.6 625.6 L937.6 616.1 L945.3 606.4 L952.7 596.6 L959.8 586.7 L966.7 576.7 L973.5 566.7 L980.2 556.8 L986.9 547.0 L993.7 537.3 L1000.6 527.9 L1007.6 518.7 L1014.8 510.0 L1022.3 501.5"/>
-      <path style="stroke:var(--violet)" class="draw c" pathLength="1" d="M-20 738 H640 L654.3 737.7 L668.3 736.7 L682.2 735.2 L695.9 733.1 L709.3 730.4 L722.5 727.2 L735.5 723.5 L748.1 719.3 L760.5 714.7 L772.6 709.6 L784.4 704.2 L795.9 698.5 L807.2 692.4 L818.2 686.0 L829.0 679.4 L839.5 672.5 L849.7 665.4 L859.8 658.1 L869.6 650.6 L879.3 642.9 L888.7 635.1 L898.0 627.1 L907.1 619.1 L916.0 610.9 L924.9 602.6 L933.5 594.3 L942.1 585.9 L950.5 577.5 L958.8 569.0 L967.1 560.5 L975.2 552.0 L983.2 543.5 L991.2 535.0 L999.1 526.5 L1006.9 518.1 L1014.6 509.8 L1022.3 501.5 L1029.9 493.2 L1037.5 485.1 L1045.0 477.1 L1052.4 469.2 L1059.9 461.4 L1067.2 453.8 L1074.6 446.3 L1081.8 439.0 L1089.1 431.9 L1096.3 425.0 L1103.5 418.3 L1110.6 411.8 L1117.6 405.6 L1124.7 399.5 L1131.6 393.8 L1138.5 388.3 L1145.4 383.1 L1152.2 378.1 L1158.9 373.4 L1165.6 369.1 L1172.2 365.0 L1178.7 361.2 L1185.2 357.7 L1191.6 354.5 L1197.9 351.6 L1204.2 349.0 L1210.4 346.7 L1216.5 344.7 L1222.6 342.9 L1228.8 341.4 L1234.9 340.2 L1241.0 339.3 L1247.3 338.6 L1253.6 338.1 L1260.0 338.0 H1460"/>
-      <g class="thin"><path style="stroke:var(--violet)" d="M-20 756 H640 L655.1 755.7 L669.9 754.7 L684.6 753.0 L699.0 750.8 L713.2 748.0 L727.1 744.6 L740.8 740.7 L754.1 736.3 L767.1 731.4 L779.8 726.1 L792.2 720.5 L804.2 714.4 L816.0 708.1 L827.5 701.5 L838.6 694.6 L849.5 687.4 L860.2 680.0 L870.5 672.5 L880.7 664.8 L890.6 656.9 L900.3 648.8 L909.8 640.7 L919.1 632.5 L928.3 624.1 L937.2 615.7 L946.1 607.2 L954.8 598.7 L963.3 590.1 L971.7 581.6 L980.0 573.0 L988.2 564.4 L996.3 555.8 L1004.3 547.3 L1012.2 538.8 L1020.1 530.4 L1027.8 522.0 L1035.5 513.7 L1043.1 505.5 L1050.6 497.4 L1058.1 489.4 L1065.5 481.6 L1072.8 473.9 L1080.1 466.4 L1087.4 459.0 L1094.5 451.8 L1101.6 444.8 L1108.7 438.1 L1115.7 431.5 L1122.6 425.2 L1129.5 419.1 L1136.3 413.3 L1143.0 407.8 L1149.6 402.5 L1156.2 397.5 L1162.6 392.8 L1169.0 388.4 L1175.3 384.2 L1181.5 380.4 L1187.5 376.9 L1193.5 373.7 L1199.4 370.8 L1205.1 368.1 L1210.8 365.8 L1216.3 363.7 L1221.8 361.9 L1227.3 360.3 L1232.7 359.0 L1238.0 357.9 L1243.4 357.1 L1248.9 356.5 L1254.4 356.1 L1260.0 356.0 H1460"/><path style="stroke:#00aaff" d="M-20 758 H640 L655.1 757.7 L670.1 756.7 L684.9 755.0 L699.4 752.8 L713.7 749.9 L727.7 746.5 L741.4 742.6 L754.8 738.1 L767.8 733.3 L780.6 728.0 L793.0 722.3 L805.2 716.2 L817.0 709.8 L828.5 703.2 L839.7 696.2 L850.6 689.1 L861.3 681.7 L871.7 674.1 L881.9 666.3 L891.9 658.4 L901.6 650.4 L911.1 642.2 L920.5 633.9 L929.6 625.6 L938.6 617.2 L947.5 608.7 L956.2 600.1 L964.7 591.5 L973.2 583.0 L981.5 574.4 L989.7 565.8 L997.8 557.2 L1005.8 548.6 L1013.7 540.2 L1021.5 531.7 L1029.3 523.3 L1037.0 515.0 L1044.6 506.9 L1052.1 498.8 L1059.5 490.8 L1066.9 483.0 L1074.3 475.3 L1081.6 467.8 L1088.8 460.4 L1095.9 453.2 L1103.0 446.3 L1110.1 439.5 L1117.0 433.0 L1123.9 426.7 L1130.8 420.6 L1137.5 414.8 L1144.2 409.3 L1150.8 404.1 L1157.4 399.1 L1163.8 394.4 L1170.1 390.0 L1176.4 385.9 L1182.5 382.1 L1188.5 378.7 L1194.4 375.5 L1200.2 372.6 L1205.9 370.0 L1211.5 367.6 L1217.0 365.6 L1222.4 363.8 L1227.8 362.3 L1233.1 361.0 L1238.4 359.9 L1243.7 359.1 L1249.0 358.5 L1254.5 358.1 L1260.0 358.0 H1460"/><path style="stroke:var(--violet)" d="M-20 760 H640 L655.2 759.7 L670.3 758.7 L685.1 757.0 L699.7 754.7 L714.1 751.9 L728.2 748.4 L742.0 744.5 L755.4 740.0 L768.6 735.1 L781.4 729.8 L793.9 724.1 L806.1 718.0 L817.9 711.6 L829.5 704.9 L840.8 697.9 L851.8 690.7 L862.5 683.3 L872.9 675.7 L883.1 667.9 L893.1 660.0 L902.9 651.9 L912.4 643.7 L921.8 635.4 L931.0 627.1 L940.0 618.6 L948.9 610.1 L957.6 601.5 L966.2 593.0 L974.6 584.4 L982.9 575.7 L991.1 567.1 L999.2 558.6 L1007.3 550.0 L1015.2 541.5 L1023.0 533.1 L1030.8 524.7 L1038.4 516.4 L1046.0 508.2 L1053.5 500.1 L1061.0 492.2 L1068.4 484.3 L1075.7 476.7 L1083.0 469.2 L1090.2 461.8 L1097.3 454.7 L1104.4 447.7 L1111.4 441.0 L1118.4 434.5 L1125.3 428.2 L1132.1 422.2 L1138.8 416.4 L1145.5 410.9 L1152.1 405.6 L1158.5 400.7 L1164.9 396.0 L1171.2 391.7 L1177.4 387.6 L1183.5 383.9 L1189.5 380.4 L1195.3 377.2 L1201.1 374.4 L1206.7 371.8 L1212.2 369.5 L1217.7 367.5 L1223.0 365.7 L1228.3 364.2 L1233.5 362.9 L1238.7 361.9 L1243.9 361.1 L1249.2 360.5 L1254.5 360.1 L1260.0 360.0 H1460"/><path style="stroke:#00aaff" d="M-20 762 H640 L655.3 761.7 L670.5 760.7 L685.4 759.0 L700.1 756.7 L714.5 753.8 L728.7 750.4 L742.5 746.4 L756.1 741.9 L769.3 737.0 L782.2 731.6 L794.8 725.9 L807.0 719.8 L818.9 713.3 L830.5 706.6 L841.9 699.6 L852.9 692.4 L863.6 684.9 L874.1 677.3 L884.4 669.5 L894.4 661.5 L904.2 653.4 L913.7 645.2 L923.1 636.9 L932.3 628.5 L941.4 620.1 L950.3 611.5 L959.0 603.0 L967.6 594.4 L976.0 585.7 L984.4 577.1 L992.6 568.5 L1000.7 559.9 L1008.7 551.4 L1016.6 542.9 L1024.5 534.4 L1032.2 526.1 L1039.9 517.8 L1047.5 509.6 L1055.0 501.5 L1062.5 493.5 L1069.8 485.7 L1077.2 478.1 L1084.4 470.6 L1091.6 463.2 L1098.7 456.1 L1105.8 449.1 L1112.8 442.4 L1119.8 435.9 L1126.6 429.7 L1133.4 423.7 L1140.1 417.9 L1146.7 412.4 L1153.3 407.2 L1159.7 402.3 L1166.1 397.7 L1172.4 393.3 L1178.5 389.3 L1184.5 385.6 L1190.5 382.2 L1196.3 379.0 L1201.9 376.2 L1207.5 373.6 L1213.0 371.4 L1218.3 369.4 L1223.6 367.6 L1228.8 366.1 L1234.0 364.9 L1239.1 363.8 L1244.2 363.0 L1249.4 362.5 L1254.6 362.1 L1260.0 362.0 H1460"/><path style="stroke:var(--violet)" d="M-20 764 H640 L655.4 763.7 L670.6 762.6 L685.7 761.0 L700.4 758.7 L715.0 755.8 L729.2 752.3 L743.1 748.3 L756.7 743.8 L770.0 738.8 L783.0 733.5 L795.6 727.7 L807.9 721.5 L819.9 715.1 L831.6 708.3 L842.9 701.3 L854.0 694.0 L864.8 686.6 L875.3 678.9 L885.6 671.1 L895.6 663.1 L905.5 655.0 L915.1 646.7 L924.5 638.4 L933.7 630.0 L942.8 621.5 L951.6 613.0 L960.4 604.4 L969.0 595.8 L977.5 587.1 L985.8 578.5 L994.0 569.9 L1002.2 561.3 L1010.2 552.7 L1018.1 544.2 L1025.9 535.8 L1033.7 527.4 L1041.4 519.1 L1048.9 510.9 L1056.5 502.9 L1063.9 494.9 L1071.3 487.1 L1078.6 479.4 L1085.9 471.9 L1093.0 464.6 L1100.2 457.5 L1107.2 450.6 L1114.2 443.9 L1121.1 437.4 L1128.0 431.2 L1134.7 425.2 L1141.4 419.4 L1148.0 414.0 L1154.5 408.8 L1160.9 403.9 L1167.3 399.3 L1173.5 395.0 L1179.6 391.0 L1185.6 387.3 L1191.4 383.9 L1197.2 380.8 L1202.8 378.0 L1208.3 375.5 L1213.7 373.2 L1219.0 371.2 L1224.2 369.5 L1229.3 368.1 L1234.4 366.8 L1239.4 365.8 L1244.5 365.0 L1249.6 364.5 L1254.7 364.1 L1260.0 364.0 H1460"/></g>
-      <!-- switch: the lower blue feeder merges up into the main blue line, then its track runs on unlit -->
-      <path transform="translate(0,6)" stroke="#004a73" opacity=".55" class="draw b" pathLength="1" d="M-20 694 H372 C410 694 410 672 448 672"/>
-      <path stroke="#00aaff" opacity=".55" class="draw b" pathLength="1" d="M-20 694 H372 C410 694 410 672 448 672"/>
-      <path transform="translate(0,6)" style="stroke:color-mix(in srgb,var(--violet) 38%,#050508)" class="draw" pathLength="1" d="M-20 650 H640 C890 650 1010 250 1260 250 H1460"/>
-      <path style="stroke:var(--violet)" class="draw" pathLength="1" d="M-20 650 H640 C890 650 1010 250 1260 250 H1460"/>
-      <path transform="translate(0,6)" stroke="#004a73" class="draw b" pathLength="1" d="M-20 672 H640 L651.3 671.7 L662.5 671.0 L673.5 669.8 L684.4 668.1 L695.1 666.0 L705.6 663.4 L716.0 660.4 L726.2 657.0 L736.2 653.3 L746.2 649.2 L755.9 644.7 L765.5 639.9 L775.0 634.8 L784.3 629.4 L793.5 623.7 L802.6 617.8 L811.5 611.6 L820.3 605.1 L829.1 598.5 L837.7 591.6 L846.2 584.6 L854.6 577.4 L863.0 570.0 L871.2 562.4 L879.4 554.8 L887.5 547.0 L895.6 539.1 L903.6 531.0 L911.6 522.9 L919.5 514.8 L927.3 506.5 L935.1 498.3 L942.9 490.0 L950.7 481.6 L958.4 473.3 L966.2 464.9 L973.9 456.6 L981.5 448.3 L989.2 440.1 L996.9 431.9 L1004.6 423.8 L1012.3 415.7 L1020.0 407.8 L1027.7 399.9 L1035.4 392.2 L1043.1 384.6 L1050.9 377.1 L1058.6 369.9 L1066.4 362.7 L1074.3 355.8 L1082.1 349.1 L1090.0 342.5 L1098.0 336.2 L1106.0 330.1 L1114.0 324.3 L1122.0 318.7 L1130.1 313.4 L1138.3 308.4 L1146.5 303.6 L1154.8 299.2 L1163.1 295.0 L1171.5 291.2 L1179.9 287.6 L1188.4 284.5 L1197.0 281.6 L1205.7 279.1 L1214.5 277.0 L1223.3 275.2 L1232.3 273.8 L1241.4 272.8 L1250.6 272.2 L1260.0 272.0 H1460"/>
-      <path stroke="#00aaff" class="draw b" pathLength="1" d="M-20 672 H640 L651.3 671.7 L662.5 671.0 L673.5 669.8 L684.4 668.1 L695.1 666.0 L705.6 663.4 L716.0 660.4 L726.2 657.0 L736.2 653.3 L746.2 649.2 L755.9 644.7 L765.5 639.9 L775.0 634.8 L784.3 629.4 L793.5 623.7 L802.6 617.8 L811.5 611.6 L820.3 605.1 L829.1 598.5 L837.7 591.6 L846.2 584.6 L854.6 577.4 L863.0 570.0 L871.2 562.4 L879.4 554.8 L887.5 547.0 L895.6 539.1 L903.6 531.0 L911.6 522.9 L919.5 514.8 L927.3 506.5 L935.1 498.3 L942.9 490.0 L950.7 481.6 L958.4 473.3 L966.2 464.9 L973.9 456.6 L981.5 448.3 L989.2 440.1 L996.9 431.9 L1004.6 423.8 L1012.3 415.7 L1020.0 407.8 L1027.7 399.9 L1035.4 392.2 L1043.1 384.6 L1050.9 377.1 L1058.6 369.9 L1066.4 362.7 L1074.3 355.8 L1082.1 349.1 L1090.0 342.5 L1098.0 336.2 L1106.0 330.1 L1114.0 324.3 L1122.0 318.7 L1130.1 313.4 L1138.3 308.4 L1146.5 303.6 L1154.8 299.2 L1163.1 295.0 L1171.5 291.2 L1179.9 287.6 L1188.4 284.5 L1197.0 281.6 L1205.7 279.1 L1214.5 277.0 L1223.3 275.2 L1232.3 273.8 L1241.4 272.8 L1250.6 272.2 L1260.0 272.0 H1460"/>
-      <g class="lightfx"><path stroke="url(#lgHi)" d="M-20 694 H640 L652.3 693.7 L664.4 692.9 L676.4 691.6 L688.2 689.8 L699.8 687.4 L711.2 684.7 L722.5 681.4 L733.5 677.8 L744.3 673.7 L755.0 669.3 L765.4 664.5 L775.7 659.4 L785.7 654.0 L795.6 648.3 L805.3 642.3 L814.9 636.0 L824.2 629.5 L833.5 622.8 L842.6 615.8 L851.5 608.7 L860.4 601.4 L869.1 594.0 L877.7 586.3 L886.2 578.6 L894.6 570.7 L902.9 562.8 L911.1 554.7 L919.2 546.5 L927.3 538.3 L935.3 530.0 L943.3 521.7 L951.2 513.3 L959.0 505.0 L966.8 496.6 L974.6 488.2 L982.3 479.9 L990.0 471.6 L997.7 463.3 L1005.3 455.1 L1012.9 447.0 L1020.5 438.9 L1028.1 430.9 L1035.7 423.1 L1043.3 415.4 L1050.9 407.8 L1058.4 400.4 L1066.0 393.1 L1073.6 386.0 L1081.2 379.1 L1088.7 372.4 L1096.3 365.9 L1103.9 359.6 L1111.5 353.6 L1119.1 347.8 L1126.7 342.2 L1134.3 337.0 L1142.0 332.0 L1149.6 327.2 L1157.3 322.8 L1164.9 318.7 L1172.6 314.8 L1180.3 311.3 L1188.0 308.1 L1195.7 305.2 L1203.5 302.6 L1211.4 300.4 L1219.2 298.5 L1227.2 296.9 L1235.2 295.6 L1243.4 294.7 L1251.6 294.2 L1260.0 294.0 H1460"/><path stroke="url(#lgHi)" d="M-20 738 H640 L654.3 737.7 L668.3 736.7 L682.2 735.2 L695.9 733.1 L709.3 730.4 L722.5 727.2 L735.5 723.5 L748.1 719.3 L760.5 714.7 L772.6 709.6 L784.4 704.2 L795.9 698.5 L807.2 692.4 L818.2 686.0 L829.0 679.4 L839.5 672.5 L849.7 665.4 L859.8 658.1 L869.6 650.6 L879.3 642.9 L888.7 635.1 L898.0 627.1 L907.1 619.1 L916.0 610.9 L924.9 602.6 L933.5 594.3 L942.1 585.9 L950.5 577.5 L958.8 569.0 L967.1 560.5 L975.2 552.0 L983.2 543.5 L991.2 535.0 L999.1 526.5 L1006.9 518.1 L1014.6 509.8 L1022.3 501.5 L1029.9 493.2 L1037.5 485.1 L1045.0 477.1 L1052.4 469.2 L1059.9 461.4 L1067.2 453.8 L1074.6 446.3 L1081.8 439.0 L1089.1 431.9 L1096.3 425.0 L1103.5 418.3 L1110.6 411.8 L1117.6 405.6 L1124.7 399.5 L1131.6 393.8 L1138.5 388.3 L1145.4 383.1 L1152.2 378.1 L1158.9 373.4 L1165.6 369.1 L1172.2 365.0 L1178.7 361.2 L1185.2 357.7 L1191.6 354.5 L1197.9 351.6 L1204.2 349.0 L1210.4 346.7 L1216.5 344.7 L1222.6 342.9 L1228.8 341.4 L1234.9 340.2 L1241.0 339.3 L1247.3 338.6 L1253.6 338.1 L1260.0 338.0 H1460"/><path stroke="url(#lgSh)" d="M-20 650 H640 C890 650 1010 250 1260 250 H1460"/><path stroke="url(#lgHi)" stroke-opacity=".7" d="M-20 650 H640 C890 650 1010 250 1260 250 H1460"/><path stroke="url(#lgSh)" d="M-20 672 H640 L651.3 671.7 L662.5 671.0 L673.5 669.8 L684.4 668.1 L695.1 666.0 L705.6 663.4 L716.0 660.4 L726.2 657.0 L736.2 653.3 L746.2 649.2 L755.9 644.7 L765.5 639.9 L775.0 634.8 L784.3 629.4 L793.5 623.7 L802.6 617.8 L811.5 611.6 L820.3 605.1 L829.1 598.5 L837.7 591.6 L846.2 584.6 L854.6 577.4 L863.0 570.0 L871.2 562.4 L879.4 554.8 L887.5 547.0 L895.6 539.1 L903.6 531.0 L911.6 522.9 L919.5 514.8 L927.3 506.5 L935.1 498.3 L942.9 490.0 L950.7 481.6 L958.4 473.3 L966.2 464.9 L973.9 456.6 L981.5 448.3 L989.2 440.1 L996.9 431.9 L1004.6 423.8 L1012.3 415.7 L1020.0 407.8 L1027.7 399.9 L1035.4 392.2 L1043.1 384.6 L1050.9 377.1 L1058.6 369.9 L1066.4 362.7 L1074.3 355.8 L1082.1 349.1 L1090.0 342.5 L1098.0 336.2 L1106.0 330.1 L1114.0 324.3 L1122.0 318.7 L1130.1 313.4 L1138.3 308.4 L1146.5 303.6 L1154.8 299.2 L1163.1 295.0 L1171.5 291.2 L1179.9 287.6 L1188.4 284.5 L1197.0 281.6 L1205.7 279.1 L1214.5 277.0 L1223.3 275.2 L1232.3 273.8 L1241.4 272.8 L1250.6 272.2 L1260.0 272.0 H1460"/><path stroke="url(#lgHi)" stroke-opacity=".7" d="M-20 672 H640 L651.3 671.7 L662.5 671.0 L673.5 669.8 L684.4 668.1 L695.1 666.0 L705.6 663.4 L716.0 660.4 L726.2 657.0 L736.2 653.3 L746.2 649.2 L755.9 644.7 L765.5 639.9 L775.0 634.8 L784.3 629.4 L793.5 623.7 L802.6 617.8 L811.5 611.6 L820.3 605.1 L829.1 598.5 L837.7 591.6 L846.2 584.6 L854.6 577.4 L863.0 570.0 L871.2 562.4 L879.4 554.8 L887.5 547.0 L895.6 539.1 L903.6 531.0 L911.6 522.9 L919.5 514.8 L927.3 506.5 L935.1 498.3 L942.9 490.0 L950.7 481.6 L958.4 473.3 L966.2 464.9 L973.9 456.6 L981.5 448.3 L989.2 440.1 L996.9 431.9 L1004.6 423.8 L1012.3 415.7 L1020.0 407.8 L1027.7 399.9 L1035.4 392.2 L1043.1 384.6 L1050.9 377.1 L1058.6 369.9 L1066.4 362.7 L1074.3 355.8 L1082.1 349.1 L1090.0 342.5 L1098.0 336.2 L1106.0 330.1 L1114.0 324.3 L1122.0 318.7 L1130.1 313.4 L1138.3 308.4 L1146.5 303.6 L1154.8 299.2 L1163.1 295.0 L1171.5 291.2 L1179.9 287.6 L1188.4 284.5 L1197.0 281.6 L1205.7 279.1 L1214.5 277.0 L1223.3 275.2 L1232.3 273.8 L1241.4 272.8 L1250.6 272.2 L1260.0 272.0 H1460"/></g>
-      <g class="stops">
-        <g><path class="post" d="M130 650.0 v6"/><circle cx="130" cy="650.0" r="7"/><text x="130.0" y="620.0">WRITE</text></g>
-        <g><path class="post" d="M400 650.0 v6"/><circle cx="400" cy="650.0" r="7"/><text x="400.0" y="620.0">STORE</text></g>
-        <g><path class="post" d="M670.6 648.0 v6"/><circle cx="670.6" cy="648.0" r="7"/><text x="670.6" y="618.0">REVIEW</text></g>
-        <g><path class="post" d="M895.2 508.2 v6"/><circle cx="895.2" cy="508.2" r="7"/><text x="875.2" y="498.2" style="text-anchor:end">TEST</text></g>
-        <g><path class="post" d="M1085.8 317.8 v6"/><circle cx="1085.8" cy="317.8" r="7"/><text x="1065.8" y="307.8" style="text-anchor:end">BUILD</text></g>
-        <g><path class="post" d="M1340 250.0 v6"/><circle cx="1340" cy="250.0" r="7"/><text x="1340.0" y="220.0">REGISTER</text></g>
-      </g>
+      <circle class="vglow" fill="url(#vglow)"/>
+      <g class="stops"><g><circle/><rect/><text>WRITE</text></g><g><circle/><rect/><text>STORE</text></g><g><circle/><rect/><text>REVIEW</text></g><g><circle/><rect/><text>TEST</text></g><g><circle/><rect/><text>BUILD</text></g><g><circle/><rect/><text>REGISTER</text></g></g>
     </svg>
-    <div class="railstatic" aria-hidden="true"></div>
-    <canvas class="railglass" aria-hidden="true"></canvas>
     <div class="wrap">
       <h1>Software delivery<br><span class="grey">built for machine scale.</span></h1>
       <p class="body">Depot replaces the whole path a change takes: written, stored, reviewed, tested, built and registered. One line, on one compute layer.</p>
@@ -948,6 +985,7 @@ footer a:hover{color:var(--ink)}
 <div class="pick" aria-label="Purple options (temporary)">
   <div class="row" data-k="cta"><span class="mono"></span></div>
   <div class="row" data-k="rest"><span class="mono"></span></div>
+  <div class="herorow"><span class="mono">Hero</span><button type="button" data-h="line">Train</button><button type="button" data-h="beam">Prism</button></div>
 </div>
 <script>
 (function(){
@@ -983,51 +1021,6 @@ footer a:hover{color:var(--ink)}
   // The timer only runs while the quotes are on screen: it starts at the current post when they scroll in and holds when they leave
   if('IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(e=>{const v=e.intersectionRatio>=.5; if(v!==live){live=v; go(i)}}),{threshold:[0,.5]}).observe(root);
   else {live=true; go(0)}
-})();
-</script>
-<script>
-(function(){
-  const cv=document.querySelector('.railglass'); if(!cv||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const stage=cv.parentNode, ctx=cv.getContext('2d'), NS='http://www.w3.org/2000/svg';
-  const W=12, H=10, L=260, SH=0, STEP=2;                       // block width, height, length (drawing units)
-  const lines=[{d:'M-20 650 H640 C890 650 1010 250 1260 250 H1460',rgb:null,dur:9000,delay:2600},
-               {d:'M-20 672 H640 L651.3 671.7 L662.5 671.0 L673.5 669.8 L684.4 668.1 L695.1 666.0 L705.6 663.4 L716.0 660.4 L726.2 657.0 L736.2 653.3 L746.2 649.2 L755.9 644.7 L765.5 639.9 L775.0 634.8 L784.3 629.4 L793.5 623.7 L802.6 617.8 L811.5 611.6 L820.3 605.1 L829.1 598.5 L837.7 591.6 L846.2 584.6 L854.6 577.4 L863.0 570.0 L871.2 562.4 L879.4 554.8 L887.5 547.0 L895.6 539.1 L903.6 531.0 L911.6 522.9 L919.5 514.8 L927.3 506.5 L935.1 498.3 L942.9 490.0 L950.7 481.6 L958.4 473.3 L966.2 464.9 L973.9 456.6 L981.5 448.3 L989.2 440.1 L996.9 431.9 L1004.6 423.8 L1012.3 415.7 L1020.0 407.8 L1027.7 399.9 L1035.4 392.2 L1043.1 384.6 L1050.9 377.1 L1058.6 369.9 L1066.4 362.7 L1074.3 355.8 L1082.1 349.1 L1090.0 342.5 L1098.0 336.2 L1106.0 330.1 L1114.0 324.3 L1122.0 318.7 L1130.1 313.4 L1138.3 308.4 L1146.5 303.6 L1154.8 299.2 L1163.1 295.0 L1171.5 291.2 L1179.9 287.6 L1188.4 284.5 L1197.0 281.6 L1205.7 279.1 L1214.5 277.0 L1223.3 275.2 L1232.3 273.8 L1241.4 272.8 L1250.6 272.2 L1260.0 272.0 H1460',rgb:[0,170,255],dur:12000,delay:5500},
-               {d:'M-20 738 H640 L654.3 737.7 L668.3 736.7 L682.2 735.2 L695.9 733.1 L709.3 730.4 L722.5 727.2 L735.5 723.5 L748.1 719.3 L760.5 714.7 L772.6 709.6 L784.4 704.2 L795.9 698.5 L807.2 692.4 L818.2 686.0 L829.0 679.4 L839.5 672.5 L849.7 665.4 L859.8 658.1 L869.6 650.6 L879.3 642.9 L888.7 635.1 L898.0 627.1 L907.1 619.1 L916.0 610.9 L924.9 602.6 L933.5 594.3 L942.1 585.9 L950.5 577.5 L958.8 569.0 L967.1 560.5 L975.2 552.0 L983.2 543.5 L991.2 535.0 L999.1 526.5 L1006.9 518.1 L1014.6 509.8 L1022.3 501.5 L1029.9 493.2 L1037.5 485.1 L1045.0 477.1 L1052.4 469.2 L1059.9 461.4 L1067.2 453.8 L1074.6 446.3 L1081.8 439.0 L1089.1 431.9 L1096.3 425.0 L1103.5 418.3 L1110.6 411.8 L1117.6 405.6 L1124.7 399.5 L1131.6 393.8 L1138.5 388.3 L1145.4 383.1 L1152.2 378.1 L1158.9 373.4 L1165.6 369.1 L1172.2 365.0 L1178.7 361.2 L1185.2 357.7 L1191.6 354.5 L1197.9 351.6 L1204.2 349.0 L1210.4 346.7 L1216.5 344.7 L1222.6 342.9 L1228.8 341.4 L1234.9 340.2 L1241.0 339.3 L1247.3 338.6 L1253.6 338.1 L1260.0 338.0 H1460',rgb:null,dur:10500,delay:4200}];
-  lines.forEach(o=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',o.d);o.len=p.getTotalLength();o.pts=[];
-    for(let l=0;l<=o.len+STEP;l+=STEP){const q=p.getPointAtLength(Math.min(l,o.len));o.pts.push(q.x,q.y)}});
-  function at(o,l){const n=o.pts.length/2-1,f=Math.max(0,Math.min(n-1e-6,l/STEP)),i=f|0,t=f-i,j=Math.min(n,i+1);
-    const x0=o.pts[2*i],y0=o.pts[2*i+1],x1=o.pts[2*j],y1=o.pts[2*j+1];let tx=x1-x0,ty=y1-y0;const m=Math.hypot(tx,ty)||1;
-    return {x:x0+(x1-x0)*t,y:y0+(y1-y0)*t,tx:tx/m,ty:ty/m}}
-  const mix=(c,k,to)=>c.map(v=>Math.round(v+(to-v)*k)), col=(c,a)=>'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')';
-  let violet=[160,51,255], k=1, dpr=1, ox=0, oy=0, run=false, raf=0, frame=0, t0=performance.now();
-  function readViolet(){const v=getComputedStyle(document.documentElement).getPropertyValue('--violet').trim();
-    const m=/^#([0-9a-f]{6})$/i.exec(v); if(m){const n=parseInt(m[1],16);violet=[n>>16,(n>>8)&255,n&255]}}
-  function size(){const w=stage.clientWidth,h=stage.clientHeight;dpr=Math.min(devicePixelRatio||1,2);cv.width=w*dpr;cv.height=h*dpr;
-    k=Math.max(w/1440,h/780);ox=(w-1440*k)/2;oy=h-765*k}
-  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-  function poly(a,b){ctx.beginPath();for(let i=0;i<a.length;i+=2)ctx[i?'lineTo':'moveTo'](a[i],a[i+1]);for(let i=b.length-2;i>=0;i-=2)ctx.lineTo(b[i],b[i+1]);ctx.closePath()}
-  // energy travelling inside the line: a bright, rippling charge that fades out behind its head
-  function block(o,now){
-    if(now<o.delay) return; const t=((now-o.delay)%o.dur)/o.dur, head=ease(t)*(o.len+L), a=Math.max(0,head-L), b=Math.min(o.len,head);
-    if(b-a<4) return; const alpha=Math.min(1,t/.06,(1-t)/.08), c=o.rgb||violet, hot=mix(c,.72,255);
-    const seg=(l0,l1,w,st)=>{const p=at(o,l0),q=at(o,l1);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.lineWidth=w;ctx.strokeStyle=st;ctx.stroke()};
-    ctx.lineCap='butt';
-    // soft glow around the leading third
-    ctx.save(); ctx.shadowColor=col(c,.9*alpha); ctx.shadowBlur=16*k*dpr; ctx.lineCap='round';
-    ctx.beginPath(); for(let l=Math.max(a,b-L*.3);;l+=4){ if(l>b) l=b; const q=at(o,l); ctx.lineTo(q.x,q.y); if(l>=b) break; }
-    ctx.lineWidth=6; ctx.strokeStyle=col(c,.5*alpha); ctx.stroke(); ctx.restore();
-    // the charge: layered strokes that all end at the head, so brightness builds smoothly toward it with no seams
-    const run=(from,w,st)=>{ from=Math.max(a,from); if(b-from<2) return; ctx.beginPath();
-      for(let l=from;;l+=4){ if(l>b) l=b; const q=at(o,l); ctx.lineTo(q.x,q.y); if(l>=b) break; } ctx.lineWidth=w; ctx.strokeStyle=st; ctx.stroke() };
-    ctx.lineCap='round'; const flick=.9+.1*Math.sin(now*.02);
-    for(let i=0;i<22;i++) run(head-L*(1-i/22), 8.6, col(hot,(.1*alpha*flick).toFixed(3)));
-    for(let i=0;i<10;i++) run(head-L*.4*(1-i/10), 2.4, 'rgba(255,255,255,'+(.13*alpha).toFixed(3)+')');
-  }
-  function draw(){ if(!run) return; raf=requestAnimationFrame(draw); if(!(frame++%40)) readViolet();
-    ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.setTransform(dpr*k,0,0,dpr*k,dpr*ox,dpr*oy);
-    const now=performance.now()-t0; block(lines[2],now); block(lines[1],now); block(lines[0],now); }
-  size(); addEventListener('resize',size);
-  new IntersectionObserver(e=>{const v=e[0].isIntersecting; if(v&&!run){run=true;draw()} else if(!v){run=false;cancelAnimationFrame(raf)}}).observe(stage);
 })();
 </script>
 <script>
@@ -1134,7 +1127,7 @@ footer a:hover{color:var(--ink)}
     if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     [...sec.querySelectorAll('.whyline .w')].forEach((w,i)=>w.style.setProperty('--i',i));
     sec.classList.add('arm');
-    new IntersectionObserver((es,io)=>{ if(es[0].isIntersecting||es[0].boundingClientRect.top<0){ sec.classList.add('in'); io.disconnect() }   // also when the reader lands below it (reload, jump link) },{rootMargin:'0px 0px -30% 0px'}).observe(sec.querySelector('.whyline'));
+    new IntersectionObserver((es,io)=>{ if(es[0].isIntersecting||es[0].boundingClientRect.top<0){ sec.classList.add('in'); io.disconnect() }   /* also when the reader lands below it (reload, jump link) */ },{rootMargin:'0px 0px -30% 0px'}).observe(sec.querySelector('.whyline'));
     return;
   }
   const lines=[...sec.querySelectorAll('.whyline')].map(el=>({el,a:el.dataset.a.split(',').map(Number),ws:[...el.querySelectorAll('.w')]}));
@@ -1249,19 +1242,6 @@ footer a:hover{color:var(--ink)}
 })();
 </script>
 <script>
-/* Hero line stops: a hover card on each ring, placed from the ring's position on screen */
-(()=>{
-  const stage=document.querySelector('.stage'), rings=stage?[...stage.querySelectorAll('.rails .stops circle')]:[]; if(rings.length!==6) return;
-  const STOPS=[['Write','Agents and engineers write code in isolated sandboxes.','Sandboxes · Managed Agents','hi'],['Store','Git built for agents and engineers.','Depot Code','hi'],['Review','Every change read before a person has to.','Review Agents','hi'],
-    ['Test','Run the whole suite on managed, ephemeral runners.','Depot CI',''],['Build','Remote container builds, cached and fully parallelized.','Container builds',''],['Register','A registry the build pushes to directly.','Registry · Packages','lf']];
-  const box=document.createElement('div'); box.className='railstops'; stage.appendChild(box);
-  const els=STOPS.map(([name,body,prod,pos])=>{const b=document.createElement('button'); b.type='button'; b.className='railstop'; b.setAttribute('aria-label',name+': '+body);
-    b.innerHTML='<i></i><span class="railcard '+pos+'"><small>'+prod+'</small><b>'+name+'</b><em>'+body+'</em></span>'; box.appendChild(b); return b});
-  const place=()=>{const sr=stage.getBoundingClientRect(); rings.forEach((c,k)=>{const r=c.getBoundingClientRect(); els[k].style.transform='translate3d('+(r.left+r.width/2-sr.left).toFixed(1)+'px,'+(r.top+r.height/2-sr.top).toFixed(1)+'px,0)'})};
-  place(); addEventListener('resize',place); addEventListener('load',place);
-})();
-</script>
-<script>
 /* The one line: a grey tube along the stats rule and down to the lifecycle nav. Scroll fills it: right to left along the rule, round the corner, then down. */
 (()=>{
   const sec=document.getElementById('why'), facts=sec&&sec.querySelector('.facts'), lw=document.querySelector('#lifecycle .linewrap'); if(!facts||!lw) return;
@@ -1280,6 +1260,182 @@ footer a:hover{color:var(--ink)}
   const tick=()=>{ if(!raf) raf=requestAnimationFrame(draw) };
   place(); addEventListener('scroll',tick,{passive:true}); addEventListener('resize',place); addEventListener('load',place);
   if(window.ResizeObserver) new ResizeObserver(place).observe(document.body);
+})();
+</script>
+<script>
+/* V2 hero: the beam. Light drops to a horizon in the top right and spreads across the floor in strands.
+   ONE of those strands is the line: it alone is crisp, and it carries the six stages in order toward the viewer.
+   Drawn live; one still frame for reduced motion. */
+(function(){
+  const cv=document.querySelector('.fold'); if(!cv) return;
+  const stage=cv.parentNode, ctx=cv.getContext('2d'), still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cs=getComputedStyle(document.documentElement), hex=v=>{const m=/^#([0-9a-f]{6})$/i.exec(v.trim()); if(!m) return null; const n=parseInt(m[1],16); return [n>>16,(n>>8)&255,n&255]};
+  const VI=hex(cs.getPropertyValue('--violet'))||[160,51,255], PALE=[238,228,255], SKY=[0,170,255];
+  const STOPS=[['Write','Agents and engineers write code in isolated sandboxes.','Sandboxes · Managed Agents'],['Store','Git built for agents and engineers.','Depot Code'],['Review','Every change read before a person has to.','Review Agents'],
+    ['Test','Run the whole suite on managed, ephemeral runners.','Depot CI'],['Build','Remote container builds, cached and fully parallelized.','Container builds'],['Register','A registry the build pushes to directly.','Registry · Packages']];
+  const SD=[.2,.3,.42,.56,.73,.92], MX=-1.48;                 // the six depths along the floor, far to near (Write takes the nearest), and which strand carries them                                   // how far down the floor each stop sits: far to near, spreading out in perspective
+  let seed=23; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647, gauss=()=>(rnd()+rnd()+rnd()+rnd()-2)/1.15;
+  const lerp=(a,b,q)=>a+(b-a)*q, cl=v=>Math.max(0,Math.min(1,v)), ease=v=>1-Math.pow(1-v,3);
+  const nz=(a,b)=>Math.sin(a*1.7+b)*.5+Math.sin(a*3.1-b*1.3+1.7)*.3+Math.sin(a*5.3+b*.7+4.1)*.2;
+  // the floor: bands of light and hairlines, even on the ground so they fan out from the vanishing point
+  const bands=[], hairs=[];
+  for(const [cx,wd,pk] of [[-7.6,2.6,.2],[-3.5,.9,.24],[.1,.42,.34],[1.25,.5,.2]]){ let x=cx-wd/2; const x1=cx+wd/2; while(x<x1){ const sw=wd*(.03+.1*rnd()), m=(x+sw/2-(cx-wd/2))/wd; bands.push({x0:x,x1:Math.min(x1,x+sw),a:pk*(.45+.75*rnd())*Math.pow(Math.sin(Math.PI*cl(m)),.6)}); x+=sw } }
+  for(let i=0;i<34;i++){ let g=-1.2+gauss()*3.4; if(g>MX-.7&&g<MX+.48) g+=1.3; hairs.push({x:g,sky:i%8===3,a:.12+.5*Math.pow(rnd(),1.8),ph:rnd()*6.283,sp:(.06+.13*rnd())*(rnd()<.5?-1:1),bp:.15+.35*rnd()})}
+  // the line itself: one broad band of light, streaked across its width, with a few pale creases in it. The stops sit on the middle crease.
+  const MBX0=MX-.62, MBX1=MX+.4, mainB=[], mainH=[]; { let x=MBX0; while(x<MBX1){ const wd=.015+.07*rnd(), m=(x+wd/2-MBX0)/(MBX1-MBX0), edge=Math.pow(Math.sin(Math.PI*cl(m)),.55); mainB.push({x0:x,x1:Math.min(MBX1,x+wd),a:(.3+.42*rnd())*edge}); x+=wd }
+    for(const dx of [-.5,-.36,-.2,.13,.24,.34]) mainH.push({x:MX+dx+(rnd()-.5)*.04,a:.22+.3*rnd()}); mainH.push({x:MX,a:.8}) }
+  // the prism: one beam in, a few hundred fine strands out, fanned evenly by angle. One in eight is flat sky blue; never blended.
+  let s2=71; const r2=()=>(s2=(s2*16807)%2147483647)/2147483647; const fine=[], NF=340;
+  for(let i=0;i<NF;i++){ const ang=(-86+164*(i+.15+.7*r2())/NF)*Math.PI/180, X=Math.tan(ang)/.8, v=r2(); if(X>MBX0-.03&&X<MBX1+.03){r2();r2();continue}
+    fine.push({x:X,sky:r2()<.125,a:.05+.2*v*v*v,ph:r2()*6.283}) }
+  // grain: the light is made of specks, as on the rest of the page
+  const tile=document.createElement('canvas'); tile.width=tile.height=256; (function(){const g=tile.getContext('2d'), im=g.createImageData(256,256); for(let i=0;i<im.data.length;i+=4){im.data[i+3]=rnd()<.5?Math.floor(60+195*rnd()):0} g.putImageData(im,0,0)})();
+  const grain=ctx.createPattern(tile,'repeat');
+  let w=0,h=0,hc=0,KX=1,dpr=1,hz=0,vx=0,fl=0,raf=0,t0=0,on=false,hot=-1,gx=0,gy=0,gt=0;
+  const box=document.createElement('div'); box.className='foldstops'; stage.appendChild(box);
+  const stops=STOPS.map(([name,body,prod],k)=>{const b=document.createElement('button'); b.type='button'; b.className='foldstop'; b.setAttribute('aria-label',name+': '+body); 
+    b.innerHTML='<i></i><span class="foldname">'+name+'</span><span class="foldcard'+(k===0?' up':'')+'"><small>'+prod+'</small><b>'+name+'</b><em>'+body+'</em></span>';
+    const set=v=>()=>{hot=v?k:(hot===k?-1:hot); if(still) frame(0)}; b.addEventListener('pointerenter',set(1)); b.addEventListener('pointerleave',set(0)); b.addEventListener('focus',set(1)); b.addEventListener('blur',set(0));
+    box.appendChild(b); return b});
+  function size(){dpr=Math.min(1.5,devicePixelRatio||1); w=cv.clientWidth; hc=cv.clientHeight; cv.width=Math.round(w*dpr); cv.height=Math.round(hc*dpr);
+    const small=w<760; h=small?hc:stage.clientHeight; hz=h*(small?.2:.3); vx=w*(small?.8:.83); fl=h-hz; KX=(hc+2-hz)/fl;      // the canvas runs on below the hero so the light can fade out past its edge
+    stops.forEach((el,k)=>{const d=SD[5-k]; el.style.transform='translate3d('+lx(d).toFixed(1)+'px,'+(hz+fl*d).toFixed(1)+'px,0)'}) }
+  const lx=d=>vx+MX*fl*.8*d;                                            // the line's x at a given depth
+  const fx=X=>vx+X*fl*.8*KX;                                             // where a ground position leaves the bottom edge
+  function frame(now){
+    const t=still?4:(now-t0)/1000, rb=1, rf=1, rl=1, q0=still?1:cl(t/3.2), bloom=q0*q0*(3-2*q0);   // no drop, no wipe: light blooms slowly outward from where it lands
+    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,hc); ctx.globalCompositeOperation='lighter';
+    const c=VI.join(','), p=PALE.join(','), k=SKY.join(',');
+    const land=0;
+    // floor: clipped so the light spreads outward from the landing as it arrives
+    if(rf>0){ ctx.save(); ctx.beginPath(); ctx.rect(0,hz,w,hc-hz+1); ctx.clip();
+      const fg=ctx.createLinearGradient(0,hz,0,h); fg.addColorStop(0,'rgba('+c+',1)'); fg.addColorStop(.5,'rgba('+c+',.85)'); fg.addColorStop(1,'rgba('+c+',.7)');
+ ctx.fillStyle=fg;
+      const sg=ctx.createLinearGradient(0,hz,0,h); sg.addColorStop(0,'rgba('+k+',1)'); sg.addColorStop(.5,'rgba('+k+',.85)'); sg.addColorStop(1,'rgba('+k+',.7)');
+      ctx.lineWidth=.6; for(const F of fine){ ctx.strokeStyle=F.sky?sg:fg; ctx.globalAlpha=F.a*(F.sky?1.25:1)*(.8+.2*Math.sin(t*.35+F.ph)); ctx.beginPath(); ctx.moveTo(vx,hz); ctx.lineTo(fx(F.x),hc+2); ctx.stroke() }
+      for(const B of bands){ ctx.globalAlpha=B.a*(.8+.2*Math.sin(B.x0*.7-t*.2)); const b0=B.x0, b1=B.x1; ctx.beginPath(); ctx.moveTo(vx,hz); ctx.lineTo(fx(b0),hc+2); ctx.lineTo(fx(b1),hc+2); ctx.closePath(); ctx.fill() }
+      ctx.strokeStyle=fg; ctx.lineWidth=.9; ctx.globalAlpha=1; for(const H of hairs){ const x1=fx(H.x), g=ctx.createLinearGradient(vx,hz,x1,hc+2), fs=.02+Math.abs(H.sp)*.15, kw=1.2+H.bp*3;
+        for(let i=0;i<=6;i++){ const d=i/6, wv=.5+.5*Math.sin(6.283*(kw*Math.pow(d,.55)-t*fs)+H.ph); g.addColorStop(d,'rgba('+(H.sky?k:c)+','+(H.a*(.62+.38*wv)*(1-.25*d)).toFixed(3)+')') }
+        ctx.strokeStyle=g; ctx.beginPath(); ctx.moveTo(vx,hz); ctx.lineTo(x1,hc+2); ctx.stroke() } ctx.strokeStyle=fg;
+      // the line: a band of light with pale creases
+      ctx.fillStyle=fg; for(const B of mainB){ ctx.globalAlpha=B.a; ctx.beginPath(); ctx.moveTo(vx,hz); ctx.lineTo(fx(B.x0),hc+2); ctx.lineTo(fx(B.x1),hc+2); ctx.closePath(); ctx.fill() }
+      const pg=ctx.createLinearGradient(0,hz,0,hc); pg.addColorStop(0,'rgba('+p+',.25)'); pg.addColorStop(.25,'rgba('+p+',.9)'); pg.addColorStop(1,'rgba('+p+',.75)'); ctx.strokeStyle=pg; ctx.lineWidth=.8;
+      for(const H of mainH){ ctx.globalAlpha=H.a; ctx.beginPath(); ctx.moveTo(vx,hz); ctx.lineTo(fx(H.x),hc+2); ctx.stroke() } ctx.strokeStyle=fg; ctx.lineWidth=.9;
+      ctx.restore() }
+    // hold the light back behind the headline and buttons
+    if(w>=760){ ctx.globalCompositeOperation='destination-out'; ctx.save(); ctx.translate(w*.3,h*.36); ctx.scale(w*.5,h*.4); const tg=ctx.createRadialGradient(0,0,0,0,0,1); tg.addColorStop(0,'rgba(0,0,0,.9)'); tg.addColorStop(.62,'rgba(0,0,0,.82)'); tg.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=tg; ctx.globalAlpha=1; ctx.fillRect(-1,-1,2,2); ctx.restore(); ctx.globalCompositeOperation='lighter' }
+    // beam
+    const by=hz*rb, bw=Math.max(16,w*.019);
+    const gl=ctx.createLinearGradient(vx-bw*4,0,vx+bw*4,0); for(const [o,al] of [[0,0],[.22,.04],[.36,.16],[.44,.42],[.5,.8],[.56,.42],[.64,.16],[.78,.04],[1,0]]) gl.addColorStop(o,'rgba('+c+','+al+')');
+    ctx.globalAlpha=1; ctx.fillStyle=gl; ctx.fillRect(vx-bw*4,0,bw*8,by);
+    // fade the beam into the dark above
+    ctx.globalCompositeOperation='destination-in'; const tf=ctx.createLinearGradient(0,0,0,h), hq=hz/h; tf.addColorStop(0,'rgba(0,0,0,.1)'); tf.addColorStop(hq*.45,'rgba(0,0,0,.5)'); tf.addColorStop(hq,'rgba(0,0,0,1)'); tf.addColorStop(1,'rgba(0,0,0,1)'); ctx.fillStyle=tf; ctx.fillRect(0,0,w,hc);   // must cover the whole canvas: this blend clears whatever it does not touch
+    // grain eats into all of it
+    ctx.globalCompositeOperation='destination-out'; 
+    if(!still&&now-gt>66){gt=now;gx=Math.floor(rnd()*256);gy=Math.floor(rnd()*256)}                                     // static: the specks reshuffle a few times a second
+    ctx.save(); ctx.setTransform(1.5,0,0,1.5,0,0); ctx.translate(-gx,-gy); ctx.globalAlpha=.82; ctx.fillStyle=grain; ctx.fillRect(0,0,cv.width+256,cv.height+256); ctx.restore();
+    if(bloom<1){ ctx.globalCompositeOperation='destination-in'; ctx.globalAlpha=1; const BR=Math.hypot(w,h)*1.05, bm=ctx.createRadialGradient(vx,hz,0,vx,hz,BR); bm.addColorStop(0,'rgba(0,0,0,'+Math.min(1,bloom*3).toFixed(3)+')'); bm.addColorStop(cl(bloom*1.5-.5),'rgba(0,0,0,'+Math.min(1,bloom*3).toFixed(3)+')'); bm.addColorStop(cl(bloom*1.5),'rgba(0,0,0,0)'); bm.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=bm; ctx.fillRect(0,0,w,hc) }
+    // THE line: crisp, above the grain. Down the beam, through the horizon, and widening toward the viewer.
+    ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=1;
+    const lg=ctx.createLinearGradient(0,0,0,hz); lg.addColorStop(0,'rgba('+p+',0)'); lg.addColorStop(.5,'rgba('+p+',.12)'); lg.addColorStop(1,'rgba('+p+',.3)'); ctx.fillStyle=lg; ctx.fillRect(vx-.5,0,1,by);
+    // where it lands
+    const fr=ctx.createRadialGradient(vx,hz,0,vx,hz,60); fr.addColorStop(0,'rgba('+c+',.4)'); fr.addColorStop(.3,'rgba('+c+',.14)'); fr.addColorStop(1,'rgba('+c+',0)');
+    ctx.save(); ctx.translate(vx,hz); ctx.scale(1.6,.45); ctx.translate(-vx,-hz); ctx.globalAlpha=bloom*Math.min(1,.72+.28*land); ctx.fillStyle=fr; ctx.fillRect(vx-60,hz-60,120,120); ctx.restore();
+    if(hot>=0){ const y=hz+fl*SD[5-hot], hx=lx(SD[5-hot]), hg2=ctx.createRadialGradient(hx,y,0,hx,y,22); hg2.addColorStop(0,'rgba('+c+',.28)'); hg2.addColorStop(1,'rgba('+c+',0)'); ctx.globalAlpha=1; ctx.fillStyle=hg2; ctx.fillRect(hx-22,y-22,44,44) }
+    if(w>=760) stops.forEach((el,k)=>{const v=still?1:cl((t-1.5-k*.16)/1.1); el.style.opacity=(v*v*(3-2*v)).toFixed(3)});
+    // atmosphere behind everything
+    ctx.globalCompositeOperation='destination-over'; ctx.globalAlpha=1;
+    const rg=ctx.createRadialGradient(vx,hz,0,vx,hz,w*.42); rg.addColorStop(0,'rgba('+c+','+(.11*rf)+')'); rg.addColorStop(.35,'rgba('+c+','+(.035*rf)+')'); rg.addColorStop(1,'rgba('+c+',0)');
+    ctx.save(); ctx.translate(vx,hz); ctx.scale(1,.55); ctx.translate(-vx,-hz); ctx.fillStyle=rg; ctx.fillRect(-w,-h*2,w*3,h*5); ctx.restore();
+    ctx.globalCompositeOperation='source-over';
+    if(!still&&on) raf=requestAnimationFrame(frame) }
+  function start(){ if(still){size();frame(0);return} if(on) return; on=true; if(!t0) t0=performance.now(); raf=requestAnimationFrame(frame) }
+  function stop(){ on=false; cancelAnimationFrame(raf) }
+  size(); addEventListener('resize',()=>{size(); if(still) frame(0)});
+  if('IntersectionObserver' in window) new IntersectionObserver(e=>e[0].isIntersecting?start():stop()).observe(cv); else start();
+})();
+</script>
+<script>
+/* Line hero: the train tracks, drawn as light. Parallel lanes follow one curve, flat along the bottom then climbing to the right.
+   Each lane is a band of fine streaks with pale creases; faint strands run between them, grain eats into all of it, dust drifts along it. */
+(()=>{
+  const svg=document.querySelector('svg.rails'), stage=svg&&svg.parentNode; if(!svg) return;
+  const stops=[...svg.querySelectorAll('.stops g')], NS='http://www.w3.org/2000/svg', still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cv=document.createElement('canvas'); cv.className='railcv'; cv.setAttribute('aria-hidden','true'); stage.insertBefore(cv,svg); const ctx=cv.getContext('2d');
+  let sd=23; const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647, cl=v=>Math.max(0,Math.min(1,v));
+  const hex=v=>{const m=/^#([0-9a-f]{6})$/i.exec(v.trim()); if(!m) return null; const q=parseInt(m[1],16); return [q>>16,(q>>8)&255,q&255]};
+  // the curve, in a 1440 x 780 drawing, sampled with its normals so lanes can run parallel to it
+  const pe=document.createElementNS(NS,'path'); pe.setAttribute('d','M640 650 C890 650 1010 250 1260 250'); const LEN=pe.getTotalLength(), STEP=6, P=[[-4000,650,0,1]];   // long flats either side, so the tracks reach both edges at any width
+  for(let l=0;l<=LEN;l+=STEP){ const a=pe.getPointAtLength(l), b=pe.getPointAtLength(Math.min(LEN,l+.5)), c=pe.getPointAtLength(Math.max(0,l-.5)); let tx=b.x-c.x, ty=b.y-c.y; const m=Math.hypot(tx,ty)||1; P.push([a.x,a.y,-ty/m,tx/m]) }
+  P.push([1260,250,0,1],[5000,250,0,1]);
+  const strip=(o0,o1)=>{const p=new Path2D(); P.forEach((q,i)=>p[i?'lineTo':'moveTo'](q[0]+q[2]*o0,q[1]+q[3]*o0)); for(let i=P.length-1;i>=0;i--){const q=P[i]; p.lineTo(q[0]+q[2]*o1,q[1]+q[3]*o1)} p.closePath(); return p};
+  const line=o=>{const p=new Path2D(); P.forEach((q,i)=>p[i?'lineTo':'moveTo'](q[0]+q[2]*o,q[1]+q[3]*o)); return p};
+  const at=(x,o)=>{let i=0; while(i<P.length-2&&P[i+1][0]<x) i++; const a=P[i], b=P[i+1], u=cl((x-a[0])/((b[0]-a[0])||1)); return [a[0]+(b[0]-a[0])*u+(a[2]+(b[2]-a[2])*u)*o, a[1]+(b[1]-a[1])*u+(a[3]+(b[3]-a[3])*u)*o]};
+  // lanes: offset below the top line, width, peak brightness. The top lane carries the stops.
+  const LANES=[{o:0,w:13,pk:.85,sky:0,cr:[-5,0,5]},{o:22,w:11,pk:.7,sky:1,cr:[-4,4]},{o:44,w:11,pk:.14,sky:0,cr:[]},{o:88,w:12,pk:.6,sky:0,cr:[-4,3]},{o:66,w:26,pk:.1,sky:0,cr:[]},{o:110,w:24,pk:.1,sky:0,cr:[]},{o:36,w:64,pk:.05,sky:0,cr:[]}];
+  const bands=[], creases=[], fine=[], dust=[];
+  for(const L of LANES){ let x=L.o-L.w/2; const x1=L.o+L.w/2; while(x<x1){ const sw=L.w*(.08+.2*rnd()), e=Math.min(x1,x+sw), m=(x+sw/2-(L.o-L.w/2))/L.w; bands.push({p:strip(x,e),sky:L.sky,ph:x,a:L.pk*(.5+.5*rnd())*Math.pow(Math.sin(Math.PI*cl(m)),.45)}); x=e }
+    for(const c of L.cr) creases.push({p:line(L.o+c),a:(L.o===0&&c===0)?.95:.2+.4*rnd()}) }
+  for(let i=0;i<48;i++){ const o=-14+142*(i+rnd())/48, v=rnd(); fine.push({p:line(o),sky:rnd()<.125,a:.04+.2*v*v*v,ph:rnd()*6.283}) }
+  for(let i=0;i<90;i++) dust.push({l:rnd(),o:-16+140*rnd(),h:2+26*rnd()*rnd(),v:.006+.016*rnd(),z:.7+1.1*rnd(),a:.15+.45*rnd(),tw:.6+2*rnd(),ph:rnd()*6.283,sky:rnd()<.12});
+  const tile=document.createElement('canvas'); tile.width=tile.height=256; {const g=tile.getContext('2d'), im=g.createImageData(256,256); for(let i=0;i<im.data.length;i+=4) im.data[i+3]=rnd()<.5?Math.floor(60+195*rnd()):0; g.putImageData(im,0,0)}
+  const grain=ctx.createPattern(tile,'repeat');
+  const SX=[130,400,670.6,895.2,1085.8,1340];
+  let W=0,H=0,k=1,ox=0,oy=0,dpr=1,on=false,raf=0,t0=0,gx=0,gy=0,gt=0;
+  function layout(){
+    const r=svg.getBoundingClientRect(), sr=stage.getBoundingClientRect(); W=r.width; H=r.height; if(!W||!H) return;
+    k=Math.min(Math.max(W/1440,H/780),H*.7/515); ox=Math.max((W-1440*k)/2,W*.93-1340*k); oy=H-765*k;   // never so large that the top of the climb leaves the hero dpr=Math.min(1.5,devicePixelRatio||1);
+    cv.style.left=(r.left-sr.left).toFixed(1)+'px'; cv.style.top=(r.top-sr.top).toFixed(1)+'px'; cv.style.width=W.toFixed(1)+'px'; cv.style.height=H.toFixed(1)+'px'; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+    const w0=Math.min(130,(W*.1-ox)/k), sx=[w0,(w0+670.6)/2].concat(SX.slice(2));
+    stops.forEach((gp,i)=>{ const q=at(sx[i],0), flat=sx[i]<660||sx[i]>1250, x=q[0]*k+ox, y=q[1]*k+oy, z=8, c=gp.children[0], sq=gp.children[1], tx=gp.children[2];
+      c.setAttribute('cx',x.toFixed(1)); c.setAttribute('cy',y.toFixed(1)); c.setAttribute('r','7'); sq.setAttribute('x',(x-z/2).toFixed(1)); sq.setAttribute('y',(y-z/2).toFixed(1)); sq.setAttribute('width',z); sq.setAttribute('height',z);
+      tx.style.textAnchor=flat?'middle':'end'; tx.setAttribute('x',(flat?x:x-12).toFixed(1)); tx.setAttribute('y',(flat?y-24:y-12).toFixed(1)) });
+    if(still||!on) frame(performance.now());
+    dispatchEvent(new Event('rails:layout'));
+  }
+  function frame(now){
+    if(!W) return; const t=still?9:(now-t0)/1000, q0=still?1:cl(t/2.4), draw=q0*q0*(3-2*q0);
+    const VI=hex(getComputedStyle(document.documentElement).getPropertyValue('--violet'))||[160,51,255], c='rgb('+VI.join(',')+')', s='rgb(0,170,255)', p='rgb(238,228,255)';
+    ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.setTransform(dpr*k,0,0,dpr*k,dpr*ox,dpr*oy); ctx.globalCompositeOperation='lighter';
+    ctx.lineWidth=.7; for(const F of fine){ ctx.strokeStyle=F.sky?s:c; ctx.globalAlpha=F.a*(F.sky?1.25:1)*(.8+.2*Math.sin(t*.35+F.ph)); ctx.stroke(F.p) }
+    for(const B of bands){ ctx.fillStyle=B.sky?s:c; ctx.globalAlpha=B.a*(.86+.14*Math.sin(B.ph*.9-t*.3)); ctx.fill(B.p) }
+    ctx.strokeStyle=p; ctx.lineWidth=.8; for(const C of creases){ ctx.globalAlpha=C.a; ctx.stroke(C.p) }
+    // grain eats into the light; the specks reshuffle a few times a second
+    ctx.globalCompositeOperation='destination-out'; if(!still&&now-gt>66){gt=now; gx=Math.floor(rnd()*256); gy=Math.floor(rnd()*256)}
+    ctx.save(); ctx.setTransform(1.5,0,0,1.5,0,0); ctx.translate(-gx,-gy); ctx.globalAlpha=.6; ctx.fillStyle=grain; ctx.fillRect(0,0,cv.width+256,cv.height+256); ctx.restore();
+    // dust drifting along the tracks
+    ctx.globalCompositeOperation='lighter';
+    for(const D of dust){ const l=((D.l+t*D.v)%1), q=at((-ox+l*W)/k,D.o); ctx.globalAlpha=D.a*cl(l*8)*cl((1-l)*8)*(.55+.45*Math.sin(t*D.tw+D.ph)); ctx.fillStyle=D.sky?s:p; ctx.fillRect(q[0],q[1]-D.h,D.z,D.z) }
+    // fade at both ends, and draw in from the left on load
+    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.globalCompositeOperation='destination-in'; ctx.globalAlpha=1;
+    const m=ctx.createLinearGradient(0,0,W,0), e=draw*1.12; m.addColorStop(0,'rgba(0,0,0,0)'); m.addColorStop(Math.min(.09,e*.5),'#000');
+    if(e<.9){ m.addColorStop(Math.max(.09,e-.12),'#000'); m.addColorStop(Math.max(.1,e),'rgba(0,0,0,0)') } else { m.addColorStop(.9,'#000') } m.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=m; ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation='source-over';
+    if(!still&&on) raf=requestAnimationFrame(frame) }
+  if(!still&&'IntersectionObserver' in window) new IntersectionObserver(en=>{ if(en[0].isIntersecting){ if(!on){on=true; if(!t0) t0=performance.now(); raf=requestAnimationFrame(frame)} } else {on=false; cancelAnimationFrame(raf)} }).observe(cv);
+  layout(); addEventListener('resize',layout); addEventListener('load',layout);
+})();
+</script>
+<script>
+/* Hero line stops: a hover card on each ring, placed from the ring's position on screen */
+(()=>{
+  const stage=document.querySelector('.stage'), rings=stage?[...stage.querySelectorAll('.rails .stops circle')]:[]; if(rings.length!==6) return;
+  const STOPS=[['Write','Agents and engineers write code in isolated sandboxes.','Sandboxes · Managed Agents','hi'],['Store','Git built for agents and engineers.','Depot Code','hi'],['Review','Every change read before a person has to.','Review Agents','hi'],
+    ['Test','Run the whole suite on managed, ephemeral runners.','Depot CI',''],['Build','Remote container builds, cached and fully parallelized.','Container builds',''],['Register','A registry the build pushes to directly.','Registry · Packages','lf']];
+  const box=document.createElement('div'); box.className='railstops'; stage.appendChild(box);
+  const els=STOPS.map(([name,body,prod,pos])=>{const b=document.createElement('button'); b.type='button'; b.className='railstop'; b.setAttribute('aria-label',name+': '+body);
+    b.innerHTML='<i></i><span class="railcard '+pos+'"><small>'+prod+'</small><b>'+name+'</b><em>'+body+'</em></span>'; box.appendChild(b); return b});
+  const place=()=>{const sr=stage.getBoundingClientRect(); rings.forEach((c,k)=>{const r=c.getBoundingClientRect(); els[k].style.transform='translate3d('+(r.left+r.width/2-sr.left).toFixed(1)+'px,'+(r.top+r.height/2-sr.top).toFixed(1)+'px,0)'})};
+  place(); addEventListener('resize',place); addEventListener('load',place); addEventListener('rails:layout',place);
+})();
+</script>
+<script>
+/* Hero toggle (temporary, for review): Beam is the original v2 hero, Line is the band of light. */
+(function(){
+  const btns=[...document.querySelectorAll('.pick .herorow button')]; if(!btns.length) return;
+  function set(h){ document.body.classList.toggle('hero-line',h==='line'); btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===h)); try{localStorage.setItem('pick-hero',h)}catch(e){} dispatchEvent(new Event('resize')) }
+  btns.forEach(b=>b.onclick=()=>set(b.dataset.h));
+  let saved=null; try{saved=localStorage.getItem('pick-hero')}catch(e){} set(saved==='beam'?'beam':'line');
 })();
 </script>
 </body>
