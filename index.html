@@ -283,7 +283,7 @@ nav .btn{height:36px;padding:0 14px}
 .oneline i{position:absolute;left:0;top:0;background:#1c1c20}
 .oneline .h{width:100%;height:4px}.oneline .v{width:4px;height:100%}
 .oneline .f{background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;will-change:clip-path}
-@media(min-width:981px){#lifecycle .head.solo{padding-left:24px} #why.flat .whypanel .facts div{padding-left:24px} #why.flat .whypanel .facts::before{display:none}}
+@media(min-width:981px){#lifecycle .head.solo{padding-left:40px} #why.flat .whypanel .facts div{padding-left:40px} #why.flat .whypanel .facts div{padding-top:26px} #why.flat .whypanel .facts::before{display:none}}
 @media(max-width:980px){.oneline{display:none}}
 @media(prefers-reduced-motion:reduce){.oneline .f{animation:none}}
 #why.flat .whypanel .facts::before{height:3px;transform-origin:0 50%}
@@ -401,8 +401,9 @@ footer .fline{display:block;height:1px;margin-bottom:clamp(64px,7vw,104px);backg
 .fgrid{display:grid;grid-template-columns:minmax(240px,1.5fr) repeat(4,minmax(0,1fr));gap:48px 32px}
 .ftag{font-size:clamp(22px,2vw,30px);line-height:1.05;letter-spacing:-.02em;font-weight:500;color:var(--ink)}
 .ftag span{color:var(--grey)}
-.flogo{height:clamp(40px,3.6vw,52px);aspect-ratio:4.5982;margin-bottom:30px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask:url(depot-logo-horizontal-on-dark.svg) center/100% 100% no-repeat;mask:url(depot-logo-horizontal-on-dark.svg) center/100% 100% no-repeat}
-@media(prefers-reduced-motion:reduce){.flogo{animation:none}}
+.flogo{position:relative;height:clamp(30px,2.6vw,38px);aspect-ratio:4.5982;margin-bottom:28px;-webkit-mask:url(depot-logo-horizontal-on-dark.svg) center/100% 100% no-repeat;mask:url(depot-logo-horizontal-on-dark.svg) center/100% 100% no-repeat}
+.flogo i{position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+@media(prefers-reduced-motion:reduce){.flogo i{animation:none}}
 .ftag{margin:0}
 .fmark{position:relative;margin-top:clamp(64px,7vw,112px);aspect-ratio:385/112;-webkit-mask:var(--wm) center/100% 100% no-repeat;mask:var(--wm) center/100% 100% no-repeat}
 .fmark i{position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
@@ -430,9 +431,9 @@ footer a:hover{color:var(--ink)}
 .pick button{width:26px;height:26px;border-radius:50%;border:2px solid transparent}
 .pick button[aria-pressed=true]{border-color:var(--ink)}
 /* Lifecycle: sticky index (from v2) */
-.linewrap{display:grid;grid-template-columns:272px 1fr;gap:64px;align-items:start;margin-top:clamp(40px,5vw,72px)}
+.linewrap{display:grid;grid-template-columns:292px 1fr;gap:64px;align-items:start;margin-top:clamp(40px,5vw,72px)}
 .index{position:sticky;top:104px;list-style:none;border-left:4px solid rgba(255,255,255,.08)}
-.index a{display:flex;align-items:baseline;gap:14px;position:relative;padding:14px 0 30px 20px;margin-left:-4px;border-left:4px solid transparent;font-size:28px;font-weight:500;letter-spacing:-.02em;color:var(--grey);transition:.2s}
+.index a{display:flex;align-items:baseline;gap:14px;position:relative;padding:14px 0 30px 40px;margin-left:-4px;border-left:4px solid transparent;font-size:28px;font-weight:500;letter-spacing:-.02em;color:var(--grey);transition:.2s}
 .index a:hover{color:var(--ink)}
 .index a.on{color:var(--ink)}
 .index .ind{position:absolute;left:-4px;top:0;width:4px;height:0;opacity:0;transform:none;pointer-events:none;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;transition:opacity .3s}
@@ -463,7 +464,7 @@ footer a:hover{color:var(--ink)}
 /* Index: show the product under the active stop */
 .index a{flex-wrap:wrap;align-items:flex-start;gap:0 14px;line-height:1.1}
 .index a .mono{line-height:30.8px;margin-top:1px}
-.index a small{position:absolute;left:54px;top:49px;line-height:1.5;white-space:nowrap;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:400;color:var(--grey);opacity:0;transition:opacity .3s ease}
+.index a small{position:absolute;left:74px;top:49px;line-height:1.5;white-space:nowrap;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:400;color:var(--grey);opacity:0;transition:opacity .3s ease}
 .index a.on small{opacity:1}
 .stop .body{max-width:34em}
 /* Lifecycle: quieter */
@@ -904,7 +905,7 @@ footer a:hover{color:var(--ink)}
   <div class="wrap">
     <i class="fline" aria-hidden="true"></i>
     <div class="fgrid">
-      <div class="fbrand"><div class="flogo" role="img" aria-label="Depot"></div><p class="ftag">Software delivery<br><span>built for machine scale.</span></p></div>
+      <div class="fbrand"><div class="flogo" role="img" aria-label="Depot"><i></i></div><p class="ftag">Software delivery<br><span>built for machine scale.</span></p></div>
       <nav aria-label="Products"><p class="mono fh">Products</p><ul><li><a href="#">Depot Registry</a></li><li><a href="#">Depot Packages</a></li><li><a href="#">Depot Code</a></li><li><a href="#">Managed Agents</a></li><li><a href="#">Sandboxes</a></li><li><a href="#">Pricing</a></li><li><a href="#">Customers</a></li><li><a href="#">Security</a></li><li><a href="#">Dockerfile Explorer</a></li></ul></nav>
       <nav aria-label="Support"><p class="mono fh">Support</p><ul><li><a href="#">Documentation</a></li><li><a href="#">Help</a></li><li><a href="#">Discord <em>[105 online]</em></a></li><li><a href="#">System status</a></li></ul></nav>
       <nav aria-label="Company"><p class="mono fh">Company</p><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li><li><a href="#">Newsletter</a></li><li><a href="#">Events</a></li><li><a href="#">Changelog</a></li><li><a href="#">Merch</a></li><li><a href="#">Brand assets</a></li></ul></nav>
@@ -1131,7 +1132,7 @@ footer a:hover{color:var(--ink)}
     if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     [...sec.querySelectorAll('.whyline .w')].forEach((w,i)=>w.style.setProperty('--i',i));
     sec.classList.add('arm');
-    new IntersectionObserver((es,io)=>{ if(es[0].isIntersecting){ sec.classList.add('in'); io.disconnect() } },{rootMargin:'0px 0px -30% 0px'}).observe(sec.querySelector('.whyline'));
+    new IntersectionObserver((es,io)=>{ if(es[0].isIntersecting||es[0].boundingClientRect.top<0){ sec.classList.add('in'); io.disconnect() }   // also when the reader lands below it (reload, jump link) },{rootMargin:'0px 0px -30% 0px'}).observe(sec.querySelector('.whyline'));
     return;
   }
   const lines=[...sec.querySelectorAll('.whyline')].map(el=>({el,a:el.dataset.a.split(',').map(Number),ws:[...el.querySelectorAll('.w')]}));
@@ -1192,18 +1193,18 @@ footer a:hover{color:var(--ink)}
 <script>
 /* Footer wordmark: the Controls top-edge material at scale. A stack of static scan lines, solid at the
    focus row and thinning and fading away from it; the focus rests at the top and follows the pointer. */
-(()=>{const m=document.querySelector('.fmark'); if(!m) return; const el=m.firstElementChild, P=9, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let t=0,f=0,raf=0,h=0,d=1;
+(()=>{const m=document.querySelector('.flogo'); if(!m) return; const el=m.firstElementChild, P=3, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let t=0,f=0,raf=0,h=0,d=1,a=0,ta=0;   // a: how far the scan lines have opened (0 at rest = solid logo, 1 while hovered)
   const cl=v=>Math.min(1,Math.max(0,v)), ease=v=>1-Math.pow(1-v,3);
   const draw=()=>{h=Math.round(m.clientHeight); if(!h) return; let r=''; const fy=f*h, n=Math.ceil(h/P);
-    for(let y=0,i=0;y<h;y+=P,i++){const k=Math.max(0,1-Math.abs(y-fy)/(h*.95)), th=Math.max(1,Math.round(P*Math.pow(k,1.15))), o=(.015+.985*Math.pow(k,1.45)).toFixed(3), w=Math.round(1000*ease(cl(d*1.7-.7*i/n)));
+    for(let y=0,i=0;y<h;y+=P,i++){const k=Math.max(0,1-Math.abs(y-fy)/(h*.95)), th=P-a*(P-Math.max(1,Math.round(P*Math.pow(k,1.15)))), o=(1-a*(1-(.06+.94*Math.pow(k,1.45)))).toFixed(3), w=Math.round(1000*ease(cl(d*1.7-.7*i/n)));
       if(w) r+="<rect y='"+y+"' width='"+w+"' height='"+th+"' fill-opacity='"+o+"'/>"}
     const u='url("data:image/svg+xml,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='"+h+"' preserveAspectRatio='none' viewBox='0 0 1000 "+h+"'>"+r+"</svg>")+'")';
     el.style.webkitMaskImage=u; el.style.maskImage=u};
-  const tick=()=>{f+=(t-f)*.1; draw(); raf=Math.abs(t-f)>.003?requestAnimationFrame(tick):0};
+  const tick=()=>{f+=(t-f)*.14; a+=(ta-a)*.14; draw(); raf=Math.abs(t-f)>.003||Math.abs(ta-a)>.003?requestAnimationFrame(tick):0};
   const go=v=>{t=v; if(!raf) raf=requestAnimationFrame(tick)};
-  m.addEventListener('pointermove',e=>{const b=m.getBoundingClientRect(); go(cl((e.clientY-b.top)/b.height))});
-  m.addEventListener('pointerleave',()=>go(0));
+  m.addEventListener('pointermove',e=>{const b=m.getBoundingClientRect(); ta=1; go(cl((e.clientY-b.top)/b.height))});
+  m.addEventListener('pointerleave',()=>{ta=0; go(t)});
   addEventListener('resize',draw); draw();
 })();
 </script>
