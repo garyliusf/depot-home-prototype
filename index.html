@@ -1390,7 +1390,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     stops.forEach((gp,i)=>{ const q=at(sx[i],0), flat=sx[i]<660||sx[i]>1250, x=q[0]*k+ox, y=q[1]*k+oy, z=8, c=gp.children[0], sq=gp.children[1], tx=gp.children[2];
       c.setAttribute('cx',x.toFixed(1)); c.setAttribute('cy',y.toFixed(1)); c.setAttribute('r','7'); sq.setAttribute('x',(x-z/2).toFixed(1)); sq.setAttribute('y',(y-z/2).toFixed(1)); sq.setAttribute('width',z); sq.setAttribute('height',z);
       tx.style.textAnchor=flat?'middle':'end'; tx.setAttribute('x',(flat?x:x-12).toFixed(1)); tx.setAttribute('y',(flat?y-24:y-12).toFixed(1)) });
-    if(still||!on) frame(performance.now());
+    if(still) frame(0);
     dispatchEvent(new Event('rails:layout'));
   }
   function frame(now){
@@ -1410,9 +1410,10 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     ctx.setTransform(dpr,0,0,dpr,0,0); ctx.globalCompositeOperation='destination-in'; ctx.globalAlpha=1;
     const m=ctx.createLinearGradient(0,0,W,0), e=draw*1.12; m.addColorStop(0,'rgba(0,0,0,0)'); m.addColorStop(Math.min(.09,e*.5),'#000');
     if(e<.9){ m.addColorStop(Math.max(.09,e-.12),'#000'); m.addColorStop(Math.max(.1,e),'rgba(0,0,0,0)') } else { m.addColorStop(.9,'#000') } m.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=m; ctx.fillRect(0,0,W,H);
-    ctx.globalCompositeOperation='source-over';
-    if(!still&&on) raf=requestAnimationFrame(frame) }
-  if(!still&&'IntersectionObserver' in window) new IntersectionObserver(en=>{ if(en[0].isIntersecting){ if(!on){on=true; if(!t0) t0=performance.now(); raf=requestAnimationFrame(frame)} } else {on=false; cancelAnimationFrame(raf)} }).observe(cv);
+    ctx.globalCompositeOperation='source-over' }
+  // one loop that never stops: it just skips drawing while the hero is hidden or off screen
+  function tick(now){ raf=requestAnimationFrame(tick); if(!W||cv.offsetParent===null) return; const r=cv.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return; if(!t0) t0=now; frame(now) }
+  if(!still) raf=requestAnimationFrame(tick);
   layout(); addEventListener('resize',layout); addEventListener('load',layout);
 })();
 </script>
