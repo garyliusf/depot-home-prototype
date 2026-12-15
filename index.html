@@ -219,10 +219,14 @@ canvas.fold{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% + 140
 /* Controls: one open panel, the rest as vertical tabs; each panel carries a Wrapped-style scan-line object */
 .deck{display:flex;height:620px;border:1px solid var(--line)}
 .card{position:relative;flex:0 1 96px;min-width:0;overflow:hidden;border-left:1px solid var(--line);transition:flex-grow .55s cubic-bezier(.3,0,.1,1)}
+.card{border-image:none;border-left-color:color-mix(in srgb,var(--line) 28%,var(--bg))}   /* very faint; and the cards are sections too: without this the page's inset section-divider rule wipes out their dividers */
 .card:first-child{border-left:0}
 .card.on{flex-grow:1}
 .card .tab{position:absolute;inset:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 0;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer;transition:background .2s}
 .card .tab:hover{background:#0e0e11}
+/* the open panel carries a faint wash of its own colour, so it stands apart from the black columns without any grey */
+.card.on{background:linear-gradient(180deg,color-mix(in srgb,var(--violet) 7%,transparent),color-mix(in srgb,var(--violet) 2.5%,transparent))}
+.card.on:nth-child(even){background:linear-gradient(180deg,color-mix(in srgb,var(--blue) 7%,transparent),color-mix(in srgb,var(--blue) 2.5%,transparent))}
 .card .tab i{visibility:hidden}
 .card.on .tab{display:none}
 .tab .nm{writing-mode:vertical-rl;transform:rotate(180deg);font-size:26px;letter-spacing:-.02em;white-space:nowrap}
@@ -1127,7 +1131,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
   const PITCH=4, SAMPLE=2, EXTRUDE=18, EDGE=6, RISE=26, MORPH=900;
   function build(icon,w,h){
     const rows=Math.floor(h/PITCH), cols=Math.ceil(w/SAMPLE), c=document.createElement('canvas'); c.width=Math.max(1,w|0); c.height=Math.max(1,h|0);
-    const x=c.getContext('2d',{willReadFrequently:true}), size=Math.min(h*.92,w*.74)*(icon==='racks'?.87:1), sc=size/24, def=PATHS[icon], path=new Path2D(Array.isArray(def)?def[0]:def), extra=Array.isArray(def)?new Path2D(def[1]):null;
+    const x=c.getContext('2d',{willReadFrequently:true}), size=Math.min(h*.92,w*.74)*.9*(icon==='racks'?.87:1), sc=size/24, def=PATHS[icon], path=new Path2D(Array.isArray(def)?def[0]:def), extra=Array.isArray(def)?new Path2D(def[1]):null;
     const place=(dx,dy)=>{x.setTransform(1,0,0,1,0,0);x.translate(w*.54+dx,h*.46+dy);x.transform(1,0,-.32,.78,0,0);x.scale(sc,sc);x.translate(-12,-12)};
     x.lineCap=x.lineJoin='round'; x.strokeStyle=x.fillStyle='#fff';
     const cells=new Uint8Array(cols*rows);
