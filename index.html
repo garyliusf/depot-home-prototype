@@ -363,7 +363,7 @@ canvas.fold{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% + 140
 @media(min-width:981px){#why.flat{padding-bottom:0} #why.flat .whystage{padding-bottom:0} #lifecycle{padding-top:clamp(48px,5vw,76px)}}
 /* "Replaces …": the strike is drawn across, left to right, as the line scrolls into view */
 /* the text starts white and begins to grey; a beat later a line crosses it off */
-p.rep.strike span:last-child{text-decoration:none!important;color:var(--ink);background:linear-gradient(currentColor,currentColor) no-repeat 0 58%/0% 1px;}   /* the text starts to grey first; a beat later the line crosses it off */
+p.rep.strike span:last-child{text-decoration:none!important;color:var(--ink);background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 58%/0% 1px;}   /* the text starts to grey first; a beat later the line crosses it off */
 p.rep.strike.struck span:last-child{background-size:100% 1px;color:var(--grey);transition:color .6s .3s ease,background-size .8s .7s cubic-bezier(.6,0,.2,1)}
 @media(prefers-reduced-motion:reduce){p.rep.strike.struck span:last-child{transition:none}}
 /* room between the line and the stats, and larger figures */
@@ -585,6 +585,9 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 @media(prefers-reduced-motion:reduce){.stop{transition:none}}
 /* First view: the right side waits lower and dim; it rises and lights once the section is scrolled up */
 .linewrap>div{transform:translate3d(0,calc((1 - var(--rv,1))*130px),0);will-change:transform}
+/* the stage nav starts lower too, level with the first panel on the right, and rises with it */
+@media(min-width:981px){.linewrap>.index{transform:translate3d(0,calc((1 - var(--rv,1))*116px),0);will-change:transform}}
+@media(prefers-reduced-motion:reduce){.linewrap>.index{transform:none}}
 .linewrap.rest .stop{opacity:.16;transition:none}
 .linewrap.rest .stop:first-child{opacity:calc(.16 + var(--rv,1)*.84)}
 /* Left navigation coasts in with a little overshoot the first time it appears */
