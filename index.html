@@ -40,6 +40,8 @@ h1,h2,h3{font-weight:500;text-wrap:balance}
 h1{font-size:clamp(44px,6.6vw,92px);line-height:.92;letter-spacing:-.03em}
 h2{font-size:clamp(32px,4vw,58px);line-height:1;letter-spacing:-.02em}
 section{padding:clamp(72px,10vw,150px) 0;border-top:1px solid var(--line)}
+/* section dividers stop at the container edges instead of running the full width of the window */
+section{--gx:max(var(--pad),calc(50% - 720px + var(--pad)));border-image:linear-gradient(to right,transparent var(--gx),var(--line) var(--gx),var(--line) calc(100% - var(--gx)),transparent calc(100% - var(--gx))) 1}
 .head{display:grid;grid-template-columns:1fr 1fr;gap:32px 64px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
 .head .mono{grid-column:1/-1}
 .head.solo h2{grid-column:1/-1;max-width:18em}
@@ -360,10 +362,10 @@ canvas.fold{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% + 140
 /* the readout leads straight into the heading below it */
 @media(min-width:981px){#why.flat{padding-bottom:0} #why.flat .whystage{padding-bottom:0} #lifecycle{padding-top:clamp(48px,5vw,76px)}}
 /* "Replaces …": the strike is drawn across, left to right, as the line scrolls into view */
-/* the text starts white; a line crosses it off, then the whole phrase settles to grey */
-p.rep.strike span:last-child{text-decoration:none!important;color:var(--ink);background:linear-gradient(var(--grey),var(--grey)) no-repeat 0 58%/0% 1px;transition:background-size .45s .2s cubic-bezier(.6,0,.2,1),color .5s .55s ease}
-p.rep.strike.struck span:last-child{background-size:100% 1px;color:var(--grey)}
-@media(prefers-reduced-motion:reduce){.rep.strike span:last-child{transition:none}}
+/* the text starts white and begins to grey; a beat later a line crosses it off */
+p.rep.strike span:last-child{text-decoration:none!important;color:var(--ink);background:linear-gradient(currentColor,currentColor) no-repeat 0 58%/0% 1px;}   /* the text starts to grey first; a beat later the line crosses it off */
+p.rep.strike.struck span:last-child{background-size:100% 1px;color:var(--grey);transition:color .6s .3s ease,background-size .8s .7s cubic-bezier(.6,0,.2,1)}
+@media(prefers-reduced-motion:reduce){p.rep.strike.struck span:last-child{transition:none}}
 /* room between the line and the stats, and larger figures */
 @media(min-width:981px){#why.flat .whypanel .facts div{padding-top:calc(var(--lw,13px) + 44px);gap:14px}}
 #why.flat .whypanel .facts b{font-size:clamp(34px,3.4vw,56px)}
