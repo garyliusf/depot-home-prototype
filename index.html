@@ -371,8 +371,9 @@ canvas.fold{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% + 140
 @media(min-width:981px){#why.flat{padding-bottom:0} #why.flat .whystage{padding-bottom:0} #lifecycle{padding-top:clamp(48px,5vw,76px)}}
 /* "Replaces …": the strike is drawn across, left to right, as the line scrolls into view */
 /* the text starts white and begins to grey; a beat later a line crosses it off */
-p.rep.strike span:last-child{text-decoration:none!important;color:var(--ink);background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 58%/0% 1px;}   /* the text starts to grey first; a beat later the line crosses it off */
-p.rep.strike.struck span:last-child{background-size:100% 1px;color:var(--grey);transition:color .6s 1.5s ease,background-size .8s 1.9s cubic-bezier(.6,0,.2,1)}   /* held white for a second and a half first, long enough to read */
+@property --sa{syntax:'<number>';inherits:false;initial-value:1}   /* strength of the strike line, so it can dim once it has crossed */
+p.rep.strike span:last-child{text-decoration:none!important;color:var(--ink);--sa:1;background:linear-gradient(rgba(234,236,240,var(--sa)),rgba(234,236,240,var(--sa))) no-repeat 0 58%/0% 1px;}   /* the text starts to grey first; a beat later the line crosses it off */
+p.rep.strike.struck span:last-child{background-size:100% 1px;color:#85858e;--sa:.3;transition:color .6s 1.5s ease,background-size .8s 1.9s cubic-bezier(.6,0,.2,1),--sa .7s 2.9s ease}   /* the line crosses in white, then settles back so the words stay readable */   /* held white for a second and a half first, long enough to read */
 @media(prefers-reduced-motion:reduce){p.rep.strike.struck span:last-child{transition:none}}
 /* room between the line and the stats, and larger figures */
 @media(min-width:981px){#why.flat .whypanel .facts div{padding-top:calc(var(--lw,13px) + 44px);gap:14px}}
