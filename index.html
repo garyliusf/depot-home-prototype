@@ -480,6 +480,7 @@ footer a:hover{color:var(--ink)}
 .pick .herorow button{width:auto;height:26px;padding:0 12px;border-radius:13px;border:1px solid #2c2c31;background:none;color:var(--grey);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
 .pick .herorow button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
 /* Hero toggle: the original beam, or the single band of light from v1 */
+body.hero-line .rails{-webkit-mask-image:none;mask-image:none}
 body.hero-line canvas.fold,body.hero-line .foldgrain,body.hero-line .foldstops{display:none!important}
 body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .railstops{display:none!important}
 /* Lifecycle: sticky index (from v2) */
@@ -1299,8 +1300,9 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     box.appendChild(b); return b});
   function size(){dpr=Math.min(1.5,devicePixelRatio||1); w=cv.clientWidth; hc=cv.clientHeight; cv.width=Math.round(w*dpr); cv.height=Math.round(hc*dpr);
     const small=w<760; h=small?hc:stage.clientHeight; hz=h*(small?.2:.3); vx=w*(small?.8:.83); fl=h-hz; KX=(hc+2-hz)/fl;      // the canvas runs on below the hero so the light can fade out past its edge
-    stops.forEach((el,k)=>{const d=SD[5-k]; el.style.transform='translate3d('+lx(d).toFixed(1)+'px,'+(hz+fl*d).toFixed(1)+'px,0)'}) }
-  const lx=d=>vx+MX*fl*.8*d;                                            // the line's x at a given depth
+    stops.forEach((el,k)=>{const d=SD[5-k]; el.style.transform='translate3d('+lx(d,k).toFixed(1)+'px,'+(hz+fl*d).toFixed(1)+'px,0)'}) }
+  const PX=[MX+.34,MX-.36,MX+.13,MX-.5,.1,MX-.2];                        // each stop rides its own strand: the stages run in parallel, not one after another
+  const lx=(d,k)=>vx+PX[k]*fl*.8*d;                                            // the line's x at a given depth
   const fx=X=>vx+X*fl*.8*KX;                                             // where a ground position leaves the bottom edge
   function frame(now){
     const t=still?4:(now-t0)/1000, rb=1, rf=1, rl=1, q0=still?1:cl(t/3.2), bloom=q0*q0*(3-2*q0);   // no drop, no wipe: light blooms slowly outward from where it lands
@@ -1341,7 +1343,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     // where it lands
     const fr=ctx.createRadialGradient(vx,hz,0,vx,hz,60); fr.addColorStop(0,'rgba('+c+',.4)'); fr.addColorStop(.3,'rgba('+c+',.14)'); fr.addColorStop(1,'rgba('+c+',0)');
     ctx.save(); ctx.translate(vx,hz); ctx.scale(1.6,.45); ctx.translate(-vx,-hz); ctx.globalAlpha=bloom*Math.min(1,.72+.28*land); ctx.fillStyle=fr; ctx.fillRect(vx-60,hz-60,120,120); ctx.restore();
-    if(hot>=0){ const y=hz+fl*SD[5-hot], hx=lx(SD[5-hot]), hg2=ctx.createRadialGradient(hx,y,0,hx,y,22); hg2.addColorStop(0,'rgba('+c+',.28)'); hg2.addColorStop(1,'rgba('+c+',0)'); ctx.globalAlpha=1; ctx.fillStyle=hg2; ctx.fillRect(hx-22,y-22,44,44) }
+    if(hot>=0){ const y=hz+fl*SD[5-hot], hx=lx(SD[5-hot],hot), hg2=ctx.createRadialGradient(hx,y,0,hx,y,22); hg2.addColorStop(0,'rgba('+c+',.28)'); hg2.addColorStop(1,'rgba('+c+',0)'); ctx.globalAlpha=1; ctx.fillStyle=hg2; ctx.fillRect(hx-22,y-22,44,44) }
     if(w>=760) stops.forEach((el,k)=>{const v=still?1:cl((t-1.5-k*.16)/1.1); el.style.opacity=(v*v*(3-2*v)).toFixed(3)});
     // atmosphere behind everything
     ctx.globalCompositeOperation='destination-over'; ctx.globalAlpha=1;
@@ -1386,10 +1388,12 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     const r=svg.getBoundingClientRect(), sr=stage.getBoundingClientRect(); W=r.width; H=r.height; if(!W||!H) return;
     k=Math.min(Math.max(W/1440,H/780),H*.7/515); ox=Math.max((W-1440*k)/2,W*.93-1340*k); oy=H-765*k;   // never so large that the top of the climb leaves the hero dpr=Math.min(1.5,devicePixelRatio||1);
     cv.style.left=(r.left-sr.left).toFixed(1)+'px'; cv.style.top=(r.top-sr.top).toFixed(1)+'px'; cv.style.width=W.toFixed(1)+'px'; cv.style.height=H.toFixed(1)+'px'; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
-    const w0=Math.min(130,(W*.1-ox)/k), sx=[w0,(w0+670.6)/2].concat(SX.slice(2));
-    stops.forEach((gp,i)=>{ const q=at(sx[i],0), flat=sx[i]<660||sx[i]>1250, x=q[0]*k+ox, y=q[1]*k+oy, z=8, c=gp.children[0], sq=gp.children[1], tx=gp.children[2];
+    // the pins sit on different tracks, and Test and Build sit side by side: the stages run in parallel, not one after another
+    const w0=Math.min(130,(W*.1-ox)/k), sx=[w0,w0+(600-w0)*.42,600,880,965,1340], so=[0,88,22,0,88,22];
+    stops.forEach((gp,i)=>{ const o=so[i], q=at(sx[i],o), flat=sx[i]<660||sx[i]>1250, x=q[0]*k+ox, y=q[1]*k+oy, z=8, c=gp.children[0], sq=gp.children[1], tx=gp.children[2];
       c.setAttribute('cx',x.toFixed(1)); c.setAttribute('cy',y.toFixed(1)); c.setAttribute('r','7'); sq.setAttribute('x',(x-z/2).toFixed(1)); sq.setAttribute('y',(y-z/2).toFixed(1)); sq.setAttribute('width',z); sq.setAttribute('height',z);
-      tx.style.textAnchor=flat?'middle':'end'; tx.setAttribute('x',(flat?x:x-12).toFixed(1)); tx.setAttribute('y',(flat?y-24:y-12).toFixed(1)) });
+      const lp=o===0?(flat?[x,y-24,'middle']:[x-12,y-12,'end']):o===88?(flat?[x,y-22*k+4,'middle']:[x+14,y+20,'start']):[x,y+42*k+4,'middle'];
+      tx.style.textAnchor=lp[2]; tx.setAttribute('x',lp[0].toFixed(1)); tx.setAttribute('y',lp[1].toFixed(1)) });
     if(still) frame(0);
     dispatchEvent(new Event('rails:layout'));
   }
