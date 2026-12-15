@@ -97,6 +97,8 @@ canvas.fold{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% + 140
 .foldstop:hover i,.foldstop:focus-visible i{left:-6px;top:-6px;width:12px;height:12px;box-sizing:border-box;border-radius:50%;transform:scale(var(--sc));background:var(--ink);border:2px solid var(--violet);box-shadow:0 0 0 4px color-mix(in srgb,var(--violet) 28%,transparent)}
 @media(prefers-reduced-motion:reduce){.foldstop:hover i,.foldstop:focus-visible i{animation:none}}
 .foldstop:focus-visible{outline:none}
+/* the pin being read sits above the others, so its card covers their dots and labels */
+.foldstop:hover,.foldstop:focus-visible,.railstop:hover,.railstop:focus-visible{z-index:5}
 .foldname{position:absolute;left:18px;top:-7px;font-family:var(--mono);font-size:11px;line-height:14px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;color:#c4c4cc;text-shadow:0 0 5px var(--bg),0 0 3px var(--bg),0 0 2px var(--bg),0 0 8px var(--bg);transition:color .2s}
 .foldstop:hover .foldname,.foldstop:focus-visible .foldname{opacity:0}
 .foldcard{position:absolute;left:30px;top:-34px;width:284px;transform:translateX(-6px);padding:26px 22px 20px;text-align:left;background:var(--bg);border:1px solid var(--line);opacity:0;visibility:hidden;transition:opacity .25s ease,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .25s}
@@ -111,8 +113,9 @@ canvas.fold{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% + 140
 /* the nearest stop sits at the bottom edge, so its card opens up and to the left instead */
 .foldcard.up{left:auto;right:30px;top:auto;bottom:-34px;transform:translateX(6px)}
 .foldcard.up::after{right:auto;left:100%;top:auto;bottom:33px}
-/* a card that would run off the right edge opens to the left of its pin instead */
-.foldcard.lf{left:auto;right:30px;transform:translateX(6px)}.foldcard.lf::after{right:auto;left:100%}
+/* a card that would run off the right edge opens below its pin instead, pulled in just far enough to fit */
+.foldcard.dn,.railcard.dn{left:var(--dx,-20px);top:30px;bottom:auto;transform:translateY(-6px)}
+.foldcard.dn::after,.railcard.dn::after{right:auto;left:calc(-1*var(--dx,-20px) - 1px);top:auto;bottom:100%;width:1px;height:20px;background:repeating-linear-gradient(to bottom,var(--grey) 0 2px,transparent 2px 5px)}
 .foldcard small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
 .foldcard b{display:block;margin-top:12px;font-weight:500;font-size:26px;line-height:1;letter-spacing:-.02em;color:var(--ink)}
 .foldcard em{display:block;margin-top:12px;font-style:normal;font-size:15px;line-height:1.4;color:var(--body)}
@@ -1389,7 +1392,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     box.appendChild(b); return b});
   function size(){dpr=Math.min(1.5,devicePixelRatio||1); w=cv.clientWidth; hc=cv.clientHeight; cv.width=Math.round(w*dpr); cv.height=Math.round(hc*dpr);
     const small=w<760; h=small?hc:stage.clientHeight; hz=h*(small?.2:.3); vx=w*(small?.8:.83); fl=h-hz; KX=(hc+2-hz)/fl;      // the canvas runs on below the hero so the light can fade out past its edge
-    stops.forEach((el,k)=>{const d=SD[5-k]; el.style.transform='translate3d('+lx(d,k).toFixed(1)+'px,'+(hz+fl*d).toFixed(1)+'px,0)'; const cd=el.querySelector('.foldcard'); if(cd&&!cd.classList.contains('up')) cd.classList.toggle('lf',lx(d,k)+30+284+16>w)}) }
+    stops.forEach((el,k)=>{const d=SD[5-k]; el.style.transform='translate3d('+lx(d,k).toFixed(1)+'px,'+(hz+fl*d).toFixed(1)+'px,0)'; const cd=el.querySelector('.foldcard'); if(cd&&!cd.classList.contains('up')){ const X=lx(d,k), dn=X+30+284+16>w; cd.classList.toggle('dn',dn); cd.style.setProperty('--dx',Math.min(-20,w-16-284-X).toFixed(0)+'px') }}) }
   const PX=[MX+.34,MX-.36,MX+.13,MX-.5,.1,MX-.2];                        // each stop rides its own strand: the stages run in parallel, not one after another
   const lx=(d,k)=>vx+PX[k]*fl*.8*d;                                            // the line's x at a given depth
   const fx=X=>vx+X*fl*.8*KX;                                             // where a ground position leaves the bottom edge
@@ -1526,7 +1529,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
   const box=document.createElement('div'); box.className='railstops'; stage.appendChild(box);
   const els=STOPS.map(([name,body,prod,pos])=>{const b=document.createElement('button'); b.type='button'; b.className='railstop'; b.setAttribute('aria-label',name+': '+body);
     b.innerHTML='<i></i><span class="railcard '+pos+'"><small>'+prod+'</small><b>'+name+'</b><em>'+body+'</em></span>'; box.appendChild(b); return b});
-  const place=()=>{const sr=stage.getBoundingClientRect(); rings.forEach((c,k)=>{const r=c.getBoundingClientRect(); els[k].style.transform='translate3d('+(r.left+r.width/2-sr.left).toFixed(1)+'px,'+(r.top+r.height/2-sr.top).toFixed(1)+'px,0)'; els[k].querySelector('.railcard').classList.toggle('lf',STOPS[k][3]==='lf'||r.left+r.width/2+30+284+16>innerWidth)})};   // opens left when it would run off the right edge
+  const place=()=>{const sr=stage.getBoundingClientRect(); rings.forEach((c,k)=>{const r=c.getBoundingClientRect(); els[k].style.transform='translate3d('+(r.left+r.width/2-sr.left).toFixed(1)+'px,'+(r.top+r.height/2-sr.top).toFixed(1)+'px,0)'; if(STOPS[k][3]!=='lf'){ const cd=els[k].querySelector('.railcard'), X=r.left+r.width/2, dn=X+30+284+16>innerWidth; cd.classList.toggle('dn',dn); cd.style.setProperty('--dx',Math.min(-20,innerWidth-16-284-X).toFixed(0)+'px') }})};   // opens below when it would run off the right edge
   place(); addEventListener('resize',place); addEventListener('load',place); addEventListener('rails:layout',place);
 })();
 </script>
