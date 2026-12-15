@@ -331,16 +331,33 @@ canvas.fold{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% + 140
 /* same line as the hero's purple track: same width, a deep band with pale creases running along it */
 .oneline .f,#lifecycle .index .ind{background-color:color-mix(in srgb,var(--violet) 78%,#080808)}
 .oneline .f::after,#lifecycle .index .ind::after{content:"";position:absolute;inset:0;pointer-events:none}
-.oneline .h.f::after{background-image:linear-gradient(to bottom,transparent calc(12% - .5px),rgba(238,228,255,.4) calc(12% - .5px),rgba(238,228,255,.4) calc(12% + .5px),transparent calc(12% + .5px)),linear-gradient(to bottom,transparent calc(50% - .5px),rgba(238,228,255,.7) calc(50% - .5px),rgba(238,228,255,.7) calc(50% + .5px),transparent calc(50% + .5px)),linear-gradient(to bottom,transparent calc(88% - .5px),rgba(238,228,255,.4) calc(88% - .5px),rgba(238,228,255,.4) calc(88% + .5px),transparent calc(88% + .5px)),linear-gradient(to bottom,rgba(8,8,8,.55),rgba(8,8,8,.12) 22%,rgba(8,8,8,.12) 78%,rgba(8,8,8,.55))}
-.oneline .v.f::after,#lifecycle .index .ind::after{background-image:linear-gradient(to right,transparent calc(12% - .5px),rgba(238,228,255,.4) calc(12% - .5px),rgba(238,228,255,.4) calc(12% + .5px),transparent calc(12% + .5px)),linear-gradient(to right,transparent calc(50% - .5px),rgba(238,228,255,.7) calc(50% - .5px),rgba(238,228,255,.7) calc(50% + .5px),transparent calc(50% + .5px)),linear-gradient(to right,transparent calc(88% - .5px),rgba(238,228,255,.4) calc(88% - .5px),rgba(238,228,255,.4) calc(88% + .5px),transparent calc(88% + .5px)),linear-gradient(to right,rgba(8,8,8,.55),rgba(8,8,8,.12) 22%,rgba(8,8,8,.12) 78%,rgba(8,8,8,.55))}
+#lifecycle .index .ind::after{background-image:linear-gradient(to right,transparent calc(12% - .5px),rgba(238,228,255,.5) calc(12% - .5px),rgba(238,228,255,.5) calc(12% + .5px),transparent calc(12% + .5px)),linear-gradient(to right,transparent calc(50% - .5px),rgba(238,228,255,.5) calc(50% - .5px),rgba(238,228,255,.5) calc(50% + .5px),transparent calc(50% + .5px)),linear-gradient(to right,transparent calc(88% - .5px),rgba(238,228,255,.5) calc(88% - .5px),rgba(238,228,255,.5) calc(88% + .5px),transparent calc(88% + .5px))}
 #lifecycle .index{border-left-width:var(--lw,13px)}
 #lifecycle .index a{margin-left:calc(-1*var(--lw,13px));border-left-width:var(--lw,13px);padding-left:calc(44px - var(--lw,13px))}
 #lifecycle .index .ind{left:calc(-1*var(--lw,13px));width:var(--lw,13px)}
 #lifecycle .index a small{left:calc(78px - var(--lw,13px))}
 @media(min-width:981px){#lifecycle .head.solo{padding-left:40px} #why.flat .whypanel .facts div{padding-left:40px} #why.flat .whypanel .facts div{padding-top:26px} #why.flat .whypanel .facts::before{display:none}}
+/* the line is one bent strip: along the stats, round a curve like the hero tracks, then down. Each layer is clipped to that shape in script. */
+.oneline i{width:100%;height:100%}
+.oneline .c{background:rgba(238,228,255,.5)}
 @media(max-width:980px){.oneline{display:none}}
 @media(prefers-reduced-motion:reduce){.oneline .f{animation:none}}
 #why.flat .whypanel .facts::before{height:3px;transform-origin:0 50%}
+/* The stats as a status readout: one mono row per stat, a blue static square, a dotted leader, the figure at the right */
+#why.flat .whypanel .facts.readout{display:block;padding:calc(var(--lw,13px) + 40px) 0 0 calc(var(--lw,13px) + 44px);box-sizing:border-box}
+#why.flat .whypanel .facts.readout div{max-width:760px;display:flex!important;flex-direction:row!important;align-items:baseline;gap:14px!important;padding:13px 0!important;text-align:left;font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);white-space:nowrap}
+#why.flat .whypanel .facts.readout .sq{flex:none;align-self:center;width:8px;height:8px;background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+#why.flat .whypanel .facts.readout .k{color:var(--ink)}
+#why.flat .whypanel .facts.readout .ld{flex:1;min-width:24px;height:0;border-bottom:1px dotted #3a3a41;transform:translateY(-3px)}
+#why.flat .whypanel .facts.readout b{display:inline;font:inherit;font-size:13px!important;letter-spacing:.1em;color:var(--ink);margin:0}
+@media(max-width:980px){#why.flat .whypanel .facts.readout{padding:0;max-width:none}#why.flat .whypanel .facts.readout div{white-space:normal}}
+@media(prefers-reduced-motion:reduce){#why.flat .whypanel .facts.readout .sq{animation:none}}
+/* the readout leads straight into the heading below it */
+@media(min-width:981px){#why.flat{padding-bottom:0} #why.flat .whystage{padding-bottom:0} #lifecycle{padding-top:clamp(48px,5vw,76px)}}
+/* "Replaces …": the strike is drawn across, left to right, as the line scrolls into view */
+.rep.strike span:last-child{text-decoration:none!important;background:linear-gradient(currentColor,currentColor) no-repeat 0 58%/0% 1px;transition:background-size .9s .25s cubic-bezier(.6,0,.2,1)}
+.rep.strike.struck span:last-child{background-size:100% 1px}
+@media(prefers-reduced-motion:reduce){.rep.strike span:last-child{transition:none}}
 /* room between the line and the stats, and larger figures */
 @media(min-width:981px){#why.flat .whypanel .facts div{padding-top:calc(var(--lw,13px) + 44px);gap:14px}}
 #why.flat .whypanel .facts b{font-size:clamp(34px,3.4vw,56px)}
@@ -533,6 +550,11 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 /* Index: show the product under the active stop */
 .index a{flex-wrap:wrap;align-items:flex-start;gap:0 14px;line-height:1.1}
 .index a .mono{line-height:30.8px;margin-top:1px}
+/* no numbers on the stages: a small square instead, grey until its stage is reached, then blue static */
+#lifecycle .index a .mono{flex:none;align-self:center;width:8px;height:8px;margin:0 12px 0 0;font-size:0;line-height:0;color:transparent;background-color:#34343a;transition:background-color .3s}
+#lifecycle .index a.on .mono,#lifecycle .index li:has(~ li > a.on) a .mono{background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+#lifecycle .index li:has(~ li > a.on) a .mono{opacity:.55}
+@media(prefers-reduced-motion:reduce){#lifecycle .index a .mono{animation:none!important}}
 .index a small{position:absolute;left:74px;top:49px;line-height:1.5;white-space:nowrap;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:400;color:var(--grey);opacity:0;transition:opacity .3s ease}
 .index a.on small{opacity:1}
 .stop .body{max-width:34em}
@@ -720,11 +742,11 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     <i class="whybar t"></i><i class="whybar b"></i>
     <div class="whypanel">
       <p class="whyturn" aria-label="Depot is one line for all of it."><span class="wmw"><span class="wm" aria-hidden="true"></span></span> <span class="tw">is</span> <span class="tw">one</span> <span class="tw">line</span><br><span class="tw">for</span> <span class="tw">all</span> <span class="tw">of</span> <span class="tw">it.</span><span class="whyone" aria-hidden="true"><span style="--o:-16px"><i></i>Write</span><span style="--o:12px"><i></i>Store</span><span style="--o:-7px"><i></i>Review</span><span style="--o:18px"><i></i>Test</span><span style="--o:-12px"><i></i>Build</span><span style="--o:9px"><i></i>Register</span></span></p>
-      <div class="wrap"><div class="facts">
-        <div><b><span class="n" data-v="40">40</span><svg class="x" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1L9 9M9 1L1 9"/></svg><span class="sr">×</span></b><p class="mono">Faster container image builds</p></div>
-        <div><b><span class="n" data-v="10">10</span><svg class="x" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1L9 9M9 1L1 9"/></svg><span class="sr">×</span></b><p class="mono">Faster CI engine</p></div>
-        <div><b><span class="n" data-v="10">10</span><svg class="x" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1L9 9M9 1L1 9"/></svg><span class="sr">×</span></b><p class="mono">Faster builds with shared cache</p></div>
-        <div><b>SOC 2</b><p class="mono">Type II</p></div>
+      <div class="wrap"><div class="facts readout">
+        <div><i class="sq" aria-hidden="true"></i><span class="k">Container image builds</span><span class="ld" aria-hidden="true"></span><span class="v"><b><span class="n" data-v="40">40</span>×</b> faster</span></div>
+        <div><i class="sq" aria-hidden="true"></i><span class="k">CI engine</span><span class="ld" aria-hidden="true"></span><span class="v"><b><span class="n" data-v="10">10</span>×</b> faster</span></div>
+        <div><i class="sq" aria-hidden="true"></i><span class="k">Builds with shared cache</span><span class="ld" aria-hidden="true"></span><span class="v"><b><span class="n" data-v="10">10</span>×</b> faster</span></div>
+        <div><i class="sq" aria-hidden="true"></i><span class="k">Compliance</span><span class="ld" aria-hidden="true"></span><span class="v"><b>SOC 2</b> Type II</span></div>
       </div></div>
     </div>
   </div>
@@ -1263,18 +1285,26 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 /* The one line: a grey tube along the stats rule and down to the lifecycle nav. Scroll fills it: right to left along the rule, round the corner, then down. */
 (()=>{
   const sec=document.getElementById('why'), facts=sec&&sec.querySelector('.facts'), lw=document.querySelector('#lifecycle .linewrap'); if(!facts||!lw) return;
-  const el=document.createElement('div'); el.className='oneline'; el.setAttribute('aria-hidden','true'); el.innerHTML='<i class="h"></i><i class="v"></i><i class="h f"></i><i class="v f"></i>'; document.body.appendChild(el);
-  const idx=lw.querySelector('.index')||lw, fh=el.children[2], fv=el.children[3], still=matchMedia('(prefers-reduced-motion: reduce)').matches; let top=0,W=0,H=0,raf=0;
+  const el=document.createElement('div'); el.className='oneline'; el.setAttribute('aria-hidden','true'); el.innerHTML='<i></i><i class="f"></i><i class="c"></i>'; document.body.appendChild(el);
+  const idx=lw.querySelector('.index')||lw, tube=el.children[0], fill=el.children[1], crease=el.children[2], still=matchMedia('(prefers-reduced-motion: reduce)').matches; let top=0,W=0,H=0,raf=0,LW=13,R=80,L1=0,La=0,T=0,lastH=-1;
   const cl=v=>Math.max(0,Math.min(1,v));
-  const draw=()=>{raf=0; const vh=innerHeight, y=top-scrollY; H=Math.max(0,idx.getBoundingClientRect().top-y); el.style.height=H+'px';   // the nav sticks while the page moves on, so the line stretches to stay joined to it
-    // a run of purple of fixed length travels through the tube: its head leads, its tail leaves the right end behind
-    const t=cl((vh*.86-y)/(vh*.3)), head=still?W+H:(t<1?W*t:W+Math.max(0,vh*.56-y)), tail=still?0:Math.max(0,head-W*.72), hh=Math.min(head,W+H);
+  // a point on the centre line, s px along it from the right-hand end, with the normal pointing into the bend
+  const at=s=>{ const h=LW/2; if(s<=L1) return [W-s,h,0,1]; if(s<L1+La){ const a=-Math.PI/2-(s-L1)/R; return [R+h+R*Math.cos(a),R+h+R*Math.sin(a),-Math.cos(a),-Math.sin(a)] } return [h,R+h+(s-L1-La),1,0] };
+  // the outline of the strip between s0 and s1, from offset o0 to o1 across its width
+  const strip=(s0,s1,o0,o1)=>{ if(s1-s0<.5) return ''; const ss=[s0]; for(let q=Math.max(s0,L1);q<Math.min(s1,L1+La);q+=4) if(q>s0) ss.push(q); if(L1+La>s0&&L1+La<s1) ss.push(L1+La); ss.push(s1);
+    const P=ss.map(at), f=(p,o)=>(p[0]+p[2]*o).toFixed(1)+' '+(p[1]+p[3]*o).toFixed(1);
+    return 'M'+P.map(p=>f(p,o0)).join('L')+'L'+P.slice().reverse().map(p=>f(p,o1)).join('L')+'Z' };
+  const clip=(n,d)=>{ n.style.visibility=d?'visible':'hidden'; if(d){ const v="path('"+d+"')"; n.style.clipPath=v; n.style.webkitClipPath=v } };
+  const draw=()=>{raf=0; const vh=innerHeight, y=top-scrollY, h=LW/2; H=Math.max(0,idx.getBoundingClientRect().top-y); el.style.height=H+'px';   // the nav sticks while the page moves on, so the line stretches to stay joined to it
+    T=L1+La+Math.max(0,H-R-h); if(H!==lastH){ lastH=H; clip(tube,strip(0,T,-h,h)) }
+    // a run of purple of fixed length travels through the tube: in from the right, round the curve, then down
+    const t=cl((vh*.86-y)/(vh*.3)), head=still?T:Math.min(T,t<1?(L1+La)*t:L1+La+Math.max(0,vh*.56-y-R-h)), tail=still?0:Math.max(0,head-W*.72);
     // the line fades out as it runs up under the header rather than being cut off by it
     const m='linear-gradient(to bottom,transparent '+(60-y).toFixed(1)+'px,#000 '+(60-y+44).toFixed(1)+'px)'; el.style.webkitMaskImage=m; el.style.maskImage=m;
-    fh.style.clipPath='inset(0 '+Math.min(tail,W).toFixed(1)+'px 0 '+(W-Math.min(hh,W)).toFixed(1)+'px)';
-    const a=Math.max(0,Math.min(H,tail-W)), b=Math.max(0,Math.min(H,hh-W));
-    fv.style.clipPath='inset('+a.toFixed(1)+'px 0 '+(H-b).toFixed(1)+'px 0)'; fv.style.visibility=b>a?'visible':'hidden'};
-  const place=()=>{const f=facts.getBoundingClientRect(), l=lw.getBoundingClientRect(); top=f.top+scrollY; W=f.width; el.style.left=(f.left+scrollX)+'px'; el.style.top=top+'px'; el.style.width=W+'px'; draw()};
+    clip(fill,strip(tail,head,-h,h));
+    clip(crease,[-.38,0,.38].map(c=>strip(tail,head,c*LW-.5,c*LW+.5)).join(''))};
+  const place=()=>{const f=facts.getBoundingClientRect(); top=f.top+scrollY; W=f.width; LW=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--lw'))||13; R=Math.min(96,W*.12); L1=W-R-LW/2; La=Math.PI*R/2; lastH=-1; el.style.left=(f.left+scrollX)+'px'; el.style.top=top+'px'; el.style.width=W+'px'; draw()};
+  addEventListener('rails:layout',()=>place());
   const tick=()=>{ if(!raf) raf=requestAnimationFrame(draw) };
   place(); addEventListener('scroll',tick,{passive:true}); addEventListener('resize',place); addEventListener('load',place);
   if(window.ResizeObserver) new ResizeObserver(place).observe(document.body);
@@ -1459,6 +1489,13 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
   btns.forEach(b=>b.onclick=()=>set(b.dataset.h));
   let saved=null; try{saved=localStorage.getItem('pick-hero')}catch(e){} set(saved==='beam'?'beam':'line');
 })();
+</script>
+<script>
+/* Draw the strike through each "Replaces" line when it scrolls into view */
+(()=>{ const reps=[...document.querySelectorAll('.rep')]; if(!reps.length||!('IntersectionObserver' in window)) return;
+  reps.forEach(r=>r.classList.add('strike'));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('struck'); io.unobserve(e.target) } }),{rootMargin:'0px 0px -18% 0px',threshold:1});
+  reps.forEach(r=>io.observe(r)); })();
 </script>
 </body>
 </html>
