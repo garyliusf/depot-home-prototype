@@ -485,8 +485,8 @@ p.rep.strike.struck span:last-child{background-size:100% 1px;color:var(--grey);t
 footer{position:relative;border-top:0;padding:0 0 40px}
 /* scan-line top edge: the same short stack of fading violet lines as the card tops */
 footer .fline{display:block;height:18px;margin-bottom:calc(clamp(64px,7vw,104px) - 17px);background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;
-  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 30%,transparent 92%),linear-gradient(90deg,rgba(0,0,0,.72) 0,rgba(0,0,0,.72) 22%,transparent 78%),linear-gradient(90deg,rgba(0,0,0,.5) 0,rgba(0,0,0,.5) 16%,transparent 62%),linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 10%,transparent 46%);
-  mask-image:linear-gradient(90deg,#000 0,#000 30%,transparent 92%),linear-gradient(90deg,rgba(0,0,0,.72) 0,rgba(0,0,0,.72) 22%,transparent 78%),linear-gradient(90deg,rgba(0,0,0,.5) 0,rgba(0,0,0,.5) 16%,transparent 62%),linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 10%,transparent 46%);
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 72%,transparent 100%),linear-gradient(90deg,rgba(0,0,0,.72) 0,rgba(0,0,0,.72) 52%,transparent 96%),linear-gradient(90deg,rgba(0,0,0,.5) 0,rgba(0,0,0,.5) 36%,transparent 86%),linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 24%,transparent 72%);
+  mask-image:linear-gradient(90deg,#000 0,#000 72%,transparent 100%),linear-gradient(90deg,rgba(0,0,0,.72) 0,rgba(0,0,0,.72) 52%,transparent 96%),linear-gradient(90deg,rgba(0,0,0,.5) 0,rgba(0,0,0,.5) 36%,transparent 86%),linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 24%,transparent 72%);
   -webkit-mask-size:100% 2px,100% 1px,100% 1px,100% 1px;mask-size:100% 2px,100% 1px,100% 1px,100% 1px;
   -webkit-mask-position:0 0,0 6px,0 11px,0 16px;mask-position:0 0,0 6px,0 11px,0 16px;
   -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
@@ -510,10 +510,14 @@ footer nav ul{list-style:none;display:grid;gap:13px;margin:0}
 footer nav li a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);transition:color .2s}
 footer nav li a em{font-style:normal;color:var(--blue);-webkit-text-stroke:.4px var(--blue)}
 footer a:hover{color:var(--ink)}
-/* links answer quietly: the small square steps in beside the one under the pointer */
+/* links answer quietly: one violet scan line draws in under the one beneath the pointer */
 footer nav li a{position:relative}
-footer nav li a::before{content:"";position:absolute;left:-14px;top:50%;width:6px;height:6px;margin-top:-3px;background:var(--blue);opacity:0;transform:translateX(-4px);transition:opacity .2s,transform .2s}
-footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;transform:none}
+footer nav li a::before{content:"";position:absolute;left:0;right:-10px;bottom:-7px;height:5px;pointer-events:none;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%);
+  -webkit-mask-size:100% 1px;mask-size:100% 1px;-webkit-mask-position:0 0;mask-position:0 0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  opacity:0;transform:scaleX(.2);transform-origin:0 50%;transition:opacity .2s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;transform:none;animation:vstatic .5s steps(1,end) infinite}
+@media(prefers-reduced-motion:reduce){footer nav li a::before{transition:none;animation:none!important}}
 /* one live line in the base bar */
 .fstat{margin-left:auto;display:inline-flex;align-items:center;gap:10px;color:var(--grey)}
 .fstat i{width:8px;height:8px;background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
