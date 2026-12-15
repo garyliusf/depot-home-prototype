@@ -92,7 +92,7 @@ canvas.fold{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% + 140
 .foldstops{position:absolute;inset:0;z-index:2;pointer-events:none}
 .foldstop{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;opacity:0;pointer-events:auto;cursor:default;font:inherit;color:inherit;--sc:1}
 .foldstop::before{content:"";position:absolute;left:-14px;top:-9px;width:150px;height:18px}
-.foldstop i{position:absolute;left:-3.5px;top:-3.5px;width:7px;height:7px;background:var(--ink);box-shadow:0 0 0 2px var(--bg);transform:scale(var(--sc));transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .25s}
+.foldstop i{position:absolute;left:-3.5px;top:-3.5px;width:7px;height:7px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--bg);transform:scale(var(--sc));transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .25s}
 /* hovered stop: the same violet static square the guardrails tabs use */
 .foldstop:hover i,.foldstop:focus-visible i{left:-6px;top:-6px;width:12px;height:12px;box-sizing:border-box;border-radius:50%;transform:scale(var(--sc));background:var(--ink);border:2px solid var(--violet);box-shadow:0 0 0 4px color-mix(in srgb,var(--violet) 28%,transparent)}
 @media(prefers-reduced-motion:reduce){.foldstop:hover i,.foldstop:focus-visible i{animation:none}}
@@ -134,7 +134,7 @@ canvas.fold{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% + 140
 .rails .feedv{display:none}
 .rails>g[mask],.rails .vglow,.railstatic,.railglass{display:none}
 .railcv{position:absolute;pointer-events:none}
-.rails .stops circle{opacity:0}.rails .stops rect{fill:var(--ink);stroke:var(--bg);stroke-width:2}
+.rails .stops circle{opacity:0}.rails .stops rect{fill:var(--ink);stroke:var(--bg);stroke-width:2;rx:50%;ry:50%}   /* resting pins are round, like the hovered one */
 .rails .flank path{stroke-width:.9;stroke-linecap:butt}
 .rails .floor,.rails path[transform]{display:none}  /* no glow under the lines, no shaded side below them */
 .rails .floor{opacity:0}.rails .floor path{stroke-width:14;stroke-opacity:.34}
@@ -1459,14 +1459,18 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
   // lanes: offset below the top line, width, peak brightness. The top lane carries the stops.
   const LANES=[{o:0,w:13,pk:.85,sky:0,cr:[-5,0,5]},{o:22,w:11,pk:.7,sky:1,cr:[-4,4]},{o:44,w:11,pk:.14,sky:0,cr:[]},{o:88,w:12,pk:.6,sky:0,cr:[-4,3]},{o:66,w:26,pk:.1,sky:0,cr:[]},{o:110,w:24,pk:.1,sky:0,cr:[]},{o:36,w:64,pk:.05,sky:0,cr:[]}];
   const bands=[], creases=[], fine=[], dust=[];
-  for(const L of LANES){ let x=L.o-L.w/2; const x1=L.o+L.w/2; while(x<x1){ const sw=L.w*(.08+.2*rnd()), e=Math.min(x1,x+sw), m=(x+sw/2-(L.o-L.w/2))/L.w; bands.push({p:strip(x,e),sky:L.sky,ph:x,a:L.pk*(.5+.5*rnd())*Math.pow(Math.sin(Math.PI*cl(m)),.45)}); x=e }
-    for(const c of L.cr) creases.push({p:line(L.o+c),a:(L.o===0&&c===0)?.95:.2+.4*rnd()}) }
+  for(const L of LANES){ let x=L.o-L.w/2; const x1=L.o+L.w/2; while(x<x1){ const sw=L.w*(.08+.2*rnd()), e=Math.min(x1,x+sw), m=(x+sw/2-(L.o-L.w/2))/L.w; bands.push({p:strip(x,e),lo:L.o,sky:L.sky,ph:x,a:L.pk*(.5+.5*rnd())*Math.pow(Math.sin(Math.PI*cl(m)),.45)}); x=e }
+    for(const c of L.cr) creases.push({p:line(L.o+c),lo:L.o,a:(L.o===0&&c===0)?.95:.2+.4*rnd()}) }
   for(let i=0;i<48;i++){ const o=-14+142*(i+rnd())/48, v=rnd(); fine.push({p:line(o),sky:rnd()<.125,a:.04+.2*v*v*v,ph:rnd()*6.283}) }
   for(let i=0;i<60;i++) dust.push({l:rnd(),o:-16+140*rnd(),h:2+26*rnd()*rnd(),v:.006+.016*rnd(),z:.6+.5*rnd(),a:.05+.13*rnd(),tw:.6+2*rnd(),ph:rnd()*6.283,sky:rnd()<.12});   // faint motes, small and steady, so they read as dust in the light and not as stars
   const tile=document.createElement('canvas'); tile.width=tile.height=256; {const g=tile.getContext('2d'), im=g.createImageData(256,256); for(let i=0;i<im.data.length;i+=4) im.data[i+3]=rnd()<.5?Math.floor(60+195*rnd()):0; g.putImageData(im,0,0)}
   const grain=ctx.createPattern(tile,'repeat');
   const SX=[130,400,670.6,895.2,1085.8,1340];
   let W=0,H=0,k=1,ox=0,oy=0,dpr=1,on=false,raf=0,t0=0,gx=0,gy=0,gt=0;
+  // hovering a pin lights the whole track it sits on
+  const SO=[0,88,22,0,88,22], glow={0:0,22:0,88:0}; let hot=-1;
+  const heat=e=>{const b=e.target.closest&&e.target.closest('.railstop'); if(!b) return; const out=e.type==='pointerout'||e.type==='focusout'; hot=out?-1:SO[[...b.parentNode.children].indexOf(b)]; if(still){for(const o in glow) glow[o]=+o===hot?1:0; frame(0)}};
+  ['pointerover','pointerout','focusin','focusout'].forEach(n=>stage.addEventListener(n,heat));
   function layout(){
     const r=svg.getBoundingClientRect(), sr=stage.getBoundingClientRect(); W=r.width; H=r.height; if(!W||!H) return;
     k=Math.min(Math.max(W/1440,H/780),H*.7/515); document.documentElement.style.setProperty('--lw',Math.max(8,Math.round(13*k))+'px'); ox=Math.max((W-1440*k)/2,W*.93-1340*k); oy=H-765*k;   // never so large that the top of the climb leaves the hero dpr=Math.min(1.5,devicePixelRatio||1);
@@ -1485,8 +1489,9 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     const VI=hex(getComputedStyle(document.documentElement).getPropertyValue('--violet'))||[160,51,255], c='rgb('+VI.join(',')+')', s='rgb(0,170,255)', p='rgb(238,228,255)';
     ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.setTransform(dpr*k,0,0,dpr*k,dpr*ox,dpr*oy); ctx.globalCompositeOperation='lighter';
     ctx.lineWidth=.7; for(const F of fine){ ctx.strokeStyle=F.sky?s:c; ctx.globalAlpha=F.a*(F.sky?1.25:1)*(.8+.2*Math.sin(t*.35+F.ph)); ctx.stroke(F.p) }
-    for(const B of bands){ ctx.fillStyle=B.sky?s:c; ctx.globalAlpha=B.a*(.86+.14*Math.sin(B.ph*.9-t*.3)); ctx.fill(B.p) }
-    ctx.strokeStyle=p; ctx.lineWidth=.8; for(const C of creases){ ctx.globalAlpha=C.a; ctx.stroke(C.p) }
+    if(!still) for(const o in glow) glow[o]+=((+o===hot?1:0)-glow[o])*.12;
+    for(const B of bands){ const g=glow[B.lo]||0, a=B.a*(.86+.14*Math.sin(B.ph*.9-t*.3)); ctx.fillStyle=B.sky?s:c; ctx.globalAlpha=Math.min(1,a*(1+.5*g)); ctx.fill(B.p); if(g>.01){ ctx.globalAlpha=Math.min(1,a*.7*g); ctx.fill(B.p) } }
+    ctx.strokeStyle=p; ctx.lineWidth=.8; for(const C of creases){ const g=glow[C.lo]||0; ctx.globalAlpha=Math.min(1,C.a*(1+1.2*g)); ctx.stroke(C.p) }
     // grain eats into the light; the specks reshuffle a few times a second
     ctx.globalCompositeOperation='destination-out'; if(!still&&now-gt>66){gt=now; gx=Math.floor(rnd()*256); gy=Math.floor(rnd()*256)}
     ctx.save(); ctx.setTransform(1.5,0,0,1.5,0,0); ctx.translate(-gx,-gy); ctx.globalAlpha=.6; ctx.fillStyle=grain; ctx.fillRect(0,0,cv.width+256,cv.height+256); ctx.restore();
