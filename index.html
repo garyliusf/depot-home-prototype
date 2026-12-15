@@ -296,11 +296,12 @@ canvas.fold{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% + 140
 .whybar{position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-3px;z-index:3;transform:scaleX(0);background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;will-change:transform,opacity}
 .whybar.b{margin-top:0}
 /* After the lock the static stays, only calmer: slower flicker, a narrow colour split, a faint veil over the band */
-.whypanel.locked::before,.whypanel.locked .wm::before{animation-duration:.5s}
+.whypanel.locked::before{animation-duration:.5s}
 #why.flat .whybar{display:none} #why.flat .whypanel{clip-path:none} #why.flat .whypanel::before{display:none}
 .whyturn{margin:0;padding:0 20px;text-align:center;font-size:clamp(38px,5.5vw,85px);line-height:1;letter-spacing:-.04em;font-weight:500}
 .whyturn .wm{position:relative;display:inline-block;height:.92em;width:3.1625em;vertical-align:-.14em;background:var(--violet);-webkit-mask:var(--wm) center/100% 100% no-repeat;mask:var(--wm) center/100% 100% no-repeat;will-change:transform}
-.whyturn .wm::before{content:"";position:absolute;inset:0;background-color:#6f8bff;background-image:var(--grain),var(--streak),linear-gradient(90deg,var(--violet),var(--blue));background-size:180px 180px,320px 320px,100% 100%;animation:vstatic .12s steps(1,end) infinite}
+/* flat in whichever purple the Rest swatch is set to, with the page's grain shifting slowly over it: the same as the footer logo */
+.whyturn .wm::before{content:"";position:absolute;inset:0;background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic 1.4s steps(1,end) infinite}
 .whyturn .wmw{display:inline-block;filter:drop-shadow(calc(-1.5px - var(--st,0)*3.5px) 0 0 rgba(255,70,110,.6)) drop-shadow(calc(1.5px + var(--st,0)*3.5px) 0 0 rgba(90,214,245,.6));will-change:transform,filter}
 .whyturn .tw{display:inline-block;will-change:opacity,transform}
 .whypanel .wrap{position:absolute;left:0;right:0;bottom:clamp(28px,7vh,72px)}
@@ -327,7 +328,7 @@ canvas.fold{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% + 140
 #why.flat .whypanel{background:none;align-items:stretch;gap:clamp(56px,8vh,96px);padding:0}
 #why.flat .whypanel::after{display:none}
 #why.flat .whyturn{width:100%;max-width:1440px;margin:0 auto;padding:0 var(--pad);box-sizing:border-box;text-align:left;font-size:clamp(40px,6.2vw,96px)}
-#why.flat .wm::before{animation-duration:.5s}
+
 .whyone{display:none}
 /* The one line: a grey tube runs along the stats rule and down into the lifecycle nav; scroll fills it with purple, right to left, then down */
 .oneline{position:absolute;z-index:1;pointer-events:none}
