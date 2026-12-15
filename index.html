@@ -371,9 +371,10 @@ canvas.fold{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% + 140
 @media(min-width:981px){#why.flat{padding-bottom:0} #why.flat .whystage{padding-bottom:0} #lifecycle{padding-top:clamp(48px,5vw,76px)}}
 /* "Replaces …": the strike is drawn across, left to right, as the line scrolls into view */
 /* the text starts white and begins to grey; a beat later a line crosses it off */
+p.rep.strike{gap:24px}   /* room for the line to overshoot the words without touching the label */
 @property --sa{syntax:'<number>';inherits:false;initial-value:1}   /* strength of the strike line, so it can dim once it has crossed */
-p.rep.strike span:last-child{text-decoration:none!important;color:var(--ink);--sa:1;background:linear-gradient(rgba(234,236,240,var(--sa)),rgba(234,236,240,var(--sa))) no-repeat 0 58%/0% 1px;}   /* the text starts to grey first; a beat later the line crosses it off */
-p.rep.strike.struck span:last-child{background-size:100% 1px;color:#85858e;--sa:.3;transition:color .6s 1.5s ease,background-size .8s 1.9s cubic-bezier(.6,0,.2,1),--sa .7s 2.9s ease}   /* the line crosses in white, then settles back so the words stay readable */   /* held white for a second and a half first, long enough to read */
+p.rep.strike span:last-child{text-decoration:none!important;color:var(--ink);--sa:1;padding:0 8px;margin:0 -8px;background:linear-gradient(rgba(234,236,240,var(--sa)),rgba(234,236,240,var(--sa))) no-repeat 0 58%/0% 2px;}   /* the text starts to grey first; a beat later the line crosses it off */
+p.rep.strike.struck span:last-child{background-size:100% 2px;color:#85858e;--sa:.5;transition:color .6s 1.5s ease,background-size .8s 1.9s cubic-bezier(.6,0,.2,1),--sa .7s 2.9s ease}   /* the line crosses in white, then settles back so the words stay readable */   /* held white for a second and a half first, long enough to read */
 @media(prefers-reduced-motion:reduce){p.rep.strike.struck span:last-child{transition:none}}
 /* room between the line and the stats, and larger figures */
 @media(min-width:981px){#why.flat .whypanel .facts div{padding-top:calc(var(--lw,13px) + 44px);gap:14px}}
@@ -507,9 +508,9 @@ footer{border-image:none}
 .ftag span{color:var(--grey)}
 .flogo{position:relative;height:clamp(30px,2.6vw,38px);aspect-ratio:4.5982;margin-bottom:28px;-webkit-mask:url(depot-logo-horizontal-on-dark.svg) center/100% 100% no-repeat;mask:url(depot-logo-horizontal-on-dark.svg) center/100% 100% no-repeat}
 .flogow{width:max-content}
-/* the blend sits still on the element; only the grain on top of it shifts, and slowly (the static keyframes would otherwise throw the gradient around with it) */
+/* flat in whichever purple the Rest swatch is set to; only the grain on top of it shifts, and slowly */
 .flogo i::after{content:"";position:absolute;inset:0;background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic 1.4s steps(1,end) infinite}
-.flogo i{position:absolute;inset:0;background:linear-gradient(90deg,var(--violet),var(--blue));-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.flogo i{position:absolute;inset:0;background:var(--violet);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 @media(prefers-reduced-motion:reduce){.flogo i::after{animation:none}}
 .ftag{margin:0}
 .fmark{position:relative;margin-top:clamp(64px,7vw,112px);aspect-ratio:385/112;-webkit-mask:var(--wm) center/100% 100% no-repeat;mask:var(--wm) center/100% 100% no-repeat}
