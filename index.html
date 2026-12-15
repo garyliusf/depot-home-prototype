@@ -122,7 +122,6 @@ canvas.fold{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% + 140
 .hero .mono.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:28px}
 .dot{width:6px;height:6px;border-radius:50%;background:var(--blue);display:inline-block;flex:none}
 .hero h1 span{display:inline-block}
-.hero h1 .grey{animation:settle 1.2s .15s ease-out both}
 @keyframes settle{from{opacity:0;transform:translateY(.12em)}to{opacity:1;transform:none}}
 .hero p.body{font-size:clamp(18px,1.5vw,22px);margin:32px 0 36px;max-width:30em}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
@@ -1443,6 +1442,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
   function stop(){ on=false; cancelAnimationFrame(raf) }
   size(); addEventListener('resize',()=>{size(); if(still) frame(0)});
   if('IntersectionObserver' in window) new IntersectionObserver(e=>e[0].isIntersecting?start():stop()).observe(cv); else start();
+  addEventListener('hero:change',()=>{ if(cv.getClientRects().length){ size(); const r=cv.getBoundingClientRect(); if(r.bottom>0&&r.top<innerHeight) start() } else stop() });   // start and stop on the toggle itself, without waiting on the observer
 })();
 </script>
 <script>
@@ -1509,9 +1509,9 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     if(e<.9){ m.addColorStop(Math.max(.09,e-.12),'#000'); m.addColorStop(Math.max(.1,e),'rgba(0,0,0,0)') } else { m.addColorStop(.9,'#000') } m.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=m; ctx.fillRect(0,0,W,H);
     ctx.globalCompositeOperation='source-over' }
   // one loop that never stops: it just skips drawing while the hero is hidden or off screen
-  function tick(now){ raf=requestAnimationFrame(tick); if(!W||cv.offsetParent===null) return; const r=cv.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return; if(!t0) t0=now; frame(now) }
+  function tick(now){ raf=requestAnimationFrame(tick); if(!W||!cv.getClientRects().length) return; const r=cv.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return; if(!t0) t0=now; frame(now) }
   if(!still) raf=requestAnimationFrame(tick);
-  layout(); addEventListener('resize',layout); addEventListener('load',layout);
+  layout(); addEventListener('resize',layout); addEventListener('load',layout); addEventListener('hero:change',layout);
 })();
 </script>
 <script>
@@ -1531,7 +1531,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 /* Hero toggle (temporary, for review): Beam is the original v2 hero, Line is the band of light. */
 (function(){
   const btns=[...document.querySelectorAll('.pick .herorow button')]; if(!btns.length) return;
-  function set(h){ document.body.classList.toggle('hero-line',h==='line'); btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===h)); try{localStorage.setItem('pick-hero',h)}catch(e){} dispatchEvent(new Event('resize')) }
+  function set(h){ document.body.classList.toggle('hero-line',h==='line'); btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===h)); try{localStorage.setItem('pick-hero',h)}catch(e){} const say=()=>{dispatchEvent(new Event('resize')); dispatchEvent(new Event('hero:change'))}; say(); requestAnimationFrame(()=>requestAnimationFrame(say)) }   // said again two frames later, once the newly shown hero has a size
   btns.forEach(b=>b.onclick=()=>set(b.dataset.h));
   let saved=null; try{saved=localStorage.getItem('pick-hero')}catch(e){} set(saved==='beam'?'beam':'line');
 })();
