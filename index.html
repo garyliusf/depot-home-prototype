@@ -111,6 +111,8 @@ canvas.fold{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% + 140
 /* the nearest stop sits at the bottom edge, so its card opens up and to the left instead */
 .foldcard.up{left:auto;right:30px;top:auto;bottom:-34px;transform:translateX(6px)}
 .foldcard.up::after{right:auto;left:100%;top:auto;bottom:33px}
+/* a card that would run off the right edge opens to the left of its pin instead */
+.foldcard.lf{left:auto;right:30px;transform:translateX(6px)}.foldcard.lf::after{right:auto;left:100%}
 .foldcard small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
 .foldcard b{display:block;margin-top:12px;font-weight:500;font-size:26px;line-height:1;letter-spacing:-.02em;color:var(--ink)}
 .foldcard em{display:block;margin-top:12px;font-style:normal;font-size:15px;line-height:1.4;color:var(--body)}
@@ -1387,7 +1389,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     box.appendChild(b); return b});
   function size(){dpr=Math.min(1.5,devicePixelRatio||1); w=cv.clientWidth; hc=cv.clientHeight; cv.width=Math.round(w*dpr); cv.height=Math.round(hc*dpr);
     const small=w<760; h=small?hc:stage.clientHeight; hz=h*(small?.2:.3); vx=w*(small?.8:.83); fl=h-hz; KX=(hc+2-hz)/fl;      // the canvas runs on below the hero so the light can fade out past its edge
-    stops.forEach((el,k)=>{const d=SD[5-k]; el.style.transform='translate3d('+lx(d,k).toFixed(1)+'px,'+(hz+fl*d).toFixed(1)+'px,0)'}) }
+    stops.forEach((el,k)=>{const d=SD[5-k]; el.style.transform='translate3d('+lx(d,k).toFixed(1)+'px,'+(hz+fl*d).toFixed(1)+'px,0)'; const cd=el.querySelector('.foldcard'); if(cd&&!cd.classList.contains('up')) cd.classList.toggle('lf',lx(d,k)+30+284+16>w)}) }
   const PX=[MX+.34,MX-.36,MX+.13,MX-.5,.1,MX-.2];                        // each stop rides its own strand: the stages run in parallel, not one after another
   const lx=(d,k)=>vx+PX[k]*fl*.8*d;                                            // the line's x at a given depth
   const fx=X=>vx+X*fl*.8*KX;                                             // where a ground position leaves the bottom edge
@@ -1524,7 +1526,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
   const box=document.createElement('div'); box.className='railstops'; stage.appendChild(box);
   const els=STOPS.map(([name,body,prod,pos])=>{const b=document.createElement('button'); b.type='button'; b.className='railstop'; b.setAttribute('aria-label',name+': '+body);
     b.innerHTML='<i></i><span class="railcard '+pos+'"><small>'+prod+'</small><b>'+name+'</b><em>'+body+'</em></span>'; box.appendChild(b); return b});
-  const place=()=>{const sr=stage.getBoundingClientRect(); rings.forEach((c,k)=>{const r=c.getBoundingClientRect(); els[k].style.transform='translate3d('+(r.left+r.width/2-sr.left).toFixed(1)+'px,'+(r.top+r.height/2-sr.top).toFixed(1)+'px,0)'})};
+  const place=()=>{const sr=stage.getBoundingClientRect(); rings.forEach((c,k)=>{const r=c.getBoundingClientRect(); els[k].style.transform='translate3d('+(r.left+r.width/2-sr.left).toFixed(1)+'px,'+(r.top+r.height/2-sr.top).toFixed(1)+'px,0)'; els[k].querySelector('.railcard').classList.toggle('lf',STOPS[k][3]==='lf'||r.left+r.width/2+30+284+16>innerWidth)})};   // opens left when it would run off the right edge
   place(); addEventListener('resize',place); addEventListener('load',place); addEventListener('rails:layout',place);
 })();
 </script>
