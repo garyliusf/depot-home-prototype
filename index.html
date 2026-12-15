@@ -94,7 +94,7 @@ canvas.fold{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% + 140
 .foldstop::before{content:"";position:absolute;left:-14px;top:-9px;width:150px;height:18px}
 .foldstop i{position:absolute;left:-3.5px;top:-3.5px;width:7px;height:7px;background:var(--ink);box-shadow:0 0 0 2px var(--bg);transform:scale(var(--sc));transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .25s}
 /* hovered stop: the same violet static square the guardrails tabs use */
-.foldstop:hover i,.foldstop:focus-visible i{transform:scale(calc(var(--sc)*1.5));background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.foldstop:hover i,.foldstop:focus-visible i{left:-6px;top:-6px;width:12px;height:12px;box-sizing:border-box;border-radius:50%;transform:scale(var(--sc));background:var(--ink);border:2px solid var(--violet);box-shadow:0 0 0 4px color-mix(in srgb,var(--violet) 28%,transparent)}
 @media(prefers-reduced-motion:reduce){.foldstop:hover i,.foldstop:focus-visible i{animation:none}}
 .foldstop:focus-visible{outline:none}
 .foldname{position:absolute;left:18px;top:-7px;font-family:var(--mono);font-size:11px;line-height:14px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;color:#c4c4cc;text-shadow:0 0 5px var(--bg),0 0 3px var(--bg),0 0 2px var(--bg),0 0 8px var(--bg);transition:color .2s}
@@ -170,7 +170,8 @@ canvas.fold{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% + 140
 .railstops{position:absolute;inset:0;z-index:2;pointer-events:none}
 .railstop{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;pointer-events:auto;cursor:default;font:inherit;color:inherit}
 .railstop::before{content:"";position:absolute;left:-24px;top:-24px;width:48px;height:48px;border-radius:50%}
-.railstop i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;opacity:0;transform:scale(.4);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1);background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+/* hovered pin: the same bright circle as the active stop in the testimonials row */
+.railstop i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;box-sizing:border-box;border-radius:50%;opacity:0;transform:scale(.4);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1);background:var(--ink);border:2px solid var(--violet);box-shadow:0 0 0 4px color-mix(in srgb,var(--violet) 28%,transparent)}
 .railstop:hover i,.railstop:focus-visible i{opacity:1;transform:none}
 .railstop:focus-visible{outline:none}
 .railcard{position:absolute;left:30px;top:-34px;width:284px;transform:translateX(-6px);padding:26px 22px 20px;text-align:left;background:var(--bg);border:1px solid var(--line);opacity:0;visibility:hidden;transition:opacity .25s ease,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .25s}
@@ -364,7 +365,7 @@ canvas.fold{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% + 140
 /* "Replaces …": the strike is drawn across, left to right, as the line scrolls into view */
 /* the text starts white and begins to grey; a beat later a line crosses it off */
 p.rep.strike span:last-child{text-decoration:none!important;color:var(--ink);background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 58%/0% 1px;}   /* the text starts to grey first; a beat later the line crosses it off */
-p.rep.strike.struck span:last-child{background-size:100% 1px;color:var(--grey);transition:color .6s .3s ease,background-size .8s .7s cubic-bezier(.6,0,.2,1)}
+p.rep.strike.struck span:last-child{background-size:100% 1px;color:var(--grey);transition:color .6s 1.5s ease,background-size .8s 1.9s cubic-bezier(.6,0,.2,1)}   /* held white for a second and a half first, long enough to read */
 @media(prefers-reduced-motion:reduce){p.rep.strike.struck span:last-child{transition:none}}
 /* room between the line and the stats, and larger figures */
 @media(min-width:981px){#why.flat .whypanel .facts div{padding-top:calc(var(--lw,13px) + 44px);gap:14px}}
@@ -1461,7 +1462,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
   for(const L of LANES){ let x=L.o-L.w/2; const x1=L.o+L.w/2; while(x<x1){ const sw=L.w*(.08+.2*rnd()), e=Math.min(x1,x+sw), m=(x+sw/2-(L.o-L.w/2))/L.w; bands.push({p:strip(x,e),sky:L.sky,ph:x,a:L.pk*(.5+.5*rnd())*Math.pow(Math.sin(Math.PI*cl(m)),.45)}); x=e }
     for(const c of L.cr) creases.push({p:line(L.o+c),a:(L.o===0&&c===0)?.95:.2+.4*rnd()}) }
   for(let i=0;i<48;i++){ const o=-14+142*(i+rnd())/48, v=rnd(); fine.push({p:line(o),sky:rnd()<.125,a:.04+.2*v*v*v,ph:rnd()*6.283}) }
-  for(let i=0;i<90;i++) dust.push({l:rnd(),o:-16+140*rnd(),h:2+26*rnd()*rnd(),v:.006+.016*rnd(),z:.7+1.1*rnd(),a:.15+.45*rnd(),tw:.6+2*rnd(),ph:rnd()*6.283,sky:rnd()<.12});
+  for(let i=0;i<60;i++) dust.push({l:rnd(),o:-16+140*rnd(),h:2+26*rnd()*rnd(),v:.006+.016*rnd(),z:.6+.5*rnd(),a:.05+.13*rnd(),tw:.6+2*rnd(),ph:rnd()*6.283,sky:rnd()<.12});   // faint motes, small and steady, so they read as dust in the light and not as stars
   const tile=document.createElement('canvas'); tile.width=tile.height=256; {const g=tile.getContext('2d'), im=g.createImageData(256,256); for(let i=0;i<im.data.length;i+=4) im.data[i+3]=rnd()<.5?Math.floor(60+195*rnd()):0; g.putImageData(im,0,0)}
   const grain=ctx.createPattern(tile,'repeat');
   const SX=[130,400,670.6,895.2,1085.8,1340];
@@ -1491,7 +1492,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     ctx.save(); ctx.setTransform(1.5,0,0,1.5,0,0); ctx.translate(-gx,-gy); ctx.globalAlpha=.6; ctx.fillStyle=grain; ctx.fillRect(0,0,cv.width+256,cv.height+256); ctx.restore();
     // dust drifting along the tracks
     ctx.globalCompositeOperation='lighter';
-    for(const D of dust){ const l=((D.l+t*D.v)%1), q=at((-ox+l*W)/k,D.o); ctx.globalAlpha=D.a*cl(l*8)*cl((1-l)*8)*(.55+.45*Math.sin(t*D.tw+D.ph)); ctx.fillStyle=D.sky?s:p; ctx.fillRect(q[0],q[1]-D.h,D.z,D.z) }
+    for(const D of dust){ const l=((D.l+t*D.v)%1), q=at((-ox+l*W)/k,D.o); ctx.globalAlpha=D.a*cl(l*8)*cl((1-l)*8)*(.88+.12*Math.sin(t*D.tw+D.ph)); ctx.fillStyle=D.sky?s:p; ctx.fillRect(q[0],q[1]-D.h,D.z,D.z) }
     // fade at both ends, and draw in from the left on load
     ctx.setTransform(dpr,0,0,dpr,0,0); ctx.globalCompositeOperation='destination-in'; ctx.globalAlpha=1;
     const m=ctx.createLinearGradient(0,0,W,0), e=draw*1.12; m.addColorStop(0,'rgba(0,0,0,0)'); m.addColorStop(Math.min(.09,e*.5),'#000');
