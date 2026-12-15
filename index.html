@@ -1526,8 +1526,8 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.setTransform(dpr*k,0,0,dpr*k,dpr*ox,dpr*oy); ctx.globalCompositeOperation='lighter';
     ctx.lineWidth=.7; for(const F of fine){ ctx.strokeStyle=F.sky?s:c; ctx.globalAlpha=F.a*(F.sky?1.25:1)*(.8+.2*Math.sin(t*.35+F.ph)); ctx.stroke(F.p) }
     if(!still) for(const o in glow) glow[o]+=((+o===hot?1:0)-glow[o])*.12;
-    for(const B of bands){ const g=glow[B.lo]||0, a=B.a*(.86+.14*Math.sin(B.ph*.9-t*.3)); ctx.fillStyle=B.sky?s:c; ctx.globalAlpha=Math.min(1,a*(1+.5*g)); ctx.fill(B.p); if(g>.01){ ctx.globalAlpha=Math.min(1,a*.7*g); ctx.fill(B.p) } }
-    ctx.strokeStyle=p; ctx.lineWidth=.8; for(const C of creases){ const g=glow[C.lo]||0; ctx.globalAlpha=Math.min(1,C.a*(1+1.2*g)); ctx.stroke(C.p) }
+    for(const B of bands){ const g=glow[B.lo]||0, a=B.a*(.86+.14*Math.sin(B.ph*.9-t*.3)); ctx.fillStyle=B.sky?s:c; ctx.globalAlpha=Math.min(1,a*1.4*(1+.5*g)); ctx.fill(B.p); /* 1.4: tracks 40% brighter at rest */ if(g>.01){ ctx.globalAlpha=Math.min(1,a*.7*g); ctx.fill(B.p) } }
+    ctx.strokeStyle=p; ctx.lineWidth=.8; for(const C of creases){ const g=glow[C.lo]||0; ctx.globalAlpha=Math.min(1,C.a*1.35*(1+1.2*g)); ctx.stroke(C.p) }
     // grain eats into the light; the specks reshuffle a few times a second
     ctx.globalCompositeOperation='destination-out'; if(!still&&now-gt>66){gt=now; gx=Math.floor(rnd()*256); gy=Math.floor(rnd()*256)}
     ctx.save(); ctx.setTransform(1.5,0,0,1.5,0,0); ctx.translate(-gx,-gy); ctx.globalAlpha=.6; ctx.fillStyle=grain; ctx.fillRect(0,0,cv.width+256,cv.height+256); ctx.restore();
