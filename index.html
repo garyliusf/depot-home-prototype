@@ -326,8 +326,17 @@ canvas.fold{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% + 140
 .oneline{position:absolute;z-index:1;pointer-events:none}
 #lifecycle{border-top:0}   /* no divider across the line as it runs down into the nav */
 .oneline i{position:absolute;left:0;top:0;background:#1c1c20}
-.oneline .h{width:100%;height:4px}.oneline .v{width:4px;height:100%}
+.oneline .h{width:100%;height:var(--lw,13px)}.oneline .v{width:var(--lw,13px);height:100%}
 .oneline .f{background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;will-change:clip-path}
+/* same line as the hero's purple track: same width, a deep band with pale creases running along it */
+.oneline .f,#lifecycle .index .ind{background-color:color-mix(in srgb,var(--violet) 78%,#080808)}
+.oneline .f::after,#lifecycle .index .ind::after{content:"";position:absolute;inset:0;pointer-events:none}
+.oneline .h.f::after{background-image:linear-gradient(to bottom,transparent calc(12% - .5px),rgba(238,228,255,.4) calc(12% - .5px),rgba(238,228,255,.4) calc(12% + .5px),transparent calc(12% + .5px)),linear-gradient(to bottom,transparent calc(50% - .5px),rgba(238,228,255,.7) calc(50% - .5px),rgba(238,228,255,.7) calc(50% + .5px),transparent calc(50% + .5px)),linear-gradient(to bottom,transparent calc(88% - .5px),rgba(238,228,255,.4) calc(88% - .5px),rgba(238,228,255,.4) calc(88% + .5px),transparent calc(88% + .5px)),linear-gradient(to bottom,rgba(8,8,8,.55),rgba(8,8,8,.12) 22%,rgba(8,8,8,.12) 78%,rgba(8,8,8,.55))}
+.oneline .v.f::after,#lifecycle .index .ind::after{background-image:linear-gradient(to right,transparent calc(12% - .5px),rgba(238,228,255,.4) calc(12% - .5px),rgba(238,228,255,.4) calc(12% + .5px),transparent calc(12% + .5px)),linear-gradient(to right,transparent calc(50% - .5px),rgba(238,228,255,.7) calc(50% - .5px),rgba(238,228,255,.7) calc(50% + .5px),transparent calc(50% + .5px)),linear-gradient(to right,transparent calc(88% - .5px),rgba(238,228,255,.4) calc(88% - .5px),rgba(238,228,255,.4) calc(88% + .5px),transparent calc(88% + .5px)),linear-gradient(to right,rgba(8,8,8,.55),rgba(8,8,8,.12) 22%,rgba(8,8,8,.12) 78%,rgba(8,8,8,.55))}
+#lifecycle .index{border-left-width:var(--lw,13px)}
+#lifecycle .index a{margin-left:calc(-1*var(--lw,13px));border-left-width:var(--lw,13px);padding-left:calc(44px - var(--lw,13px))}
+#lifecycle .index .ind{left:calc(-1*var(--lw,13px));width:var(--lw,13px)}
+#lifecycle .index a small{left:calc(78px - var(--lw,13px))}
 @media(min-width:981px){#lifecycle .head.solo{padding-left:40px} #why.flat .whypanel .facts div{padding-left:40px} #why.flat .whypanel .facts div{padding-top:26px} #why.flat .whypanel .facts::before{display:none}}
 @media(max-width:980px){.oneline{display:none}}
 @media(prefers-reduced-motion:reduce){.oneline .f{animation:none}}
@@ -496,7 +505,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 /* the fill is one unbroken line from the stats rule down to the active stage, so nothing above it is dimmed */
 .index .ind{-webkit-mask-image:none;mask-image:none}
 .index li:has(~ li > a.on) a{color:#96979d}
-.index li:has(~ li > a.on) a .mono{color:var(--violet)}
+.index li:has(~ li > a.on) a .mono{color:#8257ff}
 .index a.on .mono{color:var(--ink)}
 /* The active step throws the Controls scan-line stack out to the right, under its label */
 .index a::after{content:"";position:absolute;left:0;right:-12px;bottom:0;height:18px;pointer-events:none;opacity:0;transform:scaleX(.2);transform-origin:0 50%;transition:opacity .25s ease,transform .7s cubic-bezier(.2,.8,.2,1);background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;
@@ -1386,7 +1395,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
   let W=0,H=0,k=1,ox=0,oy=0,dpr=1,on=false,raf=0,t0=0,gx=0,gy=0,gt=0;
   function layout(){
     const r=svg.getBoundingClientRect(), sr=stage.getBoundingClientRect(); W=r.width; H=r.height; if(!W||!H) return;
-    k=Math.min(Math.max(W/1440,H/780),H*.7/515); ox=Math.max((W-1440*k)/2,W*.93-1340*k); oy=H-765*k;   // never so large that the top of the climb leaves the hero dpr=Math.min(1.5,devicePixelRatio||1);
+    k=Math.min(Math.max(W/1440,H/780),H*.7/515); document.documentElement.style.setProperty('--lw',Math.max(8,Math.round(13*k))+'px'); ox=Math.max((W-1440*k)/2,W*.93-1340*k); oy=H-765*k;   // never so large that the top of the climb leaves the hero dpr=Math.min(1.5,devicePixelRatio||1);
     cv.style.left=(r.left-sr.left).toFixed(1)+'px'; cv.style.top=(r.top-sr.top).toFixed(1)+'px'; cv.style.width=W.toFixed(1)+'px'; cv.style.height=H.toFixed(1)+'px'; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
     // the pins sit on different tracks, and Test and Build sit side by side: the stages run in parallel, not one after another
     const w0=Math.min(130,(W*.1-ox)/k), sx=[w0,w0+(600-w0)*.42,600,880,965,1340], so=[0,88,22,0,88,22];
