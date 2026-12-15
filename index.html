@@ -345,10 +345,10 @@ canvas.fold{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% + 140
 #lifecycle .index{border-left-color:transparent}
 #lifecycle .index::before{content:"";position:absolute;left:calc(-1*var(--lw,13px));top:0;bottom:0;width:var(--lw,13px);background:rgba(255,255,255,.08);border-radius:0 0 calc(var(--lw,13px)/2) calc(var(--lw,13px)/2);pointer-events:none}
 #lifecycle .index a{margin-left:calc(-1*var(--lw,13px));border-left-width:var(--lw,13px);padding-left:calc(44px - var(--lw,13px))}
-#lifecycle .index .ind{left:calc(-1*var(--lw,13px));width:var(--lw,13px);border-radius:0 0 calc(var(--lw,13px)/2) calc(var(--lw,13px)/2);overflow:hidden}
+#lifecycle .index .ind{left:calc(-1*var(--lw,13px));width:var(--lw,13px);border-radius:0;overflow:hidden}   /* flat tip; the mask below fades its last stretch */
 /* the tube has no definite end: it, and the fill once it gets that far, dissolve over the last stretch */
 #lifecycle .index::before{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 110px),transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 110px),transparent 100%)}
-#lifecycle .index .ind{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(var(--ih,9999px) - 110px),transparent var(--ih,9999px));mask-image:linear-gradient(to bottom,#000 0,#000 calc(var(--ih,9999px) - 110px),transparent var(--ih,9999px))}
+#lifecycle .index .ind{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(var(--ih,9999px) - 110px),transparent var(--ih,9999px)),linear-gradient(to bottom,#000 0,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 calc(var(--ih,9999px) - 110px),transparent var(--ih,9999px)),linear-gradient(to bottom,#000 0,#000 calc(100% - 26px),transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
 #lifecycle .index a small{left:calc(78px - var(--lw,13px))}
 @media(min-width:981px){#lifecycle .head.solo{padding-left:40px} #why.flat .whypanel .facts div{padding-left:40px} #why.flat .whypanel .facts div{padding-top:26px} #why.flat .whypanel .facts::before{display:none}}
 /* the line is one bent strip: along the stats, round a curve like the hero tracks, then down. Each layer is clipped to that shape in script. */
