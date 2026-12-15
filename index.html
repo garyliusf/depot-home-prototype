@@ -334,7 +334,7 @@ canvas.fold{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% + 140
 #lifecycle .index .ind::after{background-image:linear-gradient(to right,transparent calc(12% - .5px),rgba(238,228,255,.5) calc(12% - .5px),rgba(238,228,255,.5) calc(12% + .5px),transparent calc(12% + .5px)),linear-gradient(to right,transparent calc(50% - .5px),rgba(238,228,255,.5) calc(50% - .5px),rgba(238,228,255,.5) calc(50% + .5px),transparent calc(50% + .5px)),linear-gradient(to right,transparent calc(88% - .5px),rgba(238,228,255,.5) calc(88% - .5px),rgba(238,228,255,.5) calc(88% + .5px),transparent calc(88% + .5px))}
 #lifecycle .index{border-left-width:var(--lw,13px)}
 #lifecycle .index a{margin-left:calc(-1*var(--lw,13px));border-left-width:var(--lw,13px);padding-left:calc(44px - var(--lw,13px))}
-#lifecycle .index .ind{left:calc(-1*var(--lw,13px));width:var(--lw,13px)}
+#lifecycle .index .ind{left:calc(-1*var(--lw,13px));width:var(--lw,13px);border-radius:0 0 calc(var(--lw,13px)/2) calc(var(--lw,13px)/2);overflow:hidden}
 #lifecycle .index a small{left:calc(78px - var(--lw,13px))}
 @media(min-width:981px){#lifecycle .head.solo{padding-left:40px} #why.flat .whypanel .facts div{padding-left:40px} #why.flat .whypanel .facts div{padding-top:26px} #why.flat .whypanel .facts::before{display:none}}
 /* the line is one bent strip: along the stats, round a curve like the hero tracks, then down. Each layer is clipped to that shape in script. */
@@ -1292,18 +1292,19 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
   // a point on the centre line, s px along it from the right-hand end, with the normal pointing into the bend
   const at=s=>{ const h=LW/2; if(s<=L1) return [W-s,h,0,1]; if(s<L1+La){ const a=-Math.PI/2-(s-L1)/R; return [R+h+R*Math.cos(a),R+h+R*Math.sin(a),-Math.cos(a),-Math.sin(a)] } return [h,R+h+(s-L1-La),1,0] };
   // the outline of the strip between s0 and s1, from offset o0 to o1 across its width
-  const strip=(s0,s1,o0,o1)=>{ if(s1-s0<.5) return ''; const ss=[s0]; for(let q=Math.max(s0,L1);q<Math.min(s1,L1+La);q+=4) if(q>s0) ss.push(q); if(L1+La>s0&&L1+La<s1) ss.push(L1+La); ss.push(s1);
+  const strip=(s0,s1,o0,o1,cap)=>{ if(s1-s0<.5) return ''; const ss=[s0]; for(let q=Math.max(s0,L1);q<Math.min(s1,L1+La);q+=4) if(q>s0) ss.push(q); if(L1+La>s0&&L1+La<s1) ss.push(L1+La); ss.push(s1);
     const P=ss.map(at), f=(p,o)=>(p[0]+p[2]*o).toFixed(1)+' '+(p[1]+p[3]*o).toFixed(1);
-    return 'M'+P.map(p=>f(p,o0)).join('L')+'L'+P.slice().reverse().map(p=>f(p,o1)).join('L')+'Z' };
+    let tip=''; if(cap>0){ const e=P[P.length-1]; for(let a=1;a<12;a++){ const t=a*Math.PI/12, o=o0+(o1-o0)*(1-Math.cos(t))/2, fw=cap*Math.sin(t); tip+='L'+(e[0]+e[2]*o-e[3]*fw).toFixed(1)+' '+(e[1]+e[3]*o+e[2]*fw).toFixed(1) } }   // a rounded end, bulging forward along the direction of travel
+    return 'M'+P.map(p=>f(p,o0)).join('L')+tip+'L'+P.slice().reverse().map(p=>f(p,o1)).join('L')+'Z' };
   const clip=(n,d)=>{ n.style.visibility=d?'visible':'hidden'; if(d){ const v="path('"+d+"')"; n.style.clipPath=v; n.style.webkitClipPath=v } };
   const draw=()=>{raf=0; const vh=innerHeight, y=top-scrollY, h=LW/2; H=Math.max(0,idx.getBoundingClientRect().top-y); el.style.height=H+'px';   // the nav sticks while the page moves on, so the line stretches to stay joined to it
     T=L1+La+Math.max(0,H-R-h); if(H!==lastH){ lastH=H; clip(tube,strip(0,T,-h,h)) }
     // a run of purple of fixed length travels through the tube: in from the right, round the curve, then down
-    const t=cl((vh*.86-y)/(vh*.3)), head=still?T:Math.min(T,t<1?(L1+La)*t:L1+La+Math.max(0,vh*.56-y-R-h)), tail=still?0:Math.max(0,head-W*.72);
+    const t=cl((vh*.86-y)/(vh*.3)), head=still?T+h:Math.min(T+h,t<1?(L1+La)*t:L1+La+Math.max(0,vh*.56-y-R-h)), tail=still?0:Math.max(0,head-W*.72), body=Math.min(T,head-h), cap=Math.max(0,Math.min(h,T-body));   // the tip is rounded, and flattens as it meets the nav's line
     // the line fades out as it runs up under the header rather than being cut off by it
     const m='linear-gradient(to bottom,transparent '+(60-y).toFixed(1)+'px,#000 '+(60-y+44).toFixed(1)+'px)'; el.style.webkitMaskImage=m; el.style.maskImage=m;
-    clip(fill,strip(tail,head,-h,h));
-    clip(crease,[-.38,0,.38].map(c=>strip(tail,head,c*LW-.5,c*LW+.5)).join(''))};
+    clip(fill,strip(Math.min(tail,body),body,-h,h,cap));
+    clip(crease,[-.38,0,.38].map(c=>strip(Math.min(tail,body),body+cap*Math.sqrt(1-4*c*c)-(c?1:2),c*LW-.5,c*LW+.5)).join(''))};
   const place=()=>{const f=facts.getBoundingClientRect(); top=f.top+scrollY; W=f.width; LW=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--lw'))||13; R=Math.min(96,W*.12); L1=W-R-LW/2; La=Math.PI*R/2; lastH=-1; el.style.left=(f.left+scrollX)+'px'; el.style.top=top+'px'; el.style.width=W+'px'; draw()};
   addEventListener('rails:layout',()=>place());
   const tick=()=>{ if(!raf) raf=requestAnimationFrame(draw) };
