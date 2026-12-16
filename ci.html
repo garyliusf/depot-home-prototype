@@ -55,6 +55,8 @@ section{--gx:max(var(--pad),calc(50% - 720px + var(--pad)));border-image:linear-
 .btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;border-radius:6px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:background .18s,border-color .18s,color .18s}
 .btn-primary{background:var(--btn);color:var(--on-violet,#0b0b10)}
 .btn{position:relative;overflow:hidden;transition:background-color .25s ease,border-color .25s ease,color .25s ease}
+.btn-primary:hover,.btn-primary:focus-visible{background-color:color-mix(in srgb,var(--btn) 85%,#000)}   /* simple hover for now: the primary darkens a little */
+.btn-ghost:hover,.btn-ghost:focus-visible{background-color:#1a1a1d;border-color:#3a3a40}   /* the bordered one fills with dark grey */
 /* Hover: the label rolls up and a fresh copy rolls in from below; the colour only lifts a little */
 @media(prefers-reduced-motion:reduce){.btn .bl>span{transition:none}.btn:hover .bl>span,.btn:focus-visible .bl>span{transform:none}}
 .btn-ghost{border:1px solid #2c2c31;color:var(--ink)}
@@ -109,7 +111,7 @@ nav li.hasmega{align-self:stretch;display:flex;align-items:center}
 .stg:hover .mono.sh b,.stg.lit .mono.sh b{color:var(--violet)}
 .mi{position:relative;display:block;padding:12px 0 14px}
 .mi+.mi{border-top:1px solid var(--line)}
-.mi b{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-weight:400;font-size:15px;line-height:1.25;color:var(--ink);margin-bottom:5px}
+.mi b{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-weight:500;font-size:15px;line-height:1.25;color:var(--ink);margin-bottom:5px}
 .mi b em{font-style:normal;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);border:1px solid #2c2c31;border-radius:3px;padding:2px 5px 1px}
 .mi b em.new{color:var(--ink);border-color:color-mix(in srgb,var(--violet) 60%,transparent)}
 .mi span{display:block;font-size:13px;line-height:1.42;color:var(--grey);transition:color .2s}
