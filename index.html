@@ -1930,14 +1930,15 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
   const CUBIES=[]; for(let a=0;a<3;a++) for(let b=0;b<3;b++) for(let c=0;c<3;c++) if(c===0||b===0||a===2) CUBIES.push([a,b,c]);   /* the small cubes you can see: column, row from the top, depth from the front */
   const tileQ=(f,i,j)=>[f(i,j),f(i+1,j),f(i+1,j+1),f(i,j+1)], faceQ=f=>[f(0,0),f(3,0),f(3,3),f(0,3)];
   const COBJ=[
-    (x,P,T)=>{ const pins=()=>{for(let i=0;i<6;i++){const o=-22.5+i*9-1.9; x.fillRect(o,-43,3.8,14);x.fillRect(o,29,3.8,14);x.fillRect(-43,o,14,3.8);x.fillRect(29,o,14,3.8)}};
-      const a=0, pl=d=>{ P.plane(d); x.rotate(a) };                                                                      /* the chip turns slowly on the spot, a few degrees each way, as one solid piece */
-      for(let d=12;d>=1;d--){ pl(d); x.fillStyle=cGrey(28+(12-d)*5); pins(); cRR(x,-30,-30,60,60,8); x.fill() }                         // the thickness of the chip
-      pl(0); x.fillStyle=cLin(x,-43,0,43,0,165,95); pins();
-      x.fillStyle=cLin(x,-30,-30,30,30,95,205); cRR(x,-30,-30,60,60,8); x.fill();
-      x.fillStyle=cLin(x,-21,21,21,-21,120,60); cRR(x,-21,-21,42,42,4); x.fill();
-      const MS=document.documentElement.dataset.stage==='text'?42:29;   /* in Script the mark is larger, so each bar is three lines of text */ x.fillStyle=cGrey(226); cMark(x,MS);   /* lower than the lit cube tiles, so Signal shows the mark as a light lilac, not white */ x.globalCompositeOperation='darken'; x.fillStyle='rgb(255,255,70)'; cMark(x,MS); x.save(); x.scale(MS/102,MS/102); x.translate(-51,-51); x.beginPath(); x.rect(-2,55,52,21); x.clip(); x.fillStyle='rgb(255,255,40)'; x.fill(MARK); x.restore(); x.globalCompositeOperation='source-over';   /* tag the mark for Script: blue 70 on the long bars, 40 on the short one */
-      },
+    (x,P,T)=>{ /* the API itself: a pair of braces. Between them a call types in as real text (see the JSON overlay script), from an engineer, then from an agent;
+                  the braces flash as each is handled and both get the same answer. */
+      const TC=3.4, n=Math.floor(T/TC), u=(T%TC)/TC, sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)}, ez=t=>t<0||t>1?0:Math.sin(Math.PI*t);
+      const brace=sd=>{ x.save(); x.scale(sd*.82,.82); x.translate(-23,0);   /* small braces, set wide apart so the call fits between them */ x.beginPath(); x.moveTo(-24,-34); x.bezierCurveTo(-34,-34,-34,-27,-34,-17); x.lineTo(-34,-8); x.bezierCurveTo(-34,-3,-37,-1,-43,0);
+        x.bezierCurveTo(-37,1,-34,3,-34,8); x.lineTo(-34,17); x.bezierCurveTo(-34,27,-34,34,-24,34); x.stroke(); x.restore() };
+      const braces=()=>{ x.lineWidth=7; x.lineCap='round'; x.lineJoin='round'; brace(1); brace(-1) };
+      for(let d=12;d>=1;d--){ P.plane(d); x.strokeStyle=cGrey(28+(12-d)*5); braces() }                                        // the thickness
+      const flash=ez((u-.4)/.16); P.plane(0); x.strokeStyle=cLin(x,-56,-42,56,42,190+60*flash,120+100*flash); braces();
+    },
     (x,P,T)=>{ P.plane(5,.8); x.lineCap='butt'; x.lineJoin='round'; x.strokeStyle=cGrey(78); x.lineWidth=2.2; for(const p of CWIRES){ cPoly(x,p); x.stroke() }   // flat tracks, no tubes
       x.strokeStyle=cGrey(255); x.lineWidth=2.6; CWIRES.forEach((p,k)=>{ const f=(T*.3+k*.37)%1, u=(k+(k>3?1:0))%2?f:1-f,   /* half the tracks carry work in, half carry results back out */ a=cAlong(p,Math.max(0,u-.035)), m=cAlong(p,u), b=cAlong(p,Math.min(1,u+.035)); x.beginPath(); x.moveTo(a[0],a[1]); x.lineTo(m[0],m[1]); x.lineTo(b[0],b[1]); x.stroke() });   /* a lit stretch of the line itself, running in or out */
       x.fillStyle=cGrey(150); for(const p of CWIRES) x.fillRect(p[3][0]-2.6,p[3][1]-2.6,5.2,5.2);   // square stops, like the markers elsewhere on the page
@@ -2031,6 +2032,16 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
               for(let k=a;k<b;k++){ const q=wd[k]; if(q.mk){ B[NB-1].push(q.ch,q.x,y0-lastLift); continue } if(q.inMk){ B[lastB].push(q.ch,q.x,y0-lastLift); continue } lastLift=q.lift; lastB=lv; B[lv].push(q.ch,q.x,y0-q.lift) } };
           for(let k=1;k<=wd.length;k++){ if(k===wd.length||Math.abs(wd[k].f-wd[k-1].f)>.1||(wd[k].mk||wd[k].inMk)!==(wd[k-1].mk||wd[k-1].inMk)){ seg(s0,k); s0=k } } } }
       for(let i=0;i<NB;i++){ const q=B[i]; if(!q.length) continue; ctx.fillStyle='rgba('+INK[0]+','+INK[1]+','+INK[2]+','+al[i]+')'; for(let u=0;u<q.length;u+=3) ctx.fillText(q[u],q[u+1],q[u+2]) }
+      if(step===2&&m>.6){   // API-first: between the braces a call is typed out in the Script's own letters, on its own rows: an engineer's, then an agent's, the same answer to both
+        const TC=3.4, n=Math.floor(T/TC), u=still?.8:(T%TC)/TC, who=n%2?'agent':'engineer', L=[['"caller": ','"'+who+'",'],['"run": ','"build",'],['"status": ','"ok"']];
+        const a=L[0].join('').length+L[1].join('').length, nA=Math.round(Math.max(0,Math.min(1,u/.36))*a), nB=u<.55?0:Math.round(Math.max(0,Math.min(1,(u-.55)/.13))*L[2].join('').length);
+        const cnt=[Math.min(nA,L[0].join('').length),Math.max(0,nA-L[0].join('').length),nB], fade=(u>.94?1-(u-.94)/.06:1)*Math.min(1,(m-.6)/.4);
+        const Z=2.6, cw=CW*Z, rs=RS*Z, cols=Math.max(...L.map(l=>l.join('').length)), x0=Math.round(w*.5-cols*cw/2+cw*.5), r0=Math.round(h*.5/rs)-1, VI=getComputedStyle(document.documentElement).getPropertyValue('--violet').trim()||'#a033ff';
+        let cx=x0, cy=(r0+.6)*rs; ctx.font=(F*Z).toFixed(1)+'px ui-monospace,SFMono-Regular,Menlo,monospace';
+        for(let li=0;li<3;li++){ const [k,v]=L[li], str=k+v, c=cnt[li], y=(r0+li+.6)*rs; for(let i=0;i<c&&i<str.length;i++){ const ch=str[i]; if(ch===' ') continue; const isK=i<k.length;
+            ctx.globalAlpha=fade*(isK?.5:1); ctx.fillStyle=li===2&&!isK?VI:'rgb('+INK+')'; ctx.fillText(ch,x0+i*cw,y) } if(c>0){ cx=x0+Math.min(c,str.length)*cw; cy=y } }
+        if(((u<.4)||(u>=.55&&u<.92))&&(T*2.2%1)<.6){ ctx.globalAlpha=fade; ctx.fillStyle='rgb('+INK+')'; ctx.fillRect(cx+.5,cy-rs*.32,cw*.9,rs*.64) }   // the cursor, one letter wide
+        ctx.globalAlpha=1 }
       return }
     for(let y=0;y<RH;y++){ const o=y*RW;
       for(let x=0;x<RW;x++){ const l=L[(o+x)*4]/255, lit=l>.24?1:0;
