@@ -1847,7 +1847,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
       pl(0); x.fillStyle=cLin(x,-43,0,43,0,165,95); pins();
       x.fillStyle=cLin(x,-30,-30,30,30,95,205); cRR(x,-30,-30,60,60,8); x.fill();
       x.fillStyle=cLin(x,-21,21,21,-21,120,60); cRR(x,-21,-21,42,42,4); x.fill();
-      const MS=document.documentElement.dataset.stage==='text'?42:29;   /* in Script the mark is larger, so each bar is three lines of text */ x.fillStyle=cGrey(241); cMark(x,MS); x.globalCompositeOperation='darken'; x.fillStyle='rgb(255,255,70)'; cMark(x,MS); x.save(); x.scale(MS/102,MS/102); x.translate(-51,-51); x.beginPath(); x.rect(-2,55,52,21); x.clip(); x.fillStyle='rgb(255,255,40)'; x.fill(MARK); x.restore(); x.globalCompositeOperation='source-over';   /* tag the mark for Script: blue 70 on the long bars, 40 on the short one */
+      const MS=document.documentElement.dataset.stage==='text'?42:29;   /* in Script the mark is larger, so each bar is three lines of text */ x.fillStyle=cGrey(226); cMark(x,MS);   /* lower than the lit cube tiles, so Signal shows the mark as a light lilac, not white */ x.globalCompositeOperation='darken'; x.fillStyle='rgb(255,255,70)'; cMark(x,MS); x.save(); x.scale(MS/102,MS/102); x.translate(-51,-51); x.beginPath(); x.rect(-2,55,52,21); x.clip(); x.fillStyle='rgb(255,255,40)'; x.fill(MARK); x.restore(); x.globalCompositeOperation='source-over';   /* tag the mark for Script: blue 70 on the long bars, 40 on the short one */
       { const u=(T/4.2)%1; if(u<.5){ const yy=-47+u/.5*94; x.save(); x.beginPath(); x.rect(-30,-30,60,60); for(let i=0;i<6;i++){const o=-22.5+i*9-1.9; x.rect(o,-43,3.8,14);x.rect(o,29,3.8,14);x.rect(-43,o,14,3.8);x.rect(29,o,14,3.8)} x.clip();   // a scan line crosses the chip's surface, back to front, then rests
           const g=x.createLinearGradient(0,yy-14,0,yy); g.addColorStop(0,'rgba(255,255,255,0)'); g.addColorStop(1,'rgba(255,255,255,.3)'); x.fillStyle=g; x.fillRect(-44,yy-14,88,14); x.fillStyle=cGrey(241); x.fillRect(-44,yy,88,1.5); x.restore() } } },
     (x,P,T)=>{ P.plane(5,.8); x.lineCap='butt'; x.lineJoin='round'; x.strokeStyle=cGrey(78); x.lineWidth=2.2; for(const p of CWIRES){ cPoly(x,p); x.stroke() }   // flat tracks, no tubes
@@ -1856,7 +1856,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
       x.globalCompositeOperation='darken'; x.lineCap='square'; x.lineWidth=12; x.strokeStyle='rgb(255,255,8)'; for(const p of CWIRES){ cPoly(x,p); x.stroke() }   // tag the connectors (blue channel 8) so Signal colours them grey, apart from the mark
       x.lineCap='butt'; x.globalCompositeOperation='source-over';
       for(let d=5;d>=-5;d--){ P.plane(d,.8); x.fillStyle=cGrey(30+(5-d)*5.4); cMark(x,66) }   // a tall mark: the tracks meet it at its base
-      P.plane(-6,.8); x.fillStyle=cGrey(241); cMark(x,66) },   // just under full white, so Signal shows it as pale lilac with the grain coming through
+      P.plane(-6,.8); x.fillStyle=cGrey(226); cMark(x,66) },   /* light lilac in Signal, not white, with the grain coming through */
     (x,P,T)=>{ P.flat(); x.fillStyle=cLin(x,CFX,CFY,CFX+CS+CDX,CFY+CDY,140,200); cQuad(x,faceQ(cTop)); x.fill();
       x.fillStyle=cLin(x,CFX,CFY,CFX,CFY+CS,185,70); cQuad(x,faceQ(cFront)); x.fill();
       x.fillStyle=cLin(x,CFX+CS,CFY,CFX+CS+CDX,CFY+CS,120,35); cQuad(x,faceQ(cRight)); x.fill();
