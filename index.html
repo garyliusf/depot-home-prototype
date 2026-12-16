@@ -82,6 +82,57 @@ nav .right{display:flex;align-items:center;gap:20px}
 nav .right>a:first-child{font-size:15px;color:var(--body)}
 nav .btn{height:36px;padding:0 14px}
 @media(max-width:980px){nav ul{display:none}nav .right{margin-left:auto}}
+/* Products menu: a full-width panel that drops out of the nav and lays the products out on the lifecycle loop */
+nav ul{align-self:stretch;align-items:center}
+nav li.hasmega{align-self:stretch;display:flex;align-items:center}
+.megabtn{display:inline-flex;align-items:center;gap:7px;font-size:15px;color:var(--body);transition:color .18s;height:100%}
+.megabtn svg{width:9px;height:9px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.hasmega.mopen .megabtn,.megabtn:hover{color:var(--ink)}
+.hasmega.mopen .megabtn svg{transform:rotate(180deg)}
+.mega{position:absolute;left:0;right:0;top:100%;background:#080808;border-bottom:1px solid var(--line);
+  opacity:0;visibility:hidden;transform:translate3d(0,-6px,0);transition:opacity .2s ease,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .2s}
+.hasmega.mopen .mega{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.mega::after{content:"";position:absolute;left:0;right:0;top:calc(100% + 1px);height:100vh;background:rgba(4,4,6,.62);pointer-events:none}
+.mega>.wrap{display:block;height:auto;padding-top:40px;padding-bottom:36px}
+/* the loop: the lifecycle runs along the top; the dashed return brings it back round, so no stage is the start or the end */
+.loop{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:40px}
+.loop::before{content:"";position:absolute;inset:0;border:1px dashed #2c2c31;border-top:0;border-radius:0 0 14px 14px;pointer-events:none}
+.loop .rail{position:absolute;left:0;right:0;top:0;height:1px;background:#2c2c31}
+.loop .rail i{position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;transform:scaleX(0);transform-origin:0 50%;transition:transform .2s ease}
+.hasmega.mopen .loop .rail i{transform:none;transition:transform .9s cubic-bezier(.5,0,.2,1) .05s}
+.loop .back{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);padding:0 12px;background:#080808;font-size:10px;white-space:nowrap}
+.stg{position:relative;padding:30px 22px 0;display:flex;flex-direction:column}
+.stg+.stg{border-left:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.stg>i{position:absolute;left:18px;top:-5px;width:9px;height:9px;background:#080808;border:1px solid var(--grey);transition:border-color .2s}
+.stg>i::after{content:"";position:absolute;inset:1px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;opacity:0;transition:opacity .2s}
+.stg.lit>i,.stg:hover>i{border-color:var(--violet)}
+.stg.lit>i::after,.stg:hover>i::after{opacity:1}
+.stg .mono.sh{font-size:11px;margin-bottom:10px;transition:color .2s}
+.stg .mono.sh b{font-weight:400;color:#3c3c42;margin-right:8px;transition:color .2s}
+.stg:hover .mono.sh,.stg.lit .mono.sh{color:var(--ink)}
+.stg:hover .mono.sh b,.stg.lit .mono.sh b{color:var(--violet)}
+.mi{position:relative;display:block;padding:12px 0 14px}
+.mi+.mi{border-top:1px solid var(--line)}
+.mi b{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-weight:400;font-size:15px;line-height:1.25;color:var(--ink);margin-bottom:5px}
+.mi b em{font-style:normal;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);border:1px solid #2c2c31;border-radius:3px;padding:2px 5px 1px}
+.mi b em.new{color:var(--ink);border-color:color-mix(in srgb,var(--violet) 60%,transparent)}
+.mi span{display:block;font-size:13px;line-height:1.42;color:var(--grey);transition:color .2s}
+.mi:hover span,.mi:focus-visible span{color:var(--body)}
+.mi[aria-current] b::before{content:"";width:6px;height:6px;background:var(--violet)}
+/* a product answers the pointer with one violet scan line drawing in beneath it, like the footer links */
+.mi::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;pointer-events:none;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%);
+  opacity:0;transform:scaleX(.2);transform-origin:0 50%;transition:opacity .2s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.mi:hover::after,.mi:focus-visible::after{opacity:1;transform:none;animation:vstatic .5s steps(1,end) infinite}
+.mi:focus-visible{outline:0}
+/* stages settle in along the line as it draws */
+.hasmega .stg{opacity:0;transform:translate3d(0,6px,0);transition:opacity .2s ease,transform .3s ease}
+.hasmega.mopen .stg{opacity:1;transform:none;transition:opacity .3s ease,transform .45s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*70ms + 60ms)}
+.mbase{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:28px;font-size:14px;color:var(--grey)}
+.mbase b{font-weight:400;color:var(--body)}
+@media(max-width:1180px){.loop{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.stg:nth-child(5){border-left:0}.loop .back{display:none}}
+@media(prefers-reduced-motion:reduce){.mega,.hasmega .stg,.loop .rail i{transition:none!important}.mi::after,.stg>i::after,.loop .rail i{animation:none!important}}
+
 
 /* Hero */
 .hero{border-top:0;padding:0;position:relative}
@@ -788,7 +839,40 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
   <div class="wrap">
     <a href="#" aria-label="Depot home"><img src="depot-logo-horizontal-on-dark.svg" alt="Depot"></a>
     <ul>
-      <li><a href="#lifecycle">Products</a></li>
+      <li class="hasmega">
+        <button class="megabtn" type="button" aria-expanded="false" aria-controls="mega-products">Products<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
+        <div class="mega" id="mega-products">
+          <div class="wrap">
+            <div class="loop">
+              <span class="rail" aria-hidden="true"><i></i></span>
+              <div class="stg" style="--i:0"><i aria-hidden="true"></i><p class="mono sh">Write</p>
+                <a class="mi" href="#"><b>Sandboxes</b><span>Isolated machines for agents and engineers, from the Sandbox SDK.</span></a>
+                <a class="mi" href="#"><b>Managed Agents</b><span>Run Claude Code, OpenAI, Devin and Amp sessions in Depot sandboxes.</span></a>
+              </div>
+              <div class="stg" style="--i:1"><i aria-hidden="true"></i><p class="mono sh">Store</p>
+                <a class="mi" href="#"><b>Depot Code <em>Beta</em></b><span>Git hosting built for throughput.</span></a>
+              </div>
+              <div class="stg" style="--i:2"><i aria-hidden="true"></i><p class="mono sh">Review</p>
+                <a class="mi" href="#"><b>Review Agents <em class="new">New</em></b><span>Every change read before a person has to.</span></a>
+              </div>
+              <div class="stg" style="--i:3"><i aria-hidden="true"></i><p class="mono sh">Test</p>
+                <a class="mi" href="ci.html"><b>Depot CI</b><span>Programmable CI engine. Same workflow syntax, faster everything else.</span></a>
+                <a class="mi" href="#"><b>GitHub Actions Runners</b><span>Fully managed runners for GitHub Actions.</span></a>
+                <a class="mi" href="#"><b>Depot Cache</b><span>Remote caching for Bazel, Go, Gradle, Turborepo, Sccache and Pants.</span></a>
+              </div>
+              <div class="stg" style="--i:4"><i aria-hidden="true"></i><p class="mono sh">Build</p>
+                <a class="mi" href="#"><b>Container Builds</b><span>Remote container builds, for CI and local development.</span></a>
+              </div>
+              <div class="stg" style="--i:5"><i aria-hidden="true"></i><p class="mono sh">Register</p>
+                <a class="mi" href="#"><b>Depot Registry</b><span>Store, cache and distribute container images and OCI artifacts.</span></a>
+                <a class="mi" href="#"><b>Depot Packages</b><span>Publish private packages and cache upstream dependencies.</span></a>
+              </div>
+              <span class="back mono" aria-hidden="true">↺ &nbsp;Use one stage, or run the whole loop</span>
+            </div>
+            <div class="mbase"><span><b>Every stage runs on Switchyard,</b> one compute layer for agents and engineers.</span><a class="link" href="#">See pricing</a></div>
+          </div>
+        </div>
+      </li>
       <li><a href="#">Resources</a></li>
       <li><a href="#cases">Customers</a></li>
       <li><a href="#">Blog</a></li>
@@ -1960,6 +2044,21 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
   function set(v){ document.documentElement.dataset.logo=v; btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===v)); try{localStorage.setItem('pick-logo',v)}catch(e){} }
   btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.l)));
   let saved=null; try{saved=localStorage.getItem('pick-logo')}catch(e){} set(['live','flat'].includes(saved)?saved:'live');
+})();
+</script>
+<script>
+// Products menu: opens on hover (with a short grace period on the way out), on click, and from the keyboard; Escape closes it
+(function(){
+  document.querySelectorAll('.hasmega').forEach(li=>{
+    const btn=li.querySelector('.megabtn'); let t=0;
+    const set=o=>{ clearTimeout(t); li.classList.toggle('mopen',o); btn.setAttribute('aria-expanded',o) };
+    const fine=matchMedia('(hover:hover)');
+    li.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse'&&fine.matches) set(true) });
+    li.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') t=setTimeout(()=>set(false),140) });
+    btn.addEventListener('click',()=>set(!li.classList.contains('mopen')));
+    li.addEventListener('focusout',e=>{ if(!li.contains(e.relatedTarget)) set(false) });
+    addEventListener('keydown',e=>{ if(e.key==='Escape'&&li.classList.contains('mopen')){ set(false); btn.focus() } });
+  });
 })();
 </script>
 </body>
