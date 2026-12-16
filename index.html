@@ -1263,7 +1263,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
   <details name="pick"><summary class="mono">Slider<b></b><i></i></summary>
     <div class="herorow"><button type="button" data-s="text">Script</button><button type="button" data-s="static">Signal</button><button type="button" data-s="lines">Lines</button><button type="button" data-s="type">ASCII</button></div>
     <p class="picklab mono">Transition</p>
-    <div class="herorow"><button type="button" data-m="wipe">Wipe</button><button type="button" data-m="fade">Fade</button></div>
+    <div class="herorow"><button type="button" data-m="fade">Fade</button><button type="button" data-m="wipe">Wipe</button></div>
   </details>
   <details name="pick"><summary class="mono">Logo<b></b><i></i></summary>
     <div class="herorow logorow"><button type="button" data-l="live">Live</button><button type="button" data-l="flat">Flat</button></div>
@@ -1279,7 +1279,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 (function(){ const btns=[...document.querySelectorAll('.pick .herorow button[data-m]')]; if(!btns.length) return; const ok=btns.map(b=>b.dataset.m);
   function set(v){ document.documentElement.dataset.morph=v; btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===v)); try{localStorage.setItem('pick-morph',v)}catch(e){} }
   btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.m)));
-  let saved=null; try{saved=localStorage.getItem('pick-morph')}catch(e){} set(ok.includes(saved)?saved:'wipe') })();
+  let saved=null; try{saved=localStorage.getItem('pick-morph')}catch(e){} set(ok.includes(saved)?saved:'fade') })();   /* Fade is the default */
 /* Options panel: drag it by its top bar; the button tucks it into the bottom-right corner, and clicking the bar there opens it again where it was. */
 (function(){ const el=document.querySelector('.pick'), bar=el&&el.querySelector('.pickbar'), btn=bar&&bar.querySelector('.pickmin'); if(!bar) return;
   let pos=null, min=false; try{ pos=JSON.parse(localStorage.getItem('pick-pos')||'null'); min=localStorage.getItem('pick-min')==='1' }catch(e){}
@@ -1974,7 +1974,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
   function draw(now){ if(!still&&now-lastD<(prev!==step&&now-t0<mDur()?15:document.documentElement.dataset.stage==='text'?24:48)) return; /* every frame while one object turns into the next */ lastD=now; if(!fit()) return;
     const sc=w>1280?1280/w:1, rw=Math.max(2,Math.round(w*sc)), rh=Math.max(2,Math.round(h*sc));
     if(rw!==RW||rh!==RH){ RW=rw; RH=rh; lc.width=off.width=RW; lc.height=off.height=RH; img=octx.createImageData(RW,RH); hotI=null; qb=new Int16Array(RW*RH) }
-    const T=still?3.1:now/1000, mr=still||prev===step?1:Math.min(1,(now-t0)/mDur()), m=cEase(mr), tr=document.documentElement.dataset.morph||'wipe', tb=tr==='fade'?Math.sin(Math.PI*m):0;
+    const T=still?3.1:now/1000, mr=still||prev===step?1:Math.min(1,(now-t0)/mDur()), m=cEase(mr), tr=document.documentElement.dataset.morph||'fade', tb=tr==='fade'?Math.sin(Math.PI*m):0;
     const U=Math.min(RH*.92,RW*.36)/100*.9, cx=RW*.5, cy=RH*.5;
     const mkP=s=>({plane(d,k){k=(k||1)*s;lx.setTransform(1,0,0,1,0,0);lx.translate(cx,cy+d*U*k);lx.transform(1,0,SL,SQ,0,0);lx.scale(U*k,U*k)}, flat(){lx.setTransform(U*s,0,0,U*s,cx,cy+U*2*s)}}), P=mkP(1);
     lx.setTransform(1,0,0,1,0,0); lx.globalAlpha=1; lx.globalCompositeOperation='source-over'; lx.fillStyle='#000'; lx.fillRect(0,0,RW,RH);
