@@ -61,7 +61,7 @@ section{--gx:max(var(--pad),calc(50% - 720px + var(--pad)));border-image:linear-
 .btn-primary{transition:background-color .22s ease,color .22s ease}
 .btn-primary:hover,.btn-primary:focus-visible{background-color:var(--btn-hover,color-mix(in srgb,var(--btn) 58%,#080808))}
 .btn-ghost::before{background-color:var(--btn)}   /* secondary buttons wash in the same purple as the primary, at lower strength */
-.btn-ghost:hover::before,.btn-ghost:focus-visible::before{opacity:.6}
+.btn-ghost:hover::before,.btn-ghost:focus-visible::before{opacity:1}   /* full strength, as bright as the primary */
 @media(prefers-reduced-motion:reduce){.btn:hover::before{animation:none}}
 .btn-ghost{border:1px solid #2c2c31;color:var(--ink)}
 .btn-ghost:hover{border-color:var(--grey)}
@@ -86,9 +86,11 @@ nav .btn{height:36px;padding:0 14px}
 nav ul{align-self:stretch;align-items:center}
 nav li.hasmega{align-self:stretch;display:flex;align-items:center}
 .megabtn{display:inline-flex;align-items:center;gap:7px;font-size:15px;color:var(--body);transition:color .18s;height:100%}
-.megabtn svg{width:9px;height:9px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.megabtn svg{width:10px;height:6px;margin-top:1px;stroke:var(--grey);transition:transform .35s cubic-bezier(.2,.8,.2,1),stroke .2s}   /* a heavier chevron with square ends, like the logo's hard edges */
+.megabtn:hover svg{stroke:var(--ink)}
+.hasmega.mopen .megabtn svg{stroke:var(--violet)}
 .hasmega.mopen .megabtn,.megabtn:hover{color:var(--ink)}
-.hasmega.mopen .megabtn svg{transform:rotate(180deg)}
+.hasmega.mopen .megabtn svg{transform:scaleY(-1)}
 .mega{position:absolute;left:0;right:0;top:100%;background:#080808;border-bottom:1px solid var(--line);
   opacity:0;visibility:hidden;transform:translate3d(0,-6px,0);transition:opacity .2s ease,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .2s}
 .hasmega.mopen .mega{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s}
@@ -367,7 +369,7 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
     <a href="./" aria-label="Depot home"><img src="depot-logo-horizontal-on-dark.svg" alt="Depot"></a>
     <ul>
       <li class="hasmega">
-        <button class="megabtn" type="button" aria-expanded="false" aria-controls="mega-products">Products<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
+        <button class="megabtn" type="button" aria-expanded="false" aria-controls="mega-products">Products<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1.2 1.2 5 4.8l3.8-3.6" fill="none" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/></svg></button>
         <div class="mega" id="mega-products">
           <div class="wrap">
             <div class="loop">

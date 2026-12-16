@@ -61,7 +61,7 @@ section{--gx:max(var(--pad),calc(50% - 720px + var(--pad)));border-image:linear-
 .btn-primary{transition:background-color .22s ease,color .22s ease}
 .btn-primary:hover,.btn-primary:focus-visible{background-color:var(--btn-hover,color-mix(in srgb,var(--btn) 58%,#080808))}
 .btn-ghost::before{background-color:var(--btn)}   /* secondary buttons wash in the same purple as the primary, at lower strength */
-.btn-ghost:hover::before,.btn-ghost:focus-visible::before{opacity:.6}
+.btn-ghost:hover::before,.btn-ghost:focus-visible::before{opacity:1}   /* full strength, as bright as the primary */
 @media(prefers-reduced-motion:reduce){.btn:hover::before{animation:none}}
 .btn-ghost{border:1px solid #2c2c31;color:var(--ink)}
 .btn-ghost:hover{border-color:var(--grey)}
@@ -86,9 +86,11 @@ nav .btn{height:36px;padding:0 14px}
 nav ul{align-self:stretch;align-items:center}
 nav li.hasmega{align-self:stretch;display:flex;align-items:center}
 .megabtn{display:inline-flex;align-items:center;gap:7px;font-size:15px;color:var(--body);transition:color .18s;height:100%}
-.megabtn svg{width:9px;height:9px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.megabtn svg{width:10px;height:6px;margin-top:1px;stroke:var(--grey);transition:transform .35s cubic-bezier(.2,.8,.2,1),stroke .2s}   /* a heavier chevron with square ends, like the logo's hard edges */
+.megabtn:hover svg{stroke:var(--ink)}
+.hasmega.mopen .megabtn svg{stroke:var(--violet)}
 .hasmega.mopen .megabtn,.megabtn:hover{color:var(--ink)}
-.hasmega.mopen .megabtn svg{transform:rotate(180deg)}
+.hasmega.mopen .megabtn svg{transform:scaleY(-1)}
 .mega{position:absolute;left:0;right:0;top:100%;background:#080808;border-bottom:1px solid var(--line);
   opacity:0;visibility:hidden;transform:translate3d(0,-6px,0);transition:opacity .2s ease,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .2s}
 .hasmega.mopen .mega{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s}
@@ -840,7 +842,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     <a href="#" aria-label="Depot home"><img src="depot-logo-horizontal-on-dark.svg" alt="Depot"></a>
     <ul>
       <li class="hasmega">
-        <button class="megabtn" type="button" aria-expanded="false" aria-controls="mega-products">Products<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
+        <button class="megabtn" type="button" aria-expanded="false" aria-controls="mega-products">Products<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1.2 1.2 5 4.8l3.8-3.6" fill="none" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/></svg></button>
         <div class="mega" id="mega-products">
           <div class="wrap">
             <div class="loop">
@@ -1990,7 +1992,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
       const CW=6.6, CH=11, RAMP=" .·:-=+*x#%@", n=RAMP.length-1, stat=mode==='static', hot=[], cut=[]; ctx.clearRect(0,0,w,h); ctx.font='11px ui-monospace,SFMono-Regular,Menlo,monospace'; ctx.textBaseline='top';
       if(stat){ const d=img.data, e=(hotI||(hotI=octx.createImageData(RW,RH))).data;                                                       // static: the object itself, smooth, as a mask for the purple static; its brightest parts go to a white layer
         const hx=c=>{octx.fillStyle='#000'; octx.fillStyle=c; const n=parseInt(octx.fillStyle.slice(1),16); return [n>>16,n>>8&255,n&255]}, cs=getComputedStyle(document.documentElement), VI=hx(cs.getPropertyValue('--violet').trim()||'#a033ff'), BL=hx(cs.getPropertyValue('--blue').trim()||'#00aaff'), SV=[107,107,115], IN=hx(cs.getPropertyValue('--btn').trim()||'#6e3ff2');   // connectors: brand blue, soft violet, CTA indigo
-        for(let i=0,j=0;i<RW*RH;i++,j+=4){ const v=L[j], t=L[j+2], c=v<24||t>19?VI:SV; d[j]=c[0]; d[j+1]=c[1]; d[j+2]=c[2]; d[j+3]=v<18?0:Math.min(255,95+v*.62); e[j]=INK[0]; e[j+1]=INK[1]; e[j+2]=INK[2]; e[j+3]=v<=212?0:Math.min(255,(v-212)*7) }   // white fades in over the purple, so a lit block fills whole and edges stay soft
+        for(let i=0,j=0;i<RW*RH;i++,j+=4){ const v=L[j], t=L[j+2], c=v<24||t>19?BL:SV;   /* the objects themselves in Depot blue; the plain tracks stay grey */ d[j]=c[0]; d[j+1]=c[1]; d[j+2]=c[2]; d[j+3]=v<18?0:Math.min(255,95+v*.62); e[j]=INK[0]; e[j+1]=INK[1]; e[j+2]=INK[2]; e[j+3]=v<=212?0:Math.min(255,(v-212)*7) }   // white fades in over the purple, so a lit block fills whole and edges stay soft
         octx.putImageData(img,0,0); ctx.imageSmoothingEnabled=true; ctx.drawImage(off,0,0,w,h) }
       for(let gy=0;gy*CH<h;gy++){ const jolt=stat&&gr&&Math.random()<.035?((Math.random()*5|0)-2)*CW:0;                                    // static: now and then a whole row slips sideways
         for(let gx=0;gx*CW<w;gx++){ const px=Math.min(RW-1,((gx+.5)*CW*sc)|0), py=Math.min(RH-1,((gy+.5)*CH*sc)|0); let l=L[(py*RW+px)*4]/255; if(l<.07) continue;
@@ -1999,7 +2001,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
           if(stat){             if(l<.5&&n-k>0) cut.push(RAMP[n-k],gx*CW+jolt,gy*CH); continue }                                                        // static: characters only eat into the shadow sides
           ctx.fillStyle='rgba('+INK[0]+','+INK[1]+','+INK[2]+','+(stat?.55+.45*l:.38+.62*l).toFixed(2)+')'; ctx.fillText(RAMP[k],gx*CW+jolt,gy*CH) } }
       if(stat){ if(!grainT){ grainT=document.createElement('canvas'); grainT.width=grainT.height=128; const g=grainT.getContext('2d'), im=g.createImageData(128,128);            // the page's static: brand purple under a pale speckle that jumps every frame
-          for(let y=0;y<128;y++){ const band=Math.random()<.12?.35:0; for(let x=0;x<128;x++){ const o=(y*128+x)*4, a=Math.random()<.34+band?Math.random()*.75+.15:0; im.data[o]=240; im.data[o+1]=232; im.data[o+2]=255; im.data[o+3]=a*255 } } g.putImageData(im,0,0) }
+          for(let y=0;y<128;y++){ const band=Math.random()<.12?.35:0; for(let x=0;x<128;x++){ const o=(y*128+x)*4, a=Math.random()<.34+band?Math.random()*.75+.15:0; im.data[o]=232; im.data[o+1]=246; im.data[o+2]=255;   /* pale, cool speckle to sit on the blue */ im.data[o+3]=a*255 } } g.putImageData(im,0,0) }
         ctx.globalCompositeOperation='source-atop';
         const ox=gr?Math.random()*128|0:0, oy=gr?Math.random()*128|0:0; ctx.save(); ctx.translate(-ox,-oy); ctx.fillStyle=ctx.createPattern(grainT,'repeat'); ctx.globalAlpha=.8; ctx.fillRect(0,0,w+128,h+128); ctx.restore();
         ctx.globalCompositeOperation='destination-out'; ctx.fillStyle='rgba(0,0,0,.75)'; for(let q=0;q<cut.length;q+=3) ctx.fillText(cut[q],cut[q+1],cut[q+2]);
