@@ -1328,6 +1328,8 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     qs.forEach((q,k)=>q.classList.toggle('on',k===i));
     stops.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('past',k<i)});
     num.textContent=String(i+1).padStart(2,'0');
+    // stop the slow timer fill where it is, then move to the chosen post quickly (otherwise the line keeps crawling at the timer's pace)
+    const w=fill.getBoundingClientRect().width; fill.style.transition='none'; fill.style.width=w+'px'; void fill.offsetWidth;
     fill.style.transition='width .45s ease'; fill.style.width=x(i)+'px';
     if(still||!live) return;
     t1=setTimeout(()=>{fill.style.transition='width 5.5s linear';fill.style.width=x(i+1)+'px'},500);
