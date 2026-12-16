@@ -86,11 +86,11 @@ nav .btn{height:36px;padding:0 14px}
 nav ul{align-self:stretch;align-items:center}
 nav li.hasmega{align-self:stretch;display:flex;align-items:center}
 .megabtn{display:inline-flex;align-items:center;gap:7px;font-size:15px;color:var(--body);transition:color .18s;height:100%}
-.megabtn svg{width:10px;height:6px;margin-top:1px;stroke:var(--grey);transition:transform .35s cubic-bezier(.2,.8,.2,1),stroke .2s}   /* a heavier chevron with square ends, like the logo's hard edges */
-.megabtn:hover svg{stroke:var(--ink)}
-.hasmega.mopen .megabtn svg{stroke:var(--violet)}
+.megabtn .chev{display:block;width:11px;height:7px;margin-top:1px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1.2 1.2 5 4.8l3.8-3.6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1.2 1.2 5 4.8l3.8-3.6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E") center/100% 100% no-repeat;opacity:.7;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .2s}   /* the chevron is cut from the page's violet static, the same pixel dust as the scan lines */
+.megabtn:hover .chev,.hasmega.mopen .megabtn .chev{opacity:1}
+@media(prefers-reduced-motion:reduce){.megabtn .chev{animation:none}}
 .hasmega.mopen .megabtn,.megabtn:hover{color:var(--ink)}
-.hasmega.mopen .megabtn svg{transform:scaleY(-1)}
+.hasmega.mopen .megabtn .chev{transform:scaleY(-1)}
 .mega{position:absolute;left:0;right:0;top:100%;background:#080808;border-bottom:1px solid var(--line);
   opacity:0;visibility:hidden;transform:translate3d(0,-6px,0);transition:opacity .2s ease,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .2s}
 .hasmega.mopen .mega{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s}
@@ -842,7 +842,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     <a href="#" aria-label="Depot home"><img src="depot-logo-horizontal-on-dark.svg" alt="Depot"></a>
     <ul>
       <li class="hasmega">
-        <button class="megabtn" type="button" aria-expanded="false" aria-controls="mega-products">Products<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1.2 1.2 5 4.8l3.8-3.6" fill="none" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/></svg></button>
+        <button class="megabtn" type="button" aria-expanded="false" aria-controls="mega-products">Products<i class="chev" aria-hidden="true"></i></button>
         <div class="mega" id="mega-products">
           <div class="wrap">
             <div class="loop">
@@ -2001,7 +2001,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
           if(stat){             if(l<.5&&n-k>0) cut.push(RAMP[n-k],gx*CW+jolt,gy*CH); continue }                                                        // static: characters only eat into the shadow sides
           ctx.fillStyle='rgba('+INK[0]+','+INK[1]+','+INK[2]+','+(stat?.55+.45*l:.38+.62*l).toFixed(2)+')'; ctx.fillText(RAMP[k],gx*CW+jolt,gy*CH) } }
       if(stat){ if(!grainT){ grainT=document.createElement('canvas'); grainT.width=grainT.height=128; const g=grainT.getContext('2d'), im=g.createImageData(128,128);            // the page's static: brand purple under a pale speckle that jumps every frame
-          for(let y=0;y<128;y++){ const band=Math.random()<.12?.35:0; for(let x=0;x<128;x++){ const o=(y*128+x)*4, a=Math.random()<.34+band?Math.random()*.75+.15:0; im.data[o]=232; im.data[o+1]=246; im.data[o+2]=255;   /* pale, cool speckle to sit on the blue */ im.data[o+3]=a*255 } } g.putImageData(im,0,0) }
+          for(let y=0;y<128;y++){ const band=Math.random()<.12?.35:0; let run=0; for(let x=0;x<128;x++){ const o=(y*128+x)*4; if(!run&&Math.random()<.006) run=3+(Math.random()*7|0);   /* purple sprinkles on the blue: single flecks plus short horizontal streaks, like the blue progress bar */ if(run||Math.random()<.018){ if(run) run--; im.data[o]=160; im.data[o+1]=51; im.data[o+2]=255; im.data[o+3]=(Math.random()*.4+.6)*255; continue } const a=Math.random()<.22+band*.6?Math.random()*.6+.12:0; im.data[o]=232; im.data[o+1]=246; im.data[o+2]=255; im.data[o+3]=a*255 } } g.putImageData(im,0,0) }
         ctx.globalCompositeOperation='source-atop';
         const ox=gr?Math.random()*128|0:0, oy=gr?Math.random()*128|0:0; ctx.save(); ctx.translate(-ox,-oy); ctx.fillStyle=ctx.createPattern(grainT,'repeat'); ctx.globalAlpha=.8; ctx.fillRect(0,0,w+128,h+128); ctx.restore();
         ctx.globalCompositeOperation='destination-out'; ctx.fillStyle='rgba(0,0,0,.75)'; for(let q=0;q<cut.length;q+=3) ctx.fillText(cut[q],cut[q+1],cut[q+2]);
