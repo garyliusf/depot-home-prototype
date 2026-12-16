@@ -50,6 +50,9 @@ section{--gx:max(var(--pad),calc(50% - 720px + var(--pad)));border-image:linear-
 .head>.body{justify-self:end;text-align:right;text-wrap:balance}
 @media(max-width:860px){.head>.body{justify-self:start;text-align:left}}
 @media(max-width:860px){.head{grid-template-columns:1fr}}
+.head.mid{grid-template-columns:1fr;justify-items:center;text-align:center;gap:24px}   /* centred heads, like the other sections */
+.head.mid>.body{justify-self:center;text-align:center}
+.head.mid h2 .grey{display:block}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;border-radius:6px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:background .18s,border-color .18s,color .18s}
@@ -1133,7 +1136,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 <!-- 5. Guardrails -->
 <section>
   <div class="wrap">
-    <div class="head">
+    <div class="head mid">
       <p class="mono">The guardrails</p>
       <h2>Agent speed. <span class="grey">Engineering discipline.</span></h2>
       <p class="body">Every build, cache write and runner is isolated, attributed and logged.</p>
