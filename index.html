@@ -1927,13 +1927,10 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
   const CUBIES=[]; for(let a=0;a<3;a++) for(let b=0;b<3;b++) for(let c=0;c<3;c++) if(c===0||b===0||a===2) CUBIES.push([a,b,c]);   /* the small cubes you can see: column, row from the top, depth from the front */
   const tileQ=(f,i,j)=>[f(i,j),f(i+1,j),f(i+1,j+1),f(i,j+1)], faceQ=f=>[f(0,0),f(3,0),f(3,3),f(0,3)];
   const COBJ=[
-    (x,P,T)=>{ /* every couple of seconds the chip is pressed like a key, and one side's pins push out and back in a quick ripple: work going out over the API */
-      const TC=1.9, n=Math.floor(T/TC), u=(T%TC)/TC, side=Math.floor(hash(n*4.1+2)*4), rev=hash(n*2.3+9)<.5, ez=t=>t<0||t>1?0:Math.sin(Math.PI*t);
-      const ext=(sd,i)=>sd!==side?0:7*ez((u-.08-(rev?5-i:i)*.07)/.42), pr=1.4*ez(u/.3);
-      const pins=()=>{for(let i=0;i<6;i++){const o=-22.5+i*9-1.9, e0=ext(0,i), e1=ext(1,i), e2=ext(2,i), e3=ext(3,i); x.fillRect(o,-43-e0,3.8,14+e0);x.fillRect(o,29,3.8,14+e1);x.fillRect(-43-e2,o,14+e2,3.8);x.fillRect(29,o,14+e3,3.8)}};
-      const a=0, pl=d=>{ P.plane(d); x.rotate(a) };
-      for(let d=12;d>=1;d--){ if(d<=pr) continue; pl(d); x.fillStyle=cGrey(28+(12-d)*5); pins(); cRR(x,-30,-30,60,60,8); x.fill() }                         // the thickness of the chip
-      pl(pr); x.fillStyle=cLin(x,-43,0,43,0,165,95); pins();
+    (x,P,T)=>{ const pins=()=>{for(let i=0;i<6;i++){const o=-22.5+i*9-1.9; x.fillRect(o,-43,3.8,14);x.fillRect(o,29,3.8,14);x.fillRect(-43,o,14,3.8);x.fillRect(29,o,14,3.8)}};
+      const a=0, pl=d=>{ P.plane(d); x.rotate(a) };                                                                      /* the chip turns slowly on the spot, a few degrees each way, as one solid piece */
+      for(let d=12;d>=1;d--){ pl(d); x.fillStyle=cGrey(28+(12-d)*5); pins(); cRR(x,-30,-30,60,60,8); x.fill() }                         // the thickness of the chip
+      pl(0); x.fillStyle=cLin(x,-43,0,43,0,165,95); pins();
       x.fillStyle=cLin(x,-30,-30,30,30,95,205); cRR(x,-30,-30,60,60,8); x.fill();
       x.fillStyle=cLin(x,-21,21,21,-21,120,60); cRR(x,-21,-21,42,42,4); x.fill();
       const MS=document.documentElement.dataset.stage==='text'?42:29;   /* in Script the mark is larger, so each bar is three lines of text */ x.fillStyle=cGrey(226); cMark(x,MS);   /* lower than the lit cube tiles, so Signal shows the mark as a light lilac, not white */ x.globalCompositeOperation='darken'; x.fillStyle='rgb(255,255,70)'; cMark(x,MS); x.save(); x.scale(MS/102,MS/102); x.translate(-51,-51); x.beginPath(); x.rect(-2,55,52,21); x.clip(); x.fillStyle='rgb(255,255,40)'; x.fill(MARK); x.restore(); x.globalCompositeOperation='source-over';   /* tag the mark for Script: blue 70 on the long bars, 40 on the short one */
