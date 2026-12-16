@@ -56,16 +56,11 @@ section{--gx:max(var(--pad),calc(50% - 720px + var(--pad)));border-image:linear-
 .btn-primary{background:var(--btn);color:var(--on-violet,#0b0b10)}
 .btn{position:relative;overflow:hidden;transition:background-color .25s ease,border-color .25s ease,color .25s ease}
 /* Hover: the label rolls up and a fresh copy rolls in from below; the colour only lifts a little */
-.btn .bl{position:relative;display:block;overflow:hidden;height:1.5em;line-height:1.5em}
-.btn .bl>span{display:block;transition:transform .42s cubic-bezier(.65,0,.25,1)}
-.btn .bl>span+span{position:absolute;left:0;right:0;top:100%}
-.btn:hover .bl>span,.btn:focus-visible .bl>span{transform:translate3d(0,-100%,0)}
-.btn-primary:hover,.btn-primary:focus-visible{background-color:color-mix(in srgb,var(--btn) 84%,#fff)}
-.btn-ghost:hover,.btn-ghost:focus-visible{border-color:var(--btn);background-color:color-mix(in srgb,var(--btn) 14%,transparent)}
 @media(prefers-reduced-motion:reduce){.btn .bl>span{transition:none}.btn:hover .bl>span,.btn:focus-visible .bl>span{transform:none}}
 .btn-ghost{border:1px solid #2c2c31;color:var(--ink)}
-.link{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid #2c2c31;padding-bottom:4px;transition:border-color .18s}
-.link:hover{border-color:var(--ink)}
+.link{position:relative;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid #2c2c31;padding-bottom:4px}
+.link::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left center;transition:transform .45s cubic-bezier(.65,0,.25,1)}   /* on hover a bright line draws in over the dim one, left to right */
+.link:hover::after,.link:focus-visible::after,.rc:hover .link::after{transform:scaleX(1)}
 
 /* Nav */
 .notice{border-bottom:1px solid var(--line);padding:10px var(--pad);text-align:center}
@@ -79,7 +74,8 @@ nav li a{font-size:15px;color:var(--body);transition:color .18s}
 nav li a:hover{color:var(--ink)}
 nav .right{display:flex;align-items:center;gap:20px}
 nav .right>a:first-child{font-size:15px;color:var(--body)}
-nav .btn{height:36px;padding:0 14px}
+.btn{min-width:200px;justify-content:center}   /* page buttons share one minimum width; the nav button stays compact */
+nav .btn{height:36px;padding:0 14px;min-width:0}
 @media(max-width:980px){nav ul{display:none}nav .right{margin-left:auto}}
 /* Products menu: a full-width panel that drops out of the nav and lays the products out on the lifecycle loop */
 nav ul{align-self:stretch;align-items:center}
@@ -2072,10 +2068,6 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     addEventListener('keydown',e=>{ if(e.key==='Escape'&&li.classList.contains('mopen')){ set(false); btn.focus() } });
   });
 })();
-</script>
-<script>
-// Buttons: two copies of the label, so the hover can roll one out and the other in
-document.querySelectorAll('.btn').forEach(b=>{ if(b.children.length) return; const t=b.textContent.trim(); if(!t) return; b.textContent=''; const w=document.createElement('span'); w.className='bl'; const a=document.createElement('span'), c=document.createElement('span'); a.textContent=c.textContent=t; c.setAttribute('aria-hidden','true'); w.append(a,c); b.append(w) });
 </script>
 </body>
 </html>
