@@ -1261,7 +1261,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     <div class="herorow"><button type="button" data-h="line">Static</button><button type="button" data-h="beam">Prism</button><button type="button" data-h="ascii">Ascii</button></div>
   </details>
   <details name="pick"><summary class="mono">Slider<b></b><i></i></summary>
-    <div class="herorow"><button type="button" data-s="static">Signal</button><button type="button" data-s="lines">Lines</button><button type="button" data-s="type">ASCII</button><button type="button" data-s="text">Script</button></div>
+    <div class="herorow"><button type="button" data-s="text">Script</button><button type="button" data-s="static">Signal</button><button type="button" data-s="lines">Lines</button><button type="button" data-s="type">ASCII</button></div>
     <p class="picklab mono">Transition</p>
     <div class="herorow"><button type="button" data-m="wipe">Wipe</button><button type="button" data-m="fade">Fade</button></div>
   </details>
@@ -1274,7 +1274,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 (function(){ const btns=[...document.querySelectorAll('.pick .herorow button[data-s]')]; if(!btns.length) return;
   function set(v){ document.documentElement.dataset.stage=v; btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===v)); try{localStorage.setItem('pick-stage',v)}catch(e){} dispatchEvent(new Event('resize')) }
   btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.s)));
-  let saved=null; try{saved=localStorage.getItem('pick-stage')}catch(e){} set(['type','lines','text'].includes(saved)?saved:'static') })();
+  let saved=null; try{saved=localStorage.getItem('pick-stage')}catch(e){} set(['static','type','lines','text'].includes(saved)?saved:'text') })();   /* Script is the default */
 /* Transition variant: how one Advantages object gives way to the next. */
 (function(){ const btns=[...document.querySelectorAll('.pick .herorow button[data-m]')]; if(!btns.length) return; const ok=btns.map(b=>b.dataset.m);
   function set(v){ document.documentElement.dataset.morph=v; btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===v)); try{localStorage.setItem('pick-morph',v)}catch(e){} }
