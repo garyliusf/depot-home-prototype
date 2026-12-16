@@ -54,17 +54,16 @@ section{--gx:max(var(--pad),calc(50% - 720px + var(--pad)));border-image:linear-
 /* Buttons */
 .btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;border-radius:6px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:background .18s,border-color .18s,color .18s}
 .btn-primary{background:var(--btn);color:var(--on-violet,#0b0b10)}
-/* Hover: the fill breaks into the footer wordmark's material, static scan lines that are solid at the top and thin out downward */
-.btn{position:relative;isolation:isolate;overflow:hidden}
-.btn::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transform:translate3d(0,-5px,0);transition:opacity .22s ease,transform .5s cubic-bezier(.2,.8,.2,1);background-color:var(--btn);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;-webkit-mask:var(--bm,none) 0 0/100% 100% no-repeat;mask:var(--bm,none) 0 0/100% 100% no-repeat}
-.btn:hover::before,.btn:focus-visible::before{opacity:1;transform:none;animation:vstatic .5s steps(1,end) infinite}
-.btn-primary{transition:background-color .22s ease,color .22s ease}
-.btn-primary:hover,.btn-primary:focus-visible{background-color:var(--btn-hover,color-mix(in srgb,var(--btn) 58%,#080808))}
-.btn-ghost::before{background-color:var(--btn)}   /* secondary buttons wash in the same purple as the primary, at lower strength */
-.btn-ghost:hover::before,.btn-ghost:focus-visible::before{opacity:1}   /* full strength, as bright as the primary */
-@media(prefers-reduced-motion:reduce){.btn:hover::before{animation:none}}
+.btn{position:relative;overflow:hidden;transition:background-color .25s ease,border-color .25s ease,color .25s ease}
+/* Hover: the label rolls up and a fresh copy rolls in from below; the colour only lifts a little */
+.btn .bl{position:relative;display:block;overflow:hidden;height:1.5em;line-height:1.5em}
+.btn .bl>span{display:block;transition:transform .42s cubic-bezier(.65,0,.25,1)}
+.btn .bl>span+span{position:absolute;left:0;right:0;top:100%}
+.btn:hover .bl>span,.btn:focus-visible .bl>span{transform:translate3d(0,-100%,0)}
+.btn-primary:hover,.btn-primary:focus-visible{background-color:color-mix(in srgb,var(--btn) 84%,#fff)}
+.btn-ghost:hover,.btn-ghost:focus-visible{border-color:var(--btn);background-color:color-mix(in srgb,var(--btn) 14%,transparent)}
+@media(prefers-reduced-motion:reduce){.btn .bl>span{transition:none}.btn:hover .bl>span,.btn:focus-visible .bl>span{transform:none}}
 .btn-ghost{border:1px solid #2c2c31;color:var(--ink)}
-.btn-ghost:hover{border-color:var(--grey)}
 .link{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid #2c2c31;padding-bottom:4px;transition:border-color .18s}
 .link:hover{border-color:var(--ink)}
 
@@ -86,11 +85,10 @@ nav .btn{height:36px;padding:0 14px}
 nav ul{align-self:stretch;align-items:center}
 nav li.hasmega{align-self:stretch;display:flex;align-items:center}
 .megabtn{display:inline-flex;align-items:center;gap:7px;font-size:15px;color:var(--body);transition:color .18s;height:100%}
-.megabtn .chev{display:block;width:11px;height:7px;margin-top:1px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1.2 1.2 5 4.8l3.8-3.6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1.2 1.2 5 4.8l3.8-3.6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E") center/100% 100% no-repeat;opacity:.7;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .2s}   /* the chevron is cut from the page's violet static, the same pixel dust as the scan lines */
-.megabtn:hover .chev,.hasmega.mopen .megabtn .chev{opacity:1}
-@media(prefers-reduced-motion:reduce){.megabtn .chev{animation:none}}
+.megabtn .chev{width:8px;height:5px;margin-top:1px;fill:none;stroke:var(--grey);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.2,.8,.2,1),stroke .2s}   /* a fine grey chevron */
+.megabtn:hover .chev{transform:translateY(1px);stroke:var(--body)}
+.hasmega.mopen .megabtn .chev{transform:rotate(180deg);stroke:var(--body)}
 .hasmega.mopen .megabtn,.megabtn:hover{color:var(--ink)}
-.hasmega.mopen .megabtn .chev{transform:scaleY(-1)}
 .mega{position:absolute;left:0;right:0;top:100%;background:#080808;border-bottom:1px solid var(--line);
   opacity:0;visibility:hidden;transform:translate3d(0,-6px,0);transition:opacity .2s ease,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .2s}
 .hasmega.mopen .mega{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s}
@@ -106,8 +104,8 @@ nav li.hasmega{align-self:stretch;display:flex;align-items:center}
 .stg{position:relative;padding:30px 22px 0;display:flex;flex-direction:column}
 .stg+.stg{border-left:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
 .stg>i{position:absolute;left:18px;top:-5px;width:9px;height:9px;background:#080808;border:1px solid var(--grey);transition:border-color .2s}
-.stg>i::after{content:"";position:absolute;inset:1px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;opacity:0;transition:opacity .2s}
-.stg.lit>i,.stg:hover>i{border-color:var(--violet)}
+.stg>i::after{content:"";position:absolute;inset:1px;background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;opacity:0;transition:opacity .2s}
+.stg.lit>i,.stg:hover>i{border-color:var(--blue)}
 .stg.lit>i::after,.stg:hover>i::after{opacity:1}
 .stg .mono.sh{font-size:11px;margin-bottom:10px;transition:color .2s}
 .stg .mono.sh b{font-weight:400;color:#3c3c42;margin-right:8px;transition:color .2s}
@@ -120,7 +118,7 @@ nav li.hasmega{align-self:stretch;display:flex;align-items:center}
 .mi b em.new{color:var(--ink);border-color:color-mix(in srgb,var(--violet) 60%,transparent)}
 .mi span{display:block;font-size:13px;line-height:1.42;color:var(--grey);transition:color .2s}
 .mi:hover span,.mi:focus-visible span{color:var(--body)}
-.mi[aria-current] b::before{content:"";width:6px;height:6px;background:var(--violet)}
+.mi[aria-current] b::before{content:"";width:6px;height:6px;background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
 /* a product answers the pointer with one violet scan line drawing in beneath it, like the footer links */
 .mi::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;pointer-events:none;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;
   -webkit-mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%);
@@ -203,45 +201,53 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 
 /* Hero */
 .cihero{border-top:0;padding:clamp(56px,7vw,104px) 0 clamp(72px,9vw,130px)}
-.cihero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px clamp(40px,5vw,88px);align-items:center}
+.cihero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:56px clamp(40px,5vw,88px);align-items:center}
 .where{display:flex;align-items:center;gap:0;margin-bottom:34px;font-size:11px}
 .where span{display:flex;align-items:center;gap:8px;padding-right:14px;color:#3c3c42}
 .where span::before{content:"";width:7px;height:7px;border:1px solid #3c3c42}
 .where span+span{padding-left:14px;border-left:1px solid var(--line)}
 .where span.on{color:var(--ink)}
-.where span.on::before{border-color:var(--violet);background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.where span.on::before{border-color:var(--blue);background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
 .cihero h1 .grey{display:block;font-size:.5em;line-height:1;letter-spacing:-.025em;margin-top:18px;max-width:14em}
 .cihero p.body{font-size:clamp(18px,1.4vw,21px);margin:30px 0 34px;max-width:28em}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .fine{margin-top:22px;font-size:11px}
 @media(max-width:980px){.cihero .wrap{grid-template-columns:1fr}}
 
-/* the race: one workflow, two engines, one shared clock */
-.race{border:1px solid #2c2c31;background:#0b0b0d}
-.race header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:11px}
-.race header button{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--body);display:inline-flex;gap:8px;align-items:center}
-.race header button:hover{color:var(--ink)}
-.lane{padding:18px 18px 14px}
-.lane+.lane{border-top:1px solid var(--line)}
-.lane .lh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
-.lane .lh b{font-weight:500;font-size:16px;color:var(--ink)}
-.lane .lh .mono{font-size:11px}
-.lane.gh .lh b{color:var(--body)}
-.step{display:grid;grid-template-columns:150px minmax(0,1fr) 62px;gap:14px;align-items:center;padding:6px 0;font-size:13px;color:var(--grey)}
-.step .bar{position:relative;height:6px;background:#141416}
-.step .bar i{position:absolute;top:0;bottom:0;left:var(--s,0);width:0;background:#3a3a42}
-.lane.dp .step .bar i{background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
-.step .t{font-family:var(--mono);font-size:12px;text-align:right;font-variant-numeric:tabular-nums;color:var(--grey)}
+/* Fast by design: the same workflow on two engines, side by side */
+.cmp .head2{margin-bottom:clamp(40px,5vw,64px)}
+.cmp .head2 .mono{margin-bottom:22px}
+.cmp .head2 .body{margin-top:24px;max-width:38em}
+.cmpbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:11px}
+.cmpbar button{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);transition:color .2s}
+.cmpbar button:hover{color:var(--ink)}
+.lanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px;align-items:stretch}
+.lane{border:1px solid var(--line);background:#0a0a0c;padding:30px 28px 26px}
+.lane.dp{border-color:#2c2c31;background:#0c0c0f}
+.lane .lh{display:flex;align-items:center;gap:12px;margin-bottom:22px;font-size:22px;font-weight:500;letter-spacing:-.015em}
+.lane .lh svg,.lane .lh img{width:20px;height:20px;flex:none}
+.lane.gh .lh{color:var(--body)}
+.badge{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);opacity:0;transform:translateY(3px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.badge::before{content:"";width:7px;height:7px;background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.lane.fin .badge{opacity:1;transform:none}
+.step{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 0 14px;font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+.step .ck{width:14px;height:10px;opacity:0;transition:opacity .2s}
+.step .ck path{fill:none;stroke:var(--body);stroke-width:1.5}
+.lane.dp .step .ck path{stroke:var(--blue)}
+.step .t{font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.step .bar{grid-column:2/-1;position:relative;height:4px;background:#17171a;overflow:hidden}
+.step .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:#4a4a52}
+.lane.dp .step .bar i{background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
 .step.go{color:var(--body)}
 .step.done{color:var(--ink)}
-.step.done .t{color:var(--body)}
-.lane .tot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:12px;border-top:1px dashed #232327;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--grey)}
-.lane .tot b{font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums;font-size:14px}
-.badge{display:inline-flex;align-items:center;gap:8px;margin-left:12px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);opacity:0;transform:translateY(3px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
-.badge::before{content:"";width:7px;height:7px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
-.race.won .badge{opacity:1;transform:none}
-.race .note{padding:10px 18px;border-top:1px solid var(--line);font-size:10px;color:#3c3c42}
-@media(max-width:560px){.step{grid-template-columns:110px minmax(0,1fr) 52px;gap:10px}}
+.step.done .ck{opacity:1}
+.lane .tot{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;margin-top:14px;padding-top:16px;border-top:1px dashed #232327;font-family:var(--mono);font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+.lane .tot b{grid-column:3;font-weight:400;font-variant-numeric:tabular-nums;color:var(--body)}
+.lane .tot span{grid-column:2}
+.lane.dp.fin .tot b{color:var(--ink)}
+.cmpnote{margin-top:16px;font-size:10px;color:#3c3c42}
+@media(max-width:860px){.lanes{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.lane.dp .step .bar i,.badge::before{animation:none}}
 
 /* Section heads */
 .sh2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 64px;align-items:end;margin-bottom:clamp(44px,5vw,72px)}
@@ -268,9 +274,9 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 .box .bh .mono{font-size:11px}
 .caps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .caps span{display:flex;align-items:center;gap:10px;padding:15px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:var(--body);transition:color .2s,background .2s}
-.caps span::before{content:"";flex:none;width:6px;height:6px;background:var(--grey);transition:background .2s}
+.caps span::before{content:"";flex:none;width:6px;height:6px;background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;opacity:.55;transition:opacity .2s}
 .caps span:hover{color:var(--ink);background:#111114}
-.caps span:hover::before{background:var(--violet)}
+.caps span:hover::before{opacity:1}
 .down{display:grid;grid-template-columns:1fr 1fr;height:44px}
 .layers{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
 .layers div{padding:18px 18px 4px 0}
@@ -369,7 +375,7 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
     <a href="./" aria-label="Depot home"><img src="depot-logo-horizontal-on-dark.svg" alt="Depot"></a>
     <ul>
       <li class="hasmega">
-        <button class="megabtn" type="button" aria-expanded="false" aria-controls="mega-products">Products<i class="chev" aria-hidden="true"></i></button>
+        <button class="megabtn" type="button" aria-expanded="false" aria-controls="mega-products">Products<svg class="chev" viewBox="0 0 8 5" aria-hidden="true"><path d="M.6.6 4 4 7.4.6"/></svg></button>
         <div class="mega" id="mega-products">
           <div class="wrap">
             <div class="loop">
@@ -431,24 +437,29 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
       <p class="mono fine">No credit card required · 7-day free trial</p>
     </div>
 
-    <div class="race" aria-label="The same CI workflow on GitHub Actions and on Depot CI, illustrative timings">
-      <header class="mono"><span>CI workflow · ci.yml</span><button type="button" class="replay"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M10 6a4 4 0 1 1-1.2-2.85M10 1.5v2.8H7.2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Replay</button></header>
-      <div class="lane gh">
-        <div class="lh"><b>GitHub Actions</b><span class="mono">Hosted runner</span></div>
-        <div class="steps"></div>
-        <div class="tot"><span>Total</span><b class="sum">0s</b></div>
+  </div>
+</section>
+
+<!-- 2. Fast by design -->
+<section class="cmp" id="compare">
+  <div class="wrap">
+    <div class="head2">
+      <p class="mono">Depot CI</p>
+      <h2>A new CI engine. <span class="grey">Fast by design.</span></h2>
+      <p class="body">Built-in caching, custom images, parallel steps. Real debugging tools. Per-second billing. Bring your existing GitHub Actions workflows and start running in minutes, or build something new.</p>
+    </div>
+    <div class="race" aria-label="The same CI workflow on GitHub Actions and on Depot CI">
+      <div class="cmpbar mono"><span>CI workflow</span><button type="button" class="replay"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M10 6a4 4 0 1 1-1.2-2.85M10 1.5v2.8H7.2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Replay</button></div>
+      <div class="lanes">
+        <div class="lane gh"><div class="lh"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub Actions</div><div class="steps"></div><div class="tot"><span>Total</span><b class="sum">0s</b></div></div>
+        <div class="lane dp edge"><div class="lh"><img src="depot-mark.svg" alt="" onerror="this.remove()">Depot CI<span class="badge">10× faster</span></div><div class="steps"></div><div class="tot"><span>Total</span><b class="sum">0s</b></div></div>
       </div>
-      <div class="lane dp">
-        <div class="lh"><b>Depot CI <span class="badge">10× faster</span></b><span class="mono">Parallel steps · cache on</span></div>
-        <div class="steps"></div>
-        <div class="tot"><span>Total</span><b class="sum">0s</b></div>
-      </div>
-      <p class="mono note">Illustrative timings on one shared clock</p>
+      <p class="mono cmpnote">Illustrative timings for one workflow</p>
     </div>
   </div>
 </section>
 
-<!-- 2. Engine -->
+<!-- 3. Engine -->
 <section class="eng" id="engine">
   <div class="wrap">
     <div class="txt">
@@ -615,33 +626,30 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 })();
 </script>
 <script>
-// The race: one workflow on two engines, on one shared clock. GitHub Actions runs its steps one after another; Depot CI starts warm, hits the cache and runs lint and test side by side.
+// The race: the same workflow on two engines. GitHub Actions runs its steps one after another; Depot CI starts warm, hits the cache and runs lint and test side by side. Each bar fills as its step runs.
 (function(){
   const race=document.querySelector('.race'); if(!race) return;
-  const GH=[['Job picked up',0,38],['Install dependencies',38,74],['Lint',112,22],['Test',134,186],['Build',320,140]];
-  const DP=[['Job picked up',0,2],['Install dependencies',2,5],['Lint',7,6],['Test',7,24],['Build',31,11]];
-  const END=460, SPAN=7.5;   // simulated seconds, real seconds for the whole GitHub run
+  const GH=[['Job picked up',0,42],['Install dependencies',42,45],['Lint',87,32],['Test',119,138],['Build',257,97]];
+  const DP=[['Job picked up',0,2],['Install dependencies',2,3],['Lint',5,4],['Test',5,18],['Build',23,12]];
+  const END=354, SPAN=9;   // simulated seconds; real seconds for the whole GitHub Actions run
   const lanes=[[race.querySelector('.gh'),GH],[race.querySelector('.dp'),DP]];
   const fmt=s=>s<60?Math.floor(s)+'s':Math.floor(s/60)+'m '+String(Math.floor(s%60)).padStart(2,'0')+'s';
-  lanes.forEach(([el,st])=>{ el.querySelector('.steps').innerHTML=st.map(([n,a,d])=>`<div class="step"><span>${n}</span><span class="bar"><i style="--s:${(a/END*100).toFixed(3)}%"></i></span><span class="t">–</span></div>`).join('') });
+  const CK='<svg class="ck" viewBox="0 0 14 10" aria-hidden="true"><path d="M1 5l4 4 8-8"/></svg>';
+  lanes.forEach(([el,st])=>{ el.querySelector('.steps').innerHTML=st.map(([n])=>`<div class="step">${CK}<span>${n}</span><span class="t">–</span><span class="bar"><i></i></span></div>`).join('') });
   let t0=0, raf=0;
   function frame(now){
     if(!t0) t0=now; const T=Math.min(END,(now-t0)/1000/SPAN*END);
-    lanes.forEach(([el,st])=>{
-      const rows=el.querySelectorAll('.step'); let total=0;
+    lanes.forEach(([el,st])=>{ const rows=el.querySelectorAll('.step'); let total=0, all=true;
       st.forEach(([n,a,d],i)=>{ const e=Math.max(0,Math.min(d,T-a)), r=rows[i];
-        r.querySelector('i').style.width=Math.max(e>0?.35:0,e/END*100)+'%';
-        r.classList.toggle('go',T>a&&e<d); r.classList.toggle('done',e>=d);
+        r.querySelector('i').style.width=(e/d*100)+'%'; r.classList.toggle('go',T>a&&e<d); r.classList.toggle('done',e>=d); if(e<d) all=false;
         r.querySelector('.t').textContent=T>a?fmt(e):'–'; total=Math.max(total,a+e) });
-      el.querySelector('.sum').textContent=fmt(total);
-    });
-    race.classList.toggle('won',T>=DP[DP.length-1][1]+DP[DP.length-1][2]);
+      el.querySelector('.sum').textContent=fmt(total); el.classList.toggle('fin',all) });
     if(T<END) raf=requestAnimationFrame(frame);
   }
-  const play=()=>{ cancelAnimationFrame(raf); t0=0; race.classList.remove('won'); raf=requestAnimationFrame(frame) };
+  const play=()=>{ cancelAnimationFrame(raf); t0=0; raf=requestAnimationFrame(frame) };
   race.querySelector('.replay').addEventListener('click',play);
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){ t0=-1e9; frame(0) }
-  else if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>{ if(es[0].isIntersecting){ io.disconnect(); setTimeout(play,350) } },{threshold:.4}); io.observe(race) } else play();
+  else if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>{ if(es[0].isIntersecting){ io.disconnect(); setTimeout(play,300) } },{threshold:.35}); io.observe(race) } else play();
 })();
 
 // CLI: each command shows a short sample session in the terminal
@@ -661,6 +669,10 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
   tabs.forEach(b=>b.addEventListener('click',()=>{ tabs.forEach(x=>x.setAttribute('aria-selected',x===b)); show(b.dataset.k) }));
   show('migrate');
 })();
+</script>
+<script>
+// Buttons: two copies of the label, so the hover can roll one out and the other in
+document.querySelectorAll('.btn').forEach(b=>{ if(b.children.length) return; const t=b.textContent.trim(); if(!t) return; b.textContent=''; const w=document.createElement('span'); w.className='bl'; const a=document.createElement('span'), c=document.createElement('span'); a.textContent=c.textContent=t; c.setAttribute('aria-hidden','true'); w.append(a,c); b.append(w) });
 </script>
 </body>
 </html>

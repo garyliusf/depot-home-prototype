@@ -54,17 +54,16 @@ section{--gx:max(var(--pad),calc(50% - 720px + var(--pad)));border-image:linear-
 /* Buttons */
 .btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;border-radius:6px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:background .18s,border-color .18s,color .18s}
 .btn-primary{background:var(--btn);color:var(--on-violet,#0b0b10)}
-/* Hover: the fill breaks into the footer wordmark's material, static scan lines that are solid at the top and thin out downward */
-.btn{position:relative;isolation:isolate;overflow:hidden}
-.btn::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transform:translate3d(0,-5px,0);transition:opacity .22s ease,transform .5s cubic-bezier(.2,.8,.2,1);background-color:var(--btn);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;-webkit-mask:var(--bm,none) 0 0/100% 100% no-repeat;mask:var(--bm,none) 0 0/100% 100% no-repeat}
-.btn:hover::before,.btn:focus-visible::before{opacity:1;transform:none;animation:vstatic .5s steps(1,end) infinite}
-.btn-primary{transition:background-color .22s ease,color .22s ease}
-.btn-primary:hover,.btn-primary:focus-visible{background-color:var(--btn-hover,color-mix(in srgb,var(--btn) 58%,#080808))}
-.btn-ghost::before{background-color:var(--btn)}   /* secondary buttons wash in the same purple as the primary, at lower strength */
-.btn-ghost:hover::before,.btn-ghost:focus-visible::before{opacity:1}   /* full strength, as bright as the primary */
-@media(prefers-reduced-motion:reduce){.btn:hover::before{animation:none}}
+.btn{position:relative;overflow:hidden;transition:background-color .25s ease,border-color .25s ease,color .25s ease}
+/* Hover: the label rolls up and a fresh copy rolls in from below; the colour only lifts a little */
+.btn .bl{position:relative;display:block;overflow:hidden;height:1.5em;line-height:1.5em}
+.btn .bl>span{display:block;transition:transform .42s cubic-bezier(.65,0,.25,1)}
+.btn .bl>span+span{position:absolute;left:0;right:0;top:100%}
+.btn:hover .bl>span,.btn:focus-visible .bl>span{transform:translate3d(0,-100%,0)}
+.btn-primary:hover,.btn-primary:focus-visible{background-color:color-mix(in srgb,var(--btn) 84%,#fff)}
+.btn-ghost:hover,.btn-ghost:focus-visible{border-color:var(--btn);background-color:color-mix(in srgb,var(--btn) 14%,transparent)}
+@media(prefers-reduced-motion:reduce){.btn .bl>span{transition:none}.btn:hover .bl>span,.btn:focus-visible .bl>span{transform:none}}
 .btn-ghost{border:1px solid #2c2c31;color:var(--ink)}
-.btn-ghost:hover{border-color:var(--grey)}
 .link{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid #2c2c31;padding-bottom:4px;transition:border-color .18s}
 .link:hover{border-color:var(--ink)}
 
@@ -86,11 +85,10 @@ nav .btn{height:36px;padding:0 14px}
 nav ul{align-self:stretch;align-items:center}
 nav li.hasmega{align-self:stretch;display:flex;align-items:center}
 .megabtn{display:inline-flex;align-items:center;gap:7px;font-size:15px;color:var(--body);transition:color .18s;height:100%}
-.megabtn .chev{display:block;width:11px;height:7px;margin-top:1px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1.2 1.2 5 4.8l3.8-3.6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1.2 1.2 5 4.8l3.8-3.6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E") center/100% 100% no-repeat;opacity:.7;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .2s}   /* the chevron is cut from the page's violet static, the same pixel dust as the scan lines */
-.megabtn:hover .chev,.hasmega.mopen .megabtn .chev{opacity:1}
-@media(prefers-reduced-motion:reduce){.megabtn .chev{animation:none}}
+.megabtn .chev{width:8px;height:5px;margin-top:1px;fill:none;stroke:var(--grey);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.2,.8,.2,1),stroke .2s}   /* a fine grey chevron */
+.megabtn:hover .chev{transform:translateY(1px);stroke:var(--body)}
+.hasmega.mopen .megabtn .chev{transform:rotate(180deg);stroke:var(--body)}
 .hasmega.mopen .megabtn,.megabtn:hover{color:var(--ink)}
-.hasmega.mopen .megabtn .chev{transform:scaleY(-1)}
 .mega{position:absolute;left:0;right:0;top:100%;background:#080808;border-bottom:1px solid var(--line);
   opacity:0;visibility:hidden;transform:translate3d(0,-6px,0);transition:opacity .2s ease,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .2s}
 .hasmega.mopen .mega{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s}
@@ -106,8 +104,8 @@ nav li.hasmega{align-self:stretch;display:flex;align-items:center}
 .stg{position:relative;padding:30px 22px 0;display:flex;flex-direction:column}
 .stg+.stg{border-left:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
 .stg>i{position:absolute;left:18px;top:-5px;width:9px;height:9px;background:#080808;border:1px solid var(--grey);transition:border-color .2s}
-.stg>i::after{content:"";position:absolute;inset:1px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;opacity:0;transition:opacity .2s}
-.stg.lit>i,.stg:hover>i{border-color:var(--violet)}
+.stg>i::after{content:"";position:absolute;inset:1px;background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;opacity:0;transition:opacity .2s}
+.stg.lit>i,.stg:hover>i{border-color:var(--blue)}
 .stg.lit>i::after,.stg:hover>i::after{opacity:1}
 .stg .mono.sh{font-size:11px;margin-bottom:10px;transition:color .2s}
 .stg .mono.sh b{font-weight:400;color:#3c3c42;margin-right:8px;transition:color .2s}
@@ -120,7 +118,7 @@ nav li.hasmega{align-self:stretch;display:flex;align-items:center}
 .mi b em.new{color:var(--ink);border-color:color-mix(in srgb,var(--violet) 60%,transparent)}
 .mi span{display:block;font-size:13px;line-height:1.42;color:var(--grey);transition:color .2s}
 .mi:hover span,.mi:focus-visible span{color:var(--body)}
-.mi[aria-current] b::before{content:"";width:6px;height:6px;background:var(--violet)}
+.mi[aria-current] b::before{content:"";width:6px;height:6px;background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
 /* a product answers the pointer with one violet scan line drawing in beneath it, like the footer links */
 .mi::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;pointer-events:none;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;
   -webkit-mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%);
@@ -285,7 +283,7 @@ canvas.fold{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% + 140
 .card .tab i{visibility:hidden}
 .card.on .tab{display:none}
 .tab .nm{writing-mode:vertical-rl;transform:rotate(180deg);font-size:26px;letter-spacing:-.02em;white-space:nowrap}
-.tab i{width:10px;height:10px;background:var(--violet)}
+.tab i{width:10px;height:10px;background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
 .card:nth-child(even) .tab i{background:var(--blue)}
 .open{display:none;position:absolute;inset:0;min-width:min(720px,62vw);padding:44px 48px;flex-direction:column;justify-content:space-between}
 .card.on .open{display:flex;animation:cardin .4s .56s both}
@@ -312,7 +310,7 @@ canvas.fold{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% + 140
 .open .lab{color:var(--grey);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
 .open .chk{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) calc(clamp(260px,32vw,460px) - 28px);column-gap:24px}
 .open .chk li{display:flex;align-items:center;gap:14px;padding:15px 0;border-top:1px solid var(--line);font-family:var(--mono);font-size:14px;letter-spacing:.02em;color:var(--ink)}
-.open .chk li::before{content:"";flex:none;width:7px;height:7px;background:var(--grey)}
+.open .chk li::before{content:"";flex:none;width:7px;height:7px;background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
 @media(max-width:900px){
   .deck{flex-direction:column;height:auto}
   .card{flex:none;border-left:0;border-top:1px solid var(--line)}
@@ -459,7 +457,7 @@ p.rep.strike.struck span:last-child{background-size:100% 2px;color:#85858e;--sa:
 @media(prefers-reduced-motion:reduce){.stages::after{animation:none}}
 .step{position:relative;display:grid;grid-template-columns:5fr 7fr;gap:32px 56px;padding:56px 0 56px 72px;border-top:1px solid var(--line)}
 .step::before{content:"";position:absolute;left:0;top:64px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid #3a3a40;z-index:2;transition:.25s}
-.step.on::before{background:var(--violet);border-color:var(--violet)}
+.step.on::before{background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;border-color:var(--blue)}
 .step .info{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
 .step h3{font-size:clamp(44px,5.4vw,76px);line-height:.92;letter-spacing:-.03em;color:var(--grey);transition:color .4s}
 .step.on h3{color:var(--ink)}
@@ -842,7 +840,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     <a href="#" aria-label="Depot home"><img src="depot-logo-horizontal-on-dark.svg" alt="Depot"></a>
     <ul>
       <li class="hasmega">
-        <button class="megabtn" type="button" aria-expanded="false" aria-controls="mega-products">Products<i class="chev" aria-hidden="true"></i></button>
+        <button class="megabtn" type="button" aria-expanded="false" aria-controls="mega-products">Products<svg class="chev" viewBox="0 0 8 5" aria-hidden="true"><path d="M.6.6 4 4 7.4.6"/></svg></button>
         <div class="mega" id="mega-products">
           <div class="wrap">
             <div class="loop">
@@ -1928,10 +1926,13 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
   const CUBIES=[]; for(let a=0;a<3;a++) for(let b=0;b<3;b++) for(let c=0;c<3;c++) if(c===0||b===0||a===2) CUBIES.push([a,b,c]);   /* the small cubes you can see: column, row from the top, depth from the front */
   const tileQ=(f,i,j)=>[f(i,j),f(i+1,j),f(i+1,j+1),f(i,j+1)], faceQ=f=>[f(0,0),f(3,0),f(3,3),f(0,3)];
   const COBJ=[
-    (x,P,T)=>{ const pins=()=>{for(let i=0;i<6;i++){const o=-22.5+i*9-1.9; x.fillRect(o,-43,3.8,14);x.fillRect(o,29,3.8,14);x.fillRect(-43,o,14,3.8);x.fillRect(29,o,14,3.8)}};
-      const a=0, pl=d=>{ P.plane(d); x.rotate(a) };                                                                      /* the chip turns slowly on the spot, a few degrees each way, as one solid piece */
-      for(let d=12;d>=1;d--){ pl(d); x.fillStyle=cGrey(28+(12-d)*5); pins(); cRR(x,-30,-30,60,60,8); x.fill() }                         // the thickness of the chip
-      pl(0); x.fillStyle=cLin(x,-43,0,43,0,165,95); pins();
+    (x,P,T)=>{ /* every couple of seconds the chip is pressed like a key, and one side's pins push out and back in a quick ripple: work going out over the API */
+      const TC=1.9, n=Math.floor(T/TC), u=(T%TC)/TC, side=Math.floor(hash(n*4.1+2)*4), rev=hash(n*2.3+9)<.5, ez=t=>t<0||t>1?0:Math.sin(Math.PI*t);
+      const ext=(sd,i)=>sd!==side?0:7*ez((u-.08-(rev?5-i:i)*.07)/.42), pr=1.4*ez(u/.3);
+      const pins=()=>{for(let i=0;i<6;i++){const o=-22.5+i*9-1.9, e0=ext(0,i), e1=ext(1,i), e2=ext(2,i), e3=ext(3,i); x.fillRect(o,-43-e0,3.8,14+e0);x.fillRect(o,29,3.8,14+e1);x.fillRect(-43-e2,o,14+e2,3.8);x.fillRect(29,o,14+e3,3.8)}};
+      const a=0, pl=d=>{ P.plane(d); x.rotate(a) };
+      for(let d=12;d>=1;d--){ if(d<=pr) continue; pl(d); x.fillStyle=cGrey(28+(12-d)*5); pins(); cRR(x,-30,-30,60,60,8); x.fill() }                         // the thickness of the chip
+      pl(pr); x.fillStyle=cLin(x,-43,0,43,0,165,95); pins();
       x.fillStyle=cLin(x,-30,-30,30,30,95,205); cRR(x,-30,-30,60,60,8); x.fill();
       x.fillStyle=cLin(x,-21,21,21,-21,120,60); cRR(x,-21,-21,42,42,4); x.fill();
       const MS=document.documentElement.dataset.stage==='text'?42:29;   /* in Script the mark is larger, so each bar is three lines of text */ x.fillStyle=cGrey(226); cMark(x,MS);   /* lower than the lit cube tiles, so Signal shows the mark as a light lilac, not white */ x.globalCompositeOperation='darken'; x.fillStyle='rgb(255,255,70)'; cMark(x,MS); x.save(); x.scale(MS/102,MS/102); x.translate(-51,-51); x.beginPath(); x.rect(-2,55,52,21); x.clip(); x.fillStyle='rgb(255,255,40)'; x.fill(MARK); x.restore(); x.globalCompositeOperation='source-over';   /* tag the mark for Script: blue 70 on the long bars, 40 on the short one */
@@ -1967,6 +1968,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
   ];
   const mDur=()=>MORPH;
   const TXT='every build shares one cache across the team so the second run starts where the first one stopped. runners boot in seconds and the layers are already warm. agents and engineers call the same api, the same tools, the same compute. ';
+  const WORDS=[...new Set(TXT.replace(/[.,]/g,'').split(' ').filter(Boolean))];   /* the words of the text, for the thin parts */
   const cEase=t=>1-Math.pow(1-t,3);   // starts at once, settles softly
   const lc=document.createElement('canvas'), lx=lc.getContext('2d',{willReadFrequently:true}), off=document.createElement('canvas'), octx=off.getContext('2d');
   let RW=0, RH=0, img=null, qb=null, lastD=0, prev=0, grainT=null, hotI=null;
@@ -2012,13 +2014,21 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
       const NB=16, B=Array.from({length:NB},()=>[]), al=B.map((_,i)=>.16+.84*Math.pow(i/(NB-1),1.2)),   /* sixteen even steps of brightness, so the light changes smoothly */ ip=0, fp=0, cyc=(T/7)%1, wy=gr?(cyc*cyc*(3-2*cyc))*(w+h+600)-300:-1e4;   /* the text stays put; a broad, soft light drifts diagonally across the form, easing in and out, every seven seconds */
       const isMk=k=>L[k]>150&&L[k+2]>=30&&L[k+2]<=80, BARS=[];   /* per text column: the centre of each bar of the Depot mark, and whether it is the short bar */
       for(let c=0;c*CW<w;c++){ const px=Math.min(RW-1,(c*CW*sc)|0), runs=[]; let t=-1, sh=0; for(let y=0;y<=RH;y++){ const k=(y*RW+px)*4, on=y<RH&&isMk(k); if(on){ if(t<0){t=y;sh=0} if(L[k+2]<55) sh++ } else if(t>=0){ runs.push([(t+y-1)/2/sc, sh>(y-t)/2]); t=-1 } } BARS.push(runs) }
-      for(let r=0;r*RS<h+RS*2;r++){ const y0=r*RS, ln=TXT.length, st=r*53+ip, wb=0; let lastLift=0, lastB=0;
-        for(let c=0;c*CW<w;c++){ const x=c*CW-fp; if(x<0) continue; const px=Math.min(RW-1,(x*sc)|0), py=Math.min(RH-1,(y0*sc)|0), l0=L[(py*RW+px)*4]/255; let vy=py, vm=l0*255; if(l0<.07){ let up=0, dn=0; for(let d=-7;d<=7;d++){ const q=Math.min(RH-1,Math.max(0,py+d)), v=L[(q*RW+px)*4]; if(d<0) up=Math.max(up,v); if(d>0) dn=Math.max(dn,v); if(v>vm){vm=v;vy=q} } if(Math.min(up,dn)<18) vm=0 }   /* only seams inside the object, not its outer edge */   /* a row that lands on a thin seam between faces borrows the face just beside it, so no row goes missing and the gaps stay even */
-          if(vm<18) continue; const seam=l0<.07, l=seam?vm/255*.35:l0; const o=vy*RW*4, ls=(L[o+Math.max(0,px-3)*4]+L[o+px*4]*2+L[o+Math.min(RW-1,px+3)*4])/1020, gl=.17*Math.exp(-Math.pow((x*.8+y0-wy)/170,2))*(.55+.45*l);   /* ls: brightness smoothed across neighbours, so baselines don't wobble; gl: the light, per letter, falling off softly in every direction */
-          const mk=BARS[c]&&BARS[c].some(([yc,sh])=>{ const q=yc/RS; return sh?(r===Math.floor(q-.5)||r===Math.floor(q-.5)+1):Math.abs(r-Math.round(q))<=1 });   /* long bars: three bright lines, the short bar: two */ const inMk=isMk((py*RW+px)*4);   /* inside the Depot mark: letters at full brightness on a level baseline, so the mark is written in the text */
-          const ix=st+c, ch=TXT[ix%ln]; if(ch===' ') continue; const hs=((ix*2654435761+r*40503)>>>0)%1000/1000; if(hs<.012+tb*.25) continue;   /* missing letters are fixed to the text and travel with it; more go while one object changes into the next */                                       // a few letters always missing, more while it changes
-          if(mk){ B[NB-1].push(ch,x,y0-lastLift); continue } if(inMk){ B[lastB].push(ch,x,y0-lastLift); continue }   
-          lastLift=ls*RS*.6; lastB=Math.min(NB-1,(Math.min(1,l*.92+gl)*(NB-1)+.5)|0); B[lastB].push(ch,x,y0-lastLift) } }   /* letters in the mark stay on the same line as the text beside them; only their brightness changes */   /* letters in the mark stay on the same line as the text beside them; only their brightness changes */   /* the band lifts every letter by the same amount */   /* the lift stays under one row's height, so rows bend but never cross */
+      for(let r=0;r*RS<h+RS*2;r++){ const y0=r*RS, ln=TXT.length, st=r*53+ip; let lastLift=0, lastB=0; const cells=[];
+        for(let c=0;c*CW<w;c++){ const x=c*CW-fp; if(x<0) continue; const px=Math.min(RW-1,(x*sc)|0), py=Math.min(RH-1,(y0*sc)|0), l0=L[(py*RW+px)*4]/255; let vy=py, vm=l0*255; if(l0<.07){ let up=0, dn=0; for(let d=-7;d<=7;d++){ const q=Math.min(RH-1,Math.max(0,py+d)), v=L[(q*RW+px)*4]; if(d<0) up=Math.max(up,v); if(d>0) dn=Math.max(dn,v); if(v>vm){vm=v;vy=q} } if(Math.min(up,dn)<18) vm=0 }   /* a row that lands on a thin seam between faces borrows the face just beside it, so no row goes missing and the gaps stay even */
+          const ix=st+c, ch=TXT[ix%ln], ok=vm>=18, seam=l0<.07, l=seam?vm/255*.12:l0,   /* a row on a gap between faces is kept but very faint, so the gaps read as even dark lines; upright gaps stay empty columns */ o=vy*RW*4, ls=(L[o+Math.max(0,px-3)*4]+L[o+px*4]*2+L[o+Math.min(RW-1,px+3)*4])/1020, gl=.17*Math.exp(-Math.pow((x*.8+y0-wy)/170,2))*(.55+.45*l);
+          const mk=ok&&BARS[c]&&BARS[c].some(([yc,sh])=>{ const q=yc/RS; return sh?(r===Math.floor(q-.5)||r===Math.floor(q-.5)+1):Math.abs(r-Math.round(q))<=1 }), inMk=ok&&isMk((py*RW+px)*4);   /* long bars: three bright lines, the short bar: two; inside the mark letters keep the line of the text beside them */
+          cells.push({x,ch,ix,ok,seam,v:Math.min(1,l*.92+gl),f:l,lift:ls*RS*.6,mk,inMk}) }
+        const runs=[]; for(let i=0;i<cells.length;){ if(!cells[i].ok){ i++; continue } let j=i; while(j<cells.length&&cells[j].ok) j++; for(let k=i;k<j;k++) cells[k].run=j-i; runs.push([i,j]); i=j }   /* how wide the object is where each letter sits */
+        // Words, not letters, for the light: no letter is ever dropped, and each stretch of a word on one face takes one brightness
+        for(let i=0;i<cells.length;){ if(cells[i].ch===' '){ i++; continue } let j=i; while(j<cells.length&&cells[j].ch!==' ') j++; let wd=cells.slice(i,j); i=j;
+          const inn=wd.reduce((n,q)=>n+(q.ok?1:0),0); if(!inn) continue; wd=wd.filter(q=>q.ok);   /* the outline stays exact: only letters on the object are set, so the shape stays clean */
+          if((((wd[0].ix*2654435761+r*40503)>>>0)%1000)/1000<tb*.3) continue;   /* while one object changes into the next, whole words drop out, never single letters */
+          /* letters on a gap between faces keep their own faint light, so every gap shows */
+          // one brightness per stretch of a word; a word only splits where it crosses a real edge between faces, so faces stay crisp but the light stops flickering letter by letter
+          let s0=0; const seg=(a,b)=>{ let m=0, n=0; for(let k=a;k<b;k++) if(!wd[k].mk&&!wd[k].inMk){ m+=wd[k].v; n++ } const lv=n?Math.min(NB-1,(m/n*(NB-1)+.5)|0):0;
+              for(let k=a;k<b;k++){ const q=wd[k]; if(q.mk){ B[NB-1].push(q.ch,q.x,y0-lastLift); continue } if(q.inMk){ B[lastB].push(q.ch,q.x,y0-lastLift); continue } lastLift=q.lift; lastB=lv; B[lv].push(q.ch,q.x,y0-q.lift) } };
+          for(let k=1;k<=wd.length;k++){ if(k===wd.length||Math.abs(wd[k].f-wd[k-1].f)>.1||(wd[k].mk||wd[k].inMk)!==(wd[k-1].mk||wd[k-1].inMk)){ seg(s0,k); s0=k } } } }
       for(let i=0;i<NB;i++){ const q=B[i]; if(!q.length) continue; ctx.fillStyle='rgba('+INK[0]+','+INK[1]+','+INK[2]+','+al[i]+')'; for(let u=0;u<q.length;u+=3) ctx.fillText(q[u],q[u+1],q[u+2]) }
       return }
     for(let y=0;y<RH;y++){ const o=y*RW;
@@ -2062,6 +2072,10 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     addEventListener('keydown',e=>{ if(e.key==='Escape'&&li.classList.contains('mopen')){ set(false); btn.focus() } });
   });
 })();
+</script>
+<script>
+// Buttons: two copies of the label, so the hover can roll one out and the other in
+document.querySelectorAll('.btn').forEach(b=>{ if(b.children.length) return; const t=b.textContent.trim(); if(!t) return; b.textContent=''; const w=document.createElement('span'); w.className='bl'; const a=document.createElement('span'), c=document.createElement('span'); a.textContent=c.textContent=t; c.setAttribute('aria-hidden','true'); w.append(a,c); b.append(w) });
 </script>
 </body>
 </html>
