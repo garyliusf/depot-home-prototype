@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Depot · Home page redesign (prototype)</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="claude:search" content="A home page design prototype for Depot, a software delivery platform. The dark hero shows a violet beam of light landing on a floor and fanning out into many fine strands, one of which carries six hover stops: Write, Commit, Review, Test, Build, Publish. Below are customer logos, product sections and quotes. Also called a landing page mockup or marketing site concept.">
+<meta name="claude:search" content="A home page design prototype for Depot, a software delivery platform. The dark hero shows a violet beam of light landing on a floor and fanning out into many fine strands, one of which carries five hover stops: Write, Commit, Review, CI, Deploy. Below are customer logos, product sections and quotes. Also called a landing page mockup or marketing site concept.">
 <style>
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -99,7 +99,7 @@ nav li.hasmega{align-self:stretch;display:flex;align-items:center}
 .mega::after{content:"";position:absolute;left:0;right:0;top:calc(100% + 1px);height:100vh;background:rgba(4,4,6,.62);pointer-events:none}
 .mega>.wrap{display:block;height:auto;padding-top:40px;padding-bottom:36px}
 /* the loop: the lifecycle runs along the top; the dashed return brings it back round, so no stage is the start or the end */
-.loop{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:40px}
+.loop{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:40px}
 .loop::before{content:"";position:absolute;inset:0;border:1px dashed #2c2c31;border-top:0;border-radius:0 0 14px 14px;pointer-events:none}
 .loop .rail{position:absolute;left:0;right:0;top:0;height:1px;background:#2c2c31}
 .loop .rail i{position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;transform:scaleX(0);transform-origin:0 50%;transition:transform .2s ease}
@@ -862,6 +862,28 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 .flogo.tune i::before{opacity:1;transition:none}
 /* Product names live in each card's eyebrow only; the stage list stays plain navigation */
 .index a small{display:none!important}
+/* CI card: one push fans out into parallel jobs (any kind of build), each with a live bar; cached builds finish in a flash */
+.cig-bd{display:grid;grid-template-columns:150px 64px minmax(0,1fr);align-items:center;padding:26px 24px 20px}
+.cig-src{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:4px;align-self:center}
+.cig-src .mono{font-size:10px;color:var(--grey)} .cig-src b{font-weight:400;color:var(--ink);font-size:14px} .cig-src em{font-style:normal;font-size:12px;color:var(--grey)}
+.cig-wires{grid-column:2;grid-row:1;width:100%;height:100%;overflow:visible}
+.cig-wires path{fill:none;stroke:#2c2c31;stroke-width:1.5;transition:stroke .3s}
+.cig-wires path.run{stroke:var(--violet)} .cig-wires path.ok{stroke:#4a4a52} .cig-wires path.hit{stroke:var(--blue)}
+.cig-rows{grid-column:3;grid-row:1;display:flex;flex-direction:column}
+.cig-row{display:grid;grid-template-columns:132px minmax(0,1fr) 40px 104px;gap:14px;align-items:center;height:42px;border-top:1px solid var(--line)}
+.cig-row:first-child{border-top:0}
+.cig-row .nm{color:var(--ink);font-size:14px;white-space:nowrap}
+.cig-row .tr{position:relative;height:4px;background:#1c1c20;border-radius:2px;overflow:hidden}
+.cig-row .tr i{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:2px;background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.cig-row.done .tr i{animation:none;background:#4a4a52} .cig-row.hit .tr i{animation:none;background:var(--blue)}
+.cig-row .t{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--grey);text-align:right;font-variant-numeric:tabular-nums}
+.cig-row .ch{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);opacity:0;transition:opacity .25s;white-space:nowrap}
+.cig-row.hit .ch{opacity:1}
+.cig-foot{display:flex;justify-content:space-between;margin:10px 0 0;padding-top:12px;border-top:1px dashed #232327;font-size:11px;color:var(--grey)}
+.cig-foot .cig-tot{color:var(--ink);font-variant-numeric:tabular-nums}
+.cig.fin .cig-foot .cig-sum{color:var(--ink)}
+@media(max-width:900px){.cig-bd{grid-template-columns:minmax(0,1fr);padding:18px 20px}.cig-src,.cig-wires{display:none}.cig-rows{grid-column:1}.cig-row{grid-template-columns:110px minmax(0,1fr) 36px}.cig-row .ch{display:none}}
+@media(prefers-reduced-motion:reduce){.cig-row .tr i{animation:none}}
 </style>
 </head>
 <body>
@@ -886,17 +908,15 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
                 <a class="mi" href="#"><b>Depot Code <em>Beta</em></b><span>Git-backed source control built for agent throughput.</span></a>
               </div>
               <div class="stg" style="--i:2"><i aria-hidden="true"></i><p class="mono sh">Review</p>
-                <a class="mi" href="#"><b>Review Agents <em class="new">New</em></b><span>Every change read before a person has to.</span></a>
+                <a class="mi" href="#"><b>Review Agents <em class="new">New</em></b><span>Review every change against rules you write.</span></a>
               </div>
-              <div class="stg" style="--i:3"><i aria-hidden="true"></i><p class="mono sh">Test</p>
-                <a class="mi" href="ci.html"><b>Depot CI</b><span>Programmable CI engine. Same workflow syntax, faster everything else.</span></a>
-                <a class="mi" href="#"><b>GitHub Actions Runners</b><span>Fully managed runners for GitHub Actions.</span></a>
-                <a class="mi" href="#"><b>Depot Cache</b><span>Remote caching for Bazel, Go, Gradle, Turborepo, Sccache and Pants.</span></a>
-              </div>
-              <div class="stg" style="--i:4"><i aria-hidden="true"></i><p class="mono sh">Build</p>
+              <div class="stg" style="--i:3"><i aria-hidden="true"></i><p class="mono sh">CI</p>
+                <a class="mi" href="ci.html"><b>Depot CI</b><span>Programmable CI engine. Bring your GitHub Actions workflows, run them 10× faster.</span></a>
                 <a class="mi" href="#"><b>Container Builds</b><span>Remote container builds, for CI and local development.</span></a>
+                <a class="mi" href="#"><b>Depot Cache</b><span>Remote caching for Bazel, Go, Gradle, Turborepo, Sccache and Pants.</span></a>
+                <a class="mi" href="#"><b>GitHub Actions Runners</b><span>Fully managed runners for GitHub Actions.</span></a>
               </div>
-              <div class="stg" style="--i:5"><i aria-hidden="true"></i><p class="mono sh">Publish</p>
+              <div class="stg" style="--i:4"><i aria-hidden="true"></i><p class="mono sh">Deploy</p>
                 <a class="mi" href="#"><b>Depot Registry</b><span>Store, cache and distribute container images and OCI artifacts.</span></a>
                 <a class="mi" href="#"><b>Depot Packages</b><span>Publish private packages and cache upstream dependencies.</span></a>
               </div>
@@ -948,7 +968,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
         <g class="lightfx"><polygon fill="url(#lgHi)"/><polygon fill="url(#lgHi)"/><polygon fill="url(#lgHi)"/><polygon fill="url(#lgHi)"/></g>
       </g>
       <circle class="vglow" fill="url(#vglow)"/>
-      <g class="stops"><g><circle/><rect/><text>WRITE</text></g><g><circle/><rect/><text>COMMIT</text></g><g><circle/><rect/><text>REVIEW</text></g><g><circle/><rect/><text>TEST</text></g><g><circle/><rect/><text>BUILD</text></g><g><circle/><rect/><text>PUBLISH</text></g></g>
+      <g class="stops"><g><circle/><rect/><text>WRITE</text></g><g><circle/><rect/><text>COMMIT</text></g><g><circle/><rect/><text>REVIEW</text></g><g><circle/><rect/><text>CI</text></g><g><circle/><rect/><text>DEPLOY</text></g></g>
     </svg>
     <div class="wrap">
       <h1>Software delivery<br><span class="grey">built for machine scale.</span></h1>
@@ -996,7 +1016,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     </div>
     <i class="whybar t"></i><i class="whybar b"></i>
     <div class="whypanel">
-      <h2 class="whyturn" aria-label="Depot is everything after."><span class="wmw"><span class="wm" aria-hidden="true"></span></span> <span class="tw">is</span> <span class="tw">everything</span> <span class="tw">after.</span><span class="whyone" aria-hidden="true"><span style="--o:-16px"><i></i>Write</span><span style="--o:12px"><i></i>Commit</span><span style="--o:-7px"><i></i>Review</span><span style="--o:18px"><i></i>Test</span><span style="--o:-12px"><i></i>Build</span><span style="--o:9px"><i></i>Publish</span></span></h2>
+      <h2 class="whyturn" aria-label="Depot is everything after."><span class="wmw"><span class="wm" aria-hidden="true"></span></span> <span class="tw">is</span> <span class="tw">everything</span> <span class="tw">after.</span><span class="whyone" aria-hidden="true"><span style="--o:-16px"><i></i>Write</span><span style="--o:12px"><i></i>Commit</span><span style="--o:-7px"><i></i>Review</span><span style="--o:18px"><i></i>Test</span><span style="--o:-12px"><i></i>Build</span><span style="--o:9px"><i></i>Deploy</span></span></h2>
       <div class="wrap"><div class="facts readout" aria-hidden="true"></div></div>
     </div>
   </div>
@@ -1006,7 +1026,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 <section id="lifecycle">
   <div class="wrap">
     <div class="linewrap">
-      <ol class="index"><li><a href="#s1" data-i="1"><span class="mono">01</span>Write<small>Sandboxes · Managed Agents</small></a></li><li><a href="#s2" data-i="2"><span class="mono">02</span>Commit<small>Depot Code</small></a></li><li><a href="#s3" data-i="3"><span class="mono">03</span>Review<small>Review Agents</small></a></li><li><a href="#s4" data-i="4"><span class="mono">04</span>Test<small>CI · Runners · Cache</small></a></li><li><a href="#s5" data-i="5"><span class="mono">05</span>Build<small>Container builds</small></a></li><li><a href="#s6" data-i="6"><span class="mono">06</span>Publish<small>Registry · Packages</small></a></li></ol>
+      <ol class="index"><li><a href="#s1" data-i="1"><span class="mono">01</span>Write<small>Sandboxes · Managed Agents</small></a></li><li><a href="#s2" data-i="2"><span class="mono">02</span>Commit<small>Depot Code</small></a></li><li><a href="#s3" data-i="3"><span class="mono">03</span>Review<small>Review Agents</small></a></li><li><a href="#s4" data-i="4"><span class="mono">04</span>CI<small>CI · Runners · Cache · Builds</small></a></li><li><a href="#s5" data-i="5"><span class="mono">05</span>Deploy<small>Registry · Packages</small></a></li></ol>
       <div>
       <article class="stop" id="s1">
         <p class="mono">Depot Sandboxes · Depot Managed Agents</p>
@@ -1047,7 +1067,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
       <article class="stop" id="s3">
         <p class="mono">Depot Review Agents</p>
         <div class="two">
-          <div class="hd"><h3>Every change read <span class="grey">before a person has to.</span></h3><p class="body sub">Reusable reviewers run on each change and return a decision, a summary and findings.</p></div>
+          <div class="hd"><h3>Review every change <span class="grey">against rules you write.</span></h3><p class="body sub">Review agents read the diff and the code around it, run builds and tests in a sandbox to confirm what they find, and return a decision, a summary and findings. You decide which findings block a merge.</p></div>
           <div><p class="rep"><span class="mono">Replaces</span><span>The wait for a first review</span></p></div>
         </div>
         <div class="ui" role="img" aria-label="A review in Depot Review Agents, sample data">
@@ -1064,43 +1084,28 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
         </div>
       </article>
       <article class="stop" id="s4">
-        <p class="mono">Depot CI · Depot GitHub Actions runners · Depot Cache</p>
+        <p class="mono">Depot CI · Depot GitHub Actions runners · Depot Cache · Depot container builds</p>
         <div class="two">
-          <div class="hd"><h3>A 10<svg class="x" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1L9 9M9 1L1 9"/></svg><span class="sr">×</span> faster, <span class="grey">programmable CI engine.</span></h3><p class="body sub">Depot Cache is built into every job, with an API that agents and engineers both use to run, inspect and debug.</p></div>
-          <div><p class="rep"><span class="mono">Replaces</span><span>Slower hosted runners and full-workflow reruns</span></p></div>
+          <div class="hd"><h3>A 10<svg class="x" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1L9 9M9 1L1 9"/></svg><span class="sr">×</span> faster, <span class="grey">programmable CI engine.</span></h3><p class="body sub">Run tests and any kind of build, container images included, with Depot Cache in every job and an API that agents and engineers both use to run, inspect and debug.</p></div>
+          <div><p class="rep"><span class="mono">Replaces</span><span>Slow hosted CI you can only drive through YAML</span></p></div>
         </div>
-        <div class="ui" role="img" aria-label="A Depot CI run summary, sample data">
-          <header class="mono"><span>Depot CI / Run summary</span><span>Change 4f2a91 · <b>Tested</b></span></header>
-          <div class="bd">
-            <h5>CI <span class="pill"><span class="st"></span>Passed</span></h5>
-            <p style="margin-top:6px">All jobs passed.</p>
-            <div class="meta"><div><small>Started</small><span>1 minute ago</span></div><div><small>Duration</small><span>48s</span></div><div><small>Trigger</small><span>Push</span></div><div><small>Cache</small><span>Shared</span></div></div>
-            <div class="src" style="margin-bottom:16px"><span>acme/api</span><span>fix-retry</span><span>4f2a91</span><span>ci.yml</span></div>
-            <span class="lab">All jobs · 3</span>
-            <div class="r job"><span style="display:flex;gap:10px;align-items:center;color:var(--ink)"><span class="st"></span>Lint</span><span><i style="margin-left:2%;width:12%"></i></span><span class="tail">6s</span></div>
-            <div class="r job"><span style="display:flex;gap:10px;align-items:center;color:var(--ink)"><span class="st"></span>Unit tests</span><span><i style="margin-left:6%;width:52%"></i></span><span class="tail">31s</span></div>
-            <div class="r job"><span style="display:flex;gap:10px;align-items:center;color:var(--ink)"><span class="st"></span>Integration</span><span><i style="margin-left:18%;width:64%"></i></span><span class="tail">44s</span></div>
+        <div class="ui cig" role="img" aria-label="One Depot CI run fanning out into lint, unit tests, integration tests, a container image build and a Gradle build, all running in parallel, sample data">
+          <header class="mono"><span>Depot CI / Run</span><span>Change 4f2a91 · <b class="cig-state">Running</b></span></header>
+          <div class="cig-bd">
+            <div class="cig-src"><span class="mono">Push</span><b>acme/api</b><em>fix-retry · 4f2a91</em></div>
+            <svg class="cig-wires" aria-hidden="true"></svg>
+            <div class="cig-rows">
+              <div class="cig-row" data-s="0" data-d="6"><span class="nm">Lint</span><span class="tr"><i></i></span><span class="t">–</span><span class="ch"></span></div>
+              <div class="cig-row" data-s="2" data-d="31"><span class="nm">Unit tests</span><span class="tr"><i></i></span><span class="t">–</span><span class="ch"></span></div>
+              <div class="cig-row" data-s="4" data-d="44"><span class="nm">Integration tests</span><span class="tr"><i></i></span><span class="t">–</span><span class="ch"></span></div>
+              <div class="cig-row" data-s="0" data-d="9" data-c="Layers cached"><span class="nm">Container image</span><span class="tr"><i></i></span><span class="t">–</span><span class="ch"></span></div>
+              <div class="cig-row" data-s="1" data-d="7" data-c="Cache hit"><span class="nm">Gradle build</span><span class="tr"><i></i></span><span class="t">–</span><span class="ch"></span></div>
+              <p class="cig-foot mono"><span class="cig-sum">5 jobs in parallel</span><span class="cig-tot">0s</span></p>
+            </div>
           </div>
         </div>
       </article>
       <article class="stop" id="s5">
-        <p class="mono">Depot container builds</p>
-        <div class="two">
-          <div class="hd"><h3>Up to 40<svg class="x" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1L9 9M9 1L1 9"/></svg><span class="sr">×</span> faster <span class="grey">container image builds.</span></h3><p class="body sub">Every platform on native hardware, with the layer cache already warm. Swap one word in the command you run today.</p></div>
-          <div><p class="rep"><span class="mono">Replaces</span><span>docker build on a cold runner</span></p></div>
-        </div>
-        <div class="ui" role="img" aria-label="Container build projects in the Depot dashboard, sample data">
-          <header class="mono"><span>Container Builds / Projects</span><span>Change 4f2a91 · <b>Built</b></span></header>
-          <div class="bd">
-            <div class="r" style="grid-template-columns:70px 80px 1fr 1fr;border-top:0;padding-top:0"><span class="lab" style="margin:0">Status</span><span class="lab" style="margin:0">Project</span><span class="lab" style="margin:0">Last build</span><span class="lab hide" style="margin:0">Builder</span></div>
-            <div class="r hl" style="grid-template-columns:70px 80px 1fr 1fr"><span style="display:flex;gap:8px;align-items:center"><span class="st idle"></span>Idle</span><span style="color:var(--ink)">api</span><span style="display:flex;gap:8px;align-items:center"><span class="st"></span>Succeeded · just now</span><span class="hide">us-east-1 · 16 CPUs &amp; 32 GB RAM</span></div>
-            <div class="r" style="grid-template-columns:70px 80px 1fr 1fr"><span style="display:flex;gap:8px;align-items:center"><span class="st idle"></span>Idle</span><span style="color:var(--ink)">web</span><span style="display:flex;gap:8px;align-items:center"><span class="st"></span>Succeeded · 12 minutes ago</span><span class="hide">us-east-1 · 16 CPUs &amp; 32 GB RAM</span></div>
-            <div class="r" style="grid-template-columns:70px 80px 1fr 1fr"><span style="display:flex;gap:8px;align-items:center"><span class="st idle"></span>Idle</span><span style="color:var(--ink)">worker</span><span style="display:flex;gap:8px;align-items:center"><span class="st"></span>Succeeded · 1 hour ago</span><span class="hide">us-east-1 · 4 CPUs &amp; 8 GB RAM</span></div>
-            <div class="r" style="grid-template-columns:70px 80px 1fr 1fr"><span style="display:flex;gap:8px;align-items:center"><span class="st idle"></span>Idle</span><span style="color:var(--ink)">docs</span><span style="display:flex;gap:8px;align-items:center"><span class="st"></span>Succeeded · 2 days ago</span><span class="hide">us-east-1 · 16 CPUs &amp; 32 GB RAM</span></div>
-          </div>
-        </div>
-      </article>
-      <article class="stop" id="s6">
         <p class="mono">Depot Registry · Depot Packages</p>
         <div class="two">
           <div class="hd"><h3>Published to a registry <span class="grey">your deploys pull from.</span></h3><p class="body sub">Save an image straight from the build with one flag, then serve it from a global CDN. Package caches keep upstream dependencies close too.</p></div>
@@ -1625,16 +1630,16 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 </script>
 <script>
 /* V2 hero: the beam. Light drops to a horizon in the top right and spreads across the floor in strands.
-   ONE of those strands is the line: it alone is crisp, and it carries the six stages in order toward the viewer.
+   ONE of those strands is the line: it alone is crisp, and it carries the five stages in order toward the viewer.
    Drawn live; one still frame for reduced motion. */
 (function(){
   const cv=document.querySelector('.fold'); if(!cv) return;
   const stage=cv.parentNode, ctx=cv.getContext('2d'), still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cs=getComputedStyle(document.documentElement), hex=v=>{const m=/^#([0-9a-f]{6})$/i.exec(v.trim()); if(!m) return null; const n=parseInt(m[1],16); return [n>>16,(n>>8)&255,n&255]};
   const VI=hex(cs.getPropertyValue('--violet'))||[160,51,255], PALE=[238,228,255], SKY=[0,170,255];
-  const STOPS=[['Write','Agents write and run code in isolated sandboxes.','Sandboxes · Managed Agents'],['Commit','Git-backed source control built for agent throughput.','Depot Code'],['Review','Every change read before a person has to.','Review Agents'],
-    ['Test','Run the whole suite on managed, ephemeral runners.','Depot CI'],['Build','Remote container builds, cached and fully parallelized.','Container builds'],['Publish','Published to a registry your deploys pull from.','Registry · Packages']];
-  const SD=[.2,.3,.42,.56,.73,.92], MX=-1.48;                 // the six depths along the floor, far to near (Write takes the nearest), and which strand carries them                                   // how far down the floor each stop sits: far to near, spreading out in perspective
+  const STOPS=[['Write','Agents write and run code in isolated sandboxes.','Sandboxes · Managed Agents'],['Commit','Git-backed source control built for agent throughput.','Depot Code'],['Review','Review every change against rules you write.','Review Agents'],
+    ['CI','Tests and builds of any kind, cached and run in parallel.','Depot CI'],['Deploy','Published to a registry your deploys pull from.','Registry · Packages']];
+  const SD=[.2,.32,.48,.68,.92], MX=-1.48;                 // the five depths along the floor, far to near (Write takes the nearest), and which strand carries them                                   // how far down the floor each stop sits: far to near, spreading out in perspective
   let seed=23; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647, gauss=()=>(rnd()+rnd()+rnd()+rnd()-2)/1.15;
   const lerp=(a,b,q)=>a+(b-a)*q, cl=v=>Math.max(0,Math.min(1,v)), ease=v=>1-Math.pow(1-v,3);
   const nz=(a,b)=>Math.sin(a*1.7+b)*.5+Math.sin(a*3.1-b*1.3+1.7)*.3+Math.sin(a*5.3+b*.7+4.1)*.2;
@@ -1660,8 +1665,8 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     box.appendChild(b); return b});
   function size(){dpr=Math.min(1.5,devicePixelRatio||1); w=cv.clientWidth; hc=cv.clientHeight; cv.width=Math.round(w*dpr); cv.height=Math.round(hc*dpr);
     const small=w<760; h=small?hc:stage.clientHeight; hz=h*(small?.2:.3); vx=w*(small?.8:.83); fl=h-hz; KX=(hc+2-hz)/fl;      // the canvas runs on below the hero so the light can fade out past its edge
-    stops.forEach((el,k)=>{const d=SD[5-k]; el.style.transform='translate3d('+lx(d,k).toFixed(1)+'px,'+(hz+fl*d).toFixed(1)+'px,0)'; const cd=el.querySelector('.foldcard'); if(cd&&!cd.classList.contains('up')){ const X=lx(d,k), dn=X+30+284+16>w; cd.classList.toggle('dn',dn); cd.style.setProperty('--dx',Math.min(-20,w-16-284-X).toFixed(0)+'px') }}) }
-  const PX=[MX+.34,MX-.36,MX+.13,MX-.5,.1,MX-.2];                        // each stop rides its own strand: the stages run in parallel, not one after another
+    stops.forEach((el,k)=>{const d=SD[4-k]; el.style.transform='translate3d('+lx(d,k).toFixed(1)+'px,'+(hz+fl*d).toFixed(1)+'px,0)'; const cd=el.querySelector('.foldcard'); if(cd&&!cd.classList.contains('up')){ const X=lx(d,k), dn=X+30+284+16>w; cd.classList.toggle('dn',dn); cd.style.setProperty('--dx',Math.min(-20,w-16-284-X).toFixed(0)+'px') }}) }
+  const PX=[MX+.34,MX-.36,MX+.13,MX-.5,MX-.2];                        // each stop rides its own strand: the stages run in parallel, not one after another
   const lx=(d,k)=>vx+PX[k]*fl*.8*d;                                            // the line's x at a given depth
   const fx=X=>vx+X*fl*.8*KX;                                             // where a ground position leaves the bottom edge
   function frame(now){
@@ -1744,10 +1749,10 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
   for(let i=0;i<60;i++) dust.push({l:rnd(),o:-16+140*rnd(),h:2+26*rnd()*rnd(),v:.006+.016*rnd(),z:.6+.5*rnd(),a:.05+.13*rnd(),tw:.6+2*rnd(),ph:rnd()*6.283,sky:rnd()<.12});   // faint motes, small and steady, so they read as dust in the light and not as stars
   const tile=document.createElement('canvas'); tile.width=tile.height=256; {const g=tile.getContext('2d'), im=g.createImageData(256,256); for(let i=0;i<im.data.length;i+=4) im.data[i+3]=rnd()<.5?Math.floor(60+195*rnd()):0; g.putImageData(im,0,0)}
   const grain=ctx.createPattern(tile,'repeat');
-  const SX=[130,400,670.6,895.2,1085.8,1340];
+  const SX=[130,400,670.6,895.2,1340];
   let W=0,H=0,k=1,ox=0,oy=0,dpr=1,on=false,raf=0,t0=0,gx=0,gy=0,gt=0,la=0; const ac=document.createElement('canvas'), ax=ac.getContext('2d',{willReadFrequently:true});
   // hovering a pin lights the whole track it sits on
-  const SO=[0,88,22,0,88,22], glow={0:0,22:0,88:0}; let hot=-1;
+  const SO=[0,88,22,0,22], glow={0:0,22:0,88:0}; let hot=-1;
   const heat=e=>{const b=e.target.closest&&e.target.closest('.railstop'); if(!b) return; const out=e.type==='pointerout'||e.type==='focusout'; hot=out?-1:SO[[...b.parentNode.children].indexOf(b)]; if(still){for(const o in glow) glow[o]=+o===hot?1:0; frame(0)}};
   ['pointerover','pointerout','focusin','focusout'].forEach(n=>stage.addEventListener(n,heat));
   function layout(){
@@ -1755,7 +1760,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     k=Math.min(Math.max(W/1440,H/780),H*.7/515); document.documentElement.style.setProperty('--lw',Math.max(8,Math.round(13*k))+'px'); ox=Math.max((W-1440*k)/2,W*.93-1340*k); oy=H-765*k;   // never so large that the top of the climb leaves the hero dpr=Math.min(1.5,devicePixelRatio||1);
     cv.style.left=(r.left-sr.left).toFixed(1)+'px'; cv.style.top=(r.top-sr.top).toFixed(1)+'px'; cv.style.width=W.toFixed(1)+'px'; cv.style.height=H.toFixed(1)+'px'; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
     // the pins sit on different tracks, and Test and Build sit side by side: the stages run in parallel, not one after another
-    const w0=Math.min(130,(W*.1-ox)/k), sx=[w0,w0+(600-w0)*.42,600,880,965,1340], so=[0,88,22,0,88,22];
+    const w0=Math.min(130,(W*.1-ox)/k), sx=[w0,w0+(600-w0)*.42,600,880,1340], so=[0,88,22,0,22];
     stops.forEach((gp,i)=>{ const o=so[i], q=at(sx[i],o), flat=sx[i]<660||sx[i]>1250, x=q[0]*k+ox, y=q[1]*k+oy, z=8, c=gp.children[0], sq=gp.children[1], tx=gp.children[2];
       c.setAttribute('cx',x.toFixed(1)); c.setAttribute('cy',y.toFixed(1)); c.setAttribute('r','7'); sq.setAttribute('x',(x-z/2).toFixed(1)); sq.setAttribute('y',(y-z/2).toFixed(1)); sq.setAttribute('width',z); sq.setAttribute('height',z);
       const lp=o===0?(flat?[x,y-24,'middle']:[x-12,y-12,'end']):o===88?(flat?[x,y-22*k+4,'middle']:[x+14,y+20,'start']):[x,y+42*k+4,'middle'];
@@ -1800,9 +1805,9 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 <script>
 /* Hero line stops: a hover card on each ring, placed from the ring's position on screen */
 (()=>{
-  const stage=document.querySelector('.stage'), rings=stage?[...stage.querySelectorAll('.rails .stops circle')]:[]; if(rings.length!==6) return;
-  const STOPS=[['Write','Agents write and run code in isolated sandboxes.','Sandboxes · Managed Agents','hi'],['Commit','Git-backed source control built for agent throughput.','Depot Code','hi'],['Review','Every change read before a person has to.','Review Agents','hi'],
-    ['Test','Run the whole suite on managed, ephemeral runners.','Depot CI',''],['Build','Remote container builds, cached and fully parallelized.','Container builds',''],['Publish','Published to a registry your deploys pull from.','Registry · Packages','lf']];
+  const stage=document.querySelector('.stage'), rings=stage?[...stage.querySelectorAll('.rails .stops circle')]:[]; if(rings.length!==5) return;
+  const STOPS=[['Write','Agents write and run code in isolated sandboxes.','Sandboxes · Managed Agents','hi'],['Commit','Git-backed source control built for agent throughput.','Depot Code','hi'],['Review','Review every change against rules you write.','Review Agents','hi'],
+    ['CI','Tests and builds of any kind, cached and run in parallel.','Depot CI',''],['Deploy','Published to a registry your deploys pull from.','Registry · Packages','lf']];
   const box=document.createElement('div'); box.className='railstops'; stage.appendChild(box);
   const els=STOPS.map(([name,body,prod,pos])=>{const b=document.createElement('button'); b.type='button'; b.className='railstop'; b.setAttribute('aria-label',name+': '+body);
     b.innerHTML='<i></i><span class="railcard '+pos+'"><small>'+prod+'</small><b>'+name+'</b><em>'+body+'</em></span>'; box.appendChild(b); return b});
@@ -2133,6 +2138,30 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     const rg=document.createRange(); rg.selectNodeContents(el); const right=Math.max(...[...rg.getClientRects()].map(r=>r.right)), d=ui.getBoundingClientRect().right-right;
     if(d>0) el.style.transform='translateX('+d.toFixed(1)+'px)' }) }
   addEventListener('resize',fit); (document.fonts&&document.fonts.ready||Promise.resolve()).then(fit); fit();
+})();
+
+/* CI card graph: wires fan out from the push to every job; the run plays when the card is on screen, holds on Passed, then plays again */
+(()=>{ const ui=document.querySelector('.cig'); if(!ui) return;
+  const svg=ui.querySelector('.cig-wires'), rows=[...ui.querySelectorAll('.cig-row')], state=ui.querySelector('.cig-state'), tot=ui.querySelector('.cig-tot'), sum=ui.querySelector('.cig-sum');
+  const J=rows.map(r=>({r,s:+r.dataset.s,d:+r.dataset.d,c:r.dataset.c||'',bar:r.querySelector('.tr i'),t:r.querySelector('.t'),ch:r.querySelector('.ch')}));
+  const END=Math.max(...J.map(j=>j.s+j.d)), RATE=10, HOLD=2600, NS='http://www.w3.org/2000/svg';   // RATE: simulated seconds per real second
+  let paths=[];
+  function wire(){ svg.innerHTML=''; const b=svg.getBoundingClientRect(); if(!b.width) return; const y0=b.height/2;
+    paths=J.map(j=>{ const rb=j.r.getBoundingClientRect(), y=rb.top+rb.height/2-b.top, p=document.createElementNS(NS,'path'); p.setAttribute('d','M0 '+y0.toFixed(1)+' C'+(b.width*.55).toFixed(1)+' '+y0.toFixed(1)+' '+(b.width*.45).toFixed(1)+' '+y.toFixed(1)+' '+b.width.toFixed(1)+' '+y.toFixed(1)); svg.appendChild(p); return p }) }
+  const fmt=v=>Math.floor(v)+'s';
+  function show(t){ let all=true;
+    J.forEach((j,i)=>{ const q=Math.max(0,Math.min(1,(t-j.s)/j.d)), done=q>=1, run=q>0&&!done; if(!done) all=false;
+      j.bar.style.marginLeft=(j.s/END*100).toFixed(2)+'%'; j.bar.style.left=(j.s/END*100).toFixed(2)+'%'; j.bar.style.marginLeft='0'; j.bar.style.width=(j.d/END*100*q).toFixed(2)+'%';
+      j.t.textContent=q>0?fmt(Math.min(t-j.s,j.d)):'–'; j.r.classList.toggle('done',done&&!j.c); j.r.classList.toggle('hit',done&&!!j.c); j.ch.textContent=j.c;
+      const p=paths[i]; if(p){ p.classList.toggle('run',run); p.classList.toggle('ok',done&&!j.c); p.classList.toggle('hit',done&&!!j.c) } });
+    tot.textContent=fmt(Math.min(t,END)); ui.classList.toggle('fin',all); state.textContent=all?'Passed':'Running';
+    sum.textContent=all?'5 jobs passed · 2 cached':'5 jobs in parallel' }
+  let raf=0, t0=0, on=false;
+  function loop(now){ const t=(now-t0)/1000*RATE; if(t>END+HOLD/1000*RATE){ t0=now } show(Math.min(t,END)); if(on) raf=requestAnimationFrame(loop) }
+  wire(); addEventListener('resize',wire); (document.fonts&&document.fonts.ready||Promise.resolve()).then(wire);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){ show(END); return }
+  show(0);
+  new IntersectionObserver(es=>{ const v=es[0].isIntersecting; if(v&&!on){ on=true; wire(); t0=performance.now(); raf=requestAnimationFrame(loop) } else if(!v&&on){ on=false; cancelAnimationFrame(raf) } },{threshold:.35}).observe(ui);
 })();
 </script>
 </body>

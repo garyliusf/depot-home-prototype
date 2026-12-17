@@ -93,7 +93,7 @@ nav li.hasmega{align-self:stretch;display:flex;align-items:center}
 .mega::after{content:"";position:absolute;left:0;right:0;top:calc(100% + 1px);height:100vh;background:rgba(4,4,6,.62);pointer-events:none}
 .mega>.wrap{display:block;height:auto;padding-top:40px;padding-bottom:36px}
 /* the loop: the lifecycle runs along the top; the dashed return brings it back round, so no stage is the start or the end */
-.loop{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:40px}
+.loop{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:40px}
 .loop::before{content:"";position:absolute;inset:0;border:1px dashed #2c2c31;border-top:0;border-radius:0 0 14px 14px;pointer-events:none}
 .loop .rail{position:absolute;left:0;right:0;top:0;height:1px;background:#2c2c31}
 .loop .rail i{position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;transform:scaleX(0);transform-origin:0 50%;transition:transform .2s ease}
@@ -452,17 +452,15 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
                 <a class="mi" href="#"><b>Depot Code <em>Beta</em></b><span>Git-backed source control built for agent throughput.</span></a>
               </div>
               <div class="stg" style="--i:2"><i aria-hidden="true"></i><p class="mono sh">Review</p>
-                <a class="mi" href="#"><b>Review Agents <em class="new">New</em></b><span>Every change read before a person has to.</span></a>
+                <a class="mi" href="#"><b>Review Agents <em class="new">New</em></b><span>Review every change against rules you write.</span></a>
               </div>
-              <div class="stg lit" style="--i:3"><i aria-hidden="true"></i><p class="mono sh">Test</p>
-                <a class="mi" href="ci.html" aria-current="page"><b>Depot CI</b><span>Programmable CI engine. Same workflow syntax, faster everything else.</span></a>
-                <a class="mi" href="#"><b>GitHub Actions Runners</b><span>Fully managed runners for GitHub Actions.</span></a>
-                <a class="mi" href="#"><b>Depot Cache</b><span>Remote caching for Bazel, Go, Gradle, Turborepo, Sccache and Pants.</span></a>
-              </div>
-              <div class="stg" style="--i:4"><i aria-hidden="true"></i><p class="mono sh">Build</p>
+              <div class="stg lit" style="--i:3"><i aria-hidden="true"></i><p class="mono sh">CI</p>
+                <a class="mi" href="ci.html" aria-current="page"><b>Depot CI</b><span>Programmable CI engine. Bring your GitHub Actions workflows, run them 10× faster.</span></a>
                 <a class="mi" href="#"><b>Container Builds</b><span>Remote container builds, for CI and local development.</span></a>
+                <a class="mi" href="#"><b>Depot Cache</b><span>Remote caching for Bazel, Go, Gradle, Turborepo, Sccache and Pants.</span></a>
+                <a class="mi" href="#"><b>GitHub Actions Runners</b><span>Fully managed runners for GitHub Actions.</span></a>
               </div>
-              <div class="stg" style="--i:5"><i aria-hidden="true"></i><p class="mono sh">Publish</p>
+              <div class="stg" style="--i:4"><i aria-hidden="true"></i><p class="mono sh">Deploy</p>
                 <a class="mi" href="#"><b>Depot Registry</b><span>Store, cache and distribute container images and OCI artifacts.</span></a>
                 <a class="mi" href="#"><b>Depot Packages</b><span>Publish private packages and cache upstream dependencies.</span></a>
               </div>
