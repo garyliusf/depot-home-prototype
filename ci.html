@@ -254,6 +254,7 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 .step.go{color:var(--body)}
 .step.done{color:var(--ink)}
 .step.done .ck{opacity:1}
+.step .t,.lane .tot b{text-transform:none}
 .lane .tot{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;margin-top:14px;padding-top:16px;border-top:1px dashed #232327;font-family:var(--mono);font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
 .lane .tot b{grid-column:3;font-weight:400;font-variant-numeric:tabular-nums;color:var(--body)}
 .lane .tot span{grid-column:2}
@@ -513,7 +514,7 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
     <div class="head2">
       <p class="mono">Depot CI</p>
       <h2>A new CI engine. <span class="grey">Fast by design.</span></h2>
-      <p class="body">Bring your existing GitHub Actions workflows and start running in minutes, or build something new.</p>
+      <p class="body">Depot CI is its own engine with no dependency on GitHub Actions. It reads the same workflow syntax, so your existing workflows move over in minutes.</p>
       <a class="link" href="#">Read the docs</a>
     </div>
     <div class="race" aria-label="The same CI workflow on GitHub Actions and on Depot CI">
@@ -522,7 +523,6 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
         <div class="lane gh"><div class="lh"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub Actions</div><div class="steps"></div><div class="tot"><span>Total</span><b class="sum">0s</b></div></div>
         <div class="lane dp edge"><div class="lh"><img src="depot-mark.svg" alt="" onerror="this.remove()">Depot CI<span class="badge">10× faster</span></div><div class="steps"></div><div class="tot"><span>Total</span><b class="sum">0s</b></div></div>
       </div>
-      <p class="mono cmpnote">Illustrative timings for one workflow</p>
     </div>
   </div>
 </section>
@@ -531,16 +531,15 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 <section class="eng" id="engine">
   <div class="wrap">
     <div class="txt">
-      <p class="mono">A new CI engine</p>
       <h2>Your workflows. <span class="grey">A fundamentally faster engine.</span></h2>
-      <p class="body">Bring the GitHub Actions workflows you already have. Depot CI runs them with parallel steps inside a job, fast starts on pre-warmed sandboxes and caching built in, all on Switchyard, Depot's orchestration and compute engine.</p>
+      <p class="body">Keep the GitHub Actions syntax you already know, without relying on GitHub Actions to run it. Depot CI runs your workflows with parallel steps inside a job, fast starts on pre-warmed sandboxes and caching built in, all on Switchyard, Depot's orchestration and compute engine.</p>
       <a class="link" href="#">See how it works</a>
     </div>
     <div class="dia" role="img" aria-label="Four ways in: Depot CI workflows, GitHub Actions, the CLI and the API, all feeding one engine, which runs on Switchyard's orchestration and compute layers">
       <div class="ins"><span>Depot CI</span><span>GitHub Actions</span><span>CLI</span><span>API</span></div>
       <div class="wires" aria-hidden="true"><i style="--d:0s"></i><i style="--d:.6s"></i><i style="--d:1.2s"></i><i style="--d:1.8s"></i></div>
       <div class="box edge">
-        <div class="bh"><b>Engine</b><span class="mono">Depot CI</span></div>
+        <div class="bh"><b>Depot CI Engine</b></div>
         <div class="caps"><span>Parallel steps</span><span>Built-in caching</span><span>SSH debugging</span><span>Custom images</span><span>Job metrics</span><span>Local runs</span></div>
       </div>
       <div class="down" aria-hidden="true"><i style="--d:.3s"></i><i style="--d:1.5s"></i></div>
@@ -559,7 +558,6 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 <section id="why">
   <div class="wrap">
     <div class="sh2">
-      <p class="mono">Why Depot CI</p>
       <h2>CI shouldn't be <span class="grey">the bottleneck.</span></h2>
       <p class="body">You can write code faster than ever. CI still queues, blocks and slows you down.</p>
     </div>

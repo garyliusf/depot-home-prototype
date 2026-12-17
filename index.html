@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Depot · Home page redesign (prototype)</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="claude:search" content="A home page design prototype for Depot, a software delivery platform. The dark hero shows a violet beam of light landing on a floor and fanning out into many fine strands, one of which carries six hover stops: Write, Store, Review, Test, Build, Publish. Below are customer logos, product sections and quotes. Also called a landing page mockup or marketing site concept.">
+<meta name="claude:search" content="A home page design prototype for Depot, a software delivery platform. The dark hero shows a violet beam of light landing on a floor and fanning out into many fine strands, one of which carries six hover stops: Write, Commit, Review, Test, Build, Publish. Below are customer logos, product sections and quotes. Also called a landing page mockup or marketing site concept.">
 <style>
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -851,8 +851,8 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
                 <a class="mi" href="#"><b>Sandboxes</b><span>Isolated machines for agents and engineers, from the Sandbox SDK.</span></a>
                 <a class="mi" href="#"><b>Managed Agents</b><span>Run Claude Code, OpenAI, Devin and Amp sessions in Depot sandboxes.</span></a>
               </div>
-              <div class="stg" style="--i:1"><i aria-hidden="true"></i><p class="mono sh">Store</p>
-                <a class="mi" href="#"><b>Depot Code <em>Beta</em></b><span>Git hosting built for throughput.</span></a>
+              <div class="stg" style="--i:1"><i aria-hidden="true"></i><p class="mono sh">Commit</p>
+                <a class="mi" href="#"><b>Depot Code <em>Beta</em></b><span>Git-backed source control built for agent throughput.</span></a>
               </div>
               <div class="stg" style="--i:2"><i aria-hidden="true"></i><p class="mono sh">Review</p>
                 <a class="mi" href="#"><b>Review Agents <em class="new">New</em></b><span>Every change read before a person has to.</span></a>
@@ -917,11 +917,11 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
         <g class="lightfx"><polygon fill="url(#lgHi)"/><polygon fill="url(#lgHi)"/><polygon fill="url(#lgHi)"/><polygon fill="url(#lgHi)"/></g>
       </g>
       <circle class="vglow" fill="url(#vglow)"/>
-      <g class="stops"><g><circle/><rect/><text>WRITE</text></g><g><circle/><rect/><text>STORE</text></g><g><circle/><rect/><text>REVIEW</text></g><g><circle/><rect/><text>TEST</text></g><g><circle/><rect/><text>BUILD</text></g><g><circle/><rect/><text>PUBLISH</text></g></g>
+      <g class="stops"><g><circle/><rect/><text>WRITE</text></g><g><circle/><rect/><text>COMMIT</text></g><g><circle/><rect/><text>REVIEW</text></g><g><circle/><rect/><text>TEST</text></g><g><circle/><rect/><text>BUILD</text></g><g><circle/><rect/><text>PUBLISH</text></g></g>
     </svg>
     <div class="wrap">
       <h1>Software delivery<br><span class="grey">built for machine scale.</span></h1>
-      <p class="body">Depot replaces the whole path a change takes: written, stored, reviewed, tested, built and published. One line, on one compute layer.</p>
+      <p class="body">Depot replaces the whole path a change takes: written, committed, reviewed, tested, built and published. One line, on one compute layer.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#">Start building for free</a>
         <a class="btn btn-ghost" href="#">Talk to engineering</a>
@@ -984,16 +984,16 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
       <h2>Replace the whole line. <span class="grey">From code written to artifact published.</span></h2>
     </div>
     <div class="linewrap">
-      <ol class="index"><li><a href="#s1" data-i="1"><span class="mono">01</span>Write<small>Sandboxes · Managed Agents</small></a></li><li><a href="#s2" data-i="2"><span class="mono">02</span>Store<small>Depot Code</small></a></li><li><a href="#s3" data-i="3"><span class="mono">03</span>Review<small>Review Agents</small></a></li><li><a href="#s4" data-i="4"><span class="mono">04</span>Test<small>CI · Runners · Cache</small></a></li><li><a href="#s5" data-i="5"><span class="mono">05</span>Build<small>Container builds</small></a></li><li><a href="#s6" data-i="6"><span class="mono">06</span>Publish<small>Registry · Packages</small></a></li></ol>
+      <ol class="index"><li><a href="#s1" data-i="1"><span class="mono">01</span>Write<small>Sandboxes · Managed Agents</small></a></li><li><a href="#s2" data-i="2"><span class="mono">02</span>Commit<small>Depot Code</small></a></li><li><a href="#s3" data-i="3"><span class="mono">03</span>Review<small>Review Agents</small></a></li><li><a href="#s4" data-i="4"><span class="mono">04</span>Test<small>CI · Runners · Cache</small></a></li><li><a href="#s5" data-i="5"><span class="mono">05</span>Build<small>Container builds</small></a></li><li><a href="#s6" data-i="6"><span class="mono">06</span>Publish<small>Registry · Packages</small></a></li></ol>
       <div>
       <article class="stop" id="s1">
         <p class="mono">Depot Sandboxes · Depot Managed Agents</p>
         <div class="two">
-          <h3>Agents and engineers write code in isolated machines.</h3>
+          <h3>Agents write and run code in isolated machines.</h3>
           <div><p class="body">Linux microVMs for running code, tests and agents. Create them from your own code, or connect the agent provider you already use.</p><p class="rep"><span class="mono">Replaces</span><span>Laptops and hand-rolled agent VMs</span></p></div>
         </div>
         <div class="ui" role="img" aria-label="Managed Runs in the Depot dashboard, sample data">
-          <header class="mono"><span>Agents / Managed Runs</span><span>Change 4f2a91 · <b>Written</b></span></header>
+          <header class="mono"><span>Agents / Managed Runs</span><span>Change 4f2a91 · <b>Drafted</b></span></header>
           <div class="bd">
             <div class="ui-tabs"><span class="a">All</span><span>Running</span><span>Failed</span><span>Succeeded</span></div>
             <div class="r hl w" style="grid-template-columns:9px 130px 1fr auto"><span class="st"></span><span class="chip">Claude Code</span><span>Fix the flaky retry test</span><span class="tail">3m · just now</span></div>
@@ -1007,11 +1007,11 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
       <article class="stop" id="s2">
         <p class="mono">Depot Code · Public beta</p>
         <div class="two">
-          <h3>Git built for agents and engineers.</h3>
+          <h3>Git-backed source control built for agent throughput.</h3>
           <div><p class="body">Source control on a diskless Git server that scales horizontally under heavy read and write load. Push to it directly, or mirror your GitHub repositories.</p><p class="rep"><span class="mono">Replaces</span><span>A Git host that pins repositories to file servers</span></p></div>
         </div>
         <div class="ui" role="img" aria-label="Depot Code repositories in the Depot dashboard, sample data">
-          <header class="mono"><span>Code / Repositories</span><span>Change 4f2a91 · <b>Stored</b></span></header>
+          <header class="mono"><span>Code / Repositories</span><span>Change 4f2a91 · <b>Committed</b></span></header>
           <div class="bd">
             <div class="ui-tabs"><span class="a">All repositories<em>12</em></span><span>Standalone<em>8</em></span><span>Mirrored<em>4</em></span></div>
             <div class="r hl c" style="grid-template-columns:150px 1fr auto"><span class="id">acme/api</span><span>fix: back off on retry</span><span class="tail">just now</span></div>
@@ -1117,7 +1117,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 <!-- 4a. Proof: case studies -->
 <section id="cases">
   <div class="wrap">
-    <div class="thead mid"><h2>Case studies</h2></div>
+    <div class="thead mid"><h2>Don&rsquo;t take our word for it.</h2></div>
     <div class="cstabs" role="tablist" aria-label="Case studies"><button type="button" role="tab" class="cstab on" aria-selected="true" aria-controls="cs-planetscale" id="cst-planetscale" data-logo="PlanetScale"><span class="sr">PlanetScale</span></button><button type="button" role="tab" class="cstab" aria-selected="false" aria-controls="cs-astral" id="cst-astral" data-logo="Astral"><span class="sr">Astral</span></button><button type="button" role="tab" class="cstab" aria-selected="false" aria-controls="cs-inference" id="cst-inference" data-logo="Inference"><span class="sr">Inference</span></button><button type="button" role="tab" class="cstab" aria-selected="false" aria-controls="cs-nominal" id="cst-nominal" data-logo="Nominal"><span class="sr">Nominal</span></button><button type="button" role="tab" class="cstab" aria-selected="false" aria-controls="cs-bastion" id="cst-bastion" data-logo="Bastion"><span class="sr">Bastion</span></button><button type="button" role="tab" class="cstab" aria-selected="false" aria-controls="cs-jane-app" id="cst-jane-app" data-logo="Jane"><span class="sr">Jane</span></button></div>
     <div class="csstage"><article class="cspan on" id="cs-planetscale" role="tabpanel" aria-labelledby="cst-planetscale"><div class="csl"><h3>PlanetScale scrapped Buildkite for Depot <span>and stopped worrying about CI.</span></h3><blockquote><p>“I'm already seeing run times cut in half or even better on some of our CI jobs, just by moving to runners.”</p><footer class="mono">Joe Miller, Infrastructure Engineer</footer></blockquote><a class="btn btn-ghost csbtn" href="https://depot.dev/customers/planetscale" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>2x</dt><dd class="mono">faster CI runs than self-hosted runners</dd></div><div><dt>4 min</dt><dd class="mono">dev-tooling builds, down from 10–12 min</dd></div><div><dt>50%</dt><dd class="mono">faster Terraform jobs</dd></div></dl></article><article class="cspan" id="cs-astral" role="tabpanel" aria-labelledby="cst-astral"><div class="csl"><h3>Astral made CI runs up to 4.7x faster <span>and cut the cost of its test jobs.</span></h3><blockquote><p>“We care a lot about the speed of our CI and Depot is consistently faster.”</p><footer class="mono">Zanie Blue, Software Engineer</footer></blockquote><a class="btn btn-ghost csbtn" href="https://depot.dev/customers/astral" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>4.7x</dt><dd class="mono">faster Ruff ecosystem tests, 14 min to 3 min</dd></div><div><dt>43%</dt><dd class="mono">faster Linux test runs in uv</dd></div><div><dt>~20%</dt><dd class="mono">lower cost on uv's Unix test jobs</dd></div></dl></article><article class="cspan" id="cs-inference" role="tabpanel" aria-labelledby="cst-inference"><div class="csl"><h3>Inference ships 4x faster <span>with zero CI infrastructure failures.</span></h3><blockquote><p>“We can now rely on the fact that when we push code our Actions will always run.”</p><footer class="mono">Harry Bairstow, Senior Engineer</footer></blockquote><a class="btn btn-ghost csbtn" href="https://depot.dev/customers/inference" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>12x</dt><dd class="mono">faster end-to-end deployments</dd></div><div><dt>4x</dt><dd class="mono">faster cached builds</dd></div><div><dt>Zero</dt><dd class="mono">CI infrastructure failures since migrating</dd></div></dl></article><article class="cspan" id="cs-nominal" role="tabpanel" aria-labelledby="cst-nominal"><div class="csl"><h3>Nominal scales CI for AI&#8209;driven PRs <span>and goes from merge to live in 10 minutes.</span></h3><blockquote><p>“The ergonomics are just so simple.”</p><footer class="mono">Leo Galindo-Frias, Software Engineer, Developer Infrastructure</footer></blockquote><a class="btn btn-ghost csbtn" href="https://depot.dev/customers/nominal" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>16x</dt><dd class="mono">faster Windows linking, 8 min to 30 seconds</dd></div><div><dt>3x</dt><dd class="mono">faster Docker builds across three services</dd></div><div><dt>10 min</dt><dd class="mono">from merge to live, end to end</dd></div></dl></article><article class="cspan" id="cs-bastion" role="tabpanel" aria-labelledby="cst-bastion"><div class="csl"><h3>Bastion cut build times by 6x <span>and halved its GitHub Actions spend.</span></h3><blockquote><p>“Do you wanna save money and go faster? Use Depot.”</p><footer class="mono">Jameel Al-Aziz, CTO</footer></blockquote><a class="btn btn-ghost csbtn" href="https://depot.dev/customers/bastion" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>6x</dt><dd class="mono">faster Rust Docker image builds</dd></div><div><dt>2x</dt><dd class="mono">increase in PR throughput</dd></div><div><dt>50%</dt><dd class="mono">reduction in GitHub Actions spend</dd></div></dl></article><article class="cspan" id="cs-jane-app" role="tabpanel" aria-labelledby="cst-jane-app"><div class="csl"><h3>Jane cut GitHub Actions costs in half <span>and increased throughput by 25%.</span></h3><blockquote><p>“Last year, the most impactful project we did for Engineering at Jane was migrating to Depot.”</p><footer class="mono">Alonso Suarez, Staff DevOps Engineer</footer></blockquote><a class="btn btn-ghost csbtn" href="https://depot.dev/customers/jane-app" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>55%</dt><dd class="mono">reduction in GitHub Actions spend</dd></div><div><dt>2.4x</dt><dd class="mono">faster key end-to-end test jobs</dd></div><div><dt>25%</dt><dd class="mono">increase in build throughput</dd></div></dl></article></div>
   </div>
@@ -1137,7 +1137,6 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 <section>
   <div class="wrap">
     <div class="head mid">
-      <p class="mono">The guardrails</p>
       <h2>Agent speed. <span class="grey">Engineering discipline.</span></h2>
       <p class="body">Every build, cache write and runner is isolated, attributed and logged.</p>
     </div>
@@ -1602,7 +1601,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
   const stage=cv.parentNode, ctx=cv.getContext('2d'), still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cs=getComputedStyle(document.documentElement), hex=v=>{const m=/^#([0-9a-f]{6})$/i.exec(v.trim()); if(!m) return null; const n=parseInt(m[1],16); return [n>>16,(n>>8)&255,n&255]};
   const VI=hex(cs.getPropertyValue('--violet'))||[160,51,255], PALE=[238,228,255], SKY=[0,170,255];
-  const STOPS=[['Write','Agents and engineers write code in isolated sandboxes.','Sandboxes · Managed Agents'],['Store','Git built for agents and engineers.','Depot Code'],['Review','Every change read before a person has to.','Review Agents'],
+  const STOPS=[['Write','Agents write and run code in isolated sandboxes.','Sandboxes · Managed Agents'],['Commit','Git-backed source control built for agent throughput.','Depot Code'],['Review','Every change read before a person has to.','Review Agents'],
     ['Test','Run the whole suite on managed, ephemeral runners.','Depot CI'],['Build','Remote container builds, cached and fully parallelized.','Container builds'],['Publish','Published to a registry your deploys pull from.','Registry · Packages']];
   const SD=[.2,.3,.42,.56,.73,.92], MX=-1.48;                 // the six depths along the floor, far to near (Write takes the nearest), and which strand carries them                                   // how far down the floor each stop sits: far to near, spreading out in perspective
   let seed=23; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647, gauss=()=>(rnd()+rnd()+rnd()+rnd()-2)/1.15;
@@ -1771,7 +1770,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 /* Hero line stops: a hover card on each ring, placed from the ring's position on screen */
 (()=>{
   const stage=document.querySelector('.stage'), rings=stage?[...stage.querySelectorAll('.rails .stops circle')]:[]; if(rings.length!==6) return;
-  const STOPS=[['Write','Agents and engineers write code in isolated sandboxes.','Sandboxes · Managed Agents','hi'],['Store','Git built for agents and engineers.','Depot Code','hi'],['Review','Every change read before a person has to.','Review Agents','hi'],
+  const STOPS=[['Write','Agents write and run code in isolated sandboxes.','Sandboxes · Managed Agents','hi'],['Commit','Git-backed source control built for agent throughput.','Depot Code','hi'],['Review','Every change read before a person has to.','Review Agents','hi'],
     ['Test','Run the whole suite on managed, ephemeral runners.','Depot CI',''],['Build','Remote container builds, cached and fully parallelized.','Container builds',''],['Publish','Published to a registry your deploys pull from.','Registry · Packages','lf']];
   const box=document.createElement('div'); box.className='railstops'; stage.appendChild(box);
   const els=STOPS.map(([name,body,prod,pos])=>{const b=document.createElement('button'); b.type='button'; b.className='railstop'; b.setAttribute('aria-label',name+': '+body);
