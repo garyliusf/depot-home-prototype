@@ -921,7 +921,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     </svg>
     <div class="wrap">
       <h1>Software delivery<br><span class="grey">built for machine scale.</span></h1>
-      <p class="body">Depot gives engineering teams fast source control, CI and registries made for agents, so they ship software they trust at AI speed.</p>
+      <p class="body">Depot gives engineering teams source control, CI and registries that move at the speed of their agents.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#">Start building for free</a>
         <a class="btn btn-ghost" href="#">Talk to engineering</a>
@@ -1260,7 +1260,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     <div class="row" data-k="rest"><span class="mono"></span></div>
   </details>
   <details name="pick"><summary class="mono">Concept<b></b><i></i></summary>
-    <div class="herorow"><button type="button" data-h="line">Static</button><button type="button" data-h="beam">Prism</button><button type="button" data-h="ascii">Ascii</button></div>
+    <div class="herorow"><button type="button" data-h="line">Static</button><button type="button" data-h="beam">Prism</button></div>
   </details>
   <details name="pick"><summary class="mono">Slider<b></b><i></i></summary>
     <div class="herorow"><button type="button" data-s="text">Script</button><button type="button" data-s="static">Signal</button><button type="button" data-s="lines">Lines</button><button type="button" data-s="type">ASCII</button></div>
@@ -1785,7 +1785,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
   const btns=[...document.querySelectorAll('.pick .herorow button[data-h]')]; if(!btns.length) return;
   function set(h){ document.body.classList.toggle('hero-line',h!=='beam'); document.body.classList.toggle('hero-ascii',h==='ascii');   /* Ascii is the track hero, set as characters */ btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===h)); try{localStorage.setItem('pick-hero',h)}catch(e){} const say=()=>{dispatchEvent(new Event('resize')); dispatchEvent(new Event('hero:change'))}; say(); requestAnimationFrame(()=>requestAnimationFrame(say)) }   // said again two frames later, once the newly shown hero has a size
   btns.forEach(b=>b.onclick=()=>set(b.dataset.h));
-  let saved=null; try{saved=localStorage.getItem('pick-hero')}catch(e){} set(['beam','ascii'].includes(saved)?saved:'line');
+  let saved=null; try{saved=localStorage.getItem('pick-hero')}catch(e){} set(['beam'].includes(saved)?saved:'line');
 })();
 </script>
 <script>
