@@ -47,6 +47,9 @@ section{--gx:max(var(--pad),calc(50% - 720px + var(--pad)));border-image:linear-
 .head{display:grid;grid-template-columns:1fr 1fr;gap:32px 64px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
 .head .mono{grid-column:1/-1}
 .head.solo h2{grid-column:1/-1;max-width:18em}
+#lifecycle .head.solo h2{line-height:1}
+#lifecycle .head.solo h2 .grey{display:block}
+#lifecycle .linewrap{margin-top:40px}   /* no heading here now: the stages start just under the line's corner */   /* the grey half gets its own line, so "From" never hangs off the first */   /* same line height as "Depot is everything after." above it */
 .head>.body{justify-self:end;text-align:right;text-wrap:balance}
 @media(max-width:860px){.head>.body{justify-self:start;text-align:left}}
 @media(max-width:860px){.head{grid-template-columns:1fr}}
@@ -357,7 +360,7 @@ canvas.fold{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% + 140
 .whypanel.locked::before{animation-duration:.5s}
 #why.flat .whybar{display:none} #why.flat .whypanel{clip-path:none} #why.flat .whypanel::before{display:none}
 .whyturn{margin:0;padding:0 20px;text-align:center;font-size:clamp(36px,5vw,72px);line-height:1;letter-spacing:-.03em;font-weight:500}
-.whyturn .wm{position:relative;display:inline-block;height:.92em;width:3.1625em;vertical-align:-.14em;background:var(--violet);-webkit-mask:var(--wm) center/100% 100% no-repeat;mask:var(--wm) center/100% 100% no-repeat;will-change:transform}
+.whyturn .wm{position:relative;display:inline-block;height:.785em;width:2.699em;vertical-align:-.121em;background:var(--violet);-webkit-mask:var(--wm) center/100% 100% no-repeat;mask:var(--wm) center/100% 100% no-repeat;will-change:transform}
 /* flat in whichever purple the Rest swatch is set to, with the page's grain shifting slowly over it: the same as the footer logo */
 .whyturn .wm::before{content:"";position:absolute;inset:0;background-color:#6f8bff;background-image:var(--grain),var(--streak),linear-gradient(90deg,var(--violet),var(--blue));background-size:180px 180px,320px 320px,100% 100%;animation:vstatic .5s steps(1,end) infinite}
 .whyturn .wmw{display:inline-block;filter:drop-shadow(calc(-1.5px - var(--st,0)*3.5px) 0 0 rgba(255,70,110,.6)) drop-shadow(calc(1.5px + var(--st,0)*3.5px) 0 0 rgba(90,214,245,.6));will-change:transform,filter}
@@ -427,7 +430,7 @@ canvas.fold{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% + 140
 @media(max-width:980px){#why.flat .whypanel .facts.readout{padding:0;max-width:none}#why.flat .whypanel .facts.readout div{white-space:normal}}
 @media(prefers-reduced-motion:reduce){#why.flat .whypanel .facts.readout .sq{animation:none}}
 /* the readout leads straight into the heading below it */
-@media(min-width:981px){#why.flat{padding-bottom:0} #why.flat .whystage{padding-bottom:0} #lifecycle{padding-top:clamp(48px,5vw,76px)}}
+@media(min-width:981px){#why.flat{padding-bottom:0} #why.flat .whystage{padding-bottom:0} #lifecycle{padding-top:0}   /* no heading here now: the stages start just under the line's corner */}
 /* "Replaces …": the strike is drawn across, left to right, as the line scrolls into view */
 /* the text starts white and begins to grey; a beat later a line crosses it off */
 p.rep.strike{gap:24px}   /* room for the line to overshoot the words without touching the label */
@@ -711,9 +714,9 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 @media(max-width:980px){.stop{opacity:1}}
 @media(prefers-reduced-motion:reduce){.stop{transition:none}}
 /* First view: the right side waits lower and dim; it rises and lights once the section is scrolled up */
-.linewrap>div{transform:translate3d(0,calc((1 - var(--rv,1))*130px),0);will-change:transform}
+.linewrap>div{transform:translate3d(0,calc((1 - var(--rv,1))*36px),0);will-change:transform}
 /* the stage nav starts lower too, level with the first panel on the right, and rises with it */
-@media(min-width:981px){.linewrap>.index{transform:translate3d(0,calc((1 - var(--rv,1))*116px),0);will-change:transform}}
+@media(min-width:981px){.linewrap>.index{transform:translate3d(0,calc((1 - var(--rv,1))*28px),0);will-change:transform}}
 @media(prefers-reduced-motion:reduce){.linewrap>.index{transform:none}}
 .linewrap.rest .stop{opacity:.16;transition:none}
 .linewrap.rest .stop:first-child{opacity:calc(.16 + var(--rv,1)*.84)}
@@ -965,13 +968,8 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     </div>
     <i class="whybar t"></i><i class="whybar b"></i>
     <div class="whypanel">
-      <h2 class="whyturn" aria-label="Depot is one line for all of it."><span class="wmw"><span class="wm" aria-hidden="true"></span></span> <span class="tw">is</span> <span class="tw">one</span> <span class="tw">line</span> <span class="tw">for</span> <span class="tw">all</span> <span class="tw">of</span> <span class="tw">it.</span><span class="whyone" aria-hidden="true"><span style="--o:-16px"><i></i>Write</span><span style="--o:12px"><i></i>Store</span><span style="--o:-7px"><i></i>Review</span><span style="--o:18px"><i></i>Test</span><span style="--o:-12px"><i></i>Build</span><span style="--o:9px"><i></i>Publish</span></span></h2>
-      <div class="wrap"><div class="facts readout">
-        <div><i class="sq" aria-hidden="true"></i><span class="k">Container image builds</span><span class="ld" aria-hidden="true"></span><span class="v"><b><span class="n" data-v="40">40</span>×</b> faster</span></div>
-        <div><i class="sq" aria-hidden="true"></i><span class="k">CI engine</span><span class="ld" aria-hidden="true"></span><span class="v"><b><span class="n" data-v="10">10</span>×</b> faster</span></div>
-        <div><i class="sq" aria-hidden="true"></i><span class="k">Builds with shared cache</span><span class="ld" aria-hidden="true"></span><span class="v"><b><span class="n" data-v="10">10</span>×</b> faster</span></div>
-        <div><i class="sq" aria-hidden="true"></i><span class="k">Compliance</span><span class="ld" aria-hidden="true"></span><span class="v"><b>SOC 2</b> Type II</span></div>
-      </div></div>
+      <h2 class="whyturn" aria-label="Depot is everything after."><span class="wmw"><span class="wm" aria-hidden="true"></span></span> <span class="tw">is</span> <span class="tw">everything</span> <span class="tw">after.</span><span class="whyone" aria-hidden="true"><span style="--o:-16px"><i></i>Write</span><span style="--o:12px"><i></i>Commit</span><span style="--o:-7px"><i></i>Review</span><span style="--o:18px"><i></i>Test</span><span style="--o:-12px"><i></i>Build</span><span style="--o:9px"><i></i>Publish</span></span></h2>
+      <div class="wrap"><div class="facts readout" aria-hidden="true"></div></div>
     </div>
   </div>
 </section>
@@ -979,10 +977,6 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 <!-- 3. The lifecycle -->
 <section id="lifecycle">
   <div class="wrap">
-    <div class="head solo">
-      <p class="mono">The line</p>
-      <h2>Replace the whole line. <span class="grey">From code written to artifact published.</span></h2>
-    </div>
     <div class="linewrap">
       <ol class="index"><li><a href="#s1" data-i="1"><span class="mono">01</span>Write<small>Sandboxes · Managed Agents</small></a></li><li><a href="#s2" data-i="2"><span class="mono">02</span>Commit<small>Depot Code</small></a></li><li><a href="#s3" data-i="3"><span class="mono">03</span>Review<small>Review Agents</small></a></li><li><a href="#s4" data-i="4"><span class="mono">04</span>Test<small>CI · Runners · Cache</small></a></li><li><a href="#s5" data-i="5"><span class="mono">05</span>Build<small>Container builds</small></a></li><li><a href="#s6" data-i="6"><span class="mono">06</span>Publish<small>Registry · Packages</small></a></li></ol>
       <div>
