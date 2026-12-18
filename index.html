@@ -1154,7 +1154,7 @@ body.hero-exp .whyturn .wmw{filter:none!important}
 </head>
 <body>
 <script>/* Set the hero concept on <body> before anything draws, so the hero starts once with the right concept instead of starting as Static and restarting */
-(function(){ var h='streak'; try{ if(localStorage.getItem('defaults-v')==='energy1'){ var v=localStorage.getItem('pick-hero'); if(['line','beam','lights','fiber2','experiment','streak'].indexOf(v)>=0) h=v } }catch(e){}
+(function(){ var h='streak'; try{ if(localStorage.getItem('defaults-v')==='energy2'){ var v=localStorage.getItem('pick-hero'); if(['line','beam','lights','fiber2','experiment','streak'].indexOf(v)>=0) h=v } }catch(e){}
   var c=document.body.classList; if(h!=='beam') c.add('hero-line'); if(h==='lights'||h==='fiber2') c.add('hero-lights'); if(h==='fiber2') c.add('hero-fiber2'); if(h==='experiment') c.add('hero-exp'); if(h==='streak') c.add('hero-streak') })();</script>
 
 <div class="notice mono"><a href="#">Depot Review Agents are now available &nbsp;→</a></div>
@@ -1243,7 +1243,7 @@ body.hero-exp .whyturn .wmw{filter:none!important}
       <h1>Software delivery<br><span class="grey">built for machine scale.</span></h1>
       <p class="body">Run every agent in parallel. Depot gives each change its own sandbox, review and CI run, then ships it from source control to your registry.</p><script>/* apply the saved headline and subtitle before first paint, so the copy never swaps after the hero has started */
 (function(){ try{ var HL={engineers:['Built for engineers.','Fast enough for agents.'],push:['Your agents need','a better place to push.']}, SB={list:'Depot gives engineering teams the sandboxes, source control, review, CI and registries to ship at the speed of their agents.',orig:'Depot gives engineering teams source control, CI and registries that move at the speed of their agents.'};
-  var h=localStorage.getItem('pick-copyh'), v=localStorage.getItem('pick-copys'), h1=document.querySelector('.hero h1'), p=document.querySelector('.hero p.body');
+  var fresh=localStorage.getItem('defaults-v')!=='energy2', h=fresh?null:localStorage.getItem('pick-copyh'), v=fresh?null:localStorage.getItem('pick-copys'); if(!HL[h]&&h!=='orig') h='engineers'; var h1=document.querySelector('.hero h1'), p=document.querySelector('.hero p.body');
   if(HL[h]&&h1) h1.innerHTML=HL[h][0]+'<br><span class="grey">'+HL[h][1]+'</span>'; if(SB[v]&&p) p.textContent=SB[v] }catch(e){} })();</script>
       <div class="cta">
         <a class="btn btn-primary" href="#">Start building for free</a>
@@ -1537,7 +1537,7 @@ body.hero-exp .whyturn .wmw{filter:none!important}
   </div>
 </footer>
 
-<script>try{ if(localStorage.getItem('defaults-v')!=='energy1'){ localStorage.removeItem('pick-hero'); localStorage.removeItem('pick-acc'); localStorage.setItem('defaults-v','energy1') } }catch(e){}   /* once per browser: forget older hero and accent picks so everyone lands on the current default (Energy) */</script>
+<script>try{ if(localStorage.getItem('defaults-v')!=='energy2'){ ['pick-hero','pick-acc','pick-copyh','pick-copys','pick-logo'].forEach(k=>localStorage.removeItem(k)); localStorage.setItem('defaults-v','energy2') } }catch(e){}   /* once per browser: forget older hero and accent picks so everyone lands on the current default (Energy) */</script>
 <script>
 (function(){
   const links=[...document.querySelectorAll('.index a')], stops=[...document.querySelectorAll('.stop')];
@@ -1581,7 +1581,7 @@ body.hero-exp .whyturn .wmw{filter:none!important}
   </details>
   <details name="pick"><summary class="mono">Copy<b></b><i></i></summary>
     <p class="picklab mono">Headline</p>
-    <div class="herorow"><button type="button" data-ch="orig">Original</button><button type="button" data-ch="engineers">Engineers</button><button type="button" data-ch="push">Push</button></div>
+    <div class="herorow"><button type="button" data-ch="engineers">Engineers</button><button type="button" data-ch="orig">Original</button><button type="button" data-ch="push">Push</button></div>
     <p class="picklab mono">Subtitle</p>
     <div class="herorow"><button type="button" data-cs="parallel">Parallel</button><button type="button" data-cs="list">Full list</button><button type="button" data-cs="orig">Original</button></div>
   </details>
@@ -2583,7 +2583,7 @@ window.StrandFibres=(function(){
   function setH(v,quiet){ if(!HL[v]) v='orig'; h1.innerHTML=esc(HL[v][0])+'<br><span class="grey">'+esc(HL[v][1])+'</span>'; hb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.ch===v)); try{localStorage.setItem('pick-copyh',v)}catch(e){} if(!quiet) dispatchEvent(new Event('resize')) }
   function setS(v){ if(!SB[v]) v='parallel'; sub.textContent=SB[v]; sbt.forEach(b=>b.setAttribute('aria-pressed',b.dataset.cs===v)); try{localStorage.setItem('pick-copys',v)}catch(e){} }
   hb.forEach(b=>b.addEventListener('click',()=>setH(b.dataset.ch))); sbt.forEach(b=>b.addEventListener('click',()=>setS(b.dataset.cs)));
-  let h=null, sv=null; try{h=localStorage.getItem('pick-copyh'); sv=localStorage.getItem('pick-copys')}catch(e){} setH(h||'orig',true); setS(sv||'parallel');   /* quiet on load: the headline was already set before first paint, so no resize restarts the hero */
+  let h=null, sv=null; try{h=localStorage.getItem('pick-copyh'); sv=localStorage.getItem('pick-copys')}catch(e){} setH(h||'engineers',true); setS(sv||'parallel');   /* quiet on load: the headline was already set before first paint, so no resize restarts the hero */
 })();
 </script>
 <script>
@@ -2592,7 +2592,7 @@ window.StrandFibres=(function(){
   const btns=[...document.querySelectorAll('.pick .herorow button[data-l]')]; if(!btns.length) return;
   function set(v){ document.documentElement.dataset.logo=v; btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===v)); try{localStorage.setItem('pick-logo',v)}catch(e){} }
   btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.l)));
-  let saved=null; try{saved=localStorage.getItem('pick-logo')}catch(e){} set(['live','flat'].includes(saved)?saved:'live');
+  let saved=null; try{saved=localStorage.getItem('pick-logo')}catch(e){} set(['live','flat'].includes(saved)?saved:'flat');
 })();
 </script>
 <script>
