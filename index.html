@@ -1150,11 +1150,15 @@ body.hero-exp .whyturn .wmw{filter:none!important}
 
 /* Final CTA: a quiet reassurance line under the buttons */
 .end .endnote{margin:24px 0 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);text-align:center}
+
+/* The rail under the active step stays dark until the corner line arrives, then fades up as the line joins it */
+#lifecycle .index .ind.wait,#lifecycle .index:has(.ind.wait) .railbridge{opacity:0!important;transition:opacity .25s ease}
+#lifecycle .index .ind{transition:opacity .12s linear}
 </style>
 </head>
 <body>
 <script>/* Set the hero concept on <body> before anything draws, so the hero starts once with the right concept instead of starting as Static and restarting */
-(function(){ var h='streak'; try{ if(localStorage.getItem('defaults-v')==='energy2'){ var v=localStorage.getItem('pick-hero'); if(['line','beam','lights','fiber2','experiment','streak'].indexOf(v)>=0) h=v } }catch(e){}
+(function(){ var h='streak'; try{ if(localStorage.getItem('defaults-v')==='energy3'){ var v=localStorage.getItem('pick-hero'); if(['line','beam','lights','fiber2','experiment','streak'].indexOf(v)>=0) h=v } }catch(e){}
   var c=document.body.classList; if(h!=='beam') c.add('hero-line'); if(h==='lights'||h==='fiber2') c.add('hero-lights'); if(h==='fiber2') c.add('hero-fiber2'); if(h==='experiment') c.add('hero-exp'); if(h==='streak') c.add('hero-streak') })();</script>
 
 <div class="notice mono"><a href="#">Depot Review Agents are now available &nbsp;→</a></div>
@@ -1242,8 +1246,8 @@ body.hero-exp .whyturn .wmw{filter:none!important}
     <div class="wrap">
       <h1>Software delivery<br><span class="grey">built for machine scale.</span></h1>
       <p class="body">Run every agent in parallel. Depot gives each change its own sandbox, review and CI run, then ships it from source control to your registry.</p><script>/* apply the saved headline and subtitle before first paint, so the copy never swaps after the hero has started */
-(function(){ try{ var HL={engineers:['Built for engineers.','Fast enough for agents.'],push:['Your agents need','a better place to push.']}, SB={list:'Depot gives engineering teams the sandboxes, source control, review, CI and registries to ship at the speed of their agents.',orig:'Depot gives engineering teams source control, CI and registries that move at the speed of their agents.'};
-  var fresh=localStorage.getItem('defaults-v')!=='energy2', h=fresh?null:localStorage.getItem('pick-copyh'), v=fresh?null:localStorage.getItem('pick-copys'); if(!HL[h]&&h!=='orig') h='engineers'; var h1=document.querySelector('.hero h1'), p=document.querySelector('.hero p.body');
+(function(){ try{ var HL={machine:['Software delivery.','Built for machine scale.'],engineers:['Built for engineers.','Fast enough for agents.'],push:['Your agents need','a better place to push.'],keepup:['Agents move fast.','Depot keeps up.'],lanes:['Every change gets its own lane.','Nothing waits in line.'],shipall:['Ship everything','your agents write.']}, SB={list:'Depot gives engineering teams the sandboxes, source control, review, CI and registries to ship at the speed of their agents.',orig:'Depot gives engineering teams source control, CI and registries that move at the speed of their agents.'};
+  var fresh=localStorage.getItem('defaults-v')!=='energy3', h=fresh?null:localStorage.getItem('pick-copyh'), v=fresh?null:localStorage.getItem('pick-copys'); if(!HL[h]&&h!=='orig') h='machine'; var h1=document.querySelector('.hero h1'), p=document.querySelector('.hero p.body');
   if(HL[h]&&h1) h1.innerHTML=HL[h][0]+'<br><span class="grey">'+HL[h][1]+'</span>'; if(SB[v]&&p) p.textContent=SB[v] }catch(e){} })();</script>
       <div class="cta">
         <a class="btn btn-primary" href="#">Start building for free</a>
@@ -1537,7 +1541,7 @@ body.hero-exp .whyturn .wmw{filter:none!important}
   </div>
 </footer>
 
-<script>try{ if(localStorage.getItem('defaults-v')!=='energy2'){ ['pick-hero','pick-acc','pick-copyh','pick-copys','pick-logo'].forEach(k=>localStorage.removeItem(k)); localStorage.setItem('defaults-v','energy2') } }catch(e){}   /* once per browser: forget older hero and accent picks so everyone lands on the current default (Energy) */</script>
+<script>try{ if(localStorage.getItem('defaults-v')!=='energy3'){ ['pick-hero','pick-acc','pick-copyh','pick-copys','pick-logo'].forEach(k=>localStorage.removeItem(k)); localStorage.setItem('defaults-v','energy3') } }catch(e){}   /* once per browser: forget older hero and accent picks so everyone lands on the current default (Energy) */</script>
 <script>
 (function(){
   const links=[...document.querySelectorAll('.index a')], stops=[...document.querySelectorAll('.stop')];
@@ -1581,7 +1585,7 @@ body.hero-exp .whyturn .wmw{filter:none!important}
   </details>
   <details name="pick"><summary class="mono">Copy<b></b><i></i></summary>
     <p class="picklab mono">Headline</p>
-    <div class="herorow"><button type="button" data-ch="engineers">Engineers</button><button type="button" data-ch="orig">Original</button><button type="button" data-ch="push">Push</button></div>
+    <div class="herorow"><button type="button" data-ch="machine">Machine scale</button><button type="button" data-ch="engineers">Engineers</button><button type="button" data-ch="orig">Original</button><button type="button" data-ch="push">Push</button><button type="button" data-ch="keepup">Keeps up</button><button type="button" data-ch="lanes">Lanes</button><button type="button" data-ch="shipall">Ship it</button></div>
     <p class="picklab mono">Subtitle</p>
     <div class="herorow"><button type="button" data-cs="parallel">Parallel</button><button type="button" data-cs="list">Full list</button><button type="button" data-cs="orig">Original</button></div>
   </details>
@@ -1952,7 +1956,7 @@ window.StrandFibres=(function(){
 (()=>{
   const sec=document.getElementById('why'), facts=sec&&sec.querySelector('.facts'), lw=document.querySelector('#lifecycle .linewrap'); if(!facts||!lw) return;
   const el=document.createElement('div'); el.className='oneline'; el.setAttribute('aria-hidden','true'); el.innerHTML='<i></i><i class="f"></i><i class="c"></i>'; document.body.appendChild(el); const scv=document.createElement('canvas'); scv.className='ostr ostrfix'; document.body.appendChild(scv);
-  const idx=lw.querySelector('.index')||lw, tube=el.children[0], fill=el.children[1], crease=el.children[2], sc=scv, sx=sc.getContext('2d'), FIB=window.StrandFibres?StrandFibres.make(40,91):[], still=matchMedia('(prefers-reduced-motion: reduce)').matches; let FD='',S0=0,S1=0,DPR=Math.min(2,devicePixelRatio||1),top=0,W=0,H=0,raf=0,LW=13,R=80,L1=0,La=0,T=0,lastH=-1;
+  const idx=lw.querySelector('.index')||lw, tube=el.children[0], fill=el.children[1], crease=el.children[2], sc=scv, sx=sc.getContext('2d'), FIB=window.StrandFibres?StrandFibres.make(40,91):[], still=matchMedia('(prefers-reduced-motion: reduce)').matches; let cur=-1,anim=false,FD='',S0=0,S1=0,DPR=Math.min(2,devicePixelRatio||1),top=0,W=0,H=0,raf=0,LW=13,R=80,L1=0,La=0,T=0,lastH=-1;
   const cl=v=>Math.max(0,Math.min(1,v)), railInd=document.querySelector('#lifecycle .index .ind');
   // a point on the centre line, s px along it from the right-hand end, with the normal pointing into the bend
   const at=s=>{ const h=LW/2; if(s<=L1) return [W-s,h,0,1]; if(s<L1+La){ const a=-Math.PI/2-(s-L1)/R; return [R+h+R*Math.cos(a),R+h+R*Math.sin(a),-Math.cos(a),-Math.sin(a)] } return [h,R+h+(s-L1-La),1,0] };
@@ -1965,7 +1969,10 @@ window.StrandFibres=(function(){
   const draw=()=>{raf=0; const vh=innerHeight, y=top-scrollY, h=LW/2; const OV=Math.max(2,Math.min(8,railInd?railInd.offsetHeight-30:0));   /* a small overlap: enough to hide the seam, without eating the short lit rail on Write */ H=Math.max(0,idx.getBoundingClientRect().top-y+OV); el.style.height=H+'px';   // the nav sticks while the page moves on, so the line stretches to stay joined to it
     T=L1+La+Math.max(0,H-R-h); window.__strandJoin=T; if(railInd) railInd.style.setProperty('--jy',(OV-H).toFixed(2)+'px');   /* the rail's texture carries on from where the corner's drop ends */ if(H!==lastH){ lastH=H; clip(tube,strip(0,T,-h,h)) }
     // a run of purple of fixed length travels through the tube: in from the right, round the curve, then down
-    const t=cl((vh*.86-y)/(vh*.3)), head=still?T+h:Math.min(T+h,t<1?(L1+La)*t:L1+La+Math.max(0,vh*.56-y-R-h)), tail=still?0:Math.max(0,head-W*.72), body=Math.min(T,head-h), cap=Math.max(0,Math.min(h,T-body));   // the tip is rounded, and flattens as it meets the nav's line
+    const p=cl((vh*.8-y)/(vh*.55)), pe=p*p*(3-2*p), tgt=still?T+h:pe<1?(L1+La)*pe:L1+La+Math.max(0,vh*.25-y);   /* across and round the corner by scroll; then the drop keeps pace with the page, so it stays joined to the sticky nav */   // starts once the rule is well into view, after the heading, and fills over half a screen of scrolling
+    if(cur<0||still||Math.abs(tgt-cur)<.5) cur=tgt; else cur+=(tgt-cur)*.12; anim=cur!==tgt;   // eased toward the scroll position, so wheel steps glide instead of jumping
+    const head=Math.min(T+h,cur); if(railInd) railInd.classList.toggle('wait',!still&&head<T+h-.5);   /* the rail lights only once the line has run down into it */
+    const tail=still?0:Math.max(0,head-W*.72), body=Math.min(T,head-h), cap=Math.max(0,Math.min(h,T-body));   // the tip is rounded, and flattens as it meets the nav's line
     // the line fades out as it runs up under the header rather than being cut off by it
     const m='linear-gradient(to bottom,transparent '+(-y-50).toFixed(1)+'px,#000 '+(10-y).toFixed(1)+'px),linear-gradient(to right,#000 0,#000 62%,transparent 100%)'; el.style.webkitMaskImage=m; el.style.maskImage=m;   // and it dissolves toward its right-hand end, so the line has no visible start
     const fd=strip(Math.min(tail,body),body,-h,h,cap); clip(fill,fd); FD=fd; S0=Math.min(tail,body); S1=body+cap;
@@ -1973,7 +1980,7 @@ window.StrandFibres=(function(){
   const place=()=>{const f=facts.getBoundingClientRect(); top=f.top+scrollY; W=f.width; LW=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--lw'))||13; R=Math.min(96,W*.12); L1=W-R-LW/2; La=Math.PI*R/2; lastH=-1; el.style.left=(f.left+scrollX)+'px'; el.style.top=top+'px'; el.style.width=W+'px'; draw(); window.__strandGeom={at,strip,L1,La,R,LW,left:f.left}; dispatchEvent(new Event('strand:geom'))};
   addEventListener('rails:layout',()=>place());
   const tick=()=>{ if(!raf) raf=requestAnimationFrame(draw) };
-  let lastSY=-1; window.__strandSync=()=>{ if(scrollY!==lastSY){ lastSY=scrollY; if(raf){ cancelAnimationFrame(raf); raf=0 } draw() } };   // geometry and both fibre canvases update in the same frame
+  let lastSY=-1; window.__strandSync=()=>{ if(scrollY!==lastSY||anim){ lastSY=scrollY; if(raf){ cancelAnimationFrame(raf); raf=0 } draw() } };   // geometry and both fibre canvases update in the same frame
   place(); addEventListener('scroll',tick,{passive:true}); addEventListener('resize',place); addEventListener('load',place);
   if(window.ResizeObserver) new ResizeObserver(place).observe(document.body);
   // Strand accent: real fibres along the same path, running while the line is on screen
@@ -2572,9 +2579,9 @@ window.StrandFibres=(function(){
 /* Hero copy toggle (temporary, for review): headline and subtitle options to compare in place, over the tracks */
 (function(){
   const h1=document.querySelector('.hero h1'), sub=document.querySelector('.hero p.body'); if(!h1||!sub) return;
-  const HL={orig:['Software delivery','built for machine scale.'],
+  const HL={orig:['Software delivery','built for machine scale.'],machine:['Software delivery.','Built for machine scale.'],
     engineers:['Built for engineers.','Fast enough for agents.'],
-    push:['Your agents need','a better place to push.']};
+    push:['Your agents need','a better place to push.'],keepup:['Agents move fast.','Depot keeps up.'],lanes:['Every change gets its own lane.','Nothing waits in line.'],shipall:['Ship everything','your agents write.']};
   const SB={parallel:'Run every agent in parallel. Depot gives each change its own sandbox, review and CI run, then ships it from source control to your registry.',
     list:'Depot gives engineering teams the sandboxes, source control, review, CI and registries to ship at the speed of their agents.',
     orig:'Depot gives engineering teams source control, CI and registries that move at the speed of their agents.'};
@@ -2583,7 +2590,7 @@ window.StrandFibres=(function(){
   function setH(v,quiet){ if(!HL[v]) v='orig'; h1.innerHTML=esc(HL[v][0])+'<br><span class="grey">'+esc(HL[v][1])+'</span>'; hb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.ch===v)); try{localStorage.setItem('pick-copyh',v)}catch(e){} if(!quiet) dispatchEvent(new Event('resize')) }
   function setS(v){ if(!SB[v]) v='parallel'; sub.textContent=SB[v]; sbt.forEach(b=>b.setAttribute('aria-pressed',b.dataset.cs===v)); try{localStorage.setItem('pick-copys',v)}catch(e){} }
   hb.forEach(b=>b.addEventListener('click',()=>setH(b.dataset.ch))); sbt.forEach(b=>b.addEventListener('click',()=>setS(b.dataset.cs)));
-  let h=null, sv=null; try{h=localStorage.getItem('pick-copyh'); sv=localStorage.getItem('pick-copys')}catch(e){} setH(h||'engineers',true); setS(sv||'parallel');   /* quiet on load: the headline was already set before first paint, so no resize restarts the hero */
+  let h=null, sv=null; try{h=localStorage.getItem('pick-copyh'); sv=localStorage.getItem('pick-copys')}catch(e){} setH(h||'machine',true); setS(sv||'parallel');   /* quiet on load: the headline was already set before first paint, so no resize restarts the hero */
 })();
 </script>
 <script>
@@ -2672,14 +2679,20 @@ window.StrandFibres=(function(){
     const tg=sv.querySelectorAll('linearGradient')[1]; tg.setAttribute('y1',y0+2); tg.setAttribute('y2',y1);
     sv.querySelectorAll('path').forEach((p,k)=>{ const y=y0+k*G, x=x1-k*G, r=Math.max(1,R-k*G);
       p.setAttribute('d',`M${x0},${y} H${x-r} A${r},${r} 0 0 1 ${x},${y+r} V${y1}`);
-      const len=p.getTotalLength(); p.style.strokeDasharray=len;
-      if(!t._seen&&!reduce){ p.style.transition='none'; p.style.strokeDashoffset=len } else p.style.strokeDashoffset=0 }); if(t._seen||reduce) sv.classList.add('lit') }
-  function draw(t){ if(t._seen) return; lay(t); t._seen=true; if(reduce){ lay(t); return }
-    const sv=t._cnx; requestAnimationFrame(()=>requestAnimationFrame(()=>{ sv.classList.add('lit');
-      sv.querySelectorAll('path').forEach((p,k)=>{ p.style.transition=`stroke-dashoffset 1.5s cubic-bezier(.45,.05,.2,1) ${k*45}ms`; p.style.strokeDashoffset=0 }) })) }
-  const all=()=>cards.forEach(lay);
-  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ io.unobserve(e.target); setTimeout(()=>draw(e.target),1400) } }),{rootMargin:'0px 0px -30% 0px'});   /* waits while the heading is read, then leads the eye down to the subtitle */
-  cards.forEach(t=>io.observe(t));
+      const len=p.getTotalLength(); p._len=len; p.style.strokeDasharray=len; p.style.transition='none' }); sv.classList.add('lit'); sv.style.transition='none'; paint(t) }
+  /* Drawn by scroll: the line starts once the subtitle is well into view and finishes as it reaches the middle of the screen, eased so wheel steps glide */
+  const ease=v=>v*v*(3-2*v), cl=v=>Math.max(0,Math.min(1,v));
+  function paint(t){ const sv=t._cnx, q=reduce?1:(t._cur||0); sv.style.opacity=Math.min(1,q*3).toFixed(3);
+    sv.querySelectorAll('path').forEach((p,k)=>{ if(p._len) p.style.strokeDashoffset=(p._len*(1-ease(cl(q*1.12-k*.06)))).toFixed(1) }) }
+  function target(t){ const sb=t.querySelector('.sub'), vh=innerHeight, y=sb.getBoundingClientRect().top; let g=cl((vh*.82-y)/(vh*.32));
+    const lw=t.closest('.linewrap'); if(lw&&t.closest('.stop')===lw.querySelector('.stop')){ const rv=parseFloat(getComputedStyle(lw).getPropertyValue('--rv')); if(!isNaN(rv)) g=Math.min(g,cl((rv-.55)/.45)) }   /* the first card is still dimmed while the section reveals it: its line waits for the reveal, then draws as the card lights up */
+    return g }
+  let raf=0; const step=()=>{ raf=0; let more=false;
+    cards.forEach(t=>{ const g=target(t); let c=t._cur==null?g:t._cur; c=Math.abs(g-c)<.002?g:c+(g-c)*.12; if(c!==t._cur){ t._cur=c; paint(t) } if(c!==g) more=true });
+    if(more) raf=requestAnimationFrame(step) };
+  const kick=()=>{ if(!raf&&!reduce) raf=requestAnimationFrame(step) };
+  const all=()=>{ cards.forEach(lay); kick() };
+  addEventListener('scroll',kick,{passive:true});
   addEventListener('resize',()=>requestAnimationFrame(all));
   (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>requestAnimationFrame(all)); requestAnimationFrame(all);
 })();
