@@ -290,7 +290,7 @@ canvas.fold{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% + 140
 .tab i{width:10px;height:10px;background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
 .card:nth-child(even) .tab i{background:var(--blue)}
 .open{display:none;position:absolute;inset:0;min-width:min(720px,62vw);padding:44px 48px;flex-direction:column;justify-content:space-between}
-.card.on .open{display:flex;animation:cardin .4s .56s both}
+.card.on .open{display:flex;animation:cardin .45s .12s both}   /* content shows while the card widens, revealed by its edge, so the panel never sits empty */
 @keyframes cardin{from{opacity:0;transform:translateY(8px)}}
 /* Scan-line top edge: a short stack of fading lines, same material as the icon */
 .open::before{content:"";position:absolute;left:0;right:0;top:0;height:18px;pointer-events:none;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;
@@ -322,12 +322,30 @@ canvas.fold{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% + 140
   .card .tab{position:static;flex-direction:row;justify-content:flex-start;gap:16px;padding:18px 20px}
   .tab .nm{writing-mode:horizontal-tb;transform:none;font-size:22px}
   .tab i{margin-left:auto}
+  .tab .no,.tab .ico{display:none}
   .open{position:static;min-width:0;padding:28px 20px;gap:28px}
   .open .top,.open .cols{grid-template-columns:1fr}
   .open .chk{grid-template-columns:1fr}
   .open canvas{width:100%;height:230px;margin:0}
 }
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card.on .open{animation:none}}
+/* Douglas: horizontal strip titles. Strips widen to fit a two-line title across the top; the open card sizes its contents to what's left */
+@media(min-width:901px){
+  .card{flex-basis:var(--strip,136px)}
+  .card .tab{align-items:flex-start;justify-content:flex-start;padding:26px 20px 28px}
+  .tab .nm{writing-mode:horizontal-tb;transform:none;white-space:normal;text-align:left;font-size:19px;font-weight:500;line-height:1.15;letter-spacing:-.015em;color:#c4c4cc;transition:color .2s}
+  .card .tab:hover .nm{color:var(--ink)}
+  .tab .no{display:none}
+  .card .tab i{visibility:visible;order:-1;flex:none;width:8px;height:8px;margin:0 0 18px;background-color:var(--blue)!important;background-image:var(--grain),var(--streak)!important;background-size:180px 180px,320px 320px!important}   /* the blue bullet from the lists, in place of the number */
+  .tab .nm{width:calc(var(--strip,136px) - 40px)}   /* fixed width: titles never re-wrap while a strip is resizing */
+  .tab .ico{margin-top:auto;width:56px;height:56px;opacity:.4;transition:opacity .3s}
+  .card .tab:hover .ico{opacity:.95} .card .tab:hover .no{color:#a4a4ad}
+  .open{min-width:var(--openw,560px);padding:40px 40px}
+  .open .top{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .open h3{font-size:clamp(34px,3.4vw,52px)}
+  .open canvas{width:clamp(200px,19vw,300px);height:300px;margin:-16px -20px 0 0}
+  .open .chk{grid-template-columns:1fr 1fr}
+}
 /* Customers */
 .logos{padding:calc(clamp(56px,6vw,84px) + 64px) 0 clamp(56px,6vw,84px)}
 .logos .wrap{display:grid;grid-template-columns:220px 1fr;gap:28px 40px;align-items:center}
@@ -808,6 +826,10 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 .advstage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media(max-width:980px){.advlist{grid-template-columns:minmax(0,1fr)}.advstage{aspect-ratio:16/10}}
 @media(prefers-reduced-motion:reduce){.advfill{animation:none}.advi .d,.advi.on .d{transition:none}}
+/* Pillars: heading and text scale as one block from the top left, so no word re-wraps or moves; the active one grows to full size */
+.advi .tx{display:flex;flex-direction:column;align-items:flex-start}
+@media(min-width:981px){.advi .tx{transform:scale(.8);transform-origin:0 0;transition:transform .65s cubic-bezier(.22,.8,.2,1)} .advi.on .tx{transform:none}}
+@media(prefers-reduced-motion:reduce){.advi .tx{transition:none}}
 /* Testimonials */
 #voices{border-top:1px solid var(--line);overflow:hidden}
 .thead.mid{justify-content:center}
@@ -884,6 +906,40 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 .cig.fin .cig-foot .cig-sum{color:var(--ink)}
 @media(max-width:900px){.cig-bd{grid-template-columns:minmax(0,1fr);padding:18px 20px}.cig-src,.cig-wires{display:none}.cig-rows{grid-column:1}.cig-row{grid-template-columns:110px minmax(0,1fr) 36px}.cig-row .ch{display:none}}
 @media(prefers-reduced-motion:reduce){.cig-row .tr i{animation:none}}
+
+/* Card connector: a thin violet elbow from the end of the heading down to the subtitle, drawn in when the card arrives */
+.stop .two{position:relative}
+.stop .two .cnx{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;display:none}
+.stop .two .cnx.on{display:block}
+.stop .two .cnx path{fill:none;stroke-width:1;stroke-linecap:butt;will-change:stroke-dashoffset}
+.stop .two .cnx{opacity:0;transition:opacity .7s ease} .stop .two .cnx.lit{opacity:1}
+.stop .two .cnx path:nth-of-type(1){opacity:.95} .stop .two .cnx path:nth-of-type(2){opacity:.5} .stop .two .cnx path:nth-of-type(3){opacity:.22}
+#cases{border-top:0!important;padding-top:50px!important}   /* no divider now, so one section's padding is enough between Built for it and the case studies */   /* no rule between Built for it and the case studies */
+/* Case study stats: original layout, with each label pulled in close to its number (the number column is just wide enough for "4 min") */
+.csstats{display:grid;grid-template-columns:minmax(0,1fr) max-content max-content minmax(0,1fr);column-gap:0}   /* the number and label pair sits centred, and each row's divider spans only that pair: from the number's left edge to the label's right */
+.csstats div{grid-column:2/-1;grid-template-columns:subgrid!important;column-gap:0!important;row-gap:0!important;align-items:last baseline!important}
+.csstats dt{grid-column:1} .csstats dd{grid-column:2;margin-left:24px!important} .csstats dd{max-width:17em}   /* the number column is exactly as wide as the widest number, so labels sit as close as they can while staying aligned */
+/* Inactive pillars sit a touch further back */
+.advi:not(.on) b{color:#55555c} .advi:not(.on):hover b{color:#b9b9c2} .advi:not(.on) .d{opacity:.34}
+/* Case study link: same underlined mono link as "Learn about Depot Managed" */
+.link.csl{justify-self:start;align-self:start;margin-top:clamp(28px,3vw,40px)}
+/* ...with the Products menu's underline: a thin violet scan line fading to the right */
+.link.csl{border-bottom:0;padding-bottom:10px}
+.link.csl::after{bottom:0;height:1px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%);
+  transform:none;animation:vstatic .5s steps(1,end) infinite;transition:opacity .3s}
+.link.csl::after{transform-origin:0 50%;transform:scaleX(.32)!important;transition:transform .55s cubic-bezier(.45,.05,.2,1)}   /* short at rest */
+.link.csl:hover::after,.link.csl:focus-visible::after{transform:scaleX(1)!important}   /* extends left to right on hover */
+@media(prefers-reduced-motion:reduce){.link.csl::after{animation:none}}
+/* Deck: while cards slide, strip contents fade out fast and come back once the strips have settled, so no text is seen re-flowing */
+.card .tab .nm,.card .tab i,.card .tab .ico{transition:opacity .28s ease .05s,color .2s}
+.card.swap .tab .nm,.card.swap .tab i,.card.swap .tab .ico{opacity:0!important;transition:opacity .16s ease}   /* only the two cards trading places hide their strip label; every other strip stays put */
+/* Strip icons: grey at rest, their own violet or blue on hover */
+.card .tab .ico{filter:grayscale(1) brightness(1.5);transition:opacity .28s ease .05s,filter .3s ease}
+.card .tab:hover .ico,.card .tab:focus-visible .ico{filter:none}
+/* violet greys out darker than sky blue, so the violet icons get a brighter grey to match */
+.deck .card:nth-child(odd) .tab .ico{filter:grayscale(1) brightness(2.35)}   /* violet's grey luminance is ~64% of sky blue's */
+.deck .card:nth-child(odd) .tab:hover .ico,.deck .card:nth-child(odd) .tab:focus-visible .ico{filter:none}
 </style>
 </head>
 <body>
@@ -1031,7 +1087,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
       <article class="stop" id="s1">
         <p class="mono">Depot Sandboxes · Depot Managed Agents</p>
         <div class="two">
-          <div class="hd"><h3>Agents write and run code <span class="grey">in isolated machines.</span></h3><p class="body sub">Linux microVMs for running code, tests and agents. Create them from your own code, or connect the agent provider you already use.</p></div>
+          <div class="hd"><h3>Agents write and run code <span class="grey">in isolated machines.</span></h3><p class="body sub">Each one is a Linux microVM for code, tests and agents. Create them from your own code, or connect the agent provider you already use.</p></div>
           <div><p class="rep"><span class="mono">Replaces</span><span>Laptops and hand-rolled agent VMs</span></p></div>
         </div>
         <div class="ui" role="img" aria-label="Managed Runs in the Depot dashboard, sample data">
@@ -1049,7 +1105,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
       <article class="stop" id="s2">
         <p class="mono">Depot Code · Public beta</p>
         <div class="two">
-          <div class="hd"><h3>Git-backed source control <span class="grey">built for agent throughput.</span></h3><p class="body sub">Source control on a diskless Git server that scales horizontally under heavy read and write load. Push to it directly, or mirror your GitHub repositories.</p></div>
+          <div class="hd"><h3>Git-backed source control <span class="grey">built for agent throughput.</span></h3><p class="body sub">That throughput comes from a diskless Git server that scales horizontally under heavy read and write load. Push to it directly, or mirror your GitHub repositories.</p></div>
           <div><p class="rep"><span class="mono">Replaces</span><span>A Git host that pins repositories to file servers</span></p></div>
         </div>
         <div class="ui" role="img" aria-label="Depot Code repositories in the Depot dashboard, sample data">
@@ -1067,7 +1123,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
       <article class="stop" id="s3">
         <p class="mono">Depot Review Agents</p>
         <div class="two">
-          <div class="hd"><h3>Review every change <span class="grey">against rules you write.</span></h3><p class="body sub">Review agents read the diff and the code around it, run builds and tests in a sandbox to confirm what they find, and return a decision, a summary and findings. You decide which findings block a merge.</p></div>
+          <div class="hd"><h3>Review every change <span class="grey">against rules you write.</span></h3><p class="body sub">Your rules become review agents that read the diff and the code around it, run builds and tests in a sandbox to confirm what they find, and return a decision, a summary and findings. You decide which findings block a merge.</p></div>
           <div><p class="rep"><span class="mono">Replaces</span><span>The wait for a first review</span></p></div>
         </div>
         <div class="ui" role="img" aria-label="A review in Depot Review Agents, sample data">
@@ -1086,7 +1142,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
       <article class="stop" id="s4">
         <p class="mono">Depot CI · Depot GitHub Actions runners · Depot Cache · Depot container builds</p>
         <div class="two">
-          <div class="hd"><h3>A 10<svg class="x" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1L9 9M9 1L1 9"/></svg><span class="sr">×</span> faster, <span class="grey">programmable CI engine.</span></h3><p class="body sub">Run tests and any kind of build, container images included, with Depot Cache in every job and an API that agents and engineers both use to run, inspect and debug.</p></div>
+          <div class="hd"><h3>A 10<svg class="x" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1L9 9M9 1L1 9"/></svg><span class="sr">×</span> faster, <span class="grey">programmable CI engine.</span></h3><p class="body sub">One engine for tests and any kind of build, container images included, with Depot Cache in every job and an API that agents and engineers both use to run, inspect and debug.</p></div>
           <div><p class="rep"><span class="mono">Replaces</span><span>Slow hosted CI you can only drive through YAML</span></p></div>
         </div>
         <div class="ui cig" role="img" aria-label="One Depot CI run fanning out into lint, unit tests, integration tests, a container image build and a Gradle build, all running in parallel, sample data">
@@ -1108,7 +1164,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
       <article class="stop" id="s5">
         <p class="mono">Depot Registry · Depot Packages</p>
         <div class="two">
-          <div class="hd"><h3>Published to a registry <span class="grey">your deploys pull from.</span></h3><p class="body sub">Save an image straight from the build with one flag, then serve it from a global CDN. Package caches keep upstream dependencies close too.</p></div>
+          <div class="hd"><h3>Published to a registry <span class="grey">your deploys pull from.</span></h3><p class="body sub">Push an image straight from the build with one flag, and your deploys pull it from a global CDN. Package caches keep upstream dependencies close too.</p></div>
           <div><p class="rep"><span class="mono">Replaces</span><span>A separate registry and a push step</span></p></div>
         </div>
         <div class="ui" role="img" aria-label="Depot Registry in the Depot dashboard, sample data">
@@ -1132,10 +1188,10 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
   <div class="wrap">
     <div class="head solo">
       <p class="mono">Built for it</p>
-      <h2>Fast, connected, <span class="grey">and API-first.</span></h2>
+      <h2>Fast. API-first.<br><span class="grey">Built to run alongside your tools.</span></h2>
     </div>
     <div class="adv">
-      <ol class="advlist"><span class="advfill" aria-hidden="true"></span><li><button type="button" class="advi on" aria-pressed="true"><span class="mono">01</span><b>Infrastructure built for performance</b><span class="d">Every Depot service is designed for the high-throughput performance and reliability agent-scale workflows demand.</span></button></li><li><button type="button" class="advi" aria-pressed="false"><span class="mono">02</span><b>Integrates with<br>your tools</b><span class="d">Depot works with the CI providers, developer tools, and compute platforms you already use. Drop it in and build faster everywhere.</span></button></li><li><button type="button" class="advi" aria-pressed="false"><span class="mono">03</span><b>API-first<br>by design</b><span class="d">API-first for every primitive. The same tools engineers use are the ones agents call directly, with no separate agent interface.</span></button></li></ol>
+      <ol class="advlist"><span class="advfill" aria-hidden="true"></span><li><button type="button" class="advi on" aria-pressed="true"><span class="mono">01</span><b>Infrastructure built for performance</b><span class="d">Every Depot service is designed for the high-throughput performance and reliability agent-scale workflows demand.</span></button></li><li><button type="button" class="advi" aria-pressed="false"><span class="mono">02</span><b>API-first<br>by design</b><span class="d">API-first for every primitive. The same tools engineers use are the ones agents call directly, with no separate agent interface.</span></button></li><li><button type="button" class="advi" aria-pressed="false"><span class="mono">03</span><b>Integrates with<br>your tools</b><span class="d">Depot works with the CI providers, developer tools, and compute platforms you already use. Drop it in and build faster everywhere.</span></button></li></ol>
       <div class="advstage"><canvas aria-hidden="true"></canvas></div>
     </div>
   </div>
@@ -1146,7 +1202,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
   <div class="wrap">
     <div class="thead mid"><h2>Don&rsquo;t take our word for it.</h2></div>
     <div class="cstabs" role="tablist" aria-label="Case studies"><button type="button" role="tab" class="cstab on" aria-selected="true" aria-controls="cs-planetscale" id="cst-planetscale" data-logo="PlanetScale"><span class="sr">PlanetScale</span></button><button type="button" role="tab" class="cstab" aria-selected="false" aria-controls="cs-astral" id="cst-astral" data-logo="Astral"><span class="sr">Astral</span></button><button type="button" role="tab" class="cstab" aria-selected="false" aria-controls="cs-inference" id="cst-inference" data-logo="Inference"><span class="sr">Inference</span></button><button type="button" role="tab" class="cstab" aria-selected="false" aria-controls="cs-nominal" id="cst-nominal" data-logo="Nominal"><span class="sr">Nominal</span></button><button type="button" role="tab" class="cstab" aria-selected="false" aria-controls="cs-bastion" id="cst-bastion" data-logo="Bastion"><span class="sr">Bastion</span></button><button type="button" role="tab" class="cstab" aria-selected="false" aria-controls="cs-jane-app" id="cst-jane-app" data-logo="Jane"><span class="sr">Jane</span></button></div>
-    <div class="csstage"><article class="cspan on" id="cs-planetscale" role="tabpanel" aria-labelledby="cst-planetscale"><div class="csl"><h3>PlanetScale scrapped Buildkite for Depot <span>and stopped worrying about CI.</span></h3><blockquote><p>“I'm already seeing run times cut in half or even better on some of our CI jobs, just by moving to runners.”</p><footer class="mono">Joe Miller, Infrastructure Engineer</footer></blockquote><a class="btn btn-ghost csbtn" href="https://depot.dev/customers/planetscale" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>2x</dt><dd class="mono">faster CI runs than self-hosted runners</dd></div><div><dt>4 min</dt><dd class="mono">dev-tooling builds, down from 10–12 min</dd></div><div><dt>50%</dt><dd class="mono">faster Terraform jobs</dd></div></dl></article><article class="cspan" id="cs-astral" role="tabpanel" aria-labelledby="cst-astral"><div class="csl"><h3>Astral made CI runs up to 4.7x faster <span>and cut the cost of its test jobs.</span></h3><blockquote><p>“We care a lot about the speed of our CI and Depot is consistently faster.”</p><footer class="mono">Zanie Blue, Software Engineer</footer></blockquote><a class="btn btn-ghost csbtn" href="https://depot.dev/customers/astral" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>4.7x</dt><dd class="mono">faster Ruff ecosystem tests, 14 min to 3 min</dd></div><div><dt>43%</dt><dd class="mono">faster Linux test runs in uv</dd></div><div><dt>~20%</dt><dd class="mono">lower cost on uv's Unix test jobs</dd></div></dl></article><article class="cspan" id="cs-inference" role="tabpanel" aria-labelledby="cst-inference"><div class="csl"><h3>Inference ships 4x faster <span>with zero CI infrastructure failures.</span></h3><blockquote><p>“We can now rely on the fact that when we push code our Actions will always run.”</p><footer class="mono">Harry Bairstow, Senior Engineer</footer></blockquote><a class="btn btn-ghost csbtn" href="https://depot.dev/customers/inference" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>12x</dt><dd class="mono">faster end-to-end deployments</dd></div><div><dt>4x</dt><dd class="mono">faster cached builds</dd></div><div><dt>Zero</dt><dd class="mono">CI infrastructure failures since migrating</dd></div></dl></article><article class="cspan" id="cs-nominal" role="tabpanel" aria-labelledby="cst-nominal"><div class="csl"><h3>Nominal scales CI for AI&#8209;driven PRs <span>and goes from merge to live in 10 minutes.</span></h3><blockquote><p>“The ergonomics are just so simple.”</p><footer class="mono">Leo Galindo-Frias, Software Engineer, Developer Infrastructure</footer></blockquote><a class="btn btn-ghost csbtn" href="https://depot.dev/customers/nominal" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>16x</dt><dd class="mono">faster Windows linking, 8 min to 30 seconds</dd></div><div><dt>3x</dt><dd class="mono">faster Docker builds across three services</dd></div><div><dt>10 min</dt><dd class="mono">from merge to live, end to end</dd></div></dl></article><article class="cspan" id="cs-bastion" role="tabpanel" aria-labelledby="cst-bastion"><div class="csl"><h3>Bastion cut build times by 6x <span>and halved its GitHub Actions spend.</span></h3><blockquote><p>“Do you wanna save money and go faster? Use Depot.”</p><footer class="mono">Jameel Al-Aziz, CTO</footer></blockquote><a class="btn btn-ghost csbtn" href="https://depot.dev/customers/bastion" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>6x</dt><dd class="mono">faster Rust Docker image builds</dd></div><div><dt>2x</dt><dd class="mono">increase in PR throughput</dd></div><div><dt>50%</dt><dd class="mono">reduction in GitHub Actions spend</dd></div></dl></article><article class="cspan" id="cs-jane-app" role="tabpanel" aria-labelledby="cst-jane-app"><div class="csl"><h3>Jane cut GitHub Actions costs in half <span>and increased throughput by 25%.</span></h3><blockquote><p>“Last year, the most impactful project we did for Engineering at Jane was migrating to Depot.”</p><footer class="mono">Alonso Suarez, Staff DevOps Engineer</footer></blockquote><a class="btn btn-ghost csbtn" href="https://depot.dev/customers/jane-app" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>55%</dt><dd class="mono">reduction in GitHub Actions spend</dd></div><div><dt>2.4x</dt><dd class="mono">faster key end-to-end test jobs</dd></div><div><dt>25%</dt><dd class="mono">increase in build throughput</dd></div></dl></article></div>
+    <div class="csstage"><article class="cspan on" id="cs-planetscale" role="tabpanel" aria-labelledby="cst-planetscale"><div class="csl"><h3>PlanetScale scrapped Buildkite for Depot <span>and stopped worrying about CI.</span></h3><blockquote><p>“I'm already seeing run times cut in half or even better on some of our CI jobs, just by moving to runners.”</p><footer class="mono">Joe Miller, Infrastructure Engineer</footer></blockquote><a class="link csl" href="https://depot.dev/customers/planetscale" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>2x</dt><dd class="mono">faster CI runs than self-hosted runners</dd></div><div><dt>4 min</dt><dd class="mono">dev-tooling builds, down from 10–12 min</dd></div><div><dt>50%</dt><dd class="mono">faster Terraform jobs</dd></div></dl></article><article class="cspan" id="cs-astral" role="tabpanel" aria-labelledby="cst-astral"><div class="csl"><h3>Astral made CI runs up to 4.7x faster <span>and cut the cost of its test jobs.</span></h3><blockquote><p>“We care a lot about the speed of our CI and Depot is consistently faster.”</p><footer class="mono">Zanie Blue, Software Engineer</footer></blockquote><a class="link csl" href="https://depot.dev/customers/astral" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>4.7x</dt><dd class="mono">faster Ruff ecosystem tests, 14 min to 3 min</dd></div><div><dt>43%</dt><dd class="mono">faster Linux test runs in uv</dd></div><div><dt>~20%</dt><dd class="mono">lower cost on uv's Unix test jobs</dd></div></dl></article><article class="cspan" id="cs-inference" role="tabpanel" aria-labelledby="cst-inference"><div class="csl"><h3>Inference ships 4x faster <span>with zero CI infrastructure failures.</span></h3><blockquote><p>“We can now rely on the fact that when we push code our Actions will always run.”</p><footer class="mono">Harry Bairstow, Senior Engineer</footer></blockquote><a class="link csl" href="https://depot.dev/customers/inference" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>12x</dt><dd class="mono">faster end-to-end deployments</dd></div><div><dt>4x</dt><dd class="mono">faster cached builds</dd></div><div><dt>Zero</dt><dd class="mono">CI infrastructure failures since migrating</dd></div></dl></article><article class="cspan" id="cs-nominal" role="tabpanel" aria-labelledby="cst-nominal"><div class="csl"><h3>Nominal scales CI for AI&#8209;driven PRs <span>and goes from merge to live in 10 minutes.</span></h3><blockquote><p>“The ergonomics are just so simple.”</p><footer class="mono">Leo Galindo-Frias, Software Engineer, Developer Infrastructure</footer></blockquote><a class="link csl" href="https://depot.dev/customers/nominal" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>16x</dt><dd class="mono">faster Windows linking, 8 min to 30 seconds</dd></div><div><dt>3x</dt><dd class="mono">faster Docker builds across three services</dd></div><div><dt>10 min</dt><dd class="mono">from merge to live, end to end</dd></div></dl></article><article class="cspan" id="cs-bastion" role="tabpanel" aria-labelledby="cst-bastion"><div class="csl"><h3>Bastion cut build times by 6x <span>and halved its GitHub Actions spend.</span></h3><blockquote><p>“Do you wanna save money and go faster? Use Depot.”</p><footer class="mono">Jameel Al-Aziz, CTO</footer></blockquote><a class="link csl" href="https://depot.dev/customers/bastion" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>6x</dt><dd class="mono">faster Rust Docker image builds</dd></div><div><dt>2x</dt><dd class="mono">increase in PR throughput</dd></div><div><dt>50%</dt><dd class="mono">reduction in GitHub Actions spend</dd></div></dl></article><article class="cspan" id="cs-jane-app" role="tabpanel" aria-labelledby="cst-jane-app"><div class="csl"><h3>Jane cut GitHub Actions costs in half <span>and increased throughput by 25%.</span></h3><blockquote><p>“Last year, the most impactful project we did for Engineering at Jane was migrating to Depot.”</p><footer class="mono">Alonso Suarez, Staff DevOps Engineer</footer></blockquote><a class="link csl" href="https://depot.dev/customers/jane-app" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>55%</dt><dd class="mono">reduction in GitHub Actions spend</dd></div><div><dt>2.4x</dt><dd class="mono">faster key end-to-end test jobs</dd></div><div><dt>25%</dt><dd class="mono">increase in build throughput</dd></div></dl></article></div>
   </div>
 </section>
 
@@ -1172,7 +1228,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
         <button class="tab" type="button" aria-expanded="true" aria-label="Show Audit logging"><span class="nm">Audit logging</span><i></i></button>
         <div class="open">
           <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
-          <div class="top"><div><p class="mono">Control</p><h3>Audit logging</h3><p class="lede">Every build, cache write and runner invocation, logged and queryable.</p></div><canvas aria-hidden="true"></canvas></div>
+          <div class="top"><div><h3>Audit logging</h3><p class="lede">Every build, cache write and runner invocation, logged and queryable.</p></div><canvas aria-hidden="true"></canvas></div>
           <div class="cols"><div><p class="lab">Covers</p><ul class="chk"><li>Every build</li><li>Every cache write</li><li>Every runner invocation</li><li>Logged and queryable</li></ul></div></div>
         </div>
       </section>
@@ -1180,7 +1236,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
         <button class="tab" type="button" aria-expanded="false" aria-label="Show SSO &amp; SAML"><span class="nm">SSO &amp; SAML</span><i></i></button>
         <div class="open">
           <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
-          <div class="top"><div><p class="mono">Control</p><h3>SSO &amp; SAML</h3><p class="lede">Connect your identity provider. Enforce access policy across every product.</p></div><canvas aria-hidden="true"></canvas></div>
+          <div class="top"><div><h3>SSO &amp; SAML</h3><p class="lede">Connect your identity provider. Enforce access policy across every product.</p></div><canvas aria-hidden="true"></canvas></div>
           <div class="cols"><div><p class="lab">Covers</p><ul class="chk"><li>Your identity provider, connected</li><li>Access policy enforced</li><li>Across every product</li></ul></div></div>
         </div>
       </section>
@@ -1188,23 +1244,23 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
         <button class="tab" type="button" aria-expanded="false" aria-label="Show RBAC"><span class="nm">RBAC</span><i></i></button>
         <div class="open">
           <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
-          <div class="top"><div><p class="mono">Control</p><h3>RBAC</h3><p class="lede">Fine-grained roles for teams and service accounts.</p></div><canvas aria-hidden="true"></canvas></div>
+          <div class="top"><div><h3>RBAC</h3><p class="lede">Fine-grained roles for teams and service accounts.</p></div><canvas aria-hidden="true"></canvas></div>
           <div class="cols"><div><p class="lab">Covers</p><ul class="chk"><li>Fine-grained roles</li><li>For teams</li><li>For service accounts</li></ul></div></div>
         </div>
       </section>
       <section class="card" data-icon="hourglass">
-        <button class="tab" type="button" aria-expanded="false" aria-label="Show Ephemeral environments"><span class="nm">Ephemeral environments</span><i></i></button>
+        <button class="tab" type="button" aria-expanded="false" aria-label="Show Isolated compute"><span class="nm">Isolated compute</span><i></i></button>
         <div class="open">
           <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
-          <div class="top"><div><p class="mono">Control</p><h3>Ephemeral environments</h3><p class="lede">Sandboxes are isolated by design. Code does not persist where it shouldn't.</p></div><canvas aria-hidden="true"></canvas></div>
+          <div class="top"><div><h3>Isolated compute</h3><p class="lede">Sandboxes are isolated by design. Code does not persist where it shouldn't.</p></div><canvas aria-hidden="true"></canvas></div>
           <div class="cols"><div><p class="lab">Covers</p><ul class="chk"><li>Sandboxes isolated by design</li><li>Code does not persist where it shouldn't</li></ul></div></div>
         </div>
       </section>
       <section class="card" data-icon="shield">
-        <button class="tab" type="button" aria-expanded="false" aria-label="Show SOC 2 Type II"><span class="nm">SOC 2 Type II</span><i></i></button>
+        <button class="tab" type="button" aria-expanded="false" aria-label="Show SOC 2 Type II"><span class="nm">SOC&nbsp;2 Type&nbsp;II</span><i></i></button>
         <div class="open">
           <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
-          <div class="top"><div><p class="mono">Control</p><h3>SOC 2 Type II</h3><p class="lede">The same security bar as the companies that run on Depot.</p></div><canvas aria-hidden="true"></canvas></div>
+          <div class="top"><div><h3>SOC 2 Type II</h3><p class="lede">The same security bar as the companies that run on Depot.</p></div><canvas aria-hidden="true"></canvas></div>
           <div class="cols"><div><p class="lab">Covers</p><ul class="chk"><li>SOC 2</li><li>Type II</li></ul></div></div>
         </div>
       </section>
@@ -1212,7 +1268,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
         <button class="tab" type="button" aria-expanded="false" aria-label="Show Private registries"><span class="nm">Private registries</span><i></i></button>
         <div class="open">
           <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
-          <div class="top"><div><p class="mono">Control</p><h3>Private registries</h3><p class="lede">Images stay in your network. Access is authenticated and auditable.</p></div><canvas aria-hidden="true"></canvas></div>
+          <div class="top"><div><h3>Private registries</h3><p class="lede">Images stay in your network. Access is authenticated and auditable.</p></div><canvas aria-hidden="true"></canvas></div>
           <div class="cols"><div><p class="lab">Covers</p><ul class="chk"><li>Images stay in your network</li><li>Access is authenticated</li><li>Access is auditable</li></ul></div></div>
         </div>
       </section>
@@ -1427,8 +1483,13 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
         ctx.fillStyle=level===3?'rgba('+(R+(255-R)*.42|0)+','+(G+(255-G)*.42|0)+','+(B+(255-B)*.42|0)+','+(.95*alpha)+')':level===2?'rgba('+R+','+G+','+B+','+(.62*alpha)+')':'rgba('+(R*.5|0)+','+(G*.5|0)+','+(B*.5|0)+','+(.55*alpha)+')';
         const hh=level===3?2:1; ctx.fillRect(rx+shift,y-(hh-1)/2,rw,hh) } } }
   let active=0, seen=false, raf=0, last=0;
-  function show(i){ active=i; cards.forEach((c,j)=>{c.classList.toggle('on',j===i);c.querySelector('.tab').setAttribute('aria-expanded',j===i)});
+  function open(i){ active=i; cards.forEach((c,j)=>{c.classList.toggle('on',j===i);c.querySelector('.tab').setAttribute('aria-expanded',j===i)});
     fields[i].t0=performance.now(); if(still) requestAnimationFrame(()=>paint(fields[i],0)) }
+  // the clicked strip's label and small icon fade out first, then the cards slide
+  const PRE=still?0:180;
+  function show(i){ if(i===active) return; clearTimeout(deck._pt); clearTimeout(deck._st);
+    const sw=[cards[active],cards[i]]; cards.forEach(c=>c.classList.remove('swap')); sw.forEach(c=>c.classList.add('swap'));
+    deck._pt=setTimeout(()=>{ open(i); deck._st=setTimeout(()=>sw.forEach(c=>c.classList.remove('swap')),420) },PRE) }
   cards.forEach((c,i)=>c.querySelector('.tab').addEventListener('click',()=>show(i)));
   function tick(now){ raf=requestAnimationFrame(tick); if(now-last<33) return; last=now; paint(fields[active],now) }
   new IntersectionObserver(e=>{ const v=e[0].isIntersecting; if(v&&!seen){seen=true;fields[active].t0=performance.now()}
@@ -1938,7 +1999,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     WHO.forEach((nm,i)=>{pin(cx,cys[i],A,i?SKY:V); label(nm,cx,cys[i]-30,A,'center')});
     label('ONE API',bx,h*.02,.8*A) }
 
-  const SCENES=[perf,integ,api];
+  const SCENES=[perf,api,integ];
   /* Contour stage, after the reference clip. Nothing here is an outline drawing: each frame a shaded greyscale picture of the object is
      painted off screen (lit faces as gradients, a soft halo behind, the next object cross-faded over the last), slow noise and a floor band
      are added to its brightness, and a pixel is lit wherever that brightness steps from one level to the next. Smooth shading turns into
@@ -1964,6 +2025,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
   const cTop=(i,j)=>[CFX+i*CT+(3-j)*CDX/3,CFY+(3-j)*CDY/3], cRight=(j,k)=>[CFX+CS+j*CDX/3,CFY+k*CT+j*CDY/3], cFront=(i,j)=>[CFX+i*CT,CFY+j*CT];
   const CUBIES=[]; for(let a=0;a<3;a++) for(let b=0;b<3;b++) for(let c=0;c<3;c++) if(c===0||b===0||a===2) CUBIES.push([a,b,c]);   /* the small cubes you can see: column, row from the top, depth from the front */
   const tileQ=(f,i,j)=>[f(i,j),f(i+1,j),f(i+1,j+1),f(i,j+1)], faceQ=f=>[f(0,0),f(3,0),f(3,3),f(0,3)];
+  const CORD=[2,0,1];   /* pillar order (performance, API-first, integrates) to object: cube, braces, wires */
   const COBJ=[
     (x,P,T)=>{ /* the API itself: a pair of braces. Between them a call types in as real text (see the JSON overlay script), from an engineer, then from an agent;
                   the braces flash as each is handled and both get the same answer. */
@@ -2018,13 +2080,13 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     lx.setTransform(1,0,0,1,0,0); lx.globalAlpha=1; lx.globalCompositeOperation='source-over'; lx.fillStyle='#000'; lx.fillRect(0,0,RW,RH);
     const grab=()=>lx.getImageData(0,0,RW,RH).data, blank=()=>{ lx.setTransform(1,0,0,1,0,0); lx.globalAlpha=1; lx.globalCompositeOperation='source-over'; lx.fillStyle='#000'; lx.fillRect(0,0,RW,RH) }; let L;
     if(mr<1&&tr==='wipe'){                                                                                                                 // wipe through static: a band of noise crosses the stage; behind it the next object, ahead of it the last
-      COBJ[2-prev](lx,P,T); L=grab(); blank(); COBJ[2-step](lx,P,T); const N=grab(), B=.11, e=mr*(1+2*B)-B;
+      COBJ[CORD[prev]](lx,P,T); L=grab(); blank(); COBJ[CORD[step]](lx,P,T); const N=grab(), B=.11, e=mr*(1+2*B)-B;
       for(let y=0;y<RH;y++){ const jr=(Math.random()-.5)*RW*.035, o0=y*RW*4;                                                               // each row slips sideways by its own amount inside the band
         for(let x=0;x<RW;x++){ const sg=e-x/RW, o=o0+x*4; if(sg<=-B) break; if(sg>=B){ L[o]=N[o]; L[o+2]=N[o+2]; continue }
           const t=(sg+B)/(2*B), k=Math.sin(Math.PI*t), xs=Math.max(0,Math.min(RW-1,(x+jr*k)|0)), q=o0+xs*4, S=Math.random()<t?N:L; let v=S[q], g=S[q+2];
           if(Math.random()<.45*k){ if(v>18) v*=Math.random(); else if(Math.random()<.05){ v=90+Math.random()*120; g=255 } }                // the picture breaks up, and a few specks fly loose
           L[o]=v; L[o+2]=g } } }
-    else { if(m<1){ lx.globalAlpha=1-Math.min(1,m*1.5); COBJ[2-prev](lx,mkP(1+.12*m),T) } lx.globalAlpha=m; COBJ[2-step](lx,m<1?mkP(.86+.14*m):P,T); L=grab() }   // fade: the old one swells and clears early, the new one grows into place. Reasons run cube, wires, chip
+    else { if(m<1){ lx.globalAlpha=1-Math.min(1,m*1.5); COBJ[CORD[prev]](lx,mkP(1+.12*m),T) } lx.globalAlpha=m; COBJ[CORD[step]](lx,m<1?mkP(.86+.14*m):P,T); L=grab() }   // fade: the old one swells and clears early, the new one grows into place. Reasons run cube, wires, chip
     const fl=RH*.9, a1=T*2.2, a2=T*1.3, c1=T*4, c2=T*2.5, gr=still?0:1;
     const mode=document.documentElement.dataset.stage;
     if(mode==='type'||mode==='static'){                                                                                                    // the same shaded picture, set as characters: the brighter the face, the heavier the glyph
@@ -2067,7 +2129,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
               for(let k=a;k<b;k++){ const q=wd[k]; if(q.mk){ B[NB-1].push(q.ch,q.x,y0-lastLift); continue } if(q.inMk){ B[lastB].push(q.ch,q.x,y0-lastLift); continue } lastLift=q.lift; lastB=lv; B[lv].push(q.ch,q.x,y0-q.lift) } };
           for(let k=1;k<=wd.length;k++){ if(k===wd.length||Math.abs(wd[k].f-wd[k-1].f)>.1||(wd[k].mk||wd[k].inMk)!==(wd[k-1].mk||wd[k-1].inMk)){ seg(s0,k); s0=k } } } }
       for(let i=0;i<NB;i++){ const q=B[i]; if(!q.length) continue; ctx.fillStyle='rgba('+INK[0]+','+INK[1]+','+INK[2]+','+al[i]+')'; for(let u=0;u<q.length;u+=3) ctx.fillText(q[u],q[u+1],q[u+2]) }
-      if(step===2&&m>.6){   // API-first: between the braces a call is typed out in the Script's own letters, on its own rows: an engineer's, then an agent's, the same answer to both
+      if(step===1&&m>.6){   // API-first: between the braces a call is typed out in the Script's own letters, on its own rows: an engineer's, then an agent's, the same answer to both
         const TC=3.4, n=Math.floor(T/TC), u=still?.8:(T%TC)/TC, who=n%2?'agent':'engineer', L=[['"caller": ','"'+who+'",'],['"run": ','"build",'],['"status": ','"ok"']];
         const a=L[0].join('').length+L[1].join('').length, nA=Math.round(Math.max(0,Math.min(1,u/.36))*a), nB=u<.55?0:Math.round(Math.max(0,Math.min(1,(u-.55)/.13))*L[2].join('').length);
         const cnt=[Math.min(nA,L[0].join('').length),Math.max(0,nA-L[0].join('').length),nB], fade=(u>.94?1-(u-.94)/.06:1)*Math.min(1,(m-.6)/.4);
@@ -2163,6 +2225,61 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
   show(0);
   new IntersectionObserver(es=>{ const v=es[0].isIntersecting; if(v&&!on){ on=true; wire(); t0=performance.now(); raf=requestAnimationFrame(loop) } else if(!v&&on){ on=false; cancelAnimationFrame(raf) } },{threshold:.35}).observe(ui);
 })();
+
+/* Card connector: elbow from the heading's last line to the subtitle; recomputed on resize, drawn once per card */
+(function(){
+  const NS='http://www.w3.org/2000/svg', R=9;
+  const cards=[...document.querySelectorAll('.stop .two')].filter(t=>t.querySelector('.hd h3')&&t.querySelector('.sub'));
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  cards.forEach(t=>{ const sv=document.createElementNS(NS,'svg'); sv.setAttribute('class','cnx'); sv.setAttribute('aria-hidden','true');
+    const id='cnxg'+(t.closest('.stop').id||Math.random().toString(36).slice(2));
+    sv.innerHTML=`<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a033ff" stop-opacity="0"/><stop offset=".45" stop-color="#a033ff" stop-opacity=".7"/><stop offset="1" stop-color="#a033ff"/></linearGradient><linearGradient id="${id}t" gradientUnits="userSpaceOnUse" x1="0" x2="0"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="${id}m" maskUnits="userSpaceOnUse"><rect x="-50" y="-50" width="5000" height="5000" fill="url(#${id}t)"/></mask></defs><g mask="url(#${id}m)"><path stroke="url(#${id})"/><path stroke="url(#${id})"/><path stroke="url(#${id})"/></g>`; t.appendChild(sv); t._cnx=sv });
+  function lay(t){ const sv=t._cnx, h=t.querySelector('.hd h3'), sb=t.querySelector('.sub');
+    if(getComputedStyle(sb).gridColumnStart!=='2'){ sv.classList.remove('on'); return }
+    const T=t.getBoundingClientRect(), g=h.querySelector('.grey')||h, rg=document.createRange(); rg.selectNodeContents(g); const rs=rg.getClientRects(), L=rs[rs.length-1], S=sb.getBoundingClientRect();
+    const fs=parseFloat(getComputedStyle(h).fontSize);
+    const px=v=>Math.round(v)+.5; const x0=px(L.right-T.left+fs*.28), y0=px(L.top-T.top+L.height*.56), x1=px(S.left-T.left+1), y1=Math.round(S.top-T.top-6);   /* half-pixel lines stay crisp while they draw */
+    if(x1-x0<R*3||y1-y0<R+8){ sv.classList.remove('on'); return }
+    sv.classList.add('on');
+    const G=3, gr=sv.querySelector('linearGradient'); gr.setAttribute('x1',x0); gr.setAttribute('x2',x1); gr.setAttribute('y1',0); gr.setAttribute('y2',0);
+    const tg=sv.querySelectorAll('linearGradient')[1]; tg.setAttribute('y1',y0+2); tg.setAttribute('y2',y1);
+    sv.querySelectorAll('path').forEach((p,k)=>{ const y=y0+k*G, x=x1-k*G, r=Math.max(1,R-k*G);
+      p.setAttribute('d',`M${x0},${y} H${x-r} A${r},${r} 0 0 1 ${x},${y+r} V${y1}`);
+      const len=p.getTotalLength(); p.style.strokeDasharray=len;
+      if(!t._seen&&!reduce){ p.style.transition='none'; p.style.strokeDashoffset=len } else p.style.strokeDashoffset=0 }); if(t._seen||reduce) sv.classList.add('lit') }
+  function draw(t){ if(t._seen) return; lay(t); t._seen=true; if(reduce){ lay(t); return }
+    const sv=t._cnx; requestAnimationFrame(()=>requestAnimationFrame(()=>{ sv.classList.add('lit');
+      sv.querySelectorAll('path').forEach((p,k)=>{ p.style.transition=`stroke-dashoffset 1.5s cubic-bezier(.45,.05,.2,1) ${k*45}ms`; p.style.strokeDashoffset=0 }) })) }
+  const all=()=>cards.forEach(lay);
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ io.unobserve(e.target); setTimeout(()=>draw(e.target),250) } }),{rootMargin:'0px 0px -25% 0px'});
+  cards.forEach(t=>io.observe(t));
+  addEventListener('resize',()=>requestAnimationFrame(all));
+  (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>requestAnimationFrame(all)); requestAnimationFrame(all);
+})();
+
+/* Deck: the open card's contents are laid out at the width it will have when fully open, so nothing reflows while it slides */
+(function(){ const d=document.querySelector('.deck'); if(!d) return;
+  const set=()=>{ const n=d.querySelectorAll('.card').length, sw=parseFloat(getComputedStyle(d.querySelector('.card:not(.on)')||d.firstElementChild).flexBasis)||136;
+    d.style.setProperty('--openw',Math.max(420,d.clientWidth-(n-1)*sw)+'px') };
+  set(); addEventListener('resize',set) })();
+
+/* Deck strips: number on top, a small scan-line copy of the card's icon at the foot */
+(function(){ const d=document.querySelector('.deck'); if(!d) return; const NS='http://www.w3.org/2000/svg';
+  const P={log:'M5 2.5 H19 V21.5 H5 Z M8.5 7.5 H15.5 M8.5 11 H15.5 M8.5 14.5 H15.5 M8.5 18 H12.5',
+    key:'M2.5 12 A4.5 4.5 0 1 0 11.5 12 A4.5 4.5 0 1 0 2.5 12 Z M11.5 12 H21.5 M17 12 V16 M20.5 12 V15',
+    tree:'M8.5 2.5 H15.5 V8 H8.5 Z M2.5 15.5 H9.5 V21 H2.5 Z M14.5 15.5 H21.5 V21 H14.5 Z M12 8 V11.75 M6 15.5 V11.75 H18 V15.5',
+    hourglass:'M5.5 2.5 H18.5 V5 C18.5 9 13.6 10.4 13.6 12 C13.6 13.6 18.5 15 18.5 19 V21.5 H5.5 V19 C5.5 15 10.4 13.6 10.4 12 C10.4 10.4 5.5 9 5.5 5 Z M5.5 5 H18.5 M5.5 19 H18.5',
+    shield:'M12 2.5 L20 5.5 V11.5 C20 16.5 16.5 20 12 21.5 C7.5 20 4 16.5 4 11.5 V5.5 Z M8.2 12 L11 14.8 L15.8 9.4',
+    racks:'M4 3 H20 V8 H4 Z M4 9.5 H20 V14.5 H4 Z M4 16 H20 V21 H4 Z M7 5.5 H8 M7 12 H8 M7 18.5 H8 M12 5.5 H17 M12 12 H17 M12 18.5 H17'};
+  d.querySelectorAll('.card').forEach((c,i)=>{ const t=c.querySelector('.tab'), col=i%2?'#00aaff':'#a033ff', id='dkscan'+i;
+    const no=document.createElement('span'); no.className='no'; no.textContent=String(i+1).padStart(2,'0'); t.insertBefore(no,t.firstChild);
+    const sv=document.createElementNS(NS,'svg'); sv.setAttribute('class','ico'); sv.setAttribute('viewBox','-4 -2 32 28'); sv.setAttribute('aria-hidden','true');
+    sv.innerHTML=`<defs><pattern id="${id}" width="2" height="1.6" patternUnits="userSpaceOnUse"><rect width="2" height=".8" fill="#fff"/></pattern><mask id="${id}m"><rect x="-10" y="-10" width="50" height="50" fill="url(#${id})"/></mask></defs>
+      <g transform="matrix(1,0,-.32,.86,4,1.5)"><g mask="url(#${id}m)"><path d="${P[c.dataset.icon]||P.log}" fill="none" stroke="${col}" stroke-width="${({log:1.15,key:1.75,tree:1.5,hourglass:1.0,shield:1.6,racks:.95})[c.dataset.icon]||1.4}" stroke-linejoin="round" stroke-linecap="round"/></g></g>`;
+    t.appendChild(sv) }) })();
+
+/* Pillars: wrap heading and text so they scale as one block */
+document.querySelectorAll('.advi').forEach(b=>{ const t=document.createElement('span'); t.className='tx'; [...b.querySelectorAll(':scope>b,:scope>.d')].forEach(e=>t.appendChild(e)); b.appendChild(t) });
 </script>
 </body>
 </html>
