@@ -1510,7 +1510,7 @@ body.hero-exp .whyturn .wmw{filter:none!important}
   </div>
 </footer>
 
-<script>try{ if(localStorage.getItem('defaults-v')!=='strands1'){ localStorage.removeItem('pick-hero'); localStorage.removeItem('pick-acc'); localStorage.setItem('defaults-v','strands1') } }catch(e){}   /* once per browser: forget older hero and accent picks so everyone lands on Strands */</script>
+<script>try{ if(localStorage.getItem('defaults-v')!=='static1'){ localStorage.removeItem('pick-hero'); localStorage.removeItem('pick-acc'); localStorage.setItem('defaults-v','static1') } }catch(e){}   /* once per browser: forget older hero and accent picks so everyone lands on Strands */</script>
 <script>
 (function(){
   const links=[...document.querySelectorAll('.index a')], stops=[...document.querySelectorAll('.stop')];
@@ -1542,10 +1542,10 @@ body.hero-exp .whyturn .wmw{filter:none!important}
     <div class="row" data-k="rest"><span class="mono"></span></div>
   </details>
   <details name="pick"><summary class="mono">Concept<b></b><i></i></summary>
-    <div class="herorow"><button type="button" data-h="experiment">Strands</button><button type="button" data-h="line">Static</button><button type="button" data-h="beam">Prism</button><button type="button" data-h="lights">Fiber</button><button type="button" data-h="fiber2">Fiber 2</button></div>
+    <div class="herorow"><button type="button" data-h="line">Static</button><button type="button" data-h="experiment">Strands</button><button type="button" data-h="beam">Prism</button><button type="button" data-h="lights">Fiber</button><button type="button" data-h="fiber2">Fiber 2</button></div>
   </details>
   <details name="pick" class="accpick"><summary class="mono">Accents<b></b><i></i></summary>
-    <div class="herorow"><button type="button" data-a="strand">Strand</button><button type="button" data-a="static">Static</button><button type="button" data-a="flow">Flow</button></div>
+    <div class="herorow"><button type="button" data-a="static">Static</button><button type="button" data-a="strand">Strand</button><button type="button" data-a="flow">Flow</button></div>
   </details>
   <details name="pick"><summary class="mono">Slider<b></b><i></i></summary>
     <div class="herorow"><button type="button" data-s="text">Script</button><button type="button" data-s="static">Signal</button><button type="button" data-s="lines">Lines</button><button type="button" data-s="type">ASCII</button></div>
@@ -2187,7 +2187,7 @@ window.StrandFibres=(function(){
   const btns=[...document.querySelectorAll('.pick .herorow button[data-h]')]; if(!btns.length) return;
   function set(h){ document.body.classList.toggle('hero-line',h!=='beam'); document.body.classList.toggle('hero-ascii',h==='ascii'); document.body.classList.toggle('hero-lights',h==='lights'||h==='fiber2'); document.body.classList.toggle('hero-fiber2',h==='fiber2'); document.body.classList.toggle('hero-exp',h==='experiment');   /* Experiment: an iridescent folded swirl, drawn by a shader */   /* Fiber 2: denser, deeper blue, bigger slower swells, brighter sheen */   /* Lights: the track hero as soft glowing light, no grain */   /* Ascii is the track hero, set as characters */ btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===h)); try{localStorage.setItem('pick-hero',h)}catch(e){} const say=()=>{dispatchEvent(new Event('resize')); dispatchEvent(new Event('hero:change'))}; say(); requestAnimationFrame(()=>requestAnimationFrame(say)) }   // said again two frames later, once the newly shown hero has a size
   btns.forEach(b=>b.onclick=()=>set(b.dataset.h));
-  let saved=null; try{saved=localStorage.getItem('pick-hero')}catch(e){} set(['line','beam','lights','fiber2','experiment'].includes(saved)?saved:'experiment')   /* Strands is the default for anyone opening the link */;
+  let saved=null; try{saved=localStorage.getItem('pick-hero')}catch(e){} set(['line','beam','lights','fiber2','experiment'].includes(saved)?saved:'line')   /* Static is the default for anyone opening the link */;
 })();
 </script>
 <script>
@@ -2708,7 +2708,7 @@ document.querySelectorAll('.advi').forEach(b=>{ const t=document.createElement('
   const sum=btns[0].closest('details').querySelector('summary b');
   function set(a){ ['flow','strand'].forEach(k=>document.body.classList.toggle('acc-'+k,a===k)); btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===a)); if(sum) sum.textContent=btns.find(b=>b.dataset.a===a).textContent; try{localStorage.setItem('pick-acc',a)}catch(e){} }
   btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.a)));
-  let a='static'; try{a=localStorage.getItem('pick-acc')||'strand'}catch(e){} if(!btns.some(b=>b.dataset.a===a)) a='strand'; set(a);
+  let a='static'; try{a=localStorage.getItem('pick-acc')||'static'}catch(e){} if(!btns.some(b=>b.dataset.a===a)) a='static'; set(a);
 })();
 </script>
 <script>
