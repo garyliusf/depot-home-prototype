@@ -142,7 +142,7 @@ footer .fline{display:block;height:18px;margin-bottom:calc(clamp(64px,7vw,104px)
 /* the footer shares the divider above it with nobody: its own edge is the scan lines */
 footer{border-image:none}
 .fgrid{display:grid;grid-template-columns:minmax(240px,1.5fr) repeat(4,minmax(0,1fr));gap:48px 32px}
-.ftag{font-size:clamp(22px,2vw,30px);line-height:1.05;letter-spacing:-.02em;font-weight:500;color:var(--ink)}
+.ftag{font-size:clamp(19.5px,1.62vw,23.8px);line-height:1.15;letter-spacing:-.02em;font-weight:500;color:var(--ink)}
 .ftag span{color:var(--grey)}
 .flogo{position:relative;height:clamp(30px,2.6vw,38px);aspect-ratio:4.5982;margin-bottom:28px;-webkit-mask:url(depot-logo-horizontal-on-dark.svg) center/100% 100% no-repeat;mask:url(depot-logo-horizontal-on-dark.svg) center/100% 100% no-repeat}
 .flogow{width:max-content;filter:drop-shadow(-1.5px 0 0 rgba(255,70,110,.6)) drop-shadow(1.5px 0 0 rgba(90,214,245,.6))}
@@ -526,6 +526,12 @@ footer nav li a::before,
 @keyframes accstrand{0%{background-position:0 0,0 0}100%{background-position:1920px 0,1280px 0}}
 @keyframes accstrandv{0%{background-position:0 0,0 0}100%{background-position:0 1920px,0 1280px}}
 @media(prefers-reduced-motion:reduce){.stg>i::after,.mi[aria-current] b::before,.mi::after,footer .fline,.fmark i,footer nav li a::before,.fstat i,.vs,.edge::before,.where span.on::before,.badge::before,.lane.dp .step .bar i,.caps span::before,.feat::after,.link::after,.mrun,.loop .rail i,.cmds button::before,.lsteps button::before{animation:none!important}}
+
+/* Footer logo, as on the home page under Strands: it builds in line by line, then rests as plain white with no static or colour split */
+.flogow{filter:none!important;position:relative}
+.flogo{position:relative}
+.flogo i{background:var(--ink)!important;animation:none!important}
+.flogo i::before,.flogo i::after{display:none!important}
 </style>
 </head>
 <body>
@@ -1278,6 +1284,36 @@ footer nav li a::before,
   const sel=['.stg>i', '.mi[aria-current] b', '.mi', 'footer .fline', '.fmark i', 'footer nav li a', '.fstat i', '.vs', '.edge', '.where span.on', '.badge', '.lane.dp .step .bar i', '.caps span', '.feat', '.link', '.mrun', '.loop .rail i', '.cmds button', '.lsteps button'];
   const tag=()=>sel.forEach(q=>{ try{ document.querySelectorAll(q).forEach(e=>{ if(e.style.getPropertyValue('--sd')) return; e.style.setProperty('--sd',(Math.random()*30).toFixed(2)); e.style.setProperty('--sk',(.75+Math.random()*.7).toFixed(2)) }) }catch(_){} });
   tag(); addEventListener('load',tag); new MutationObserver(tag).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+
+<script>
+window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHeight; if(!w||!h){ done&&done(); return }
+  /* Line build: the logo is drawn in as a stack of horizontal lines, each sliding in from the left at its own pace with a violet or sky
+     tip, like the hero's strands arriving; the gaps between them close and it settles to the solid white logo */
+  const dpr=Math.min(2,devicePixelRatio||1), cv=document.createElement('canvas'); cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+  Object.assign(cv.style,{position:'absolute',inset:'0',width:'100%',height:'100%',pointerEvents:'none'}); host.appendChild(cv);
+  const x=cv.getContext('2d'); x.scale(dpr,dpr);
+  let bg=getComputedStyle(document.body).backgroundColor; if(!bg||bg==='rgba(0, 0, 0, 0)') bg='#0a0a0a';
+  /* finer lines; each has its own start and speed (a loose wave from top to bottom), a soft glowing tip, and a trail that cools from colour to white */
+  const N=Math.max(10,Math.round(h/3.6)), bh=h/N, tips=['128,82,255','0,170,255'],   /* a bluer violet: the brand purple reads magenta at this size */ t0=performance.now(), D=1700,
+        cl=v=>Math.max(0,Math.min(1,v)), eo=t=>1-Math.pow(1-t,3), L=[];
+  for(let i=0;i<N;i++){ const r=((i*7919)%97)/97, r2=((i*104729)%89)/89; L.push({d:.03+.32*(i/N)*.6+.22*r, s:.42+.18*r2, c:tips[(i%5===2)?1:0]})   /* brand violet tips, with sky on about one line in five */ }
+  (function f(now){ const T=(now-t0)/D; x.fillStyle=bg; x.fillRect(0,0,w,h);
+    const close=eo(cl((T-.68)/.3)), gap=bh*.42*(1-close);
+    for(let i=0;i<N;i++){ const l=L[i], p=eo(cl((T-l.d)/l.s)), xe=p*w, y=i*bh+gap/2, hh=bh-gap; if(p<=0) continue;
+      const tl=Math.min(w*.5,90)*(1-p*.6);
+      const g=x.createLinearGradient(xe-tl*2.2,0,xe,0);                 /* white trail warming into the coloured tip */
+      g.addColorStop(0,'#f2f2f5'); g.addColorStop(.7,'rgba('+l.c+',1)'); g.addColorStop(1,'rgba('+l.c+',1)');   /* white straight into the brand colour, no pastel in between */
+      x.fillStyle='#f2f2f5'; x.fillRect(0,y,Math.max(0,xe-tl*2.2),hh);
+      x.fillStyle=p<1?g:'#f2f2f5'; x.fillRect(Math.max(0,xe-tl*2.2),y,Math.min(xe,tl*2.2),hh);
+      if(p<1){ const a=1-p; x.globalCompositeOperation='source-over'; const gl=x.createRadialGradient(xe,y+hh/2,0,xe,y+hh/2,bh*2.2);
+        gl.addColorStop(0,'rgba('+l.c+','+(.35*a)+')'); gl.addColorStop(1,'rgba('+l.c+',0)'); x.fillStyle=gl; x.fillRect(xe-bh*2.2,y-bh*2,bh*4.4,bh*4+hh);
+        x.globalCompositeOperation='source-over' } }
+    if(T<1) requestAnimationFrame(f); else { cv.remove(); done&&done() } })(t0) };
+
+(()=>{ const fw=document.querySelector('.flogow'), fl=fw&&fw.querySelector('.flogo'); if(!fl||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  new IntersectionObserver((es,io)=>{ if(es[0].isIntersecting){ io.disconnect(); setTimeout(()=>logoTravel(fl),150) } },{rootMargin:'0px 0px -10% 0px'}).observe(fw);
 })();
 </script>
 </body>
