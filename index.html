@@ -1508,6 +1508,7 @@ body.hero-exp .whyturn .wmw{filter:none!important}
   </div>
 </footer>
 
+<script>try{ if(localStorage.getItem('defaults-v')!=='strands1'){ localStorage.removeItem('pick-hero'); localStorage.removeItem('pick-acc'); localStorage.setItem('defaults-v','strands1') } }catch(e){}   /* once per browser: forget older hero and accent picks so everyone lands on Strands */</script>
 <script>
 (function(){
   const links=[...document.querySelectorAll('.index a')], stops=[...document.querySelectorAll('.stop')];
@@ -1539,10 +1540,10 @@ body.hero-exp .whyturn .wmw{filter:none!important}
     <div class="row" data-k="rest"><span class="mono"></span></div>
   </details>
   <details name="pick"><summary class="mono">Concept<b></b><i></i></summary>
-    <div class="herorow"><button type="button" data-h="line">Static</button><button type="button" data-h="beam">Prism</button><button type="button" data-h="lights">Fiber</button><button type="button" data-h="fiber2">Fiber 2</button><button type="button" data-h="experiment">Strands</button></div>
+    <div class="herorow"><button type="button" data-h="experiment">Strands</button><button type="button" data-h="line">Static</button><button type="button" data-h="beam">Prism</button><button type="button" data-h="lights">Fiber</button><button type="button" data-h="fiber2">Fiber 2</button></div>
   </details>
   <details name="pick" class="accpick"><summary class="mono">Accents<b></b><i></i></summary>
-    <div class="herorow"><button type="button" data-a="static">Static</button><button type="button" data-a="flow">Flow</button><button type="button" data-a="strand">Strand</button></div>
+    <div class="herorow"><button type="button" data-a="strand">Strand</button><button type="button" data-a="static">Static</button><button type="button" data-a="flow">Flow</button></div>
   </details>
   <details name="pick"><summary class="mono">Slider<b></b><i></i></summary>
     <div class="herorow"><button type="button" data-s="text">Script</button><button type="button" data-s="static">Signal</button><button type="button" data-s="lines">Lines</button><button type="button" data-s="type">ASCII</button></div>
