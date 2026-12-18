@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Depot CI · Product page (prototype)</title>
-<meta name="robots" content="noindex,nofollow">
+<title>Depot CI · Product page (prototype)</title><meta name="robots" content="noindex,nofollow">
 <meta name="claude:search" content="A product page design prototype for Depot CI, a programmable CI engine. Dark page with a side-by-side race of the same workflow on GitHub Actions and Depot CI, an engine diagram, features, CLI commands with a terminal, pricing and resources. Also called a product landing page mockup.">
 <style>
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -367,10 +366,10 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 .price .mono{font-size:11px}
 .price+.link{display:inline-block;margin-top:44px}
 /* pricing is set centred: header, the three figures and the link on one axis */
-#pricing .wrap,#why .sh2,#why .feat,#debug .sh2,.dbg div{text-align:center}
-#pricing .sh2,#why .sh2,#debug .sh2{display:flex;flex-direction:column;align-items:center;gap:0}
-#pricing .sh2 h2,#why .sh2 h2,#debug .sh2 h2{margin-top:22px}
-#pricing .sh2 .body,#why .sh2 .body,#debug .sh2 .body{justify-self:auto;margin-top:26px;max-width:30em}
+#why .sh2,#why .feat,#debug .sh2,.dbg div{text-align:center}
+#why .sh2,#debug .sh2{display:flex;flex-direction:column;align-items:center;gap:0}
+#why .sh2 h2,#debug .sh2 h2{margin-top:22px}
+#why .sh2 .body,#debug .sh2 .body{justify-self:auto;margin-top:26px;max-width:30em}
 #why .feat,#why .feat:not(:nth-child(3n+1)){padding:38px 32px 42px}
 #why .feat p{margin-left:auto;margin-right:auto}
 @media(max-width:860px){#why .feat,#why .feat:not(:nth-child(3n+1)){padding:32px 20px 36px}}
@@ -429,6 +428,80 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 .pick .herorow button{width:auto;height:26px;padding:0 12px;border-radius:13px;border:1px solid #2c2c31;background:none;color:var(--grey);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
 .pick .herorow button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
 .pname.chip{display:inline-block;padding:9px 14px;border:1px solid #2c2c31;background:#0c0c0f;letter-spacing:.16em;line-height:1.5;overflow:hidden}   /* the Chip variant of the product name */
+
+/* Every text link uses the violet scan-line underline: short at rest, extends left to right on hover */
+.link{border-bottom:0!important;padding-bottom:10px}
+.link::after{bottom:0;height:1px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%);
+  animation:none;transform-origin:0 50%;transform:scaleX(.32)!important;transition:transform .55s cubic-bezier(.45,.05,.2,1)}
+.link:hover::after,.link:focus-visible::after,.rc:hover .link::after{transform:scaleX(1)!important}
+
+/* The line runs 10% past the word, so on hover its faded tail clears the right edge; the rest length stays the same */
+.link::after,.link.csl::after{right:-10%!important;transform:scaleX(.29)!important}
+.link:hover::after,.link:focus-visible::after,.rc:hover .link::after,.link.csl:hover::after,.link.csl:focus-visible::after{transform:scaleX(1)!important}
+
+/* Bottleneck cards: no eyebrows; colour comes from the violet scan line on each card's top edge, short at rest and running across on hover */
+#why .feat::after{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%)}
+#why .feat:hover::after{transform:none}
+#why .feat h3{margin-top:6px}
+
+#why .ficon{display:block;width:168px;height:112px;margin:0 auto 10px}
+#why .feat h3{margin-top:0}
+
+/* No separator above the CLI section; with no line the gap between sections is 200px */
+#cli{border-top:0!important;padding-top:50px!important}
+#engine{border-top:0!important;padding-top:50px!important}
+#loop{border-top:0!important;padding-top:50px!important}
+#pricing{border-top:0!important;padding-top:50px!important}
+.end{border-top:0!important;padding-top:50px!important}
+
+/* Agent loop: the steps on the left light up in turn as the agent's session plays out on the right */
+#loop .sh2 h2{max-width:none} #loop .sh2 h2 .grey{white-space:nowrap}
+#loop .sh2 code{font-family:var(--mono);font-size:.9em;color:var(--ink)}
+.loopbox{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);border:1px solid #2c2c31}
+.lsteps{list-style:none;margin:0;padding:0;border-right:1px solid #2c2c31}
+.lsteps li+li{border-top:1px solid var(--line)}
+.lsteps{display:flex;flex-direction:column} .lsteps li{flex:1;display:flex} .lsteps button{flex:1}   /* the six steps share the full height, so no gap under Commit */
+.lsteps button{position:relative;display:block;width:100%;text-align:left;padding:16px 22px 16px 24px;transition:background .25s}
+.lsteps b{display:block;font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-bottom:5px;transition:color .25s}
+.lsteps span{display:block;font-size:14px;line-height:1.4;color:var(--grey);transition:color .25s}
+.lsteps button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;opacity:0;transition:opacity .25s}
+.lsteps button.on{background:#0e0e11}
+.lsteps button.on b{color:var(--ink)} .lsteps button.on span{color:var(--body)}
+.lsteps button.on::before{opacity:1;animation:vstatic .5s steps(1,end) infinite}
+.lsteps button.done b{color:var(--body)}
+.lsteps button[data-s="2"].on b{color:#ff8a8a} .lsteps button[data-s="4"].on b{color:#8fe3b5}
+.lterm .ln{display:block}
+.lterm .ln.old{opacity:.45}
+@media(max-width:900px){.loopbox{grid-template-columns:1fr}.lsteps{border-right:0;border-bottom:1px solid #2c2c31}}
+
+/* Pricing: split header like the other sections, then a live meter that bills a 10-minute run by the second */
+.meter{border:1px solid #2c2c31;padding:26px 28px 24px;margin-bottom:0}
+.mhead,.mfoot{display:flex;justify-content:space-between;font-size:11px;color:var(--grey)}
+.mhead b{font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums}
+.mbar{position:relative;display:flex;height:14px;margin:18px 0 14px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px)}
+.mrun{flex:0 0 72%;transform-origin:0 50%;transform:scaleX(0);background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.midle{flex:1;opacity:0;transition:opacity .6s;background:repeating-linear-gradient(90deg,#2c2c31 0 1px,transparent 1px 6px)}
+.midlel{opacity:0;transition:opacity .6s}
+.meter.done .midle,.meter.done .midlel{opacity:1}
+#pricing .price{border-top:0;border:1px solid #2c2c31;border-top:0}
+#pricing .price div{padding:30px 28px 32px}
+#pricing .price div+div{padding-left:28px}
+#pricing .price+.link{margin-top:40px}
+
+/* Resource cards: interesting at rest. Dim scan-line top edge always on, a real command in a mini terminal line; hover brightens both */
+.rc::before{opacity:.38!important;transition:opacity .25s}
+.rc:hover::before{opacity:1!important}
+.rc b{margin-top:22px!important}
+.rcmd{display:flex;align-items:center;gap:10px;margin-top:28px;padding:12px 14px;border:1px solid var(--line);background:#060607;font-family:'Favorit Mono',ui-monospace,monospace;font-size:12.5px;color:#c9c9d1;white-space:nowrap;overflow:hidden;transition:border-color .25s,color .25s}
+.rcmd i{font-style:normal;color:var(--violet)}
+.rcmd em{font-style:normal;margin-left:auto;color:#8fe3b5;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.rcmd::after{content:"";width:7px;height:14px;background:var(--violet);opacity:0;margin-left:2px}
+.rcmd:has(em)::after{display:none}
+.rc:hover .rcmd{border-color:#2c2c31;color:#fff}
+.rc:hover .rcmd::after{animation:rcblink 1s steps(1,end) infinite}
+@keyframes rcblink{0%{opacity:1}50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.rc:hover .rcmd::after{animation:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -490,8 +563,8 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
   <div class="wrap">
     <div>
       <p class="pname mono">Depot CI</p>
-      <h1><span class="nw">Fast CI.</span> <span class="grey">Programmable.</span></h1>
-      <p class="body">Bring your GitHub Actions workflows. Depot runs them in seconds, with caching, parallel steps and real debugging built in.</p>
+      <h1><span class="nw">Fast CI.</span> <span class="grey nw">Before you commit.</span></h1>
+      <p class="body" style="max-width:720px">Your GitHub Actions workflows run on Depot as they are, so you can<br>test uncommitted changes from the terminal or an agent.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#">Get started</a>
       </div>
@@ -510,7 +583,6 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 <section class="cmp" id="compare">
   <div class="wrap">
     <div class="head2">
-      <p class="mono">Depot CI</p>
       <h2>A new CI engine. <span class="grey">Fast by design.</span></h2>
       <p class="body">Depot CI is its own engine with no dependency on GitHub Actions. It reads the same workflow syntax, so your existing workflows move over in minutes.</p>
       <a class="link" href="#">Read the docs</a>
@@ -520,6 +592,30 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
       <div class="lanes">
         <div class="lane gh"><div class="lh"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub Actions</div><div class="steps"></div><div class="tot"><span>Total</span><b class="sum">0s</b></div></div>
         <div class="lane dp edge"><div class="lh"><img src="depot-mark.svg" alt="" onerror="this.remove()">Depot CI<span class="badge">10× faster</span></div><div class="steps"></div><div class="tot"><span>Total</span><b class="sum">0s</b></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Agent loop -->
+<section id="loop">
+  <div class="wrap">
+    <div class="sh2">
+      <h2>Agents run CI.<br><span class="grey nw">No human in the middle.</span></h2>
+      <p class="body">An agent calls <code>depot ci run</code> straight from its harness, reads the failure,<br>fixes the code and runs again. It only commits once CI is green.</p>
+    </div>
+    <div class="loopbox">
+      <ol class="lsteps">
+        <li><button type="button" data-s="0"><b>Write</b><span>The agent writes the change.</span></button></li>
+        <li><button type="button" data-s="1"><b>Run</b><span>It runs your real CI on Depot. Nothing is committed yet.</span></button></li>
+        <li><button type="button" data-s="2"><b>Fail</b><span>CI fails, and the agent reads why.</span></button></li>
+        <li><button type="button" data-s="3"><b>Fix</b><span>It fixes the code itself.</span></button></li>
+        <li><button type="button" data-s="4"><b>Pass</b><span>It runs CI again until it's green.</span></button></li>
+        <li><button type="button" data-s="5"><b>Commit</b><span>Only then does it commit.</span></button></li>
+      </ol>
+      <div class="term">
+        <header class="mono"><span>agent · ~/acme/api</span><i aria-hidden="true"><b></b><b></b><b></b></i></header>
+        <pre class="lterm" aria-live="polite"></pre>
       </div>
     </div>
   </div>
@@ -557,15 +653,15 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
   <div class="wrap">
     <div class="sh2">
       <h2>CI shouldn't be <span class="grey">the bottleneck.</span></h2>
-      <p class="body">You can write code faster than ever. CI still queues, blocks and slows you down.</p>
+      <p class="body">You and your agents write code faster than ever.<br>CI still queues, blocks and slows you down.</p>
     </div>
     <div class="feats">
-      <article class="feat"><p class="mono n">Starts in seconds</p><h3>Isolated jobs, fast starts</h3><p>Every job gets a fresh, isolated sandbox that starts in seconds. No queueing behind other teams.</p></article>
-      <article class="feat"><p class="mono n">$0.00005 / vCPU·s</p><h3>Per-second billing</h3><p>Pay for the seconds a job runs. No rounding up to the minute and no charge for idle runners.</p></article>
-      <article class="feat"><p class="mono n">ssh · metrics · logs</p><h3>Real debugging</h3><p>SSH into a running job, read its CPU and memory, and search logs across runs.</p></article>
-      <article class="feat"><p class="mono n">Dependencies baked in</p><h3>Custom images</h3><p>Define sandbox images with your dependencies already installed, so jobs skip the setup.</p></article>
-      <article class="feat"><p class="mono n">One job, many steps</p><h3>Parallel steps</h3><p>Run steps side by side inside one job, without splitting the workflow apart.</p></article>
-      <article class="feat"><p class="mono n">API · CLI</p><h3>Built for agents</h3><p>Agents trigger, watch and debug runs through the same API and CLI that engineers use.</p></article>
+      <article class="feat"><canvas class="ficon" data-icon="jobs" aria-hidden="true"></canvas><h3>Isolated jobs, fast starts</h3><p>Every job gets a fresh, isolated sandbox that starts in seconds. No queueing behind other teams.</p></article>
+      <article class="feat"><canvas class="ficon" data-icon="billing" aria-hidden="true"></canvas><h3>Per-second billing</h3><p>Pay for the seconds a job runs. No rounding up to the minute and no charge for idle runners.</p></article>
+      <article class="feat"><canvas class="ficon" data-icon="debug" aria-hidden="true"></canvas><h3>Real debugging</h3><p>SSH into a running job, read its CPU and memory, and search logs across runs.</p></article>
+      <article class="feat"><canvas class="ficon" data-icon="images" aria-hidden="true"></canvas><h3>Custom images</h3><p>Define sandbox images with your dependencies already installed, so jobs skip the setup.</p></article>
+      <article class="feat"><canvas class="ficon" data-icon="parallel" aria-hidden="true"></canvas><h3>Parallel steps</h3><p>Run steps side by side inside one job, without splitting the workflow apart.</p></article>
+      <article class="feat"><canvas class="ficon" data-icon="agents" aria-hidden="true"></canvas><h3>Built for agents</h3><p>Agents trigger, watch and debug runs through the same API and CLI that engineers use.</p></article>
     </div>
   </div>
 </section>
@@ -580,12 +676,12 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
     </div>
     <div class="cli">
       <ul class="cmds" role="tablist" aria-label="Depot CI commands">
-        <li><button role="tab" aria-selected="true" data-k="migrate"><code>depot ci migrate</code><span>Find your GitHub Actions workflows and move them over in one command.</span></button></li>
-        <li><button role="tab" aria-selected="false" data-k="run"><code>depot ci run</code><span>Run a workflow against local changes, no push needed.</span></button></li>
-        <li><button role="tab" aria-selected="false" data-k="ssh"><code>depot ci ssh</code><span>Drop into a shell inside a job while it runs.</span></button></li>
-        <li><button role="tab" aria-selected="false" data-k="diagnose"><code>depot ci diagnose</code><span>Group a failed run's failures, with a diagnosis and a likely fix.</span></button></li>
-        <li><button role="tab" aria-selected="false" data-k="logs"><code>depot ci logs</code><span>Stream or fetch the logs for any run or job.</span></button></li>
-        <li><button role="tab" aria-selected="false" data-k="secrets"><code>depot ci secrets</code><span>Manage secrets and variables from the CLI.</span></button></li>
+        <li><button role="tab" aria-selected="true" data-k="migrate"><code>depot ci migrate</code><span>Copy your GitHub Actions workflows into Depot CI, after a quick preflight check.</span></button></li>
+        <li><button role="tab" aria-selected="false" data-k="run"><code>depot ci run</code><span>Run a workflow against your uncommitted changes. No push needed.</span></button></li>
+        <li><button role="tab" aria-selected="false" data-k="ssh"><code>depot ci ssh</code><span>Open a shell in the sandbox running a job.</span></button></li>
+        <li><button role="tab" aria-selected="false" data-k="diagnose"><code>depot ci diagnose</code><span>Group a failed run's failures and suggest a likely fix.</span></button></li>
+        <li><button role="tab" aria-selected="false" data-k="logs"><code>depot ci logs</code><span>Fetch or follow the logs for any run, job or attempt.</span></button></li>
+        <li><button role="tab" aria-selected="false" data-k="secrets"><code>depot ci secrets</code><span>Set and list the encrypted secrets your workflows use.</span></button></li>
       </ul>
       <div class="term" role="tabpanel">
         <header class="mono"><span>~/acme/api</span><i aria-hidden="true"><b></b><b></b><b></b></i></header>
@@ -597,32 +693,23 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 </section>
 
 <!-- 5. Debuggable -->
-<section id="debug">
-  <div class="wrap">
-    <div class="sh2">
-      <p class="mono">Fully debuggable</p>
-      <h2>See inside <span class="grey">every run.</span></h2>
-      <p class="body">Debug CI the way you debug everything else, not by rerunning the pipeline and hoping for different output.</p>
-    </div>
-    <div class="dbg">
-      <div><b>SSH into running jobs</b><p>Pause after any step and open a shell in the sandbox, with the job's files and environment as they are.</p><code>depot ci run --ssh-after-step 4</code></div>
-      <div><b>Search logs across runs</b><p>Find the run where a test first started failing, instead of paging through one log at a time.</p><code>depot ci logs</code></div>
-      <div><b>Retry one failed job</b><p>Rerun the job that broke and keep the rest of the workflow's results.</p></div>
-    </div>
-  </div>
-</section>
+
 
 <!-- 6. Pricing -->
 <section id="pricing">
   <div class="wrap">
     <div class="sh2">
-      <p class="mono">Pricing</p>
       <h2>Pay for <span class="grey">what you use.</span></h2>
-      <p class="body">Per-second billing. No seat fees, no idle costs, no minute rounding.</p>
+      <p class="body">Per-second billing. No seat fees, no idle costs and no rounding up to the minute.</p>
+    </div>
+    <div class="meter">
+      <div class="mhead mono"><span>A 10-minute workflow on 2 vCPUs</span><span><b class="mclock">00:00</b> · <b class="mcost">$0.0000</b></span></div>
+      <div class="mbar"><i class="mrun"></i><i class="midle"></i></div>
+      <div class="mfoot mono"><span>Billed per second</span><span class="midlel">Idle: $0</span></div>
     </div>
     <div class="price">
       <div><b>$0.00005</b><p class="mono">Per second, per vCPU</p></div>
-      <div><b>$0.06</b><p class="mono">A 10-minute workflow on 2 vCPUs</p></div>
+      <div><b>$0.06</b><p class="mono">That 10-minute workflow</p></div>
       <div><b>$0</b><p class="mono">For idle time</p></div>
     </div>
     <a class="link" href="#">View full pricing</a>
@@ -634,9 +721,9 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
   <div class="wrap">
     <div class="thead"><h2>Learn more about Depot CI</h2></div>
     <div class="res">
-      <a class="rc edge" href="#"><p class="mono">Quickstart</p><b>Run your first workflow</b><p>Migrate with one command and run your first workflow in minutes.</p><span class="link">Read the docs</span></a>
-      <a class="rc edge" href="#"><p class="mono">How it works</p><b>Inside the engine</b><p>How Depot CI makes your workflows fast and observable.</p><span class="link">Read the docs</span></a>
-      <a class="rc edge" href="#"><p class="mono">CLI reference</p><b>Every command</b><p>Trigger, monitor and debug runs programmatically.</p><span class="link">Read the docs</span></a>
+      <a class="rc edge" href="#"><p class="mono">Quickstart</p><code class="rcmd"><i>$</i> depot ci migrate</code><b>Run your first workflow</b><p>Migrate with one command and run your first workflow in minutes.</p><span class="link">Read the docs</span></a>
+      <a class="rc edge" href="#"><p class="mono">How it works</p><code class="rcmd"><i>$</i> depot ci status 9a41d7 --wait<em>finished</em></code><b>Inside the engine</b><p>How Depot CI makes your workflows fast and observable.</p><span class="link">Read the docs</span></a>
+      <a class="rc edge" href="#"><p class="mono">CLI reference</p><code class="rcmd"><i>$</i> depot ci --help</code><b>Every command</b><p>Trigger, monitor and debug runs programmatically.</p><span class="link">Read the docs</span></a>
     </div>
   </div>
 </section>
@@ -693,9 +780,9 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 // The race: the same workflow on two engines. GitHub Actions runs its steps one after another; Depot CI starts warm, hits the cache and runs lint and test side by side. Each bar fills as its step runs.
 (function(){
   const race=document.querySelector('.race'); if(!race) return;
-  const GH=[['Job picked up',0,42],['Install dependencies',42,45],['Lint',87,32],['Test',119,138],['Build',257,97]];
-  const DP=[['Job picked up',0,2],['Install dependencies',2,3],['Lint',5,4],['Test',5,18],['Build',23,12]];
-  const END=354, SPAN=9;   // simulated seconds; real seconds for the whole GitHub Actions run
+  const GH=[['Job picked up',0,42],['Install dependencies',42,45],['Lint',87,32],['Test',119,236],['Build',355,164]];
+  const DP=[['Job picked up',0,3],['Install dependencies',3,5],['Lint',8,6],['Test',8,26],['Build',34,18]];   // 52s total, about 10x faster than the 8m 39s GitHub Actions run, to match the claim
+  const END=519, SPAN=12;   // simulated seconds; real seconds for the whole GitHub Actions run
   const lanes=[[race.querySelector('.gh'),GH],[race.querySelector('.dp'),DP]];
   const fmt=s=>s<60?Math.floor(s)+'s':Math.floor(s/60)+'m '+String(Math.floor(s%60)).padStart(2,'0')+'s';
   const CK='<svg class="ck" viewBox="0 0 14 10" aria-hidden="true"><path d="M1 5l4 4 8-8"/></svg>';
@@ -718,15 +805,15 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 
 // CLI: each command shows a short sample session in the terminal
 (function(){
-  const pre=document.querySelector('.term pre'); if(!pre) return;
+  const pre=document.querySelector('#cli .term pre'); if(!pre) return;
   const P='<span class="p">$</span> ';
   const S={
-    migrate:[P+'<span class="c">depot ci migrate</span>','Scanning .github/workflows …','  <span class="ok">✓</span> ci.yml','  <span class="ok">✓</span> lint.yml','  <span class="ok">✓</span> release.yml','  <span class="v">!</span> nightly.yml   self-hosted label mapped to a Depot sandbox','Wrote 4 workflows to .depot/workflows','Next: <span class="c">depot ci run</span> to try them on your local changes'],
-    run:[P+'<span class="c">depot ci run --workflow .depot/workflows/ci.yml</span>','Uploading local changes (12 files) …','Run <span class="v">8f3c21</span> started','  <span class="ok">✓</span> lint          6s','  <span class="ok">✓</span> test         24s   <span class="p">parallel with lint</span>','  <span class="ok">✓</span> build        11s','<span class="ok">Passed</span> in 42s'],
-    ssh:[P+'<span class="c">depot ci run --workflow .depot/workflows/ci.yml --job test --ssh-after-step 4</span>','Waiting for tmate session...','<span class="ok">Connected.</span>','<span class="v">root@depot-sandbox</span>:~/work$ <span class="c">ls</span>','src/  tests/  Makefile  package.json','<span class="v">root@depot-sandbox</span>:~/work$ <span class="c">make test</span>','Running tests...'],
-    diagnose:[P+'<span class="c">depot ci diagnose 8f3c22</span>','<span class="bad">2 failures</span> · 1 likely cause','  tests/api/retry.test.ts › retries on 503   <span class="p">×2</span>','Diagnosis   the fixture server now answers 500, not 503','Likely fix  update tests/fixtures/server.ts, line 42'],
-    logs:[P+'<span class="c">depot ci logs 8f3c21 --job test</span>','<span class="p">00:00.4</span>  pulling cache  <span class="ok">hit</span>','<span class="p">00:01.1</span>  pnpm install   <span class="ok">done</span> 3.2s','<span class="p">00:04.6</span>  vitest run','<span class="p">00:27.9</span>  <span class="ok">412 passed</span>'],
-    secrets:[P+'<span class="c">depot ci secrets set NPM_TOKEN</span>','Value: ••••••••••••','<span class="ok">✓</span> NPM_TOKEN saved for acme/api',P+'<span class="c">depot ci secrets list</span>','NPM_TOKEN       updated just now','SENTRY_DSN      updated 3 days ago']
+    migrate:[P+'<span class="c">depot ci migrate</span>','Detected repository: <b>acme/api</b>','Depot Code Access app is installed and configured for <b>acme/api</b>','','<b>Migrated</b> 3 workflow(s) to .depot/workflows/','  ci.yml — migrated as is','  lint.yml — migrated as is','  release.yml — 2 change(s) applied','','<b>Next steps:</b>','  1. Your workflows depend on 2 secret(s) and 0 variable(s) which need to be imported from GitHub:','     - Import them automatically with `depot ci migrate secrets-and-vars`'],
+    run:[P+'<span class="c">depot ci run --workflow .depot/workflows/ci.yml</span>','Base: main','Merge base: 4e1a9c2','Patch size: 2184 bytes','Patch uploaded to Depot Cache','Repo: acme/api','Jobs: (all) lint, test, build','Checking out commit: 4e1a9c2','','Org: acme','Run: <span class="v">8f3c21</span>','','Check status:  <span class="c">depot ci status 8f3c21</span>','View in Depot: https://depot.dev/orgs/acme/workflows/8f3c21'],
+    ssh:[P+'<span class="c">depot ci ssh 8f3c21 --job test</span>','Waiting for job "test" to start...','Waiting for sandbox to be provisioned...','Connecting to sandbox sbx_7h2k9q...','<span class="v">runner@sandbox</span>:~/work$ <span class="c">ls</span>','src/  tests/  Makefile  package.json','<span class="v">runner@sandbox</span>:~/work$ <span class="c">make test</span>'],
+    diagnose:[P+'<span class="c">depot ci diagnose --run 8f3c22</span>','Org: acme','Target: run 8f3c22 (failed)','Source: acme/api @ main (4e1a9c2)','','Failure groups: 1','','Group 1: expected status 503, received 500','  <span class="bad">2 failures</span>','','  Diagnosis: the fixture server now answers 500, not 503.','','  Possible fix: update tests/fixtures/server.ts to return 503.','','<span class="p">This diagnosis is AI-generated and can make mistakes.</span>'],
+    logs:[P+'<span class="c">depot ci logs 8f3c21 --job test --follow</span>','Run actions/checkout@v4','Syncing repository: acme/api','Run pnpm install','Packages: +812','Done in 3.2s','Run pnpm test',' Test Files  38 passed (38)','      Tests  412 passed (412)'],
+    secrets:[P+'<span class="c">depot ci secrets set NPM_TOKEN</span>',"Enter value for secret 'NPM_TOKEN': ","Successfully set CI secret 'NPM_TOKEN' variant 'default'",P+'<span class="c">depot ci secrets list</span>','NAME          VARIANT      DESCRIPTION        UPDATED','------------  -----------  -----------------  ----------','NPM_TOKEN     default      npm publish token  2026-12-17','SENTRY_DSN    production   -                  2026-12-14']
   };
   const show=k=>{ pre.innerHTML=S[k].map((l,i)=>`<span class="ln" style="--k:${i}">${l}</span>`).join('')+`<span class="ln" style="--k:${S[k].length}"><span class="p">$</span> <span class="cur"></span></span>` };
   const tabs=[...document.querySelectorAll('.cmds button')];
@@ -889,9 +976,10 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
   const mDur=()=>MORPH;
   /* The cheetah: a side view at full gallop, drawn in greys so Script fills it with text. The spine gathers and stretches once a stride;
      the legs swing in pairs, the near pair lighter than the far pair; spots and the tail tip are darker, so their letters go dim. */
-  const CHEETAH=(x,P,T)=>{ const ph=(T/.56)%1, A=ph*Math.PI*2, f=Math.cos(A);                              // f = 1 gathered, -1 stretched out
-    P.flat(); x.scale(.83,.83); x.translate(14,-10-3.2*Math.abs(Math.sin(A))); x.lineCap='round'; x.lineJoin='round';
-    const hip=[-30+7*f,-4-4*f], sh=[26-5*f,-3], lg=(j,a1,a2,l1,l2,w1,w2,g)=>{ const k=[j[0]+l1*Math.sin(a1),j[1]+l1*Math.cos(a1)], e=[k[0]+l2*Math.sin(a2),k[1]+l2*Math.cos(a2)];
+  const CHEETAH=(x,P,T)=>{ const ph=(T/.56)%1, A0=ph*Math.PI*2, A=A0+.28*Math.sin(A0*2), f=Math.cos(A);   // f = 1 gathered, -1 stretched out; the stride eases, lingering at the two extremes like a real gallop
+    const bob=3.6*Math.pow(Math.abs(Math.cos(A)),1.4);                                                      // highest in the two flights (gathered and stretched), lowest as the feet strike
+    P.flat(); x.scale(.83,.83); x.translate(14,-10-bob); x.rotate(-.05*Math.sin(A));                       // the body pitches: nose down as it lands on the front feet, up as the hind legs drive x.lineCap='round'; x.lineJoin='round';
+    const hip=[-30+11*f,-4-5*f], sh=[26-7*f,-3-1.5*f], lg=(j,a1,a2,l1,l2,w1,w2,g)=>{ const k=[j[0]+l1*Math.sin(a1),j[1]+l1*Math.cos(a1)], e=[k[0]+l2*Math.sin(a2),k[1]+l2*Math.cos(a2)];
       x.strokeStyle=cGrey(g); x.lineWidth=w1; x.beginPath(); x.moveTo(j[0],j[1]); x.lineTo(k[0],k[1]); x.stroke(); x.lineWidth=w2; x.beginPath(); x.moveTo(k[0],k[1]); x.lineTo(e[0],e[1]); x.stroke();
       x.lineWidth=w2*1.25; x.beginPath(); x.moveTo(e[0],e[1]); x.lineTo(e[0]+3.4,e[1]+.4); x.stroke() };
     const legs=(o,g)=>{ const af=-1.05*Math.cos(A+o)-.15, bf=Math.max(0,Math.sin(A+o))*1.5, ah=1.0*Math.cos(A+o+.5)+.1, bh=Math.max(0,-Math.sin(A+o+.5))*1.3;
@@ -901,15 +989,17 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
     x.strokeStyle=cGrey(150); x.lineWidth=3.2; x.beginPath(); x.moveTo(hip[0]-4,hip[1]-2);                 // the long tail, swinging, darker at the tip
     x.bezierCurveTo(hip[0]-24,hip[1]+2+5*f,hip[0]-42,hip[1]+10*Math.sin(A+1),hip[0]-58,hip[1]-6+8*Math.sin(A+1.6)); x.stroke();
     const g=x.createLinearGradient(0,-24,0,16); g.addColorStop(0,cGrey(236)); g.addColorStop(1,cGrey(118)); x.fillStyle=g;
-    x.beginPath(); x.moveTo(hip[0]-6,hip[1]); x.bezierCurveTo(hip[0]-2,hip[1]-14-6*f,sh[0]-14,sh[1]-16+2*f,sh[0]+2,sh[1]-12);   // the back, arching as it gathers
+    x.beginPath(); x.moveTo(hip[0]-6,hip[1]); x.bezierCurveTo(hip[0]-2,hip[1]-14-9*f,sh[0]-14,sh[1]-16+1*f,sh[0]+2,sh[1]-12);   // the back, arching as it gathers
     x.bezierCurveTo(sh[0]+12,sh[1]-10,sh[0]+12,sh[1]+12,sh[0]+2,sh[1]+16);                                  // deep chest
     x.bezierCurveTo(sh[0]-14,sh[1]+15,hip[0]+18,hip[1]+8,hip[0]+8,hip[1]+11);                               // tucked waist
     x.bezierCurveTo(hip[0]-4,hip[1]+12,hip[0]-10,hip[1]+6,hip[0]-6,hip[1]); x.fill();
+    x.save(); x.translate(0,bob*.7); x.rotate(.05*Math.sin(A)*.8);                                         // the head stays almost level while the body pitches and bounces under it
     x.fillStyle=cGrey(225); x.beginPath(); x.moveTo(sh[0]-2,sh[1]-8); x.quadraticCurveTo(sh[0]+12,sh[1]-20,sh[0]+22,sh[1]-17); x.lineTo(sh[0]+20,sh[1]-7); x.quadraticCurveTo(sh[0]+10,sh[1]-1,sh[0]+4,sh[1]+4); x.fill();   // neck, low and forward
     x.beginPath(); x.ellipse(sh[0]+26,sh[1]-15,8.5,6.6,-.15,0,Math.PI*2); x.fill(); x.beginPath(); x.ellipse(sh[0]+32,sh[1]-12,4.6,3.6,0,0,Math.PI*2); x.fill();   // small round head and muzzle
     x.beginPath(); x.ellipse(sh[0]+21,sh[1]-21.5,2.4,2,0,0,Math.PI*2); x.fill();                           // ear
+    x.strokeStyle=cGrey(60); x.lineWidth=1.1; x.beginPath(); x.moveTo(sh[0]+25,sh[1]-13); x.quadraticCurveTo(sh[0]+27,sh[1]-8,sh[0]+31,sh[1]-8); x.stroke(); x.restore();
     x.fillStyle=cGrey(70); for(let i=0;i<26;i++){ const u=hash(i*3.1+1), v=hash(i*7.7+2); const px=hip[0]+2+u*(sh[0]-hip[0]+4), py=hip[1]-8+v*16-(f*3)*(1-Math.abs(u-.5)*2); x.beginPath(); x.ellipse(px,py,1.5,1.3,0,0,Math.PI*2); x.fill() }   // spots
-    x.strokeStyle=cGrey(60); x.lineWidth=1.1; x.beginPath(); x.moveTo(sh[0]+25,sh[1]-13); x.quadraticCurveTo(sh[0]+27,sh[1]-8,sh[0]+31,sh[1]-8); x.stroke();   // the tear line
+
     legs(0,200);                                                                                            // near legs, in light
     x.strokeStyle=cGrey(64); x.lineWidth=1.4; for(let i=0;i<5;i++){ const y=26+i*5.5, o=((T*1.8+i*.37)%1)*200; x.beginPath(); x.moveTo(110-o,y); x.lineTo(110-o-22-i*6,y); x.stroke() }   // the ground running past
   };
@@ -977,7 +1067,11 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
           let s0=0; const seg=(a,b)=>{ let m=0, n=0; for(let k=a;k<b;k++) if(!wd[k].mk&&!wd[k].inMk){ m+=wd[k].v; n++ } const lv=n?Math.min(NB-1,(m/n*(NB-1)+.5)|0):0;
               for(let k=a;k<b;k++){ const q=wd[k]; if(q.mk){ B[NB-1].push(q.ch,q.x,y0-lastLift); continue } if(q.inMk){ B[lastB].push(q.ch,q.x,y0-lastLift); continue } lastLift=q.lift; lastB=lv; B[lv].push(q.ch,q.x,y0-q.lift) } };
           for(let k=1;k<=wd.length;k++){ if(k===wd.length||Math.abs(wd[k].f-wd[k-1].f)>.1||(wd[k].mk||wd[k].inMk)!==(wd[k-1].mk||wd[k-1].inMk)){ seg(s0,k); s0=k } } } }
-      for(let i=0;i<NB;i++){ const q=B[i]; if(!q.length) continue; ctx.fillStyle='rgba('+INK[0]+','+INK[1]+','+INK[2]+','+al[i]+')'; for(let u=0;u<q.length;u+=3) ctx.fillText(q[u],q[u+1],q[u+2]) }
+      /* Colour, as on the home page: violet in the shadows, lilac in the mid tones, white only on the brightest letters, and a few fixed sky letters on the lit faces */
+      const SKY=[0,170,255], fk=(x,y)=>{ const n=Math.sin(Math.round(x/3.5)*12.9898+Math.round(y/9)*78.233)*43758.5453; return n-Math.floor(n) };
+      const ramp=t=>{ const st=[[0,[124,66,226]],[.45,[168,96,255]],[.75,[214,176,255]],[1,INK]];   /* violet in the shadows, lilac in the mid tones, white on the brightest letters */ let k=0; while(k<st.length-2&&t>st[k+1][0]) k++; const [t0,c0]=st[k], [t1,c1]=st[k+1], u=Math.max(0,Math.min(1,(t-t0)/(t1-t0))); return c0.map((v,j)=>Math.round(v+(c1[j]-v)*u)) };
+      for(let i=0;i<NB;i++){ const q=B[i]; if(!q.length) continue; const base='rgba('+ramp(i/(NB-1)).join(',')+','+al[i]+')', sky='rgba('+SKY.join(',')+','+Math.min(1,al[i]*1.15)+')';
+        for(let u=0;u<q.length;u+=3){ ctx.fillStyle=(i>=5&&fk(q[u+1],q[u+2])<.07)?sky:base; ctx.fillText(q[u],q[u+1],q[u+2]) } }
       return }
     for(let y=0;y<RH;y++){ const o=y*RW;
       for(let x=0;x<RW;x++){ const l=L[(o+x)*4]/255, lit=l>.24?1:0;
@@ -1000,7 +1094,7 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 </script>
 <div class="pick" aria-label="Design options (temporary)">
   <div class="pickbar mono"><span>Options</span><button type="button" class="pickmin" aria-label="Minimise options" aria-expanded="true"><i></i></button></div>
-  <details name="pick"><summary class="mono">Colour<span class="dots" aria-hidden="true"><u style="background:var(--btn)"></u><u style="background:var(--violet)"></u></span><i></i></summary>
+  <details name="pick"><summary class="mono">Color<span class="dots" aria-hidden="true"><u style="background:var(--btn)"></u><u style="background:var(--violet)"></u></span><i></i></summary>
     <div class="row" data-k="cta"><span class="mono"></span></div>
     <div class="row" data-k="rest"><span class="mono"></span></div>
   </details>
@@ -1055,6 +1149,102 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
     function set(c){ r.apply(c); label.textContent=r.name+' '+c; row.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c)); try{localStorage.setItem(r.key||'pick-'+k,c)}catch(e){} }
     const opts=r.opts; opts.forEach(c=>{const b=document.createElement('button');b.dataset.c=c;b.style.background=c;b.title=c;b.setAttribute('aria-label',r.name+' colour '+c);b.onclick=()=>set(c);row.appendChild(b)});
     let saved=null; try{saved=localStorage.getItem(r.key||'pick-'+k)}catch(e){} set(opts.includes(saved)?saved:r.def); });
+})();
+</script>
+
+<script>
+/* Bottleneck cards: each gets a small scan-line icon (same method as the home page security deck):
+   the shape is rasterised into horizontal lines, bright edges, a violet face and a dim side face swept below */
+(function(){
+  const cvs=[...document.querySelectorAll('#why .ficon')]; if(!cvs.length) return;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const PATHS={
+    jobs:['M4 7 L12 3 L20 7 V17 L12 21 L4 17 Z','M4 7 L12 11 L20 7 M12 11 V21'],
+    billing:['M12 21.5 A8 8 0 1 0 12 5.5 A8 8 0 1 0 12 21.5 Z','M12 9.5 V13.5 L14.8 15.5 M9.5 2.5 H14.5 M12 2.5 V5.5'],
+    debug:['M3 4.5 H21 V19.5 H3 Z','M6.5 9 L9.5 12 L6.5 15 M11.5 15 H16.5'],
+    images:['M12 3 L21 8 L12 13 L3 8 Z','M3 12 L12 17 L21 12 M3 16 L12 21 L21 16'],
+    parallel:['M2.5 10 H7.5 V14 H2.5 Z M16.5 3 H21.5 V7 H16.5 Z M16.5 10 H21.5 V14 H16.5 Z M16.5 17 H21.5 V21 H16.5 Z','M7.5 12 H16.5 M12 5 V19 M12 5 H16.5 M12 19 H16.5'],
+    agents:['','M8 6 L2.5 12 L8 18 M16 6 L21.5 12 L16 18 M13.5 4 L10.5 20']};
+  const PITCH=3, SAMPLE=2, EXTRUDE=14, EDGE=4;
+  function build(icon,w,h){
+    const rows=Math.floor(h/PITCH), cols=Math.ceil(w/SAMPLE), c=document.createElement('canvas'); c.width=w|0; c.height=h|0;
+    const x=c.getContext('2d',{willReadFrequently:true}), sc=Math.min(h*.86,w*.7)*.92/24, def=PATHS[icon], body=def[0]?new Path2D(def[0]):null, extra=new Path2D(def[1]);
+    const place=(dx,dy)=>{x.setTransform(1,0,0,1,0,0);x.translate(w*.54+dx,h*.44+dy);x.transform(1,0,-.32,.78,0,0);x.scale(sc,sc);x.translate(-12,-12)};
+    x.lineCap=x.lineJoin='round'; x.strokeStyle=x.fillStyle='#fff';
+    const cells=new Uint8Array(cols*rows);
+    const read=level=>{const d=x.getImageData(0,0,c.width,c.height).data;
+      for(let r=0;r<rows;r++){const y=Math.min(c.height-1,r*PITCH+2);for(let q=0;q<cols;q++){const px=Math.min(c.width-1,q*SAMPLE);if(d[(y*c.width+px)*4+3]>110)cells[r*cols+q]=level}}
+      x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height)};
+    const solid=()=>{ if(body){x.fill(body);x.lineWidth=2.6;x.stroke(body)} x.lineWidth=body?2.6:3.4; x.stroke(extra) };
+    for(let d=1;d<=EXTRUDE;d++){place(d*.35,d);solid()} read(1);
+    place(0,0);solid();read(2);
+    place(0,0);x.lineWidth=EDGE/sc;if(body)x.stroke(body);x.stroke(extra);read(3);
+    const lines=[];let top=rows,bottom=0;
+    for(let r=0;r<rows;r++){const runs=[];let start=0,level=0;
+      for(let q=0;q<=cols;q++){const nx=q<cols?cells[r*cols+q]:0;if(nx===level)continue;if(level){runs.push([start*SAMPLE,(q-start)*SAMPLE,level]);top=Math.min(top,r);bottom=Math.max(bottom,r)}start=q;level=nx}
+      lines.push(runs)}
+    return {lines,top,bottom};
+  }
+  let V=[160,51,255]; const m=/^#([0-9a-f]{6})$/i.exec(getComputedStyle(document.documentElement).getPropertyValue('--violet').trim()); if(m){const n=parseInt(m[1],16);V=[n>>16,(n>>8)&255,n&255]}
+  const F=cvs.map((cv,i)=>({cv,icon:cv.dataset.icon,ph:i*1.3,w:0}));
+  function paint(f,now){
+    const dpr=Math.min(2,devicePixelRatio||1), w=f.cv.clientWidth, h=f.cv.clientHeight; if(!w||!h) return;
+    if(w!==f.w){f.w=w;f.h=h;f.cv.width=Math.round(w*dpr);f.cv.height=Math.round(h*dpr);f.ctx=f.cv.getContext('2d');f.ctx.setTransform(dpr,0,0,dpr,0,0);f.mask=build(f.icon,w,h)}
+    const {ctx,mask}=f, [R,G,B]=V; ctx.clearRect(0,0,w,h);
+    const float=still?2:(Math.sin(now/1500+f.ph)+1)*2, hot=f.cv.parentElement.matches(':hover')?1:0;
+    for(let r=mask.top;r<=mask.bottom;r++){ const runs=mask.lines[r]; if(!runs.length) continue;
+      const jolt=!still&&Math.random()<.02, sh=jolt?(Math.random()-.5)*8:0, y=r*PITCH+2-float;
+      for(const [rx,rw,lv] of runs){
+        ctx.fillStyle=lv===3?'rgba('+(R+(255-R)*.42|0)+','+(G+(255-G)*.42|0)+','+(B+(255-B)*.42|0)+','+(.8+.15*hot)+')':lv===2?'rgba('+R+','+G+','+B+','+(.5+.15*hot)+')':'rgba('+(R*.5|0)+','+(G*.5|0)+','+(B*.5|0)+',.5)';
+        const hh=lv===3?2:1; ctx.fillRect(rx+sh,y-(hh-1)/2,rw,hh) } } }
+  let on=false;
+  function tick(now){ F.forEach(f=>paint(f,now)); if(on&&!still) requestAnimationFrame(tick) }
+  new IntersectionObserver(es=>{ const v=es.some(e=>e.isIntersecting); if(v&&!on){on=true;requestAnimationFrame(tick)} else if(!v) on=false }).observe(document.querySelector('#why .feats'));
+  requestAnimationFrame(t=>F.forEach(f=>paint(f,t)));
+})();
+</script>
+
+<script>
+/* Agent loop: write, run, fail, fix, pass, commit. Plays once in view, then loops; clicking a step jumps to it */
+(function(){
+  const sec=document.querySelector('#loop'); if(!sec) return;
+  const pre=sec.querySelector('.lterm'), btns=[...sec.querySelectorAll('.lsteps button')], still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $='<span class="p">$</span> ', A='<span class="v">agent</span>  ';
+  const G=[
+    [A+'Added retry with backoff to src/api/client.ts'],
+    [$+'<span class="c">depot ci run --workflow .depot/workflows/ci.yml</span>','Patch uploaded to Depot Cache','Run: 8f3c21',$+'<span class="c">depot ci status 8f3c21 --wait</span>','Run: 8f3c21 (running)','Run: 8f3c21 (<span class="bad">failed</span>)'],
+    [$+'<span class="c">depot ci diagnose --run 8f3c21</span>','Failure groups: 1','Group 1: expected 3 retries, received 2','  Possible fix:','    Start the attempt counter at 0.'],
+    [A+'Fixed the off-by-one in src/api/client.ts:42'],
+    [$+'<span class="c">depot ci run --workflow .depot/workflows/ci.yml</span>','Patch uploaded to Depot Cache','Run: 9a41d7',$+'<span class="c">depot ci status 9a41d7 --wait</span>','Run: 9a41d7 (<span class="ok">finished</span>)'],
+    [$+'<span class="c">git commit -am "Add retry with backoff"</span>','[main 7c2e5f1] Add retry with backoff',' 1 file changed, 24 insertions(+), 3 deletions(-)']];
+  let step=-1, t=0, on=false;
+  function render(n){ step=n; btns.forEach((b,i)=>{b.classList.toggle('on',i===n);b.classList.toggle('done',i<n)});
+    let html='', k=0;
+    G.forEach((g,i)=>{ if(i>n) return; g.forEach(l=>{ html+=`<span class="ln${i<n?' old':''}" style="--k:${i===n?k++:0}">${l}</span>` }) });
+    pre.innerHTML=html+'<span class="ln"><span class="p">$</span> <span class="cur"></span></span>' }
+  function next(){ clearTimeout(t); if(!on) return; const n=step>=G.length-1?0:step+1; render(n); t=setTimeout(next,n===G.length-1?4200:G[n].length*380+1300) }
+  btns.forEach((b,i)=>b.addEventListener('click',()=>{ clearTimeout(t); render(i); if(on&&!still) t=setTimeout(next,6000) }));
+  // lock the box to its full-session height, so the rows never grow or shrink as lines appear
+  const box=sec.querySelector('.loopbox');
+  function lock(){ box.style.minHeight=''; const keep=step; render(G.length-1); box.style.minHeight=box.offsetHeight+'px'; if(keep>=0) render(keep) }
+  lock(); addEventListener('resize',lock);
+  if(still){ render(G.length-1); return }
+  render(0);
+  new IntersectionObserver(es=>{ const v=es[0].isIntersecting; if(v&&!on){on=true;step=-1;next()} else if(!v){on=false;clearTimeout(t)} },{threshold:.35}).observe(sec.querySelector('.loopbox'));
+})();
+</script>
+
+<script>
+/* Pricing meter: a 10-minute, 2 vCPU workflow billed second by second ($0.00005 per vCPU-second), then idle at $0 */
+(function(){
+  const m=document.querySelector('#pricing .meter'); if(!m) return;
+  const run=m.querySelector('.mrun'), clk=m.querySelector('.mclock'), cost=m.querySelector('.mcost'), still=matchMedia('(prefers-reduced-motion: reduce)').matches, DUR=4200;
+  const set=p=>{ const sec=Math.round(600*p); run.style.transform=`scaleX(${p})`; clk.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0'); cost.textContent='$'+(sec*2*0.00005).toFixed(4) };
+  if(still){ set(1); m.classList.add('done'); return }
+  let t0=0, raf=0;
+  const tick=now=>{ if(!t0) t0=now; const p=Math.min(1,(now-t0)/DUR); set(p); if(p<1) raf=requestAnimationFrame(tick); else m.classList.add('done') };
+  set(0);
+  new IntersectionObserver(es=>{ if(es[0].isIntersecting&&!t0){ raf=requestAnimationFrame(tick) } },{threshold:.5}).observe(m);
 })();
 </script>
 </body>

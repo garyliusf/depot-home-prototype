@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Depot · Home page redesign (prototype)</title>
-<meta name="robots" content="noindex,nofollow">
+<title>Depot · Home page redesign (prototype)</title><meta name="robots" content="noindex,nofollow">
 <meta name="claude:search" content="A home page design prototype for Depot, a software delivery platform. The dark hero shows a violet beam of light landing on a floor and fanning out into many fine strands, one of which carries five hover stops: Write, Commit, Review, CI, Deploy. Below are customer logos, product sections and quotes. Also called a landing page mockup or marketing site concept.">
 <style>
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -255,7 +254,8 @@ canvas.fold{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% + 140
 @media(prefers-reduced-motion:reduce){.railstop i{animation:none}}
 @media(max-width:760px){.railstops{display:none}}
 .rails .stops text{font-family:var(--mono);font-size:11px;letter-spacing:.14em;fill:var(--grey);text-anchor:end}
-.rails .stops{opacity:0;animation:settle 1s 1.8s ease-out forwards}
+.rails .stops>g{opacity:0;animation:settle .5s ease-out forwards}   /* pins appear one by one along the track, Write to Deploy */
+.rails .stops>g:nth-child(1){animation-delay:.5s} .rails .stops>g:nth-child(2){animation-delay:.65s} .rails .stops>g:nth-child(3){animation-delay:.8s} .rails .stops>g:nth-child(4){animation-delay:.95s} .rails .stops>g:nth-child(5){animation-delay:1.1s}
 @media(max-width:760px){
   .stage{height:auto;min-height:0;max-height:none;overflow:visible;display:flex;flex-direction:column}
   .rails{position:static;display:block;height:240px;margin-top:-48px;order:2}
@@ -596,7 +596,7 @@ footer .fline{display:block;height:18px;margin-bottom:calc(clamp(64px,7vw,104px)
 /* the footer shares the divider above it with nobody: its own edge is the scan lines */
 footer{border-image:none}
 .fgrid{display:grid;grid-template-columns:minmax(240px,1.5fr) repeat(4,minmax(0,1fr));gap:48px 32px}
-.ftag{font-size:clamp(22px,2vw,30px);line-height:1.05;letter-spacing:-.02em;font-weight:500;color:var(--ink)}
+.ftag{font-size:clamp(19.5px,1.62vw,23.8px);line-height:1.15;letter-spacing:-.02em;font-weight:500;color:var(--ink)}
 .ftag span{color:var(--grey)}
 .flogo{position:relative;height:clamp(30px,2.6vw,38px);aspect-ratio:4.5982;margin-bottom:28px;-webkit-mask:url(depot-logo-horizontal-on-dark.svg) center/100% 100% no-repeat;mask:url(depot-logo-horizontal-on-dark.svg) center/100% 100% no-repeat}
 .flogow{width:max-content;filter:drop-shadow(-1.5px 0 0 rgba(255,70,110,.6)) drop-shadow(1.5px 0 0 rgba(90,214,245,.6))}
@@ -635,7 +635,7 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 .ftheme button.on{color:var(--ink);background:#141416}
 @media(max-width:980px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.ftag{grid-column:1/-1}.ftheme{margin-left:0}}
 
-@media(prefers-reduced-motion:reduce){.rails .pulse{display:none}.rails .draw,.rails .stops,.hero h1 .grey{animation:none;stroke-dashoffset:0;opacity:1}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.rails .pulse{display:none}.rails .draw,.rails .stops,.rails .stops>g,.hero h1 .grey{animation:none;stroke-dashoffset:0;opacity:1}html{scroll-behavior:auto}}
 
 /* Temporary: violet picker for review. Remove before handoff. */
 .pick{position:fixed;right:16px;bottom:16px;z-index:50;display:grid;gap:0;padding:2px 12px;width:356px;box-sizing:border-box;overflow-x:hidden;max-height:calc(100vh - 32px);overflow:auto;background:#111;border:1px solid #2c2c31;border-radius:8px}
@@ -878,7 +878,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 #why .whyturn .wm{background:var(--ink)!important}
 #why .whyturn .wm::before{transition:opacity .35s ease}
 #why.said .whyturn .wm::before,#why:not(.arm) .whyturn .wm::before{opacity:0}
-.flogo i{background:var(--ink)!important}
+
 /* Footer logo tunes in like the Why line: purple static with a colour split, then locks to white */
 .flogo i::before{content:"";position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;opacity:0;transition:opacity .35s ease}
 .flogo.tune i::before{opacity:1;transition:none}
@@ -890,9 +890,9 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 .cig-src .mono{font-size:10px;color:var(--grey)} .cig-src b{font-weight:400;color:var(--ink);font-size:14px} .cig-src em{font-style:normal;font-size:12px;color:var(--grey)}
 .cig-wires{grid-column:2;grid-row:1;width:100%;height:100%;overflow:visible}
 .cig-wires path{fill:none;stroke:#2c2c31;stroke-width:1.5;transition:stroke .3s}
-.cig-wires path.run{stroke:var(--violet)} .cig-wires path.ok{stroke:#4a4a52} .cig-wires path.hit{stroke:var(--blue)}
+.cig-wires path.run{stroke:var(--violet)} .cig-wires path.ok{stroke:#4a4a52} .cig-wires path.hit{stroke:#4a4a52}
 .cig-rows{grid-column:3;grid-row:1;display:flex;flex-direction:column}
-.cig-row{display:grid;grid-template-columns:132px minmax(0,1fr) 40px 104px;gap:14px;align-items:center;height:42px;border-top:1px solid var(--line)}
+.cig-row{display:grid;grid-template-columns:132px minmax(0,1fr) 40px;gap:14px;align-items:center;height:42px;border-top:1px solid var(--line)}
 .cig-row:first-child{border-top:0}
 .cig-row .nm{color:var(--ink);font-size:14px;white-space:nowrap}
 .cig-row .tr{position:relative;height:4px;background:#1c1c20;border-radius:2px;overflow:hidden}
@@ -914,7 +914,8 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 .stop .two .cnx path{fill:none;stroke-width:1;stroke-linecap:butt;will-change:stroke-dashoffset}
 .stop .two .cnx{opacity:0;transition:opacity .7s ease} .stop .two .cnx.lit{opacity:1}
 .stop .two .cnx path:nth-of-type(1){opacity:.95} .stop .two .cnx path:nth-of-type(2){opacity:.5} .stop .two .cnx path:nth-of-type(3){opacity:.22}
-#cases{border-top:0!important;padding-top:50px!important}   /* no divider now, so one section's padding is enough between Built for it and the case studies */   /* no rule between Built for it and the case studies */
+#cases{border-top:0!important;padding-top:50px!important}
+.end{border-top:0!important;padding-top:50px!important}   /* no divider now, so one section's padding is enough between Built for it and the case studies */   /* no rule between Built for it and the case studies */
 /* Case study stats: original layout, with each label pulled in close to its number (the number column is just wide enough for "4 min") */
 .csstats{display:grid;grid-template-columns:minmax(0,1fr) max-content max-content minmax(0,1fr);column-gap:0}   /* the number and label pair sits centred, and each row's divider spans only that pair: from the number's left edge to the label's right */
 .csstats div{grid-column:2/-1;grid-template-columns:subgrid!important;column-gap:0!important;row-gap:0!important;align-items:last baseline!important}
@@ -940,6 +941,193 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 /* violet greys out darker than sky blue, so the violet icons get a brighter grey to match */
 .deck .card:nth-child(odd) .tab .ico{filter:grayscale(1) brightness(2.35)}   /* violet's grey luminance is ~64% of sky blue's */
 .deck .card:nth-child(odd) .tab:hover .ico,.deck .card:nth-child(odd) .tab:focus-visible .ico{filter:none}
+
+/* Experiment hero: a shader canvas behind the copy; the tracks and pins step aside */
+.expcv{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:none;pointer-events:none}
+body.hero-exp .expcv{display:block}
+body.hero-exp .railcv{opacity:0!important}   /* still laid out, so the pins keep their places */
+body.hero-exp canvas.fold,body.hero-exp .foldgrain,body.hero-exp .foldstops{display:none!important}
+body.hero-exp .hero .wrap{position:relative;z-index:2}
+
+/* Experiment: pin labels in white with a dark halo and a soft violet glow, so they read over the bright lanes */
+body.hero-exp .rails .stops text{fill:#fff;filter:drop-shadow(0 0 2px #000) drop-shadow(0 0 6px rgba(0,0,0,.95)) drop-shadow(0 0 10px rgba(160,51,255,.55))}
+
+/* Every text link uses the violet scan-line underline: short at rest, extends left to right on hover */
+.link{border-bottom:0!important;padding-bottom:10px}
+.link::after{bottom:0;height:1px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%);
+  animation:none;transform-origin:0 50%;transform:scaleX(.32)!important;transition:transform .55s cubic-bezier(.45,.05,.2,1)}
+.link:hover::after,.link:focus-visible::after,.rc:hover .link::after{transform:scaleX(1)!important}
+
+/* The line runs 10% past the word, so on hover its faded tail clears the right edge; the rest length stays the same */
+.link::after,.link.csl::after{right:-10%!important;transform:scaleX(.29)!important}
+.link:hover::after,.link:focus-visible::after,.rc:hover .link::after,.link.csl:hover::after,.link.csl:focus-visible::after{transform:scaleX(1)!important}
+
+/* Strands accents (test): the UI accents lose the TV static but keep texture and life. Only under the Strands concept; picked in Options > Accents. */
+body.hero-exp.acc-flow .loop .rail i,
+body.hero-exp.acc-flow .stg>i::after,
+body.hero-exp.acc-flow .mi[aria-current] b::before,
+body.hero-exp.acc-flow .mi::after,
+body.hero-exp.acc-flow .foldcard::before,
+body.hero-exp.acc-flow .railcard::before,
+body.hero-exp.acc-flow .tab i,
+body.hero-exp.acc-flow .open::before,
+body.hero-exp.acc-flow .cn,
+body.hero-exp.acc-flow .open .chk li::before,
+body.hero-exp.acc-flow .whybar,
+body.hero-exp.acc-flow .whypanel .facts::before,
+body.hero-exp.acc-flow .oneline .f,
+body.hero-exp.acc-flow #why.flat .whypanel .facts.readout .sq,
+body.hero-exp.acc-flow .stages::after,
+body.hero-exp.acc-flow .step.on::before,
+body.hero-exp.acc-flow footer .fline,
+body.hero-exp.acc-flow footer nav li a::before,
+body.hero-exp.acc-flow .fstat i,
+body.hero-exp.acc-flow .index .ind,
+body.hero-exp.acc-flow .index a::after,
+body.hero-exp.acc-flow #lifecycle .index a.on .mono,
+body.hero-exp.acc-flow #lifecycle .index li:has(~ li > a.on) a .mono,
+body.hero-exp.acc-flow .cstab::after,
+body.hero-exp.acc-flow .advfill,
+body.hero-exp.acc-flow .advi.on .mono,
+body.hero-exp.acc-flow .vfill,
+body.hero-exp.acc-flow .cig-row .tr i,
+body.hero-exp.acc-flow .link::after,
+body.hero-exp.acc-flow .link.csl::after{background-image:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.32) 18%,rgba(0,0,0,.22) 38%,rgba(255,255,255,.12) 58%,rgba(0,0,0,.18) 78%,rgba(255,255,255,0) 100%)!important;background-size:300% 100%!important;animation:accflow 11s ease-in-out infinite alternate!important}
+@keyframes accflow{0%{background-position:0 0}100%{background-position:100% 0}}
+@media(prefers-reduced-motion:reduce){body.hero-exp[class*="acc-"] *,body.hero-exp[class*="acc-"] *::before,body.hero-exp[class*="acc-"] *::after{animation-play-state:paused!important}}
+body:not(.hero-exp) .pick details.accpick{display:none}
+
+/* Strand accent: the hero's texture in miniature. Fractal noise stretched hard along the line, so every hairline flickers in brightness along its own length like brushed fibres: mostly deep violet, bright violet strands, a few sky ones, pale where they cross. Each line gets its own phase and pace. */
+body.hero-exp.acc-strand .loop .rail i,
+body.hero-exp.acc-strand .stg>i::after,body.hero-exp.acc-strand .mi[aria-current] b::before,body.hero-exp.acc-strand .mi::after,body.hero-exp.acc-strand .foldcard::before,body.hero-exp.acc-strand .railcard::before,body.hero-exp.acc-strand .tab i,body.hero-exp.acc-strand .open::before,body.hero-exp.acc-strand .cn,body.hero-exp.acc-strand .open .chk li::before,body.hero-exp.acc-strand .whybar,body.hero-exp.acc-strand .whypanel .facts::before,body.hero-exp.acc-strand #why.flat .whypanel .facts.readout .sq,body.hero-exp.acc-strand .stages::after,body.hero-exp.acc-strand .step.on::before,body.hero-exp.acc-strand footer .fline,body.hero-exp.acc-strand footer nav li a::before,body.hero-exp.acc-strand .fstat i,body.hero-exp.acc-strand .index a::after,body.hero-exp.acc-strand .cstab::after,body.hero-exp.acc-strand .advfill,body.hero-exp.acc-strand .vfill,body.hero-exp.acc-strand .cig-row .tr i,body.hero-exp.acc-strand .link::after,body.hero-exp.acc-strand .link.csl::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='48'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0032 0.55' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0 0 0 .04 .55 1 1'/%3E%3CfeFuncG type='table' tableValues='0 0 .05 .75 1'/%3E%3CfeFuncA type='table' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='matrix' values='.95 0 0 0 0.1 .5 .72 0 0 0.03 1.05 1.05 0 0 0.22 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='48'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0045 0.7' numOctaves='3' seed='23' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0 0 0 .12 .7 1 1'/%3E%3CfeFuncG type='table' tableValues='0 0 .05 .75 1'/%3E%3CfeFuncA type='table' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='matrix' values='.95 0 0 0 0 .5 .72 0 0 0 1.05 1.05 0 0 0 0 0 0 0 0.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")!important;background-blend-mode:screen;background-size:auto!important;background-repeat:repeat!important;animation:accstrand calc(22s*var(--sk,1)) linear calc(var(--sd,0)*-1s) infinite!important}
+body.hero-exp.acc-strand #lifecycle .index a.on .mono,
+body.hero-exp.acc-strand #lifecycle .index li:has(~ li > a.on) a .mono,
+body.hero-exp.acc-strand .advi.on .mono{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='48'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0032 0.55' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0 0 0 .04 .55 1 1'/%3E%3CfeFuncG type='table' tableValues='0 0 .05 .75 1'/%3E%3CfeFuncA type='table' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='matrix' values='.95 0 0 0 0.1 .5 .72 0 0 0.03 1.05 1.05 0 0 0.22 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='48'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0045 0.7' numOctaves='3' seed='23' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0 0 0 .12 .7 1 1'/%3E%3CfeFuncG type='table' tableValues='0 0 .05 .75 1'/%3E%3CfeFuncA type='table' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='matrix' values='.95 0 0 0 0 .5 .72 0 0 0 1.05 1.05 0 0 0 0 0 0 0 0.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")!important;background-blend-mode:screen;background-size:auto!important;background-repeat:repeat!important;animation:accstrand calc(22s*var(--sk,1)) linear calc(var(--sd,0)*-1s) infinite!important}
+body.hero-exp.acc-strand .loop .rail i{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='640'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55 0.0032' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0 0 0 .04 .55 1 1'/%3E%3CfeFuncG type='table' tableValues='0 0 .05 .75 1'/%3E%3CfeFuncA type='table' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='matrix' values='.95 0 0 0 0.1 .5 .72 0 0 0.03 1.05 1.05 0 0 0.22 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='640'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7 0.0045' numOctaves='3' seed='23' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0 0 0 .12 .7 1 1'/%3E%3CfeFuncG type='table' tableValues='0 0 .05 .75 1'/%3E%3CfeFuncA type='table' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='matrix' values='.95 0 0 0 0 .5 .72 0 0 0 1.05 1.05 0 0 0 0 0 0 0 0.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")!important;background-blend-mode:screen;background-size:auto!important;background-repeat:repeat!important;animation:accstrandv calc(22s*var(--sk,1)) linear calc(var(--sd,0)*-1s) infinite!important}
+@keyframes accstrand{0%{background-position:0 0,0 0}100%{background-position:1920px 0,1280px 0}}
+@keyframes accstrandv{0%{background-position:0 0,0 0}100%{background-position:0 1920px,0 1280px}}
+/* text labels keep a lighter base so they stay readable */
+body.hero-exp.acc-strand #lifecycle .index a.on .mono,
+body.hero-exp.acc-strand #lifecycle .index li:has(~ li > a.on) a .mono,
+body.hero-exp.acc-strand .advi.on .mono{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='48'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0032 0.55' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0 0 0 .04 .55 1 1'/%3E%3CfeFuncG type='table' tableValues='0 0 .05 .75 1'/%3E%3CfeFuncA type='table' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='matrix' values='.95 0 0 0 0.42 .5 .72 0 0 0.3 1.05 1.05 0 0 0.62 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='48'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0045 0.7' numOctaves='3' seed='23' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0 0 0 .12 .7 1 1'/%3E%3CfeFuncG type='table' tableValues='0 0 .05 .75 1'/%3E%3CfeFuncA type='table' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='matrix' values='.95 0 0 0 0 .5 .72 0 0 0 1.05 1.05 0 0 0 0 0 0 0 0.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")!important}
+/* no evenly spaced creases on the bands under Strand{display:none!important}
+
+/* the corner frame: fibres run along the top edge and down the left side separately{background-color:#1a0b33!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='48'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0032 0.55' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0 0 0 .04 .55 1 1'/%3E%3CfeFuncG type='table' tableValues='0 0 .05 .75 1'/%3E%3CfeFuncA type='table' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='matrix' values='.95 0 0 0 0.1 .5 .72 0 0 0.03 1.05 1.05 0 0 0.22 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='48'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0045 0.7' numOctaves='3' seed='23' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0 0 0 .12 .7 1 1'/%3E%3CfeFuncG type='table' tableValues='0 0 .05 .75 1'/%3E%3CfeFuncA type='table' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='matrix' values='.95 0 0 0 0 .5 .72 0 0 0 1.05 1.05 0 0 0 0 0 0 0 0.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='640'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55 0.0032' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0 0 0 .04 .55 1 1'/%3E%3CfeFuncG type='table' tableValues='0 0 .05 .75 1'/%3E%3CfeFuncA type='table' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='matrix' values='.95 0 0 0 0.1 .5 .72 0 0 0.03 1.05 1.05 0 0 0.22 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='640'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7 0.0045' numOctaves='3' seed='23' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0 0 0 .12 .7 1 1'/%3E%3CfeFuncG type='table' tableValues='0 0 .05 .75 1'/%3E%3CfeFuncA type='table' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='matrix' values='.95 0 0 0 0 .5 .72 0 0 0 1.05 1.05 0 0 0 0 0 0 0 0.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")!important;background-repeat:repeat-x,repeat-x,repeat-y,repeat-y!important;background-blend-mode:screen!important;animation-name:accstrandframe!important}
+@keyframes accstrandframe{0%{background-position:0 0,0 0,0 0,0 0}100%{background-position:1920px 0,1280px 0,0 1920px,0 1280px}}
+/* vertical rails: the light travels down them, not across */
+body.hero-exp.acc-flow .index .ind,body.hero-exp.acc-flow .loop .rail i{background-image:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.32) 18%,rgba(0,0,0,.22) 38%,rgba(255,255,255,.12) 58%,rgba(0,0,0,.18) 78%,rgba(255,255,255,0) 100%)!important;background-size:100% 300%!important;animation-name:accflowv!important}
+@keyframes accflowv{0%{background-position:0 0}100%{background-position:0 100%}}
+
+/* Strand accent: drawn fibres replace the texture on the corner line and the side rail; the band behind them goes deep and dark */
+.ostr{display:none;position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.ostrfix{position:fixed!important;width:auto;height:auto;z-index:1}
+
+
+/* Strand fibres as textures: tiles rendered once from the strand drawing code, then moved with CSS like the static was.
+   The rail's texture is offset by the corner's length, so it carries on from the corner's drop at the join. */
+@keyframes fibcorner{from{background-position:0 0,0 0,0 0,0 0,0 0}to{background-position:0 0,-900px 0,-1800px 0,0 900px,0 1800px}}
+@keyframes fibrail{from{background-position:0 var(--jy,0px),0 var(--jy,0px)}to{background-position:0 calc(var(--jy,0px) + 900px),0 calc(var(--jy,0px) + 1800px)}}
+
+
+
+/* Strand accent: the corner line and rail keep the static texture, held still */
+body.hero-exp.acc-strand .oneline .f,body.hero-exp.acc-strand #lifecycle .index .ind{animation:none!important}
+
+/* Strand accent: the corner line and rail are filled with still fibre texture (tiles drawn once from the strand renderer), no motion */
+body.hero-exp.acc-strand.fib-ready .oneline .f{background-color:#120a20!important;
+  background-image:var(--fibA),var(--fibH1),var(--fibH2),var(--fibV1),var(--fibV2)!important;
+  background-size:var(--fibAs,auto),64px var(--lwp,13px),64px var(--lwp,13px),var(--lwp,13px) 64px,var(--lwp,13px) 64px!important;
+  background-repeat:no-repeat,repeat-x,repeat-x,repeat-y,repeat-y!important;background-position:0 0,0 0,0 0,0 0,0 0!important;
+  background-blend-mode:normal,screen,screen,screen,screen!important;animation:none!important;filter:none!important}
+body.hero-exp.acc-strand.fib-ready #lifecycle .index .ind{background-color:#120a20!important;
+  background-image:var(--fibV1),var(--fibV2)!important;background-size:var(--lwp,13px) 64px,var(--lwp,13px) 64px!important;
+  background-repeat:repeat-y,repeat-y!important;background-position:0 0,0 0!important;
+  background-blend-mode:screen,screen!important;animation:none!important;filter:none!important}
+body.hero-exp.acc-strand.fib-ready .oneline .f::after,body.hero-exp.acc-strand.fib-ready #lifecycle .index .ind::after,body.hero-exp.acc-strand.fib-ready .oneline .c{display:none!important}
+
+/* Lifecycle panels, each its own kind of view: a live agent session, a diff, a publish */
+.ses-bd,.dif-bd,.pub-bd{padding:18px 20px 20px}
+.ses-top,.dif-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.ses-top b,.dif-top b{font-weight:500;color:var(--ink);font-size:16px}
+.ses-vm{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+.ses-vm .st{width:9px;height:9px;border-radius:50%;display:inline-block}
+.ses-log{list-style:none;margin:0;padding:14px 16px;background:#0e0e10;border:1px solid var(--line);border-radius:6px;font-size:13px;line-height:2}
+.ses-log li{display:flex;gap:12px;color:var(--body)}
+.ses-log li i{font-style:normal;color:var(--grey);width:10px}
+.ses-log li em{font-style:normal;margin-left:auto;color:var(--grey)}
+.ses-log li em.bad{color:#ff6b7a} .ses-log li em.ok{color:var(--blue)}
+.ses-log li.fin span{color:var(--ink)} .ses-log li.fin i{color:var(--violet)}
+.ses-also{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+.ses-also span:first-child{margin-right:4px}
+.dif-top .mono{font-size:12px;color:var(--grey)} .dif-top .chip{margin-left:auto}
+.dif-files{display:flex;gap:22px;flex-wrap:wrap;font-size:12px;color:var(--body);margin-bottom:10px}
+.dif-files em{font-style:normal;margin-left:8px} .dif-files em.a{color:var(--violet)} .dif-files em.d{color:var(--grey)}
+.dif-code{margin:0;padding:12px 0;background:#0e0e10;border:1px solid var(--line);border-radius:6px;font-size:12.5px;line-height:1.75;overflow:hidden;white-space:pre}
+.dif-code span{display:block;padding:0 16px;color:var(--body)}
+.dif-code .d{color:#7a7a82;background:rgba(255,255,255,.025)}
+.dif-code .a{color:var(--ink);background:rgba(160,51,255,.10);box-shadow:inset 2px 0 var(--violet)}
+.pub-cmd{padding:12px 16px;background:#0e0e10;border:1px solid var(--line);border-radius:6px;font-size:13px;color:var(--ink);margin-bottom:16px}
+.pub-cmd i{font-style:normal;color:var(--grey);margin-right:12px}
+.pub-man{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.pub-man small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);margin-bottom:4px}
+.pub-man span{color:var(--ink);font-size:14px}
+.pub-pulls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+.pub-pulls>div{position:relative;padding:16px 14px 14px;background:#0e0e10;border:1px solid var(--line);border-radius:6px;display:grid;gap:2px}
+.pub-pulls>div::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;border-radius:6px 6px 0 0;pointer-events:none;
+  background:linear-gradient(var(--violet),var(--violet)) 0 0/100% 1px no-repeat,linear-gradient(rgba(160,51,255,.55),rgba(160,51,255,.55)) 0 3px/100% 1px no-repeat,linear-gradient(rgba(160,51,255,.3),rgba(160,51,255,.3)) 0 6px/100% 1px no-repeat,linear-gradient(rgba(160,51,255,.14),rgba(160,51,255,.14)) 0 9px/100% 1px no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,#000 20%,transparent);mask-image:linear-gradient(90deg,#000 20%,transparent);opacity:.15;transition:opacity .6s ease}
+.pub-pulls b{font-weight:500;color:var(--ink)} .pub-pulls span{font-size:12px;color:var(--grey)}
+.pub-pulls em{font-style:normal;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);margin-top:8px;transition:color .4s ease}
+@media(max-width:720px){.pub-man{grid-template-columns:1fr 1fr}.pub-pulls{grid-template-columns:1fr}.ses-vm{margin-left:0}.dif-top .chip{margin-left:0}}
+/* play once, the first time the stage is in view */
+.ses-log li,.dif-code span{opacity:0;transform:translateY(4px);transition:opacity .35s ease,transform .35s ease}
+.ui.play .ses-log li{opacity:1;transform:none;transition-delay:calc(var(--k)*.45s)}
+.ui.play .dif-code span{opacity:1;transform:none;transition-delay:calc(var(--k)*.07s)}
+.ui.play .pub-pulls>div::before{opacity:1;transition-delay:calc(.5s + var(--k)*.35s)}
+.ui.play .pub-pulls em{color:var(--ink);transition-delay:calc(.5s + var(--k)*.35s)}
+.ses .ses-vm .st.run{animation:spin 1.2s linear infinite}
+.ses.done .ses-vm .st.run{animation:none;border-color:var(--blue);background:var(--blue)}
+@media(prefers-reduced-motion:reduce){.ses-log li,.dif-code span{opacity:1;transform:none;transition:none}.pub-pulls>div::before{opacity:1;transition:none}.pub-pulls em{color:var(--ink)}}
+
+.ses-log,.dif-code,.pub-cmd,.dif-files,.dif-top .mono,.pub-man .mono,.pub-pulls span{text-transform:none;letter-spacing:0}
+
+/* CI card: every job starts together; the cache is named right where it shows, at the end of the blue bar */
+.cig-row .ch{display:none!important}
+.cig-row .tr{overflow:visible}
+.cig-row .tr i::after{content:attr(data-c);position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);white-space:nowrap;opacity:0;transition:opacity .25s}
+.cig-row.hit .tr i::after{opacity:1}
+
+/* Built for it: the progress bar is violet, matching the Script shapes above it */
+.advfill{background-color:var(--violet)!important}
+
+/* Strands concept: the logos tune in through strands, not TV static. Fine horizontal threads run through the letters, violet with a few sky ones,
+   and a soft band of light slides along them; the colour split goes violet and sky instead of red and cyan */
+body.hero-exp .whyturn .wm::before,body.hero-exp .flogo i::before{background-color:#1c0d38!important;
+  background-image:repeating-linear-gradient(180deg,rgba(0,170,255,.95) 0 1px,transparent 1px 11px),
+    repeating-linear-gradient(180deg,rgba(0,170,255,.45) 0 1px,transparent 1px 7px),
+    repeating-linear-gradient(180deg,#d4a8ff 0 1px,#8f3cff 1px 2px,transparent 2px 3px)!important;
+  background-size:100% 11px,100% 7px,100% 3px!important;background-repeat:repeat!important;background-blend-mode:normal!important;
+  animation:none!important}
+@keyframes wmstrand{0%{background-position:-60% 0,0 0,0 3px,0 0}100%{background-position:160% 0,0 0,0 3px,0 0}}
+body.hero-exp .whyturn .wmw{filter:drop-shadow(calc(-1.5px - var(--st,0)*3.5px) 0 0 rgba(160,51,255,.55)) drop-shadow(calc(1.5px + var(--st,0)*3.5px) 0 0 rgba(0,170,255,.5))}
+@media(prefers-reduced-motion:reduce){body.hero-exp .whyturn .wm::before,body.hero-exp .flogo i::before{animation:none!important}}
+
+/* Strands concept: once the footer logo has tuned in it rests as plain white, with no static and no colour split */
+body.hero-exp .flogo i{background:var(--ink)!important;animation:none!important}
+body.hero-exp .flogow{filter:none}
+
+/* Strands: the logos use the travelling strands instead, so the striped fill and the colour split are off */
+body.hero-exp .whyturn .wm::before,body.hero-exp .flogo i::before{display:none!important}
+body.hero-exp .whyturn .wmw{filter:none!important}
+
+/* Smoother reveal for "is everything after.": a longer, softer fade and rise with a slight blur clearing, and a gentler stagger */
+#why.flat.arm .whyturn .tw{transform:translateY(.22em);filter:blur(5px)}
+#why.flat.arm.said .whyturn .tw{filter:blur(0);transition:opacity .8s cubic-bezier(.25,.6,.3,1),transform 1s cubic-bezier(.16,1,.3,1),filter .8s ease-out!important}
+#why.flat.arm.said .whyturn .tw:nth-of-type(2){transition-delay:.09s!important}
+#why.flat.arm.said .whyturn .tw:nth-of-type(3){transition-delay:.18s!important}
+#why.flat.arm.said .whyturn .tw:nth-of-type(4){transition-delay:.27s!important}
+@media(prefers-reduced-motion:reduce){#why.flat.arm .whyturn .tw{filter:none;transition:none!important}}
 </style>
 </head>
 <body>
@@ -1090,15 +1278,18 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
           <div class="hd"><h3>Agents write and run code <span class="grey">in isolated machines.</span></h3><p class="body sub">Each one is a Linux microVM for code, tests and agents. Create them from your own code, or connect the agent provider you already use.</p></div>
           <div><p class="rep"><span class="mono">Replaces</span><span>Laptops and hand-rolled agent VMs</span></p></div>
         </div>
-        <div class="ui" role="img" aria-label="Managed Runs in the Depot dashboard, sample data">
-          <header class="mono"><span>Agents / Managed Runs</span><span>Change 4f2a91 · <b>Drafted</b></span></header>
-          <div class="bd">
-            <div class="ui-tabs"><span class="a">All</span><span>Running</span><span>Failed</span><span>Succeeded</span></div>
-            <div class="r hl w" style="grid-template-columns:9px 130px 1fr auto"><span class="st"></span><span class="chip">Claude Code</span><span>Fix the flaky retry test</span><span class="tail">3m · just now</span></div>
-            <div class="r w" style="grid-template-columns:9px 130px 1fr auto"><span class="st run"></span><span class="chip">Depot</span><span>Upgrade the Postgres client</span><span class="tail">running</span></div>
-            <div class="r w" style="grid-template-columns:9px 130px 1fr auto"><span class="st run"></span><span class="chip">Devin</span><span>Add pagination to /orders</span><span class="tail">running</span></div>
-            <div class="r w" style="grid-template-columns:9px 130px 1fr auto"><span class="st"></span><span class="chip">OpenAI</span><span>Remove the legacy flag</span><span class="tail">5m · 9:02</span></div>
-            <div class="r w" style="grid-template-columns:9px 130px 1fr auto"><span class="st"></span><span class="chip">Amp</span><span>Tidy the billing fixtures</span><span class="tail">6m · 8:47</span></div>
+        <div class="ui ses" role="img" aria-label="A Claude Code run in a Depot sandbox fixing a flaky test, sample data">
+          <header class="mono"><span>Managed Runs</span><span>Change 4f2a91 · <b>Drafted</b></span></header>
+          <div class="ses-bd">
+            <div class="ses-top"><span class="chip">Claude Code</span><b>Fix the flaky retry test</b><span class="ses-vm mono"><span class="st run"></span>Linux microVM</span></div>
+            <ol class="ses-log mono">
+              <li style="--k:0"><i>›</i><span>Read src/retry.ts</span></li>
+              <li style="--k:1"><i>$</i><span>npm test -- retry</span><em class="bad">1 failed</em></li>
+              <li style="--k:2"><i>›</i><span>Edit src/retry.ts</span><em>+12 −3</em></li>
+              <li style="--k:3"><i>$</i><span>npm test -- retry</span><em class="ok">14 passed</em></li>
+              <li style="--k:4" class="fin"><i>›</i><span>Drafted change 4f2a91</span></li>
+            </ol>
+            <div class="ses-also mono"><span>Also running</span><span class="chip">Devin</span><span class="chip">OpenAI</span><span class="chip">Amp</span></div>
           </div>
         </div>
       </article>
@@ -1108,22 +1299,19 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
           <div class="hd"><h3>Git-backed source control <span class="grey">built for agent throughput.</span></h3><p class="body sub">That throughput comes from a diskless Git server that scales horizontally under heavy read and write load. Push to it directly, or mirror your GitHub repositories.</p></div>
           <div><p class="rep"><span class="mono">Replaces</span><span>A Git host that pins repositories to file servers</span></p></div>
         </div>
-        <div class="ui" role="img" aria-label="Depot Code repositories in the Depot dashboard, sample data">
+        <div class="ui dif" role="img" aria-label="The change committed to Depot Code, shown as a diff, sample data">
           <header class="mono"><span>Code / Repositories</span><span>Change 4f2a91 · <b>Committed</b></span></header>
-          <div class="bd">
-            <div class="ui-tabs"><span class="a">All repositories<em>12</em></span><span>Standalone<em>8</em></span><span>Mirrored<em>4</em></span></div>
-            <div class="r hl c" style="grid-template-columns:150px 1fr auto"><span class="id">acme/api</span><span>fix: back off on retry</span><span class="tail">just now</span></div>
-            <div class="r c" style="grid-template-columns:150px 1fr auto"><span class="id">acme/web</span><span>Add order filters</span><span class="tail">12 minutes ago</span></div>
-            <div class="r c" style="grid-template-columns:150px 1fr auto"><span class="id">acme/infra</span><span>Raise the builder pool</span><span class="tail">1 hour ago</span></div>
-            <div class="r c" style="grid-template-columns:150px 1fr auto"><span class="id">agents/planner</span><span>Start the team plans repo</span><span class="tail">3 days ago</span></div>
-            <div class="r c" style="grid-template-columns:150px 1fr auto"><span class="id">acme/docs</span><span>Clarify cache limits</span><span class="tail">5 days ago</span></div>
+          <div class="dif-bd">
+            <div class="dif-top"><b>fix: back off on retry</b><span class="mono">acme/api · fix-retry · 4f2a91</span><span class="chip">Mirror · github.com/acme/api</span></div>
+            <div class="dif-files mono"><span>src/retry.ts<em class="a">+12</em><em class="d">−3</em></span><span>test/retry.test.ts<em class="a">+6</em><em class="d">−1</em></span></div>
+            <pre class="dif-code mono"><span class="c" style="--k:0"> export async function retry(fn, attempts = 5) {</span><span class="d" style="--k:1">-  for (let i = 0; i &lt; attempts; i++) {</span><span class="d" style="--k:2">-    try { return await fn() } catch {}</span><span class="d" style="--k:3">-    await sleep(100)</span><span class="a" style="--k:4">+  for (let i = 1; i &lt;= attempts; i++) {</span><span class="a" style="--k:5">+    try { return await fn() } catch (err) {</span><span class="a" style="--k:6">+      if (i === attempts) throw err</span><span class="a" style="--k:7">+      await sleep(backoff(i) * jitter())</span><span class="a" style="--k:8">+    }</span><span class="c" style="--k:9">   }</span></pre>
           </div>
         </div>
       </article>
       <article class="stop" id="s3">
         <p class="mono">Depot Review Agents</p>
         <div class="two">
-          <div class="hd"><h3>Review every change <span class="grey">against rules you write.</span></h3><p class="body sub">Your rules become review agents that read the diff and the code around it, run builds and tests in a sandbox to confirm what they find, and return a decision, a summary and findings. You decide which findings block a merge.</p></div>
+          <div class="hd"><h3>Review every change <span class="grey">against rules you write.</span></h3><p class="body sub">Your rules become review agents that read the diff, confirm issues with real builds and tests, and flag what blocks a merge.</p></div>
           <div><p class="rep"><span class="mono">Replaces</span><span>The wait for a first review</span></p></div>
         </div>
         <div class="ui" role="img" aria-label="A review in Depot Review Agents, sample data">
@@ -1131,7 +1319,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
           <div class="bd" style="padding-bottom:14px">
             <h5>Security review <span class="pill"><span class="st"></span>Passed</span></h5>
             <div class="src"><span>acme/api</span><span>fix-retry</span><span>9c1e07..4f2a91</span></div>
-            <div class="meta"><div><small>Started</small><span>1 minute ago</span></div><div><small>Duration</small><span>29s</span></div><div><small>Model</small><span>Claude Sonnet</span></div><div><small>Cost</small><span>$0.04</span></div></div>
+            <div class="meta"><div><small>Started</small><span>1 minute ago</span></div><div><small>Duration</small><span>29s</span></div><div><small>Model</small><span>Claude Sonnet 5.5</span></div><div><small>Cost</small><span>$0.04</span></div></div>
             <span class="lab">Summary</span>
             <p class="sum">No blocking defects found. The retry now backs off with jitter and gives up after five attempts. It adds no new network calls and does not log request bodies.</p>
             <div class="fold"><span class="st"></span><span style="color:var(--ink)">No findings</span></div>
@@ -1142,7 +1330,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
       <article class="stop" id="s4">
         <p class="mono">Depot CI · Depot GitHub Actions runners · Depot Cache · Depot container builds</p>
         <div class="two">
-          <div class="hd"><h3>A 10<svg class="x" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1L9 9M9 1L1 9"/></svg><span class="sr">×</span> faster, <span class="grey">programmable CI engine.</span></h3><p class="body sub">One engine for tests and any kind of build, container images included, with Depot Cache in every job and an API that agents and engineers both use to run, inspect and debug.</p></div>
+          <div class="hd"><h3>A 10<svg class="x" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1L9 9M9 1L1 9"/></svg><span class="sr">×</span> faster, <span class="grey">programmable CI engine.</span></h3><p class="body sub">One engine for your GitHub Actions workflows, with Depot Cache in every job and an API your agents can drive.</p></div>
           <div><p class="rep"><span class="mono">Replaces</span><span>Slow hosted CI you can only drive through YAML</span></p></div>
         </div>
         <div class="ui cig" role="img" aria-label="One Depot CI run fanning out into lint, unit tests, integration tests, a container image build and a Gradle build, all running in parallel, sample data">
@@ -1152,10 +1340,10 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
             <svg class="cig-wires" aria-hidden="true"></svg>
             <div class="cig-rows">
               <div class="cig-row" data-s="0" data-d="6"><span class="nm">Lint</span><span class="tr"><i></i></span><span class="t">–</span><span class="ch"></span></div>
-              <div class="cig-row" data-s="2" data-d="31"><span class="nm">Unit tests</span><span class="tr"><i></i></span><span class="t">–</span><span class="ch"></span></div>
-              <div class="cig-row" data-s="4" data-d="44"><span class="nm">Integration tests</span><span class="tr"><i></i></span><span class="t">–</span><span class="ch"></span></div>
+              <div class="cig-row" data-s="0" data-d="31"><span class="nm">Unit tests</span><span class="tr"><i></i></span><span class="t">–</span><span class="ch"></span></div>
+              <div class="cig-row" data-s="0" data-d="44"><span class="nm">Integration tests</span><span class="tr"><i></i></span><span class="t">–</span><span class="ch"></span></div>
               <div class="cig-row" data-s="0" data-d="9" data-c="Layers cached"><span class="nm">Container image</span><span class="tr"><i></i></span><span class="t">–</span><span class="ch"></span></div>
-              <div class="cig-row" data-s="1" data-d="7" data-c="Cache hit"><span class="nm">Gradle build</span><span class="tr"><i></i></span><span class="t">–</span><span class="ch"></span></div>
+              <div class="cig-row" data-s="0" data-d="7" data-c="Cache hit"><span class="nm">Gradle build</span><span class="tr"><i></i></span><span class="t">–</span><span class="ch"></span></div>
               <p class="cig-foot mono"><span class="cig-sum">5 jobs in parallel</span><span class="cig-tot">0s</span></p>
             </div>
           </div>
@@ -1167,14 +1355,22 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
           <div class="hd"><h3>Published to a registry <span class="grey">your deploys pull from.</span></h3><p class="body sub">Push an image straight from the build with one flag, and your deploys pull it from a global CDN. Package caches keep upstream dependencies close too.</p></div>
           <div><p class="rep"><span class="mono">Replaces</span><span>A separate registry and a push step</span></p></div>
         </div>
-        <div class="ui" role="img" aria-label="Depot Registry in the Depot dashboard, sample data">
-          <header class="mono"><span>Container Builds / Registry</span><span>Change 4f2a91 · <b>Published</b></span></header>
-          <div class="bd">
-            <div class="chart"><div class="bars"><i style="height:92%"></i><i style="height:70%"></i><i style="height:38%"></i><i style="height:22%"></i><i style="height:18%"></i><i style="height:16%"></i><i style="height:12%"></i><i style="height:10%"></i><i style="height:36%"></i><i style="height:44%"></i><i style="height:44%"></i><i style="height:52%"></i><i style="height:44%"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i></div><div><span class="lab">Storage · this month</span><span class="big">128.4 GB<small>stored</small></span></div></div>
-            <div class="r hl" style="grid-template-columns:70px 70px 1fr 1fr auto"><span class="id">api</span><span class="chip">project</span><span>1,204 tags</span><span class="hide">today at 9:06 AM</span><span class="tail">1.31 GB</span></div>
-            <div class="r" style="grid-template-columns:70px 70px 1fr 1fr auto"><span class="id">web</span><span class="chip">project</span><span>321 tags</span><span class="hide">today at 8:52 AM</span><span class="tail">7.23 GB</span></div>
-            <div class="r" style="grid-template-columns:70px 70px 1fr 1fr auto"><span class="id">worker</span><span class="chip">project</span><span>33 tags</span><span class="hide">yesterday</span><span class="tail">16.4 GB</span></div>
-            <div class="r" style="grid-template-columns:70px 70px 1fr 1fr auto"><span class="id">base</span><span class="chip">project</span><span>17 tags</span><span class="hide">3 days ago</span><span class="tail">384 MB</span></div>
+        <div class="ui pub" role="img" aria-label="An image saved to Depot Registry straight from the build, then pulled by three deploys through the CDN, sample data">
+          <header class="mono"><span>Registry / Repositories</span><span>Change 4f2a91 · <b>Published</b></span></header>
+          <div class="pub-bd">
+            <div class="pub-cmd mono"><i>$</i>depot build --save --save-tag 4f2a91 .</div>
+            <div class="pub-man">
+              <div><small>Repository</small><span>api</span></div>
+              <div><small>Tag</small><span>4f2a91</span></div>
+              <div><small>Digest</small><span class="mono">sha256:9c1e07…</span></div>
+              <div><small>Platforms</small><span>linux/amd64 · linux/arm64</span></div>
+            </div>
+            <span class="lab">Pulled through the CDN</span>
+            <div class="pub-pulls">
+              <div style="--k:0"><b>prod</b><span class="mono">us-east</span><em class="mono">Pulled</em></div>
+              <div style="--k:1"><b>prod</b><span class="mono">eu-west</span><em class="mono">Pulled</em></div>
+              <div style="--k:2"><b>staging</b><span class="mono">ap-southeast</span><em class="mono">Pulled</em></div>
+            </div>
           </div>
         </div>
       </article>
@@ -1338,12 +1534,15 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 </script>
 <div class="pick" aria-label="Design options (temporary)">
   <div class="pickbar mono"><span>Options</span><button type="button" class="pickmin" aria-label="Minimise options" aria-expanded="true"><i></i></button></div>
-  <details name="pick"><summary class="mono">Colour<span class="dots" aria-hidden="true"><u style="background:var(--btn)"></u><u style="background:var(--violet)"></u></span><i></i></summary>
+  <details name="pick"><summary class="mono">Color<span class="dots" aria-hidden="true"><u style="background:var(--btn)"></u><u style="background:var(--violet)"></u></span><i></i></summary>
     <div class="row" data-k="cta"><span class="mono"></span></div>
     <div class="row" data-k="rest"><span class="mono"></span></div>
   </details>
   <details name="pick"><summary class="mono">Concept<b></b><i></i></summary>
-    <div class="herorow"><button type="button" data-h="line">Static</button><button type="button" data-h="beam">Prism</button></div>
+    <div class="herorow"><button type="button" data-h="line">Static</button><button type="button" data-h="beam">Prism</button><button type="button" data-h="lights">Fiber</button><button type="button" data-h="fiber2">Fiber 2</button><button type="button" data-h="experiment">Strands</button></div>
+  </details>
+  <details name="pick" class="accpick"><summary class="mono">Accents<b></b><i></i></summary>
+    <div class="herorow"><button type="button" data-a="static">Static</button><button type="button" data-a="flow">Flow</button><button type="button" data-a="strand">Strand</button></div>
   </details>
   <details name="pick"><summary class="mono">Slider<b></b><i></i></summary>
     <div class="herorow"><button type="button" data-s="text">Script</button><button type="button" data-s="static">Signal</button><button type="button" data-s="lines">Lines</button><button type="button" data-s="type">ASCII</button></div>
@@ -1357,9 +1556,9 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 <script>
 /* Slider variant: how the Advantages stage is drawn. */
 (function(){ const btns=[...document.querySelectorAll('.pick .herorow button[data-s]')]; if(!btns.length) return;
-  function set(v){ document.documentElement.dataset.stage=v; btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===v)); try{localStorage.setItem('pick-stage',v)}catch(e){} dispatchEvent(new Event('resize')) }
+  function set(v){ document.documentElement.dataset.stage=v; btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===v)); try{localStorage.setItem('pick-stage2',v)}catch(e){} dispatchEvent(new Event('resize')) }
   btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.s)));
-  let saved=null; try{saved=localStorage.getItem('pick-stage')}catch(e){} set(['static','type','lines','text'].includes(saved)?saved:'text') })();   /* Script is the default */
+  let saved=null; try{saved=localStorage.getItem('pick-stage2')}catch(e){} set(['static','type','lines','text'].includes(saved)?saved:'text') })();   /* Script is the default */
 /* Transition variant: how one Advantages object gives way to the next. */
 (function(){ const btns=[...document.querySelectorAll('.pick .herorow button[data-m]')]; if(!btns.length) return; const ok=btns.map(b=>b.dataset.m);
   function set(v){ document.documentElement.dataset.morph=v; btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===v)); try{localStorage.setItem('pick-morph',v)}catch(e){} }
@@ -1528,6 +1727,33 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 })();
 </script>
 <script>
+/* Strands concept: the hero's strands drift through a logo for a moment. A strip of fine violet and sky fibres on deep violet is drawn once,
+   masked by the logo (the canvas sits inside the masked element), floats right to left through the letters, then fades to the white logo */
+window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHeight; if(!w||!h){ done&&done(); return }
+  /* Line build: the logo is drawn in as a stack of horizontal lines, each sliding in from the left at its own pace with a violet or sky
+     tip, like the hero's strands arriving; the gaps between them close and it settles to the solid white logo */
+  const dpr=Math.min(2,devicePixelRatio||1), cv=document.createElement('canvas'); cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+  Object.assign(cv.style,{position:'absolute',inset:'0',width:'100%',height:'100%',pointerEvents:'none'}); host.appendChild(cv);
+  const x=cv.getContext('2d'); x.scale(dpr,dpr);
+  let bg=getComputedStyle(document.body).backgroundColor; if(!bg||bg==='rgba(0, 0, 0, 0)') bg='#0a0a0a';
+  /* finer lines; each has its own start and speed (a loose wave from top to bottom), a soft glowing tip, and a trail that cools from colour to white */
+  const N=Math.max(10,Math.round(h/3.6)), bh=h/N, tips=['128,82,255','0,170,255'],   /* a bluer violet: the brand purple reads magenta at this size */ t0=performance.now(), D=1700,
+        cl=v=>Math.max(0,Math.min(1,v)), eo=t=>1-Math.pow(1-t,3), L=[];
+  for(let i=0;i<N;i++){ const r=((i*7919)%97)/97, r2=((i*104729)%89)/89; L.push({d:.03+.32*(i/N)*.6+.22*r, s:.42+.18*r2, c:tips[(i%5===2)?1:0]})   /* brand violet tips, with sky on about one line in five */ }
+  (function f(now){ const T=(now-t0)/D; x.fillStyle=bg; x.fillRect(0,0,w,h);
+    const close=eo(cl((T-.68)/.3)), gap=bh*.42*(1-close);
+    for(let i=0;i<N;i++){ const l=L[i], p=eo(cl((T-l.d)/l.s)), xe=p*w, y=i*bh+gap/2, hh=bh-gap; if(p<=0) continue;
+      const tl=Math.min(w*.5,90)*(1-p*.6);
+      const g=x.createLinearGradient(xe-tl*2.2,0,xe,0);                 /* white trail warming into the coloured tip */
+      g.addColorStop(0,'#f2f2f5'); g.addColorStop(.7,'rgba('+l.c+',1)'); g.addColorStop(1,'rgba('+l.c+',1)');   /* white straight into the brand colour, no pastel in between */
+      x.fillStyle='#f2f2f5'; x.fillRect(0,y,Math.max(0,xe-tl*2.2),hh);
+      x.fillStyle=p<1?g:'#f2f2f5'; x.fillRect(Math.max(0,xe-tl*2.2),y,Math.min(xe,tl*2.2),hh);
+      if(p<1){ const a=1-p; x.globalCompositeOperation='source-over'; const gl=x.createRadialGradient(xe,y+hh/2,0,xe,y+hh/2,bh*2.2);
+        gl.addColorStop(0,'rgba('+l.c+','+(.35*a)+')'); gl.addColorStop(1,'rgba('+l.c+',0)'); x.fillStyle=gl; x.fillRect(xe-bh*2.2,y-bh*2,bh*4.4,bh*4+hh);
+        x.globalCompositeOperation='source-over' } }
+    if(T<1) requestAnimationFrame(f); else { cv.remove(); done&&done() } })(t0) };
+</script>
+<script>
 /* Problem sequence: scroll position (eased) plays the two statements, then the light panel */
 (()=>{
   const sec=document.getElementById('why'); if(!sec) return;
@@ -1538,11 +1764,11 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     sec.classList.add('arm');
     const wmw=sec.querySelector('.whyturn .wmw');
     // Depot tunes in: flickers up as static with a wide colour split, the split closes, it locks
-    function tune(){ const t0=performance.now(), D=450;
-      (function f(now){ const t=Math.min(1,(now-t0)/D), lock=t>=1, fl=t<.5?(Math.random()<.35+.6*t?1:.15):1;
-        wmw.style.opacity=lock?'':(fl*Math.min(1,t*3)).toFixed(2);
+    function tune(){ const SX=document.body.classList.contains('hero-exp'); if(SX&&window.logoTravel){ wmw.style.opacity='1'; setTimeout(()=>sec.classList.add('said'),800); return logoTravel(wmw.querySelector('.wm')) }   /* the rest of the line starts while the logo is still settling */ const t0=performance.now(), D=SX?900:450;
+      (function f(now){ const t=Math.min(1,(now-t0)/D), lock=t>=1, fl=SX?1:t<.5?(Math.random()<.35+.6*t?1:.15):1;
+        wmw.style.opacity=lock?'':(SX?(t*t*(3-2*t)):fl*Math.min(1,t*3)).toFixed(2);
         wmw.style.setProperty('--st',lock?'0':(1-t*t).toFixed(3));
-        wmw.style.transform=lock?'':'translate3d('+(((Math.floor(now/50)*7919)%9)-4)*(1-t)+'px,0,0)';
+        wmw.style.transform=lock||SX?'':'translate3d('+(((Math.floor(now/50)*7919)%9)-4)*(1-t)+'px,0,0)';
         if(lock){ wmw.style.opacity='1'; sec.classList.add('said') } else requestAnimationFrame(f) })(t0) }
     const play=()=>{ sec.classList.add('in'); setTimeout(tune,800) };
     new IntersectionObserver((es,io)=>{ if(es[0].isIntersecting||es[0].boundingClientRect.top<0){ play(); io.disconnect() }   /* also when the reader lands below it (reload, jump link) */ },{rootMargin:'0px 0px -12% 0px'}).observe(sec.querySelector('.whyline'));
@@ -1660,12 +1886,38 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 })();
 </script>
 <script>
+/* Strand fibres: real strands drawn along a path, for the Strand accent. Each fibre has its own colour, weight, wobble and a brightness that travels along it; a soft bloom pass under a crisp core, added together like light. */
+window.StrandFibres=(function(){
+  const on=()=>false;   // live canvases retired: the fibres are now CSS textures (see 'Strand fibres as textures')
+  const make=(n,seed)=>{ let sd=seed; const r=()=>(sd=(sd*16807)%2147483647)/2147483647, F=[];
+    for(let i=0;i<n;i++){ const u=r(); const dash=[]; for(let d=0;d<14;d++) dash.push(d%2?1+r()*r()*9:3+r()*38); F.push({dash, q:.05+.09*r(), v:5+12*r(), o:(r()+r()-1), w:.45+1.5*r()*r(), c:u<.22?1:u<.34?2:0, a:.22+.78*Math.pow(r(),1.7), ph:r()*40, sp:.1+.28*r(), k:.006+.012*r(), wf:.003+.006*r(), wp:r()*6.28, wa:.3+.7*r()}) } return F };
+  const COL=[[176,96,255],[0,170,255],[238,224,255]];
+  const lum=x=>{ const v=.5+.5*(Math.sin(x)+.6*Math.sin(x*2.3+1.1)+.35*Math.sin(x*5.1+2.3))/1.95; return Math.pow(v,2.6) };
+  function draw(ctx,at,s0,s1,hw,t,F,dpr,pre){
+    ctx.save(); ctx.setTransform(dpr,0,0,dpr,0,0); if(pre) pre(ctx); ctx.globalCompositeOperation='lighter'; ctx.lineCap='butt'; ctx.lineJoin='round';
+    const ST=3;
+    // the body: a soft violet glow down the middle of the bundle, so the fibres sit in depth rather than on black
+    ctx.setLineDash([]); for(const [wd,al] of [[hw*2.2,.10],[hw*1.2,.14]]){ ctx.lineWidth=wd; ctx.strokeStyle='rgba(120,50,220,'+al+')'; ctx.beginPath(); for(let s=s0;;s+=ST){ const e=Math.min(s1,s), p=at(e); s===s0?ctx.moveTo(p[0],p[1]):ctx.lineTo(p[0],p[1]); if(e>=s1) break } ctx.stroke() }
+    for(const f of F){ const col=COL[f.c];
+      for(let pass=0;pass<2;pass++){ ctx.lineWidth=pass?f.w:f.w*4.2;
+        // brightness is stepped into levels and each run of one level is drawn as a single continuous line, so there are no seams
+        let lvl=-1, pts=[], st=s0;
+        const flush=()=>{ if(lvl>0&&pts.length>1){ ctx.strokeStyle='rgba('+col[0]+','+col[1]+','+col[2]+','+(lvl/28*f.a*(pass?1:.16)).toFixed(3)+')'; ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]); for(let i=1;i<pts.length;i++) ctx.lineTo(pts[i][0],pts[i][1]); ctx.stroke() } };
+        for(let s=s0;;s+=ST){ const e=Math.min(s1,s), L=lum(e*f.k-t*f.sp+f.ph)*(pass?(.3+.7*lum(e*f.q-t*f.v*.06+f.ph*3)):1), lv=Math.round((.1+.9*L)*28), o=f.o*hw*.78+Math.sin(e*f.wf+t*.12+f.wp)*f.wa, p=at(e), pt=[p[0]+p[2]*o,p[1]+p[3]*o];
+          if(lv!==lvl){ pts.push(pt); flush(); lvl=lv; pts=[pt]; st=e } else pts.push(pt);
+          if(e>=s1) break }
+        flush() } }
+    ctx.setLineDash([]); ctx.restore() }
+  return {on,make,draw};
+})();
+</script>
+<script>
 /* The one line: a grey tube along the stats rule and down to the lifecycle nav. Scroll fills it: right to left along the rule, round the corner, then down. */
 (()=>{
   const sec=document.getElementById('why'), facts=sec&&sec.querySelector('.facts'), lw=document.querySelector('#lifecycle .linewrap'); if(!facts||!lw) return;
-  const el=document.createElement('div'); el.className='oneline'; el.setAttribute('aria-hidden','true'); el.innerHTML='<i></i><i class="f"></i><i class="c"></i>'; document.body.appendChild(el);
-  const idx=lw.querySelector('.index')||lw, tube=el.children[0], fill=el.children[1], crease=el.children[2], still=matchMedia('(prefers-reduced-motion: reduce)').matches; let top=0,W=0,H=0,raf=0,LW=13,R=80,L1=0,La=0,T=0,lastH=-1;
-  const cl=v=>Math.max(0,Math.min(1,v));
+  const el=document.createElement('div'); el.className='oneline'; el.setAttribute('aria-hidden','true'); el.innerHTML='<i></i><i class="f"></i><i class="c"></i>'; document.body.appendChild(el); const scv=document.createElement('canvas'); scv.className='ostr ostrfix'; document.body.appendChild(scv);
+  const idx=lw.querySelector('.index')||lw, tube=el.children[0], fill=el.children[1], crease=el.children[2], sc=scv, sx=sc.getContext('2d'), FIB=window.StrandFibres?StrandFibres.make(40,91):[], still=matchMedia('(prefers-reduced-motion: reduce)').matches; let FD='',S0=0,S1=0,DPR=Math.min(2,devicePixelRatio||1),top=0,W=0,H=0,raf=0,LW=13,R=80,L1=0,La=0,T=0,lastH=-1;
+  const cl=v=>Math.max(0,Math.min(1,v)), railInd=document.querySelector('#lifecycle .index .ind');
   // a point on the centre line, s px along it from the right-hand end, with the normal pointing into the bend
   const at=s=>{ const h=LW/2; if(s<=L1) return [W-s,h,0,1]; if(s<L1+La){ const a=-Math.PI/2-(s-L1)/R; return [R+h+R*Math.cos(a),R+h+R*Math.sin(a),-Math.cos(a),-Math.sin(a)] } return [h,R+h+(s-L1-La),1,0] };
   // the outline of the strip between s0 and s1, from offset o0 to o1 across its width
@@ -1674,19 +1926,31 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     let tip=''; if(cap>0){ const e=P[P.length-1]; for(let a=1;a<12;a++){ const t=a*Math.PI/12, o=o0+(o1-o0)*(1-Math.cos(t))/2, fw=cap*Math.sin(t); tip+='L'+(e[0]+e[2]*o-e[3]*fw).toFixed(1)+' '+(e[1]+e[3]*o+e[2]*fw).toFixed(1) } }   // a rounded end, bulging forward along the direction of travel
     return 'M'+P.map(p=>f(p,o0)).join('L')+tip+'L'+P.slice().reverse().map(p=>f(p,o1)).join('L')+'Z' };
   const clip=(n,d)=>{ n.style.visibility=d?'visible':'hidden'; if(d){ const v="path('"+d+"')"; n.style.clipPath=v; n.style.webkitClipPath=v } };
-  const draw=()=>{raf=0; const vh=innerHeight, y=top-scrollY, h=LW/2; H=Math.max(0,idx.getBoundingClientRect().top-y); el.style.height=H+'px';   // the nav sticks while the page moves on, so the line stretches to stay joined to it
-    T=L1+La+Math.max(0,H-R-h); if(H!==lastH){ lastH=H; clip(tube,strip(0,T,-h,h)) }
+  const draw=()=>{raf=0; const vh=innerHeight, y=top-scrollY, h=LW/2; const OV=Math.max(2,Math.min(8,railInd?railInd.offsetHeight-30:0));   /* a small overlap: enough to hide the seam, without eating the short lit rail on Write */ H=Math.max(0,idx.getBoundingClientRect().top-y+OV); el.style.height=H+'px';   // the nav sticks while the page moves on, so the line stretches to stay joined to it
+    T=L1+La+Math.max(0,H-R-h); window.__strandJoin=T; if(railInd) railInd.style.setProperty('--jy',(OV-H).toFixed(2)+'px');   /* the rail's texture carries on from where the corner's drop ends */ if(H!==lastH){ lastH=H; clip(tube,strip(0,T,-h,h)) }
     // a run of purple of fixed length travels through the tube: in from the right, round the curve, then down
     const t=cl((vh*.86-y)/(vh*.3)), head=still?T+h:Math.min(T+h,t<1?(L1+La)*t:L1+La+Math.max(0,vh*.56-y-R-h)), tail=still?0:Math.max(0,head-W*.72), body=Math.min(T,head-h), cap=Math.max(0,Math.min(h,T-body));   // the tip is rounded, and flattens as it meets the nav's line
     // the line fades out as it runs up under the header rather than being cut off by it
-    const m='linear-gradient(to bottom,transparent '+(60-y).toFixed(1)+'px,#000 '+(60-y+44).toFixed(1)+'px),linear-gradient(to right,#000 0,#000 62%,transparent 100%)'; el.style.webkitMaskImage=m; el.style.maskImage=m;   // and it dissolves toward its right-hand end, so the line has no visible start
-    clip(fill,strip(Math.min(tail,body),body,-h,h,cap));
+    const m='linear-gradient(to bottom,transparent '+(-y-50).toFixed(1)+'px,#000 '+(10-y).toFixed(1)+'px),linear-gradient(to right,#000 0,#000 62%,transparent 100%)'; el.style.webkitMaskImage=m; el.style.maskImage=m;   // and it dissolves toward its right-hand end, so the line has no visible start
+    const fd=strip(Math.min(tail,body),body,-h,h,cap); clip(fill,fd); FD=fd; S0=Math.min(tail,body); S1=body+cap;
     clip(crease,[-.38,0,.38].map(c=>strip(Math.min(tail,body),body+cap*Math.sqrt(1-4*c*c)-(c?1:2),c*LW-.5,c*LW+.5)).join(''))};
-  const place=()=>{const f=facts.getBoundingClientRect(); top=f.top+scrollY; W=f.width; LW=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--lw'))||13; R=Math.min(96,W*.12); L1=W-R-LW/2; La=Math.PI*R/2; lastH=-1; el.style.left=(f.left+scrollX)+'px'; el.style.top=top+'px'; el.style.width=W+'px'; draw()};
+  const place=()=>{const f=facts.getBoundingClientRect(); top=f.top+scrollY; W=f.width; LW=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--lw'))||13; R=Math.min(96,W*.12); L1=W-R-LW/2; La=Math.PI*R/2; lastH=-1; el.style.left=(f.left+scrollX)+'px'; el.style.top=top+'px'; el.style.width=W+'px'; draw(); window.__strandGeom={at,strip,L1,La,R,LW,left:f.left}; dispatchEvent(new Event('strand:geom'))};
   addEventListener('rails:layout',()=>place());
   const tick=()=>{ if(!raf) raf=requestAnimationFrame(draw) };
+  let lastSY=-1; window.__strandSync=()=>{ if(scrollY!==lastSY){ lastSY=scrollY; if(raf){ cancelAnimationFrame(raf); raf=0 } draw() } };   // geometry and both fibre canvases update in the same frame
   place(); addEventListener('scroll',tick,{passive:true}); addEventListener('resize',place); addEventListener('load',place);
   if(window.ResizeObserver) new ResizeObserver(place).observe(document.body);
+  // Strand accent: real fibres along the same path, running while the line is on screen
+  let vis=false; if(window.IntersectionObserver) new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(el);
+  const grow=(c,w,h,D)=>{ w=Math.ceil(w); h=Math.ceil(h); if((c._w||0)>=w&&(c._h||0)>=h) return; c._w=Math.max(w,c._w||0); c._h=Math.max(h+240,c._h||0); c.width=c._w*D; c.height=c._h*D; c.style.width=c._w+'px'; c.style.height=c._h+'px' };   // only ever grows, so it never blanks while the line stretches
+  const loop=now=>{ requestAnimationFrame(loop); window.__strandSync(); const on=vis&&window.StrandFibres&&StrandFibres.on()&&S1-S0>=1&&FD; if(!on){ if(sc._drawn){ sx.clearRect(0,0,sc.width,sc.height); sc._drawn=0 } return }
+    // a canvas fixed to the screen, like the sticky rail, so scrolling never moves one piece before the other redraws
+    const VW=innerWidth, VH=innerHeight; grow(sc,VW,VH,DPR); sx.clearRect(0,0,sc.width,sc.height); sc._drawn=1;
+    const ox=parseFloat(el.style.left)-scrollX, oy=top-scrollY, hh=LW/2;
+    const off=Math.max(0,-oy-hh), sLo=off>R+LW?L1+La+(off-R-hh):S0, sHi=L1+La+Math.max(0,off+VH-R-hh);
+    const m='linear-gradient(to bottom,transparent 20px,#000 60px),linear-gradient(to right,#000 0,#000 '+(ox+W*.62).toFixed(1)+'px,transparent '+(ox+W).toFixed(1)+'px)'; if(sc._m!==m){ sc._m=m; sc.style.webkitMaskImage=m; sc.style.maskImage=m; sc.style.webkitMaskComposite='source-in'; sc.style.maskComposite='intersect' }
+    StrandFibres.draw(sx,at,Math.max(S0,sLo),Math.min(S1,sHi),hh,still?4:now/1000,FIB,DPR,c=>{ c.translate(ox,oy); c.clip(new Path2D(FD)) }) };
+  requestAnimationFrame(loop);
 })();
 </script>
 <script>
@@ -1811,10 +2075,24 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
   const tile=document.createElement('canvas'); tile.width=tile.height=256; {const g=tile.getContext('2d'), im=g.createImageData(256,256); for(let i=0;i<im.data.length;i+=4) im.data[i+3]=rnd()<.5?Math.floor(60+195*rnd()):0; g.putImageData(im,0,0)}
   const grain=ctx.createPattern(tile,'repeat');
   const SX=[130,400,670.6,895.2,1340];
+  // Lights: a few soft points of light glide along the three main tracks
+  const fibres=[]; for(let i=0;i<170;i++){ const v=rnd(), o=-80+210*(i+rnd())/170, e=o<40?Math.pow(cl(1-(40-o)/120),1.3):Math.pow(cl(1-(o-40)/88),1.7), lo=o>50?.35+.65*cl(1-(o-50)/80):1; fibres.push({o,a:(.08+.5*v*v)*e,w:.5+.8*rnd(),sky:rnd()<.38,amp:(.7+.6*rnd())*lo,ph:rnd()*6.283,tp:rnd()*1.3,tv:.03+.05*rnd(),lane:-1}) }
+  const fibres2=[]; for(let i=0;i<260;i++){ const v=rnd(), o=-90+230*(i+rnd())/260, e=o<40?Math.pow(cl(1-(40-o)/130),1.2):Math.pow(cl(1-(o-40)/92),1.6), lo=o>50?.35+.65*cl(1-(o-50)/80):1; fibres2.push({o,a:(.06+.55*v*v*v)*e,w:.4+.9*rnd(),sky:rnd()<.5,amp:(1.1+.8*rnd())*lo,ph:rnd()*6.283,tp:rnd()*1.3,tv:.02+.04*rnd(),lane:-1}) }
+  [[0,0,.8],[22,1,.65],[88,0,.6]].forEach(([o,sky,a])=>fibres2.push({o,a,w:1.4,sky,amp:.08,ph:0,tp:rnd()*1.3,tv:.04,lane:o}));
+  [[0,0,.75],[22,1,.6],[88,0,.6]].forEach(([o,sky,a])=>fibres.push({o,a,w:1.4,sky,amp:.08,ph:0,tp:rnd()*1.3,tv:.04,lane:o}));   // the three marked tracks: brighter, and nearly still so the pins stay on them
+  const pulses=[]; for(let i=0;i<10;i++) pulses.push({o:[0,22,88][i%3],l:rnd(),v:.012+.022*rnd(),a:.45+.55*rnd(),sky:rnd()<.3,r:.7+.6*rnd()});
+  let soft=null, core=null, sk='';
+  function softLayers(c,s,p){ const key=cv.width+'x'+cv.height+k+ox+oy+c; if(sk===key) return; sk=key;
+    soft=soft||document.createElement('canvas'); core=core||document.createElement('canvas'); [soft,core].forEach(x=>{x.width=cv.width;x.height=cv.height});
+    const a=soft.getContext('2d'), b=core.getContext('2d'); [a,b].forEach(x=>{x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(dpr*k,0,0,dpr*k,dpr*ox,dpr*oy);x.globalCompositeOperation='lighter'});
+    a.filter='blur('+Math.round(14*dpr)+'px)'; for(const B of bands){ a.fillStyle=B.sky?s:c; a.globalAlpha=Math.min(1,B.a*.62); a.fill(B.p) }   // the glow: each lane bloomed out softly
+    a.filter='blur('+Math.round(2*dpr)+'px)'; a.lineWidth=1; for(const F of fine){ a.strokeStyle=F.sky?s:c; a.globalAlpha=F.a*.8; a.stroke(F.p) }
+    b.filter='blur('+Math.round(1.2*dpr)+'px)'; for(const B of bands){ b.fillStyle=B.sky?s:c; b.globalAlpha=Math.min(1,B.a*.42); b.fill(B.p) }   // a gentle core so the tracks keep their shape
+    b.strokeStyle=p; b.lineWidth=.6; for(const C of creases){ b.globalAlpha=C.a*.55; b.stroke(C.p) } }
   let W=0,H=0,k=1,ox=0,oy=0,dpr=1,on=false,raf=0,t0=0,gx=0,gy=0,gt=0,la=0; const ac=document.createElement('canvas'), ax=ac.getContext('2d',{willReadFrequently:true});
   // hovering a pin lights the whole track it sits on
   const SO=[0,88,22,0,22], glow={0:0,22:0,88:0}; let hot=-1;
-  const heat=e=>{const b=e.target.closest&&e.target.closest('.railstop'); if(!b) return; const out=e.type==='pointerout'||e.type==='focusout'; hot=out?-1:SO[[...b.parentNode.children].indexOf(b)]; if(still){for(const o in glow) glow[o]=+o===hot?1:0; frame(0)}};
+  const heat=e=>{const b=e.target.closest&&e.target.closest('.railstop'); if(!b) return; const out=e.type==='pointerout'||e.type==='focusout'; hot=out?-1:SO[[...b.parentNode.children].indexOf(b)]; window.__railHot=hot; if(still){for(const o in glow) glow[o]=+o===hot?1:0; frame(0)}};
   ['pointerover','pointerout','focusin','focusout'].forEach(n=>stage.addEventListener(n,heat));
   function layout(){
     const r=svg.getBoundingClientRect(), sr=stage.getBoundingClientRect(); W=r.width; H=r.height; if(!W||!H) return;
@@ -1834,6 +2112,29 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     const t=still?9:(now-t0)/1000, q0=still?1:cl(t/2.4), draw=q0*q0*(3-2*q0);
     const VI=hex(getComputedStyle(document.documentElement).getPropertyValue('--violet'))||[160,51,255], c='rgb('+VI.join(',')+')', s='rgb(0,170,255)', p='rgb(238,228,255)';
     ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.setTransform(dpr*k,0,0,dpr*k,dpr*ox,dpr*oy); ctx.globalCompositeOperation='lighter';
+    if(document.body.classList.contains('hero-lights')){
+      // Lights: a sheet of fine fibres that ripple slowly; light catches where the folds turn toward it. The three marked tracks stay steady.
+      if(!still) for(const o in glow) glow[o]+=((+o===hot?1:0)-glow[o])*.12;
+      const x0=-ox/k-30, x1=(W-ox)/k+30, SP=10, N=Math.ceil((x1-x0)/SP)+1, BX=new Float32Array(N), BY=new Float32Array(N), NX=new Float32Array(N), NY=new Float32Array(N), D=new Float32Array(N);
+      for(let i=0;i<N;i++){ const x=x0+i*SP, a=at(x,0), b=at(x,1); BX[i]=a[0]; BY[i]=a[1]; NX[i]=b[0]-a[0]; NY[i]=b[1]-a[1] }
+      const F2=document.body.classList.contains('hero-fiber2'), tt=still?4:(F2?t*.7:t), SKY=F2?[52,98,255]:[0,170,255], PK=F2?[255,214,250]:[238,228,255], SH=F2?4.4:3.2;
+      ctx.lineCap='butt'; ctx.lineJoin='round';
+      for(const F of (F2?fibres2:fibres)){
+        const am=F.amp, g=glow[F.lane]||0;
+        for(let i=0;i<N;i++){ const x=x0+i*SP; D[i]=am*(26*Math.sin(x*.0052+tt*.42+F.o*.021+F.ph*.3)+14*Math.sin(x*.011-tt*.31+F.o*.043)+7*Math.sin(x*.023+tt*.6+F.ph)) }
+        const col=F.sky?SKY:VI;
+        for(let i=0;i<N-1;i+=2){
+          const sl=(D[Math.min(N-1,i+2)]-D[i])/(SP*2), sheen=Math.pow(cl(sl*1.6+.15),2), tr=Math.exp(-Math.pow(((i/N)-((F.tp+tt*F.tv)%1.3-.15))/.05,2));   // folds facing the light, plus a slow traveller
+          let a=F.a*(.3+SH*sheen+1.8*tr)*(1+1.5*g); if(a<.012) continue; a=Math.min(1,a);
+          const w=Math.min(1,sheen*.9+tr*.6), r=Math.round(col[0]+(PK[0]-col[0])*w*.7), gg=Math.round(col[1]+(PK[1]-col[1])*w*.7), b=Math.round(col[2]+(PK[2]-col[2])*w*.7);
+          ctx.beginPath(); for(let q=i;q<=Math.min(N-1,i+2);q++){ const o=F.o+D[q]; ctx[q===i?'moveTo':'lineTo'](BX[q]+NX[q]*o,BY[q]+NY[q]*o) }
+          ctx.strokeStyle='rgb('+r+','+gg+','+b+')'; ctx.globalAlpha=a; ctx.lineWidth=F.w; ctx.stroke();
+          if(a>.22){ ctx.globalAlpha=a*.13; ctx.lineWidth=F.w*6; ctx.stroke() }   // soft bloom only where it is bright
+        }
+      }
+      { ctx.setTransform(dpr,0,0,dpr,0,0); ctx.globalCompositeOperation='destination-in'; ctx.globalAlpha=1;   // the sheet dissolves before the hero's bottom edge instead of being cut off
+        const v=ctx.createLinearGradient(0,0,0,H); v.addColorStop(0,'#000'); v.addColorStop(.9,'#000'); v.addColorStop(1,'rgba(0,0,0,.0)'); v.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=v; ctx.fillRect(0,0,W,H); ctx.globalCompositeOperation='lighter' }
+    } else {
     ctx.lineWidth=.7; for(const F of fine){ ctx.strokeStyle=F.sky?s:c; ctx.globalAlpha=F.a*(F.sky?1.25:1)*(.8+.2*Math.sin(t*.35+F.ph)); ctx.stroke(F.p) }
     if(!still) for(const o in glow) glow[o]+=((+o===hot?1:0)-glow[o])*.12;
     for(const B of bands){ const g=glow[B.lo]||0, a=B.a*(.86+.14*Math.sin(B.ph*.9-t*.3)); ctx.fillStyle=B.sky?s:c; ctx.globalAlpha=Math.min(1,a*1.4*(1+.5*g)); ctx.fill(B.p); /* 1.4: tracks 40% brighter at rest */ if(g>.01){ ctx.globalAlpha=Math.min(1,a*.7*g); ctx.fill(B.p) } }
@@ -1844,6 +2145,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
     // dust drifting along the tracks
     ctx.globalCompositeOperation='lighter';
     for(const D of dust){ const l=((D.l+t*D.v)%1), q=at((-ox+l*W)/k,D.o); ctx.globalAlpha=D.a*cl(l*8)*cl((1-l)*8)*(.88+.12*Math.sin(t*D.tw+D.ph)); ctx.fillStyle=D.sky?s:p; ctx.fillRect(q[0],q[1]-D.h,D.z,D.z) }
+    }
     // fade at both ends, and draw in from the left on load
     ctx.setTransform(dpr,0,0,dpr,0,0); ctx.globalCompositeOperation='destination-in'; ctx.globalAlpha=1;
     const m=ctx.createLinearGradient(0,0,W,0), e=draw*1.12; m.addColorStop(0,'rgba(0,0,0,0)'); m.addColorStop(Math.min(.09,e*.5),'#000');
@@ -1880,9 +2182,9 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 /* Hero toggle (temporary, for review): Beam is the original v2 hero, Line is the band of light. */
 (function(){
   const btns=[...document.querySelectorAll('.pick .herorow button[data-h]')]; if(!btns.length) return;
-  function set(h){ document.body.classList.toggle('hero-line',h!=='beam'); document.body.classList.toggle('hero-ascii',h==='ascii');   /* Ascii is the track hero, set as characters */ btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===h)); try{localStorage.setItem('pick-hero',h)}catch(e){} const say=()=>{dispatchEvent(new Event('resize')); dispatchEvent(new Event('hero:change'))}; say(); requestAnimationFrame(()=>requestAnimationFrame(say)) }   // said again two frames later, once the newly shown hero has a size
+  function set(h){ document.body.classList.toggle('hero-line',h!=='beam'); document.body.classList.toggle('hero-ascii',h==='ascii'); document.body.classList.toggle('hero-lights',h==='lights'||h==='fiber2'); document.body.classList.toggle('hero-fiber2',h==='fiber2'); document.body.classList.toggle('hero-exp',h==='experiment');   /* Experiment: an iridescent folded swirl, drawn by a shader */   /* Fiber 2: denser, deeper blue, bigger slower swells, brighter sheen */   /* Lights: the track hero as soft glowing light, no grain */   /* Ascii is the track hero, set as characters */ btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===h)); try{localStorage.setItem('pick-hero',h)}catch(e){} const say=()=>{dispatchEvent(new Event('resize')); dispatchEvent(new Event('hero:change'))}; say(); requestAnimationFrame(()=>requestAnimationFrame(say)) }   // said again two frames later, once the newly shown hero has a size
   btns.forEach(b=>b.onclick=()=>set(b.dataset.h));
-  let saved=null; try{saved=localStorage.getItem('pick-hero')}catch(e){} set(['beam'].includes(saved)?saved:'line');
+  let saved=null; try{saved=localStorage.getItem('pick-hero')}catch(e){} set(['line','beam','lights','fiber2','experiment'].includes(saved)?saved:'experiment')   /* Strands is the default for anyone opening the link */;
 })();
 </script>
 <script>
@@ -2110,7 +2412,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
       return }
     if(mode==='text'){                                                                                                                     // text: the object drawn as rows of small type, like contour lines; each row lifts where the face is bright, so the rows bend over the form
       const CW=3.5, RS=9, F=5.6; ctx.clearRect(0,0,w,h); ctx.font=F+'px ui-monospace,SFMono-Regular,Menlo,monospace'; ctx.textBaseline='middle';
-      const NB=16, B=Array.from({length:NB},()=>[]), al=B.map((_,i)=>.16+.84*Math.pow(i/(NB-1),1.2)),   /* sixteen even steps of brightness, so the light changes smoothly */ ip=0, fp=0, cyc=(T/7)%1, wy=gr?(cyc*cyc*(3-2*cyc))*(w+h+600)-300:-1e4;   /* the text stays put; a broad, soft light drifts diagonally across the form, easing in and out, every seven seconds */
+      const NB=16, B=Array.from({length:NB},()=>[]), BM=[], al=B.map((_,i)=>.16+.84*Math.pow(i/(NB-1),1.2)),   /* sixteen even steps of brightness, so the light changes smoothly */ ip=0, fp=0, cyc=(T/7)%1, wy=gr?(cyc*cyc*(3-2*cyc))*(w+h+600)-300:-1e4;   /* the text stays put; a broad, soft light drifts diagonally across the form, easing in and out, every seven seconds */
       const isMk=k=>L[k]>150&&L[k+2]>=30&&L[k+2]<=80, BARS=[];   /* per text column: the centre of each bar of the Depot mark, and whether it is the short bar */
       for(let c=0;c*CW<w;c++){ const px=Math.min(RW-1,(c*CW*sc)|0), runs=[]; let t=-1, sh=0; for(let y=0;y<=RH;y++){ const k=(y*RW+px)*4, on=y<RH&&isMk(k); if(on){ if(t<0){t=y;sh=0} if(L[k+2]<55) sh++ } else if(t>=0){ runs.push([(t+y-1)/2/sc, sh>(y-t)/2]); t=-1 } } BARS.push(runs) }
       for(let r=0;r*RS<h+RS*2;r++){ const y0=r*RS, ln=TXT.length, st=r*53+ip; let lastLift=0, lastB=0; const cells=[];
@@ -2126,9 +2428,14 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
           /* letters on a gap between faces keep their own faint light, so every gap shows */
           // one brightness per stretch of a word; a word only splits where it crosses a real edge between faces, so faces stay crisp but the light stops flickering letter by letter
           let s0=0; const seg=(a,b)=>{ let m=0, n=0; for(let k=a;k<b;k++) if(!wd[k].mk&&!wd[k].inMk){ m+=wd[k].v; n++ } const lv=n?Math.min(NB-1,(m/n*(NB-1)+.5)|0):0;
-              for(let k=a;k<b;k++){ const q=wd[k]; if(q.mk){ B[NB-1].push(q.ch,q.x,y0-lastLift); continue } if(q.inMk){ B[lastB].push(q.ch,q.x,y0-lastLift); continue } lastLift=q.lift; lastB=lv; B[lv].push(q.ch,q.x,y0-q.lift) } };
+              for(let k=a;k<b;k++){ const q=wd[k]; if(q.mk){ BM.push(q.ch,q.x,y0-lastLift); continue } if(q.inMk){ B[lastB].push(q.ch,q.x,y0-lastLift); continue } lastLift=q.lift; lastB=lv; B[lv].push(q.ch,q.x,y0-q.lift) } };
           for(let k=1;k<=wd.length;k++){ if(k===wd.length||Math.abs(wd[k].f-wd[k-1].f)>.1||(wd[k].mk||wd[k].inMk)!==(wd[k-1].mk||wd[k-1].inMk)){ seg(s0,k); s0=k } } } }
-      for(let i=0;i<NB;i++){ const q=B[i]; if(!q.length) continue; ctx.fillStyle='rgba('+INK[0]+','+INK[1]+','+INK[2]+','+al[i]+')'; for(let u=0;u<q.length;u+=3) ctx.fillText(q[u],q[u+1],q[u+2]) }
+      /* colour: the object is set in violet that brightens to lilac and then white on its lit faces, with sky letters sprinkled through (fixed to their spot, so they never flicker); the Depot mark's bars are violet */
+      const LIL=[214,176,255], VIO=[176,96,255], fk=(x,y)=>{ const n=Math.sin(Math.round(x/3.5)*12.9898+Math.round(y/9)*78.233)*43758.5453; return n-Math.floor(n) };
+      const ramp=t=>{ const st=[[0,[124,66,226]],[.45,[168,96,255]],[.75,[214,176,255]],[1,INK]]; let k=0; while(k<st.length-2&&t>st[k+1][0]) k++; const [t0,c0]=st[k], [t1,c1]=st[k+1], u=Math.max(0,Math.min(1,(t-t0)/(t1-t0))); return c0.map((v,j)=>Math.round(v+(c1[j]-v)*u)) };   /* violet in the shadows, lilac in the mid tones, white only on the brightest letters */
+      for(let i=0;i<NB;i++){ const q=B[i]; if(!q.length) continue; const base='rgba('+ramp(i/(NB-1)).join(',')+','+al[i]+')', sky='rgba('+SKY.join(',')+','+Math.min(1,al[i]*1.15)+')';
+        for(let u=0;u<q.length;u+=3){ ctx.fillStyle=(i>=5&&fk(q[u+1],q[u+2])<.07)?sky:base; ctx.fillText(q[u],q[u+1],q[u+2]) } }
+      if(BM.length){ ctx.fillStyle='rgb('+VIO.join(',')+')'; for(let u=0;u<BM.length;u+=3) ctx.fillText(BM[u],BM[u+1],BM[u+2]) }
       if(step===1&&m>.6){   // API-first: between the braces a call is typed out in the Script's own letters, on its own rows: an engineer's, then an agent's, the same answer to both
         const TC=3.4, n=Math.floor(T/TC), u=still?.8:(T%TC)/TC, who=n%2?'agent':'engineer', L=[['"caller": ','"'+who+'",'],['"run": ','"build",'],['"status": ','"ok"']];
         const a=L[0].join('').length+L[1].join('').length, nA=Math.round(Math.max(0,Math.min(1,u/.36))*a), nB=u<.55?0:Math.round(Math.max(0,Math.min(1,(u-.55)/.13))*L[2].join('').length);
@@ -2185,11 +2492,10 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 /* Footer logo: when it scrolls into view it flickers up as purple static with a wide colour split, the split closes, and it locks to white */
 (()=>{ const fw=document.querySelector('.flogow'), fl=fw&&fw.querySelector('.flogo'); if(!fl||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   fl.style.opacity='0';
-  function tune(){ const t0=performance.now(), D=450; fl.classList.add('tune');
-    (function f(now){ const t=Math.min(1,(now-t0)/D), lock=t>=1, fl_=t<.5?(Math.random()<.35+.6*t?1:.15):1, sp=1.5+6*(1-t*t);
-      fl.style.opacity=lock?'':(fl_*Math.min(1,t*3)).toFixed(2);
-      fw.style.filter=lock?'':'drop-shadow(-'+sp.toFixed(2)+'px 0 0 rgba(255,70,110,.6)) drop-shadow('+sp.toFixed(2)+'px 0 0 rgba(90,214,245,.6))';
-      fl.style.transform=lock?'':'translate3d('+(((Math.floor(now/50)*7919)%9)-4)*(1-t)+'px,0,0)';
+  function tune(){ const SX=document.body.classList.contains('hero-exp'); if(SX&&window.logoTravel){ fl.style.opacity=''; return logoTravel(fl) } const t0=performance.now(), D=SX?900:450; fl.classList.add('tune');   /* under Strands it glides in: no flicker, no jitter */
+    (function f(now){ const t=Math.min(1,(now-t0)/D), lock=t>=1, fl_=SX?1:t<.5?(Math.random()<.35+.6*t?1:.15):1, sp=1.5+6*(1-t*t);
+      fl.style.opacity=lock?'':(SX?(t*t*(3-2*t)):fl_*Math.min(1,t*3)).toFixed(2); fw.style.filter=lock?'':SX?'drop-shadow(-'+sp.toFixed(2)+'px 0 0 rgba(160,51,255,.55)) drop-shadow('+sp.toFixed(2)+'px 0 0 rgba(0,170,255,.5))':'drop-shadow(-'+sp.toFixed(2)+'px 0 0 rgba(255,70,110,.6)) drop-shadow('+sp.toFixed(2)+'px 0 0 rgba(90,214,245,.6))';
+      fl.style.transform=lock||SX?'':'translate3d('+(((Math.floor(now/50)*7919)%9)-4)*(1-t)+'px,0,0)';
       if(lock){ fl.classList.remove('tune') } else requestAnimationFrame(f) })(t0) }
   new IntersectionObserver((es,io)=>{ if(es[0].isIntersecting){ io.disconnect(); setTimeout(tune,150) } },{rootMargin:'0px 0px -10% 0px'}).observe(fw);
 })();
@@ -2214,7 +2520,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
   function show(t){ let all=true;
     J.forEach((j,i)=>{ const q=Math.max(0,Math.min(1,(t-j.s)/j.d)), done=q>=1, run=q>0&&!done; if(!done) all=false;
       j.bar.style.marginLeft=(j.s/END*100).toFixed(2)+'%'; j.bar.style.left=(j.s/END*100).toFixed(2)+'%'; j.bar.style.marginLeft='0'; j.bar.style.width=(j.d/END*100*q).toFixed(2)+'%';
-      j.t.textContent=q>0?fmt(Math.min(t-j.s,j.d)):'–'; j.r.classList.toggle('done',done&&!j.c); j.r.classList.toggle('hit',done&&!!j.c); j.ch.textContent=j.c;
+      j.t.textContent=q>0?fmt(Math.min(t-j.s,j.d)):'–'; j.r.classList.toggle('done',done&&!j.c); j.r.classList.toggle('hit',done&&!!j.c); j.ch.textContent=j.c; j.bar.dataset.c=j.c;
       const p=paths[i]; if(p){ p.classList.toggle('run',run); p.classList.toggle('ok',done&&!j.c); p.classList.toggle('hit',done&&!!j.c) } });
     tot.textContent=fmt(Math.min(t,END)); ui.classList.toggle('fin',all); state.textContent=all?'Passed':'Running';
     sum.textContent=all?'5 jobs passed · 2 cached':'5 jobs in parallel' }
@@ -2280,6 +2586,201 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 
 /* Pillars: wrap heading and text so they scale as one block */
 document.querySelectorAll('.advi').forEach(b=>{ const t=document.createElement('span'); t.className='tx'; [...b.querySelectorAll(':scope>b,:scope>.d')].forEach(e=>t.appendChild(e)); b.appendChild(t) });
+</script>
+
+<script>
+/* Experiment hero: a swirling, folded surface with fine ridged streaks, lit with thin-film (oil-slick) colour.
+   The swirl sits to the right of the copy and dissolves into black toward the text and the edges. */
+(()=>{
+  const stage=document.querySelector('.hero .stage'); if(!stage) return;
+  const cv=document.createElement('canvas'); cv.className='expcv'; cv.setAttribute('aria-hidden','true'); stage.insertBefore(cv,stage.firstChild);
+  const gl=cv.getContext('webgl',{premultipliedAlpha:true,antialias:false}); if(!gl) return;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const FS=`precision highp float;uniform vec2 R;uniform float T;uniform vec3 M;   // M = k, ox, oy of the rails layout (CSS px)
+  uniform float D;   // device scale of this canvas vs CSS px
+  uniform vec2 S;   // design x of the Write and Commit pins
+  uniform float L;   // design x of the hero's left edge
+  uniform vec3 G;   // hover glow for the top, blue and bottom tracks
+  float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float ns(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),u.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),u.x),u.y);}
+  float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*ns(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+  vec2 Bz(vec2 a,vec2 b,vec2 c,vec2 d,float t){float u=1.-t;return u*u*u*a+3.*u*u*t*b+3.*u*t*t*c+t*t*t*d;}
+  vec2 dBz(vec2 a,vec2 b,vec2 c,vec2 d,float t){float u=1.-t;return 3.*u*u*(b-a)+6.*u*t*(c-b)+3.*t*t*(d-c);}
+  vec2 flowC(vec2 css,vec2 a,vec2 b,vec2 c,vec2 d){                                     // a track curve with long flats either side: returns (along it, across it)
+    vec2 Q=(css-M.yz)/M.x;
+    if(Q.x<=a.x) return vec2(Q.x,Q.y-a.y);
+    float t=clamp((Q.x-a.x)/(d.x-a.x),0.,1.);
+    for(int k=0;k<14;k++){ vec2 p=Bz(a,b,c,d,t), v=dBz(a,b,c,d,t); float f=dot(Q-p,v), g=-dot(v,v); t=clamp(t-f/g,0.,1.); }
+    vec2 p=Bz(a,b,c,d,t), v=normalize(dBz(a,b,c,d,t)), n=vec2(-v.y,v.x);
+    if(Q.x>=d.x&&(t>=.995||abs(dot(Q-p,v))>4.)) return vec2(a.x+880.+(Q.x-d.x),Q.y-d.y);   // continues exactly where the curve ends, so no seam at the join
+    if(abs(dot(Q-p,v))>4.) return vec2(Q.x,1e4);                                        // no true perpendicular foot on the curve: not on a track (stops stray fragments)
+    return vec2(a.x+t*880., dot(Q-p,n));
+  }
+  vec2 flow(vec2 css){ return flowC(css,vec2(640.,650.),vec2(890.,650.),vec2(1010.,250.),vec2(1260.,250.)); }   // the Static tracks
+  vec2 flowI1(vec2 css){ return flowC(css,vec2(-260.,598.),vec2(60.,598.),vec2(190.,650.),vec2(470.,650.)); }   // inflow joining the top track
+  vec2 flowI2(vec2 css){ return flowC(css,vec2(-260.,730.),vec2(80.,730.),vec2(260.,672.),vec2(560.,672.)); }   // blue inflow: rises from below the bundle into the blue track   // inflow joining the bottom track
+  vec2 flowB(vec2 css){ return flowC(css,vec2(560.,738.),vec2(860.,738.),vec2(990.,212.),vec2(1250.,212.)); }    // the branch: leaves the bottom track, crosses the main climb, runs out above
+  float field(vec2 f){
+    vec2 w=vec2(fbm(vec2(f.x*.0024-T*.03,f.y*.02)), fbm(vec2(f.x*.0024+5.2,f.y*.02+T*.025)));
+    float big=fbm(vec2(f.x*.004+w.x*1.4-T*.02, f.y*.03+w.y*1.6));                    // broad folds
+    float streak=fbm(vec2(f.x*.002+big*.9-T*.015, f.y*.16+big*3.2));                  // long ridges that run with the track
+    return .5*streak+.5*big;
+  }
+  float X;   // along-track position
+  float CW=1.;   // how much the lanes wander: calmer over the logo steps of the current pixel, set in main
+  float lane(float a,float o,float w,float pk){                                          // a lane that meanders a little, breathes in width and frays at the edges
+    float sd=o*.37+w;
+    float c=o+CW*3.2*sin(X*.0051+sd+T*.22)+CW*1.8*sin(X*.0143-sd*1.7-T*.31)+CW*.9*sin(X*.041+sd*2.3+T*.5);
+    float ww=w*(.82+.3*sin(X*.0072+sd*1.3-T*.18)+.12*sin(X*.023+sd));
+    float fr=2.2+1.6*ns(vec2(X*.02,sd));
+    float e=abs(a-c)-ww*.5;
+    float body=smoothstep(fr,-fr*.6,e), haze=.18*exp(-max(e,0.)*.07);
+    float run=.62+.38*ns(vec2(X*.006+sd*3.,T*.15))+.18*ns(vec2(X*.05,sd*7.));               // brightness varies along the lane, like fibres catching light
+    return pk*(body*run+haze); }
+  float fib(float a,float c,float w,float pk){ float e=abs(a-c)-w*.5; return pk*(smoothstep(1.3,-.7,e)+.1*exp(-max(e,0.)*.12)); }
+  float bundle(float a,float o,float amp,float x0,float x1,float w,float pk,float sd,float un){   // a logo bar made of fine fibres: each turns at its own point, parts and rejoins, and sways slowly
+    float r=0.;
+    for(int k=0;k<4;k++){ float fk=float(k), j=fract(sin(sd*12.9+fk*78.2)*43758.5);
+      float st=1.-smoothstep(x0+(j-.5)*70.,x1+(j-.5)*60.,X);
+      float part=(fk-1.5)*w*.27*(1.+.55*sin(X*.0065+sd*3.+fk*1.7+T*.1))*(1.+2.6*un);
+      float sway=2.6*sin(T*.21+fk*1.3+sd*2.)+1.4*sin(X*.004+T*.14+fk+sd);
+      float c=o-amp*(.8+.4*j)*st+part+sway*(1.+un);
+      float run=.6+.4*sin(X*.011+fk*2.3+sd+T*.18);
+      r+=fib(a,c,w*(.2+.12*j)*(1.-.45*un),pk*(.5+.5*j)*run*(1.-.7*un)); }
+    return r*.8; }
+  vec3 shade(vec2 f,vec2 fx,vec2 fy,float blue){
+    float h=field(f), hx=field(fx), hy=field(fy);
+    vec3 n=normalize(vec3((h-hx)*22.,(hy-h)*22.,1.)), L=normalize(vec3(-.4,.6,.7));
+    float df=max(dot(n,L),0.), sp=pow(max(dot(reflect(-L,n),vec3(0.,0.,1.)),0.),24.);
+    float t=h*1.3+dot(n.xy,vec2(.8,.45))*1.3+f.x*.0006+T*.012, ph=fract(t);          // Depot colours only: mostly violet, thin bands of brand blue, pale lilac on the folds
+    vec3 VI=vec3(.627,.2,1.), SKY=vec3(0.,.667,1.), LI=vec3(.82,.76,1.);
+    float bl=max(smoothstep(.56,.6,ph)*smoothstep(.76,.72,ph),blue);
+    vec3 col=mix(mix(VI,SKY,bl),LI,smoothstep(.55,1.,df)*.55);
+    return col*(.18+1.05*df)+vec3(.9,.86,1.)*sp*.45;
+  }
+  void main(){
+    vec2 css=vec2(gl_FragCoord.x, R.y-gl_FragCoord.y)/D; float e=1.2;
+    vec2 f=flow(css), g=flowB(css);
+    float a=f.y, b=g.y; X=f.x;
+    float sp=S.x-L, st1=1.-smoothstep(L+sp*.18,S.x-8.,f.x), st2=1.-smoothstep(L+sp*.04,S.x-30.,f.x);   // like the logo mark: the tracks start spread apart at the left edge and S-step into a tight bundle before Write
+    float bd=18.*st1, bb=13.*st2, bz=-16.*st2;   // a hint of the logo, not a copy
+    CW=mix(.2,1.,smoothstep(S.x-20.,S.x+140.,f.x));                                        // smooth, steady curves through the steps; the wander returns after Write
+    float fi=mix(.28,1.,smoothstep(L+sp*.35,S.x+180.,f.x));                                // the faint lanes fill in after the three tracks have settled                                             // top and blue step down into place, the bottom track steps up
+    float hv=max(G.x,max(G.y,G.z)), dm=1.-.68*hv;                                          // while a pin is hovered, everything but its track dims
+    float PT=.95*(1.+1.8*G.x)*(1.-.68*(hv-G.x)), PB=.85*(1.+1.8*G.y)*(1.-.68*(hv-G.y)), PZ=.75*(1.+1.8*G.z)*(1.-.68*(hv-G.z));
+    float lw=smoothstep(S.x-40.,S.x+240.,f.x);                                             // left of here the bars are fibre bundles; after Write they become the usual lanes
+    float m=mix(bundle(a,0.,18.,L+sp*.18,S.x-8.,13.,PT*1.25,1.,0.),lane(a+bd,0.,13.,PT),lw)+lane(a+bd,0.,30.,.1*G.x)+mix(bundle(a,22.,13.,L+sp*.04,S.x-30.,11.,PB*1.25,2.,0.),lane(a+bb,22.,11.,PB),lw)+lane(a+bb,22.,28.,.1*G.y)+(lane(a,44.,11.,.16)+lane(a,66.,26.,.12)+lane(a,110.,24.,.12)+lane(a,36.,64.,.06))*dm*fi+mix(bundle(a,88.,-16.,L+sp*.04,S.x-30.,12.,PZ*1.25,3.,0.),lane(a+bz,88.,12.,PZ),lw)+lane(a+bz,88.,30.,.1*G.z)+lane(a,68.,5.,.34)*dm*fi;
+    float tp=1.-smoothstep(L+sp*.5,S.x-6.,f.x); m+=bundle(a,52.,0.,0.,1.,12.,1.5*smoothstep(0.,.35,tp),4.,1.-tp)*dm;   // the logo's short third bar: a bright lane between blue and bottom that tapers to a point before Write   // one thin blue strand between the blue and bottom tracks   // the Static lanes: same offsets, widths and weights
+    float CW0=CW; CW=1.;
+    vec2 i1=flowI1(css), i2=flowI2(css);
+    X=i1.x; float m1=(lane(i1.y,0.,7.,.38)+lane(i1.y,-11.,5.,.22)+lane(i1.y,-4.,26.,.05))*smoothstep(620.,420.,i1.x)*dm*fi;   // fades once it has merged
+    X=i2.x; float m2=(lane(i2.y,0.,6.,.34)+lane(i2.y,10.,5.,.2)+lane(i2.y,4.,26.,.05))*smoothstep(700.,480.,i2.x)*dm*fi;   // the lower inflow is off: the bottom track's step does that job now
+    X=g.x; float mb=(lane(b,0.,7.,.34)+lane(b,-12.,6.,.22)+lane(b,-6.,26.,.04))*smoothstep(500.,700.,g.x)*dm;                                                      // the branch: three slimmer lanes that fade in where they leave the bottom track
+    vec3 c=vec3(0.);
+    if(m>.004) c+=shade(f,flow(css+vec2(e,0.)),flow(css+vec2(0.,e)),max(smoothstep(7.,4.,abs(a+bb-22.))*.9,smoothstep(5.,2.5,abs(a-68.))*.8))*min(m,1.);   // the blue track plus a few thin blue strands through the bundle   // the middle track stays blue, as in Static
+    if(m1>.004) c+=shade(i1+vec2(700.,40.),flowI1(css+vec2(e,0.))+vec2(700.,40.),flowI1(css+vec2(0.,e))+vec2(700.,40.),0.)*min(m1,1.);
+    if(mb>.004) c+=shade(g+vec2(300.,0.),flowB(css+vec2(e,0.))+vec2(300.,0.),flowB(css+vec2(0.,e))+vec2(300.,0.),0.)*min(mb,1.);
+    float sx=css.x/(R.x/D); c*=smoothstep(1.,.92,sx); c*=mix(1.,smoothstep(124.,98.,a),step(a,1000.));
+    if(m2>.004) c+=shade(i2+vec2(900.,70.),flowI2(css+vec2(e,0.))+vec2(900.,70.),flowI2(css+vec2(0.,e))+vec2(900.,70.),.9)*min(m2,1.)*smoothstep(1.,.92,sx);   // the blue strand is added after the bottom fade so it reaches the left edge   // everything below the bottom track fades out before it reaches the hero's bottom edge, so nothing is cut off                                   // eases out at the right edge like Static
+    c=min(c,vec3(1.)); gl_FragColor=vec4(c,max(c.r,max(c.g,c.b)));   // transparent where empty, so the page's own background shows through
+  }`;
+  const sh=(t,src)=>{const o=gl.createShader(t); gl.shaderSource(o,src); gl.compileShader(o); if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o};
+  const pr=gl.createProgram(); gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS)); gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS)); gl.linkProgram(pr); gl.useProgram(pr);
+  const b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const lp=gl.getAttribLocation(pr,'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+  const uR=gl.getUniformLocation(pr,'R'), uT=gl.getUniformLocation(pr,'T'), uM=gl.getUniformLocation(pr,'M'), uD=gl.getUniformLocation(pr,'D'), uS=gl.getUniformLocation(pr,'S'), uG=gl.getUniformLocation(pr,'G'), uL=gl.getUniformLocation(pr,'L'); const hg=[0,0,0];
+  let vis=true, raf=0; const t0=performance.now(), Q=.6;   // rendered a little under full size, then scaled up: soft, and cheap
+  function size(){ const w=Math.round(cv.clientWidth*Q*Math.min(2,devicePixelRatio||1)), h=Math.round(cv.clientHeight*Q*Math.min(2,devicePixelRatio||1)); if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)} }
+  function draw(now){ raf=0; if(!document.body.classList.contains('hero-exp')||!vis) return; size(); gl.uniform2f(uR,cv.width,cv.height); gl.uniform1f(uT,still?12:(now-t0)/1000*1.25); /* 25% quicker than first set */ const W=cv.clientWidth,H=cv.clientHeight,k=Math.min(Math.max(W/1440,H/780),H*.7/515); gl.uniform3f(uM,k,Math.max((W-1440*k)/2,W*.93-1340*k),H-765*k); gl.uniform1f(uD,cv.width/W); { const h=window.__railHot; [0,22,88].forEach((o,i)=>{ hg[i]+=((h===o?1:0)-hg[i])*.12 }); gl.uniform3f(uG,hg[0],hg[1],hg[2]) }   /* the hovered pin's track brightens and eases back */ { const ox=Math.max((W-1440*k)/2,W*.93-1340*k), w0=Math.min(130,(W*.1-ox)/k); gl.uniform2f(uS,w0,w0+(600-w0)*.42); gl.uniform1f(uL,-ox/k) } /* same layout maths as the rails, so the pins sit on the material */ gl.drawArrays(gl.TRIANGLE_STRIP,0,4); if(!still) raf=requestAnimationFrame(draw) }
+  const go=()=>{ if(!raf) raf=requestAnimationFrame(draw) };
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting; go()}).observe(stage);
+  addEventListener('hero:change',go); addEventListener('resize',go); go();
+})();
+</script>
+<script>
+/* Strands accents (test): swaps the static texture on underlines, nav lines and fills for another material */
+(function(){
+  const btns=[...document.querySelectorAll('.pick [data-a]')]; if(!btns.length) return;
+  const sum=btns[0].closest('details').querySelector('summary b');
+  function set(a){ ['flow','strand'].forEach(k=>document.body.classList.toggle('acc-'+k,a===k)); btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===a)); if(sum) sum.textContent=btns.find(b=>b.dataset.a===a).textContent; try{localStorage.setItem('pick-acc',a)}catch(e){} }
+  btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.a)));
+  let a='static'; try{a=localStorage.getItem('pick-acc')||'strand'}catch(e){} if(!btns.some(b=>b.dataset.a===a)) a='strand'; set(a);
+})();
+</script>
+<script>
+/* Strand accent: every line gets its own phase and pace, so the strands never move in step */
+(function(){
+  const sel=['#why.flat .whypanel .facts.readout .sq','.advfill','.cig-row .tr i','.cn','.cstab','.foldcard','.fstat i','.index .ind','.index a','.link','.link.csl','.loop .rail i','.mi','.mi[aria-current] b','.oneline .f','.open','.open .chk li','.railcard','.stages','.step.on','.stg>i','.tab i','.vfill','.whybar','.whypanel .facts','footer .fline','footer nav li a'];
+  const tag=()=>sel.forEach(q=>{ try{ document.querySelectorAll(q).forEach(e=>{ if(e.style.getPropertyValue('--sd')) return; e.style.setProperty('--sd',(Math.random()*30).toFixed(2)); e.style.setProperty('--sk',(.75+Math.random()*.7).toFixed(2)) }) }catch(_){} });
+  tag(); addEventListener('load',tag); new MutationObserver(tag).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+/* Strand accent on the side rail: the same fibres, running down it */
+(function(){
+  const ind=document.querySelector('#lifecycle .index .ind'); if(!ind||!window.StrandFibres) return;
+  const c=document.createElement('canvas'); c.className='ostr'; ind.appendChild(c); const x=c.getContext('2d'), F=StrandFibres.make(40,91), D=Math.min(2,devicePixelRatio||1), still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let vis=false; if(window.IntersectionObserver) new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(ind);
+  const size=()=>{ const w=Math.max(ind.offsetWidth,16), h=Math.max(1400,innerHeight*1.6); c._w=w; c._h=h; c.width=Math.round(w*D); c.height=Math.round(h*D); c.style.width=w+'px'; c.style.height=h+'px' };   // sized once, tall enough for the whole rail, so it never clears while the rail grows
+  size(); addEventListener('resize',size);
+  const loop=now=>{ requestAnimationFrame(loop); if(!vis||!StrandFibres.on()) return; const w=ind.offsetWidth, h=ind.offsetHeight; if(!w||!h) return;
+    if((c._w||0)<w||(c._h||0)<h){ c._w=Math.max(w,c._w||0); c._h=Math.max(h+240,c._h||0); c.width=c._w*D; c.height=c._h*D; c.style.width=c._w+'px'; c.style.height=c._h+'px' } x.clearRect(0,0,c.width,c.height);
+    if(window.__strandSync) window.__strandSync(); const j=window.__strandJoin||0; StrandFibres.draw(x,s=>[w/2,s-j,1,0],j,j+h,w/2,still?4:now/1000,F,D) };   // carries on from where the corner line ends, so the strands run through the join
+  requestAnimationFrame(loop);
+})();
+</script>
+
+<script>
+/* Strand fibres as textures: draw straight fibre tiles (seamless along their length) and the bend, once, from the same strand drawing code */
+(function(){
+  if(!window.StrandFibres) return;
+  const D=Math.min(2,devicePixelRatio||1), L=900, B=document.body;
+  const mk=(w,h)=>{ const c=document.createElement('canvas'); c.width=Math.round(w*D); c.height=Math.round(h*D); return c };
+  // the scan-line edge (as on the cards): thin violet lines stacked across the line, brightest at the outer edge and fading inward.
+  // Each line keeps one brightness along its length, so the bend, the straights and the rail always meet exactly.
+  const LINES=[[1.2,[226,190,255],1,1.3],[4.2,[176,96,255],.62,1],[7.2,[160,80,240],.36,1],[10.2,[150,70,230],.18,1]];   // [distance in from the outer edge, colour, strength, width]
+  function paint(x,at,s0,s1,hw){
+    x.save(); x.scale(D,D); x.lineCap='butt'; x.lineJoin='round';
+    const path=o=>{ x.beginPath(); const n=Math.max(2,Math.ceil((s1-s0)/2)); for(let k=0;k<=n;k++){ const p=at(s0+(s1-s0)*k/n), X=p[0]+p[2]*o, Y=p[1]+p[3]*o; k?x.lineTo(X,Y):x.moveTo(X,Y) } };
+    for(const [d,c,a,w] of LINES){ const o=-hw+d*(hw*2)/13; path(o);
+      if(a>.9){ x.strokeStyle=`rgba(${c[0]},${c[1]},${c[2]},.22)`; x.lineWidth=w*3; x.stroke() }   // a faint glow on the bright edge line only
+      x.strokeStyle=`rgba(${c[0]},${c[1]},${c[2]},${a})`; x.lineWidth=w; x.stroke() }
+    x.restore() }
+  function tile(vert,seed,alpha,lw){
+    const hw=lw/2, T=mk(vert?lw:64,vert?64:lw);
+    if(seed===91) paint(T.getContext('2d'),vert?(s=>[hw,s,1,0]):(s=>[s,hw,0,1]),-2,66,hw);
+    return 'url('+T.toDataURL()+')' }
+  // the bend, painted with the same lines (a touch past each end so no seam shows)
+  function arc(g){
+    const hw=g.LW/2, s0=g.L1, s1=g.L1+g.La, sz=Math.ceil(g.R+g.LW+8), C=mk(sz,sz), x=C.getContext('2d'), P=new Path2D(g.strip(s0-3,s1+3,-hw,hw));
+    x.save(); x.scale(D,D); x.fillStyle='#120a20'; x.fill(P); x.restore();
+    paint(x,g.at,s0-3,s1+3,hw);
+    B.style.setProperty('--fibAs',sz+'px '+sz+'px'); return 'url('+C.toDataURL()+')' }
+  let lwDone=0;
+  function build(){
+    const g=window.__strandGeom; if(!g) return; const lw=Math.round(g.LW);
+    if(lwDone!==lw){ lwDone=lw;
+      B.style.setProperty('--lwp',lw+'px');
+      B.style.setProperty('--fibH1',tile(false,91,1,lw)); B.style.setProperty('--fibH2',tile(false,37,.55,lw));
+      B.style.setProperty('--fibV1',tile(true,91,1,lw)); B.style.setProperty('--fibV2',tile(true,37,.55,lw)) }
+    B.style.setProperty('--fibA',arc(g));
+    B.style.setProperty('--lx',(g.left-scrollX)+'px');
+    B.classList.add('fib-ready');
+    // start both animations on the same clock, so the corner's drop and the rail move as one
+    requestAnimationFrame(()=>document.querySelectorAll('.oneline .f,#lifecycle .index .ind').forEach(e=>e.getAnimations().forEach(a=>{ a.startTime=0 })));
+  }
+  addEventListener('strand:geom',build); build();
+  new MutationObserver(()=>requestAnimationFrame(()=>document.querySelectorAll('.oneline .f,#lifecycle .index .ind').forEach(e=>e.getAnimations().forEach(a=>{ a.startTime=0 })))).observe(B,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{ const P=[...document.querySelectorAll('.stop .ui.ses,.stop .ui.dif,.stop .ui.pub')];
+  const play=u=>{ if(u.classList.contains('play')) return; u.classList.add('play'); if(u.classList.contains('ses')) setTimeout(()=>u.classList.add('done'),2300) };
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){ P.forEach(u=>{u.classList.add('play','done')}); return }
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ play(e.target); io.unobserve(e.target) } }),{threshold:.45});
+  P.forEach(u=>io.observe(u));
+})();
 </script>
 </body>
 </html>
