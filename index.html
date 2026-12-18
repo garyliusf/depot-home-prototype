@@ -1542,7 +1542,7 @@ body.hero-exp .whyturn .wmw{filter:none!important}
     <div class="row" data-k="rest"><span class="mono"></span></div>
   </details>
   <details name="pick"><summary class="mono">Concept<b></b><i></i></summary>
-    <div class="herorow"><button type="button" data-h="line">Static</button><button type="button" data-h="experiment">Strands</button><button type="button" data-h="beam">Prism</button><button type="button" data-h="lights">Fiber</button><button type="button" data-h="fiber2">Fiber 2</button></div>
+    <div class="herorow"><button type="button" data-h="line">Static</button><button type="button" data-h="experiment">Strands</button><button type="button" data-h="streak">Experiment</button><button type="button" data-h="beam">Prism</button><button type="button" data-h="lights">Fiber</button><button type="button" data-h="fiber2">Fiber 2</button></div>
   </details>
   <details name="pick" class="accpick"><summary class="mono">Accents<b></b><i></i></summary>
     <div class="herorow"><button type="button" data-a="static">Static</button><button type="button" data-a="strand">Strand</button><button type="button" data-a="flow">Flow</button></div>
@@ -2071,9 +2071,9 @@ window.StrandFibres=(function(){
   // lanes: offset below the top line, width, peak brightness. The top lane carries the stops.
   const LANES=[{o:0,w:13,pk:.85,sky:0,cr:[-5,0,5]},{o:22,w:11,pk:.7,sky:1,cr:[-4,4]},{o:44,w:11,pk:.14,sky:0,cr:[]},{o:88,w:12,pk:.6,sky:0,cr:[-4,3]},{o:66,w:26,pk:.1,sky:0,cr:[]},{o:110,w:24,pk:.1,sky:0,cr:[]},{o:36,w:64,pk:.05,sky:0,cr:[]}];
   const bands=[], creases=[], fine=[], dust=[];
-  for(const L of LANES){ let x=L.o-L.w/2; const x1=L.o+L.w/2; while(x<x1){ const sw=L.w*(.08+.2*rnd()), e=Math.min(x1,x+sw), m=(x+sw/2-(L.o-L.w/2))/L.w; bands.push({p:strip(x,e),lo:L.o,sky:L.sky,ph:x,a:L.pk*(.5+.5*rnd())*Math.pow(Math.sin(Math.PI*cl(m)),.45)}); x=e }
-    for(const c of L.cr) creases.push({p:line(L.o+c),lo:L.o,a:(L.o===0&&c===0)?.95:.2+.4*rnd()}) }
-  for(let i=0;i<48;i++){ const o=-14+142*(i+rnd())/48, v=rnd(); fine.push({p:line(o),sky:rnd()<.125,a:.04+.2*v*v*v,ph:rnd()*6.283}) }
+  for(const L of LANES){ let x=L.o-L.w/2; const x1=L.o+L.w/2; while(x<x1){ const sw=L.w*(.08+.2*rnd()), e=Math.min(x1,x+sw), m=(x+sw/2-(L.o-L.w/2))/L.w; bands.push({p:strip(x,e),x0:x,x1:e,lo:L.o,sky:L.sky,ph:x,a:L.pk*(.5+.5*rnd())*Math.pow(Math.sin(Math.PI*cl(m)),.45)}); x=e }
+    for(const c of L.cr) creases.push({p:line(L.o+c),oo:L.o+c,lo:L.o,a:(L.o===0&&c===0)?.95:.2+.4*rnd()}) }
+  for(let i=0;i<48;i++){ const o=-14+142*(i+rnd())/48, v=rnd(); fine.push({p:line(o),o,sky:rnd()<.125,a:.04+.2*v*v*v,ph:rnd()*6.283}) }
   for(let i=0;i<60;i++) dust.push({l:rnd(),o:-16+140*rnd(),h:2+26*rnd()*rnd(),v:.006+.016*rnd(),z:.6+.5*rnd(),a:.05+.13*rnd(),tw:.6+2*rnd(),ph:rnd()*6.283,sky:rnd()<.12});   // faint motes, small and steady, so they read as dust in the light and not as stars
   const tile=document.createElement('canvas'); tile.width=tile.height=256; {const g=tile.getContext('2d'), im=g.createImageData(256,256); for(let i=0;i<im.data.length;i+=4) im.data[i+3]=rnd()<.5?Math.floor(60+195*rnd()):0; g.putImageData(im,0,0)}
   const grain=ctx.createPattern(tile,'repeat');
@@ -2083,6 +2083,36 @@ window.StrandFibres=(function(){
   const fibres2=[]; for(let i=0;i<260;i++){ const v=rnd(), o=-90+230*(i+rnd())/260, e=o<40?Math.pow(cl(1-(40-o)/130),1.2):Math.pow(cl(1-(o-40)/92),1.6), lo=o>50?.35+.65*cl(1-(o-50)/80):1; fibres2.push({o,a:(.06+.55*v*v*v)*e,w:.4+.9*rnd(),sky:rnd()<.5,amp:(1.1+.8*rnd())*lo,ph:rnd()*6.283,tp:rnd()*1.3,tv:.02+.04*rnd(),lane:-1}) }
   [[0,0,.8],[22,1,.65],[88,0,.6]].forEach(([o,sky,a])=>fibres2.push({o,a,w:1.4,sky,amp:.08,ph:0,tp:rnd()*1.3,tv:.04,lane:o}));
   [[0,0,.75],[22,1,.6],[88,0,.6]].forEach(([o,sky,a])=>fibres.push({o,a,w:1.4,sky,amp:.08,ph:0,tp:rnd()*1.3,tv:.04,lane:o}));   // the three marked tracks: brighter, and nearly still so the pins stay on them
+  // Experiment: the grain is drawn along the track as streaks that drift slowly, and a soft sheen travels the three marked tracks now and then
+  const streaks=[]; for(let o=-30;o<146;o+=.75){ const d=[]; for(let j=0;j<46;j++) d.push(.8+11*Math.pow(rnd(),2.2), .8+7*rnd()*rnd()); { const oo=o+.4*rnd(); streaks.push({p:line(oo),o:oo,d,v:4+12*rnd(),a:.3+.6*rnd(),ph:rnd()*900}) } }
+  const sheens=[[0,13,0,0],[22,11,1,2.3],[88,12,0,4.6]].map(([o,w,sky,d])=>({o,sky,d,p:strip(o-w/2-2,o+w/2+2)}));
+  // Experiment geometry: the same lanes, but each weaves a little, blue crosses the top track once, and at the far left the tracks start
+  // spread apart like the bars of the Depot mark and step into place before Write (as in Strands)
+  const bump=(x,c,w)=>Math.abs(x-c)<w?.5+.5*Math.cos(Math.PI*(x-c)/w):0, sm=(a,b,x)=>{const u=cl((x-a)/(b-a)); return u*u*(3-2*u)};
+  let XL=-200, XW=130; const st1=x=>{const sp=XW-XL; return 1-sm(XL+sp*.18,XW-8,x)}, st2=x=>{const sp=XW-XL; return 1-sm(XL+sp*.04,XW-30,x)};
+  const LD={0:x=>-18*st1(x),   // the top bar starts higher and steps down into place
+    22:x=>-13*st2(x),          // one crossing only: blue arcs over the top track on the flat, then settles back
+    44:x=>0,
+    66:x=>0,
+    88:x=>16*st2(x),           // the bottom bar starts lower and steps up
+    110:x=>0,
+    36:x=>0};
+  const PE=[[-4000,650,0,1]]; for(let x=-700;x<640;x+=10) PE.push([x,650,0,1]); for(let i=1;i<P.length-2;i++) PE.push(P[i]); for(let x=1274;x<2600;x+=14) PE.push([x,250,0,1]); PE.push([5000,250,0,1]);
+  const ptE=(q,o)=>[q[0]+q[2]*o,q[1]+q[3]*o];
+  const stripE=(a,b,f)=>{const p=new Path2D(); PE.forEach((q,i)=>{const r=ptE(q,a+f(q[0])); p[i?'lineTo':'moveTo'](r[0],r[1])}); for(let i=PE.length-1;i>=0;i--){const q=PE[i], r=ptE(q,b+f(q[0])); p.lineTo(r[0],r[1])} p.closePath(); return p};
+  const stripW=(o,hw)=>{const p=new Path2D(), Q=PE.filter(q=>hw(q[0])>.05||q[0]<-3000); Q.forEach((q,i)=>{const r=ptE(q,o-hw(q[0])); p[i?'lineTo':'moveTo'](r[0],r[1])}); for(let i=Q.length-1;i>=0;i--){const q=Q[i], r=ptE(q,o+hw(q[0])); p.lineTo(r[0],r[1])} p.closePath(); return p};
+  const lineE=(o,f)=>{const p=new Path2D(); PE.forEach((q,i)=>{const r=ptE(q,o+f(q[0])); p[i?'lineTo':'moveTo'](r[0],r[1])}); return p};
+  const nearL=o=>LANES.reduce((m,L)=>Math.abs(L.o-o)<Math.abs(m-o)?L.o:m,0);
+  const fineP=fine.map(()=>({am:0*rnd(), fq:0*rnd(), ph:0*rnd()}));   // straight: the faint strands just follow their track (rnd still drawn so nothing else shifts)
+  const bandsE=[], creasesE=[], fineE=[], streaksE=[], sheensE=[]; let ekey='';
+  function buildE(xl,xw){ const key=Math.round(xl)+'/'+Math.round(xw); if(key===ekey) return; ekey=key; XL=xl; XW=xw;
+    bandsE.length=creasesE.length=fineE.length=streaksE.length=sheensE.length=0;
+    for(const L of LANES){ const f=LD[L.o]; for(const B of bands) if(B.lo===L.o) bandsE.push(Object.assign({},B,{p:stripE(B.x0,B.x1,f)})); for(const C of creases) if(C.lo===L.o) creasesE.push(Object.assign({},C,{p:lineE(C.oo,f)})) }
+    { const tp=x=>1-sm(XL+(XW-XL)*.5,XW-6,x); [[-4,2.6,1],[0,3.4,1],[4,2.6,.9]].forEach(([d,w,a])=>bandsE.push({p:stripW(52+d,x=>w*tp(x)),lo:52,sky:0,ph:d*7,a})) }   // the mark's short third bar: a bright piece between blue and bottom that tapers to a point before Write
+    fine.forEach((F,i)=>{ const {am,fq,ph}=fineP[i], f0=LD[nearL(F.o)]; fineE.push(Object.assign({},F,{p:lineE(F.o,x=>.8*f0(x)+am*Math.sin(x*fq+ph))})) });
+    streaks.forEach((G,i)=>{ if(i%4!==3) streaksE.push(Object.assign({},G,{p:lineE(G.o,LD[nearL(G.o)])})) });
+    [[0,13,0,0],[22,11,1,2.3],[88,12,0,4.6]].forEach(([o,w,sky,d])=>sheensE.push({o,sky,d,p:stripE(o-w/2-2,o+w/2+2,LD[o])})) }
+  window.__railDev=(o,x)=>LD[o]?LD[o](x):0;
   const pulses=[]; for(let i=0;i<10;i++) pulses.push({o:[0,22,88][i%3],l:rnd(),v:.012+.022*rnd(),a:.45+.55*rnd(),sky:rnd()<.3,r:.7+.6*rnd()});
   let soft=null, core=null, sk='';
   function softLayers(c,s,p){ const key=cv.width+'x'+cv.height+k+ox+oy+c; if(sk===key) return; sk=key;
@@ -2092,7 +2122,7 @@ window.StrandFibres=(function(){
     a.filter='blur('+Math.round(2*dpr)+'px)'; a.lineWidth=1; for(const F of fine){ a.strokeStyle=F.sky?s:c; a.globalAlpha=F.a*.8; a.stroke(F.p) }
     b.filter='blur('+Math.round(1.2*dpr)+'px)'; for(const B of bands){ b.fillStyle=B.sky?s:c; b.globalAlpha=Math.min(1,B.a*.42); b.fill(B.p) }   // a gentle core so the tracks keep their shape
     b.strokeStyle=p; b.lineWidth=.6; for(const C of creases){ b.globalAlpha=C.a*.55; b.stroke(C.p) } }
-  let W=0,H=0,k=1,ox=0,oy=0,dpr=1,on=false,raf=0,t0=0,gx=0,gy=0,gt=0,la=0; const ac=document.createElement('canvas'), ax=ac.getContext('2d',{willReadFrequently:true});
+  let lastEx=null, W=0,H=0,k=1,ox=0,oy=0,dpr=1,on=false,raf=0,t0=0,gx=0,gy=0,gt=0,la=0; const ac=document.createElement('canvas'), ax=ac.getContext('2d',{willReadFrequently:true});
   // hovering a pin lights the whole track it sits on
   const SO=[0,88,22,0,22], glow={0:0,22:0,88:0}; let hot=-1;
   const heat=e=>{const b=e.target.closest&&e.target.closest('.railstop'); if(!b) return; const out=e.type==='pointerout'||e.type==='focusout'; hot=out?-1:SO[[...b.parentNode.children].indexOf(b)]; window.__railHot=hot; if(still){for(const o in glow) glow[o]=+o===hot?1:0; frame(0)}};
@@ -2103,7 +2133,8 @@ window.StrandFibres=(function(){
     cv.style.left=(r.left-sr.left).toFixed(1)+'px'; cv.style.top=(r.top-sr.top).toFixed(1)+'px'; cv.style.width=W.toFixed(1)+'px'; cv.style.height=H.toFixed(1)+'px'; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
     // the pins sit on different tracks, and Test and Build sit side by side: the stages run in parallel, not one after another
     const w0=Math.min(130,(W*.1-ox)/k), sx=[w0,w0+(600-w0)*.42,600,880,1340], so=[0,88,22,0,22];
-    stops.forEach((gp,i)=>{ const o=so[i], q=at(sx[i],o), flat=sx[i]<660||sx[i]>1250, x=q[0]*k+ox, y=q[1]*k+oy, z=8, c=gp.children[0], sq=gp.children[1], tx=gp.children[2];
+    const EXL=document.body.classList.contains('hero-streak'); lastEx=EXL; buildE(-ox/k,w0);
+    stops.forEach((gp,i)=>{ const o=so[i], q=at(sx[i],o+(EXL?LD[o](sx[i]):0)), flat=sx[i]<660||sx[i]>1250, x=q[0]*k+ox, y=q[1]*k+oy, z=8, c=gp.children[0], sq=gp.children[1], tx=gp.children[2];
       c.setAttribute('cx',x.toFixed(1)); c.setAttribute('cy',y.toFixed(1)); c.setAttribute('r','7'); sq.setAttribute('x',(x-z/2).toFixed(1)); sq.setAttribute('y',(y-z/2).toFixed(1)); sq.setAttribute('width',z); sq.setAttribute('height',z);
       const lp=o===0?(flat?[x,y-24,'middle']:[x-12,y-12,'end']):o===88?(flat?[x,y-22*k+4,'middle']:[x+14,y+20,'start']):[x,y+42*k+4,'middle'];
       tx.style.textAnchor=lp[2]; tx.setAttribute('x',lp[0].toFixed(1)); tx.setAttribute('y',lp[1].toFixed(1)) });
@@ -2138,13 +2169,28 @@ window.StrandFibres=(function(){
       { ctx.setTransform(dpr,0,0,dpr,0,0); ctx.globalCompositeOperation='destination-in'; ctx.globalAlpha=1;   // the sheet dissolves before the hero's bottom edge instead of being cut off
         const v=ctx.createLinearGradient(0,0,0,H); v.addColorStop(0,'#000'); v.addColorStop(.9,'#000'); v.addColorStop(1,'rgba(0,0,0,.0)'); v.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=v; ctx.fillRect(0,0,W,H); ctx.globalCompositeOperation='lighter' }
     } else {
-    ctx.lineWidth=.7; for(const F of fine){ ctx.strokeStyle=F.sky?s:c; ctx.globalAlpha=F.a*(F.sky?1.25:1)*(.8+.2*Math.sin(t*.35+F.ph)); ctx.stroke(F.p) }
+    const EXPC=document.body.classList.contains('hero-streak'), PKC='rgb(206,140,255)';   /* Experiment: a few strands in the pinkish lilac of the corner line */
+    ctx.lineWidth=.7; for(const F of (EXPC?fineE:fine)){ ctx.strokeStyle=F.sky?s:c; ctx.globalAlpha=F.a*(F.sky?1.25:1)*(.8+.2*Math.sin(t*.35+F.ph)); ctx.stroke(F.p) }
     if(!still) for(const o in glow) glow[o]+=((+o===hot?1:0)-glow[o])*.12;
-    for(const B of bands){ const g=glow[B.lo]||0, a=B.a*(.86+.14*Math.sin(B.ph*.9-t*.3)); ctx.fillStyle=B.sky?s:c; ctx.globalAlpha=Math.min(1,a*1.4*(1+.5*g)); ctx.fill(B.p); /* 1.4: tracks 40% brighter at rest */ if(g>.01){ ctx.globalAlpha=Math.min(1,a*.7*g); ctx.fill(B.p) } }
-    ctx.strokeStyle=p; ctx.lineWidth=.8; for(const C of creases){ const g=glow[C.lo]||0; ctx.globalAlpha=Math.min(1,C.a*1.35*(1+1.2*g)); ctx.stroke(C.p) }
+    for(const B of (EXPC?bandsE:bands)){ const g=glow[B.lo]||0, a=B.a*(.86+.14*Math.sin(B.ph*.9-t*.3)); ctx.fillStyle=B.sky?s:(EXPC&&((Math.abs(Math.sin(B.ph*12.9898)*43758.5453)%1)>.45)?PKC:c); ctx.globalAlpha=Math.min(1,a*(EXPC?2.1:1.4)*(1+.5*g)); ctx.fill(B.p); /* 1.4: tracks 40% brighter at rest */ if(g>.01){ ctx.globalAlpha=Math.min(1,a*.7*g); ctx.fill(B.p) } }
+    ctx.strokeStyle=p; ctx.lineWidth=.8; for(const C of (EXPC?creasesE:creases)){ const g=glow[C.lo]||0; ctx.globalAlpha=Math.min(1,C.a*1.35*(1+1.2*g)); ctx.stroke(C.p) }
+    const EXP=document.body.classList.contains('hero-streak');
+    if(EXP){
+      // a soft band of light runs along each marked track every few seconds; the grain below still eats into it, so it reads as the static lighting up
+      const vx0=-ox/k, vx1=(W-ox)/k, PER=7.5;
+      for(const S of sheensE){ const u=(((still?3:t)+S.d)%PER)/4.2; if(u>1) continue; const sx=vx0-160+(vx1-vx0+320)*u, a=Math.sin(Math.PI*u);
+        const g=ctx.createLinearGradient(sx-150,0,sx+150,0); g.addColorStop(0,'rgba(238,228,255,0)'); g.addColorStop(.5,S.sky?'rgba(150,215,255,'+(.75*a)+')':'rgba(244,205,255,'+(.75*a)+')'); g.addColorStop(1,'rgba(238,228,255,0)');
+        ctx.save(); ctx.clip(S.p); ctx.globalAlpha=1; ctx.fillStyle=g; ctx.fillRect(sx-160,-200,320,1200); ctx.restore() }
+      // grain as streaks along the track, drifting slowly instead of reshuffling
+      ctx.globalCompositeOperation='destination-out'; ctx.lineWidth=.85; ctx.strokeStyle='#000';
+      for(const G of streaksE){ ctx.setLineDash(G.d); ctx.lineDashOffset=G.ph-(still?0:t*G.v); ctx.globalAlpha=G.a*.62; ctx.stroke(G.p) } ctx.setLineDash([]);
+      if(!still&&now-gt>70){gt=now; gx=Math.floor(rnd()*256); gy=Math.floor(rnd()*256)}
+      ctx.save(); ctx.setTransform(1.5,0,0,1.5,0,0); ctx.translate(-gx,-gy); ctx.globalAlpha=.42; ctx.fillStyle=grain; ctx.fillRect(0,0,cv.width+256,cv.height+256); ctx.restore();   // a light layer of the original flickering static on top of the streaks
+    } else {
     // grain eats into the light; the specks reshuffle a few times a second
     ctx.globalCompositeOperation='destination-out'; if(!still&&now-gt>66){gt=now; gx=Math.floor(rnd()*256); gy=Math.floor(rnd()*256)}
     ctx.save(); ctx.setTransform(1.5,0,0,1.5,0,0); ctx.translate(-gx,-gy); ctx.globalAlpha=.6; ctx.fillStyle=grain; ctx.fillRect(0,0,cv.width+256,cv.height+256); ctx.restore();
+    }
     // dust drifting along the tracks
     ctx.globalCompositeOperation='lighter';
     for(const D of dust){ const l=((D.l+t*D.v)%1), q=at((-ox+l*W)/k,D.o); ctx.globalAlpha=D.a*cl(l*8)*cl((1-l)*8)*(.88+.12*Math.sin(t*D.tw+D.ph)); ctx.fillStyle=D.sky?s:p; ctx.fillRect(q[0],q[1]-D.h,D.z,D.z) }
@@ -2166,6 +2212,7 @@ window.StrandFibres=(function(){
   function tick(now){ raf=requestAnimationFrame(tick); if(!W||!cv.getClientRects().length) return; const r=cv.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return; if(!t0) t0=now; frame(now) }
   if(!still) raf=requestAnimationFrame(tick);
   layout(); addEventListener('resize',layout); addEventListener('load',layout); addEventListener('hero:change',layout);
+  new MutationObserver(()=>{ if(document.body.classList.contains('hero-streak')!==lastEx) layout() }).observe(document.body,{attributes:true,attributeFilter:['class']});   // the pins move onto the woven tracks when Experiment is picked
 })();
 </script>
 <script>
@@ -2185,9 +2232,9 @@ window.StrandFibres=(function(){
 /* Hero toggle (temporary, for review): Beam is the original v2 hero, Line is the band of light. */
 (function(){
   const btns=[...document.querySelectorAll('.pick .herorow button[data-h]')]; if(!btns.length) return;
-  function set(h){ document.body.classList.toggle('hero-line',h!=='beam'); document.body.classList.toggle('hero-ascii',h==='ascii'); document.body.classList.toggle('hero-lights',h==='lights'||h==='fiber2'); document.body.classList.toggle('hero-fiber2',h==='fiber2'); document.body.classList.toggle('hero-exp',h==='experiment');   /* Experiment: an iridescent folded swirl, drawn by a shader */   /* Fiber 2: denser, deeper blue, bigger slower swells, brighter sheen */   /* Lights: the track hero as soft glowing light, no grain */   /* Ascii is the track hero, set as characters */ btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===h)); try{localStorage.setItem('pick-hero',h)}catch(e){} const say=()=>{dispatchEvent(new Event('resize')); dispatchEvent(new Event('hero:change'))}; say(); requestAnimationFrame(()=>requestAnimationFrame(say)) }   // said again two frames later, once the newly shown hero has a size
+  function set(h){ document.body.classList.toggle('hero-line',h!=='beam'); document.body.classList.toggle('hero-ascii',h==='ascii'); document.body.classList.toggle('hero-lights',h==='lights'||h==='fiber2'); document.body.classList.toggle('hero-fiber2',h==='fiber2'); document.body.classList.toggle('hero-exp',h==='experiment'); document.body.classList.toggle('hero-streak',h==='streak');   /* Experiment: an iridescent folded swirl, drawn by a shader */   /* Fiber 2: denser, deeper blue, bigger slower swells, brighter sheen */   /* Lights: the track hero as soft glowing light, no grain */   /* Ascii is the track hero, set as characters */ btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===h)); try{localStorage.setItem('pick-hero',h)}catch(e){} const say=()=>{dispatchEvent(new Event('resize')); dispatchEvent(new Event('hero:change'))}; say(); requestAnimationFrame(()=>requestAnimationFrame(say)) }   // said again two frames later, once the newly shown hero has a size
   btns.forEach(b=>b.onclick=()=>set(b.dataset.h));
-  let saved=null; try{saved=localStorage.getItem('pick-hero')}catch(e){} set(['line','beam','lights','fiber2','experiment'].includes(saved)?saved:'line')   /* Static is the default for anyone opening the link */;
+  let saved=null; try{saved=localStorage.getItem('pick-hero')}catch(e){} set(['line','beam','lights','fiber2','experiment','streak'].includes(saved)?saved:'line')   /* Static is the default for anyone opening the link */;
 })();
 </script>
 <script>
@@ -2415,7 +2462,7 @@ window.StrandFibres=(function(){
       return }
     if(mode==='text'){                                                                                                                     // text: the object drawn as rows of small type, like contour lines; each row lifts where the face is bright, so the rows bend over the form
       const CW=3.5, RS=9, F=5.6; ctx.clearRect(0,0,w,h); ctx.font=F+'px ui-monospace,SFMono-Regular,Menlo,monospace'; ctx.textBaseline='middle';
-      const NB=16, B=Array.from({length:NB},()=>[]), BM=[], al=B.map((_,i)=>.16+.84*Math.pow(i/(NB-1),1.2)),   /* sixteen even steps of brightness, so the light changes smoothly */ ip=0, fp=0, cyc=(T/7)%1, wy=gr?(cyc*cyc*(3-2*cyc))*(w+h+600)-300:-1e4;   /* the text stays put; a broad, soft light drifts diagonally across the form, easing in and out, every seven seconds */
+      const NB=16, B=Array.from({length:NB},()=>[]), BM=[], al=B.map((_,i)=>.34+.66*Math.pow(i/(NB-1),1.1)),   /* sixteen even steps of brightness, so the light changes smoothly */ ip=0, fp=0, cyc=(T/7)%1, wy=gr?(cyc*cyc*(3-2*cyc))*(w+h+600)-300:-1e4;   /* the text stays put; a broad, soft light drifts diagonally across the form, easing in and out, every seven seconds */
       const isMk=k=>L[k]>150&&L[k+2]>=30&&L[k+2]<=80, BARS=[];   /* per text column: the centre of each bar of the Depot mark, and whether it is the short bar */
       for(let c=0;c*CW<w;c++){ const px=Math.min(RW-1,(c*CW*sc)|0), runs=[]; let t=-1, sh=0; for(let y=0;y<=RH;y++){ const k=(y*RW+px)*4, on=y<RH&&isMk(k); if(on){ if(t<0){t=y;sh=0} if(L[k+2]<55) sh++ } else if(t>=0){ runs.push([(t+y-1)/2/sc, sh>(y-t)/2]); t=-1 } } BARS.push(runs) }
       for(let r=0;r*RS<h+RS*2;r++){ const y0=r*RS, ln=TXT.length, st=r*53+ip; let lastLift=0, lastB=0; const cells=[];
@@ -2435,7 +2482,7 @@ window.StrandFibres=(function(){
           for(let k=1;k<=wd.length;k++){ if(k===wd.length||Math.abs(wd[k].f-wd[k-1].f)>.1||(wd[k].mk||wd[k].inMk)!==(wd[k-1].mk||wd[k-1].inMk)){ seg(s0,k); s0=k } } } }
       /* colour: the object is set in violet that brightens to lilac and then white on its lit faces, with sky letters sprinkled through (fixed to their spot, so they never flicker); the Depot mark's bars are violet */
       const LIL=[214,176,255], VIO=[176,96,255], fk=(x,y)=>{ const n=Math.sin(Math.round(x/3.5)*12.9898+Math.round(y/9)*78.233)*43758.5453; return n-Math.floor(n) };
-      const ramp=t=>{ const st=[[0,[124,66,226]],[.45,[168,96,255]],[.75,[214,176,255]],[1,INK]]; let k=0; while(k<st.length-2&&t>st[k+1][0]) k++; const [t0,c0]=st[k], [t1,c1]=st[k+1], u=Math.max(0,Math.min(1,(t-t0)/(t1-t0))); return c0.map((v,j)=>Math.round(v+(c1[j]-v)*u)) };   /* violet in the shadows, lilac in the mid tones, white only on the brightest letters */
+      const ramp=t=>{ const st=[[0,[150,98,255]],[.35,[184,128,255]],[.65,[220,184,255]],[1,INK]]; let k=0; while(k<st.length-2&&t>st[k+1][0]) k++; const [t0,c0]=st[k], [t1,c1]=st[k+1], u=Math.max(0,Math.min(1,(t-t0)/(t1-t0))); return c0.map((v,j)=>Math.round(v+(c1[j]-v)*u)) };   /* violet in the shadows, lilac in the mid tones, white only on the brightest letters */
       for(let i=0;i<NB;i++){ const q=B[i]; if(!q.length) continue; const base='rgba('+ramp(i/(NB-1)).join(',')+','+al[i]+')', sky='rgba('+SKY.join(',')+','+Math.min(1,al[i]*1.15)+')';
         for(let u=0;u<q.length;u+=3){ ctx.fillStyle=(i>=5&&fk(q[u+1],q[u+2])<.07)?sky:base; ctx.fillText(q[u],q[u+1],q[u+2]) } }
       if(BM.length){ ctx.fillStyle='rgb('+VIO.join(',')+')'; for(let u=0;u<BM.length;u+=3) ctx.fillText(BM[u],BM[u+1],BM[u+2]) }
