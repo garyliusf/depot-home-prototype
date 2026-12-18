@@ -1128,6 +1128,8 @@ body.hero-exp .whyturn .wmw{filter:none!important}
 #why.flat.arm.said .whyturn .tw:nth-of-type(3){transition-delay:.18s!important}
 #why.flat.arm.said .whyturn .tw:nth-of-type(4){transition-delay:.27s!important}
 @media(prefers-reduced-motion:reduce){#why.flat.arm .whyturn .tw{filter:none;transition:none!important}}
+
+#lifecycle .index .railbridge{position:absolute;display:block;pointer-events:none;z-index:0}   /* see the rail bridge script */
 </style>
 </head>
 <body>
@@ -2781,6 +2783,19 @@ document.querySelectorAll('.advi').forEach(b=>{ const t=document.createElement('
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){ P.forEach(u=>{u.classList.add('play','done')}); return }
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ play(e.target); io.unobserve(e.target) } }),{threshold:.45});
   P.forEach(u=>io.observe(u));
+})();
+</script>
+
+<script>
+/* Rail bridge: a short piece of lit rail that belongs to the pinned nav itself and runs up under the header. The corner line above is moved by script
+   once a frame, so during fast scrolling it can lag the pinned rail for a moment; the bridge fills that stretch so the line never breaks */
+(()=>{
+  const idx=document.querySelector('#lifecycle .index'), ind=idx&&idx.querySelector('.ind'); if(!ind) return;
+  const b=document.createElement('i'); b.className='railbridge'; b.setAttribute('aria-hidden','true'); idx.appendChild(b);
+  const sync=()=>{ const cs=getComputedStyle(ind), stuck=Math.abs(idx.getBoundingClientRect().top-parseFloat(getComputedStyle(idx).top))<1.5;
+    b.style.left=cs.left; b.style.width=cs.width; b.style.backgroundImage=cs.backgroundImage; b.style.backgroundSize=cs.backgroundSize; b.style.backgroundRepeat=cs.backgroundRepeat; b.style.backgroundColor=cs.backgroundColor; b.style.backgroundBlendMode=cs.backgroundBlendMode;
+    b.style.height=(parseFloat(getComputedStyle(idx).top)+2)+'px'; b.style.top=(-parseFloat(getComputedStyle(idx).top))+'px'; b.style.opacity=stuck?'1':'0' };
+  addEventListener('scroll',sync,{passive:true}); addEventListener('resize',sync); new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']}); sync(); setTimeout(sync,600);
 })();
 </script>
 </body>
