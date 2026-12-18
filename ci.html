@@ -502,6 +502,30 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 .rc:hover .rcmd::after{animation:rcblink 1s steps(1,end) infinite}
 @keyframes rcblink{0%{opacity:1}50%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.rc:hover .rcmd::after{animation:none;opacity:1}}
+
+/* Strand accents, as on the home page: the hero's fibre texture in miniature instead of the old static. Each line drifts at its own phase and pace. */
+.stg>i::after,
+.mi[aria-current] b::before,
+.mi::after,
+footer .fline,
+.fmark i,
+footer nav li a::before,
+.fstat i,
+.vs,
+.edge::before,
+.where span.on::before,
+.badge::before,
+.lane.dp .step .bar i,
+.caps span::before,
+.feat::after,
+.link::after,
+.mrun{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='48'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0032 0.55' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0 0 0 .04 .55 1 1'/%3E%3CfeFuncG type='table' tableValues='0 0 .05 .75 1'/%3E%3CfeFuncA type='table' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='matrix' values='.95 0 0 0 0.1 .5 .72 0 0 0.03 1.05 1.05 0 0 0.22 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='48'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0045 0.7' numOctaves='3' seed='23' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0 0 0 .12 .7 1 1'/%3E%3CfeFuncG type='table' tableValues='0 0 .05 .75 1'/%3E%3CfeFuncA type='table' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='matrix' values='.95 0 0 0 0 .5 .72 0 0 0 1.05 1.05 0 0 0 0 0 0 0 0.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")!important;background-blend-mode:screen;background-size:auto!important;background-repeat:repeat!important;animation:accstrand calc(22s*var(--sk,1)) linear calc(var(--sd,0)*-1s) infinite!important}
+.loop .rail i,
+.cmds button::before,
+.lsteps button::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='640'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55 0.0032' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0 0 0 .04 .55 1 1'/%3E%3CfeFuncG type='table' tableValues='0 0 .05 .75 1'/%3E%3CfeFuncA type='table' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='matrix' values='.95 0 0 0 0.1 .5 .72 0 0 0.03 1.05 1.05 0 0 0.22 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='640'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7 0.0045' numOctaves='3' seed='23' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0 0 0 .12 .7 1 1'/%3E%3CfeFuncG type='table' tableValues='0 0 .05 .75 1'/%3E%3CfeFuncA type='table' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='matrix' values='.95 0 0 0 0 .5 .72 0 0 0 1.05 1.05 0 0 0 0 0 0 0 0.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")!important;background-blend-mode:screen;background-size:auto!important;background-repeat:repeat!important;animation:accstrandv calc(22s*var(--sk,1)) linear calc(var(--sd,0)*-1s) infinite!important}
+@keyframes accstrand{0%{background-position:0 0,0 0}100%{background-position:1920px 0,1280px 0}}
+@keyframes accstrandv{0%{background-position:0 0,0 0}100%{background-position:0 1920px,0 1280px}}
+@media(prefers-reduced-motion:reduce){.stg>i::after,.mi[aria-current] b::before,.mi::after,footer .fline,.fmark i,footer nav li a::before,.fstat i,.vs,.edge::before,.where span.on::before,.badge::before,.lane.dp .step .bar i,.caps span::before,.feat::after,.link::after,.mrun,.loop .rail i,.cmds button::before,.lsteps button::before{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1245,6 +1269,15 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
   const tick=now=>{ if(!t0) t0=now; const p=Math.min(1,(now-t0)/DUR); set(p); if(p<1) raf=requestAnimationFrame(tick); else m.classList.add('done') };
   set(0);
   new IntersectionObserver(es=>{ if(es[0].isIntersecting&&!t0){ raf=requestAnimationFrame(tick) } },{threshold:.5}).observe(m);
+})();
+</script>
+
+<script>
+/* Strand accents: every line gets its own phase and pace, so the strands never move in step */
+(function(){
+  const sel=['.stg>i', '.mi[aria-current] b', '.mi', 'footer .fline', '.fmark i', 'footer nav li a', '.fstat i', '.vs', '.edge', '.where span.on', '.badge', '.lane.dp .step .bar i', '.caps span', '.feat', '.link', '.mrun', '.loop .rail i', '.cmds button', '.lsteps button'];
+  const tag=()=>sel.forEach(q=>{ try{ document.querySelectorAll(q).forEach(e=>{ if(e.style.getPropertyValue('--sd')) return; e.style.setProperty('--sd',(Math.random()*30).toFixed(2)); e.style.setProperty('--sk',(.75+Math.random()*.7).toFixed(2)) }) }catch(_){} });
+  tag(); addEventListener('load',tag); new MutationObserver(tag).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 </body>
