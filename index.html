@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Depot · Home page redesign (prototype)</title><meta name="robots" content="noindex,nofollow">
+<title>Depot · Home page redesign (prototype)</title>
+<meta name="robots" content="noindex,nofollow">
 <meta name="claude:search" content="A home page design prototype for Depot, a software delivery platform. The dark hero shows a violet beam of light landing on a floor and fanning out into many fine strands, one of which carries five hover stops: Write, Commit, Review, CI, Deploy. Below are customer logos, product sections and quotes. Also called a landing page mockup or marketing site concept.">
 <style>
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -1130,6 +1131,21 @@ body.hero-exp .whyturn .wmw{filter:none!important}
 @media(prefers-reduced-motion:reduce){#why.flat.arm .whyturn .tw{filter:none;transition:none!important}}
 
 #lifecycle .index .railbridge{position:absolute;display:block;pointer-events:none;z-index:0}   /* see the rail bridge script */
+
+/* Static everywhere: text-link underlines, the Products menu underline and the rail bridge flicker like every other accent */
+.link::after,.mi::after,#lifecycle .index .railbridge{animation:vstatic .5s steps(1,end) infinite}
+@media(prefers-reduced-motion:reduce){.link::after,.mi::after,#lifecycle .index .railbridge{animation:none!important}}
+
+/* Pin labels on every concept: near-white with a soft dark halo, so they read clearly over the tracks */
+.rails .stops text{fill:#e6e6ec;filter:drop-shadow(0 0 2px #000) drop-shadow(0 0 6px rgba(0,0,0,.9))}
+
+/* Case study stats: the unit mark (x or %) in violet, the one accent on each number */
+.csstats dt .u{color:#b47dff;font-size:.62em;font-weight:400;letter-spacing:0;margin-left:calc(.07em + 3px)}
+.csstats dt .u.k7{margin-left:calc(-.13em + 3px)}   /* the 7's open corner already leaves a gap, so the unit tucks in after it */   /* as in the sales deck: a smaller violet unit, sized in proportion to the number */
+.csstats dt .u.pc{font-size:.5em;margin-left:calc(.06em + 3px)}   /* the % is cap-height, so it is set smaller than the x to look the same size */
+
+/* Stats whose label wraps to three or more lines: the number sits at the middle of the label instead of on its last line */
+.csstats div.tall{align-items:center!important}
 </style>
 </head>
 <body>
@@ -1218,7 +1234,7 @@ body.hero-exp .whyturn .wmw{filter:none!important}
     </svg>
     <div class="wrap">
       <h1>Software delivery<br><span class="grey">built for machine scale.</span></h1>
-      <p class="body">Depot gives engineering teams source control, CI and registries that move at the speed of their agents.</p>
+      <p class="body">Run every agent in parallel. Depot gives each change its own sandbox, review and CI run, then ships it from source control to your registry.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#">Start building for free</a>
         <a class="btn btn-ghost" href="#">Talk to engineering</a>
@@ -1399,8 +1415,8 @@ body.hero-exp .whyturn .wmw{filter:none!important}
 <section id="cases">
   <div class="wrap">
     <div class="thead mid"><h2>Don&rsquo;t take our word for it.</h2></div>
-    <div class="cstabs" role="tablist" aria-label="Case studies"><button type="button" role="tab" class="cstab on" aria-selected="true" aria-controls="cs-planetscale" id="cst-planetscale" data-logo="PlanetScale"><span class="sr">PlanetScale</span></button><button type="button" role="tab" class="cstab" aria-selected="false" aria-controls="cs-astral" id="cst-astral" data-logo="Astral"><span class="sr">Astral</span></button><button type="button" role="tab" class="cstab" aria-selected="false" aria-controls="cs-inference" id="cst-inference" data-logo="Inference"><span class="sr">Inference</span></button><button type="button" role="tab" class="cstab" aria-selected="false" aria-controls="cs-nominal" id="cst-nominal" data-logo="Nominal"><span class="sr">Nominal</span></button><button type="button" role="tab" class="cstab" aria-selected="false" aria-controls="cs-bastion" id="cst-bastion" data-logo="Bastion"><span class="sr">Bastion</span></button><button type="button" role="tab" class="cstab" aria-selected="false" aria-controls="cs-jane-app" id="cst-jane-app" data-logo="Jane"><span class="sr">Jane</span></button></div>
-    <div class="csstage"><article class="cspan on" id="cs-planetscale" role="tabpanel" aria-labelledby="cst-planetscale"><div class="csl"><h3>PlanetScale scrapped Buildkite for Depot <span>and stopped worrying about CI.</span></h3><blockquote><p>“I'm already seeing run times cut in half or even better on some of our CI jobs, just by moving to runners.”</p><footer class="mono">Joe Miller, Infrastructure Engineer</footer></blockquote><a class="link csl" href="https://depot.dev/customers/planetscale" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>2x</dt><dd class="mono">faster CI runs than self-hosted runners</dd></div><div><dt>4 min</dt><dd class="mono">dev-tooling builds, down from 10–12 min</dd></div><div><dt>50%</dt><dd class="mono">faster Terraform jobs</dd></div></dl></article><article class="cspan" id="cs-astral" role="tabpanel" aria-labelledby="cst-astral"><div class="csl"><h3>Astral made CI runs up to 4.7x faster <span>and cut the cost of its test jobs.</span></h3><blockquote><p>“We care a lot about the speed of our CI and Depot is consistently faster.”</p><footer class="mono">Zanie Blue, Software Engineer</footer></blockquote><a class="link csl" href="https://depot.dev/customers/astral" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>4.7x</dt><dd class="mono">faster Ruff ecosystem tests, 14 min to 3 min</dd></div><div><dt>43%</dt><dd class="mono">faster Linux test runs in uv</dd></div><div><dt>~20%</dt><dd class="mono">lower cost on uv's Unix test jobs</dd></div></dl></article><article class="cspan" id="cs-inference" role="tabpanel" aria-labelledby="cst-inference"><div class="csl"><h3>Inference ships 4x faster <span>with zero CI infrastructure failures.</span></h3><blockquote><p>“We can now rely on the fact that when we push code our Actions will always run.”</p><footer class="mono">Harry Bairstow, Senior Engineer</footer></blockquote><a class="link csl" href="https://depot.dev/customers/inference" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>12x</dt><dd class="mono">faster end-to-end deployments</dd></div><div><dt>4x</dt><dd class="mono">faster cached builds</dd></div><div><dt>Zero</dt><dd class="mono">CI infrastructure failures since migrating</dd></div></dl></article><article class="cspan" id="cs-nominal" role="tabpanel" aria-labelledby="cst-nominal"><div class="csl"><h3>Nominal scales CI for AI&#8209;driven PRs <span>and goes from merge to live in 10 minutes.</span></h3><blockquote><p>“The ergonomics are just so simple.”</p><footer class="mono">Leo Galindo-Frias, Software Engineer, Developer Infrastructure</footer></blockquote><a class="link csl" href="https://depot.dev/customers/nominal" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>16x</dt><dd class="mono">faster Windows linking, 8 min to 30 seconds</dd></div><div><dt>3x</dt><dd class="mono">faster Docker builds across three services</dd></div><div><dt>10 min</dt><dd class="mono">from merge to live, end to end</dd></div></dl></article><article class="cspan" id="cs-bastion" role="tabpanel" aria-labelledby="cst-bastion"><div class="csl"><h3>Bastion cut build times by 6x <span>and halved its GitHub Actions spend.</span></h3><blockquote><p>“Do you wanna save money and go faster? Use Depot.”</p><footer class="mono">Jameel Al-Aziz, CTO</footer></blockquote><a class="link csl" href="https://depot.dev/customers/bastion" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>6x</dt><dd class="mono">faster Rust Docker image builds</dd></div><div><dt>2x</dt><dd class="mono">increase in PR throughput</dd></div><div><dt>50%</dt><dd class="mono">reduction in GitHub Actions spend</dd></div></dl></article><article class="cspan" id="cs-jane-app" role="tabpanel" aria-labelledby="cst-jane-app"><div class="csl"><h3>Jane cut GitHub Actions costs in half <span>and increased throughput by 25%.</span></h3><blockquote><p>“Last year, the most impactful project we did for Engineering at Jane was migrating to Depot.”</p><footer class="mono">Alonso Suarez, Staff DevOps Engineer</footer></blockquote><a class="link csl" href="https://depot.dev/customers/jane-app" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>55%</dt><dd class="mono">reduction in GitHub Actions spend</dd></div><div><dt>2.4x</dt><dd class="mono">faster key end-to-end test jobs</dd></div><div><dt>25%</dt><dd class="mono">increase in build throughput</dd></div></dl></article></div>
+    <div class="cstabs" role="tablist" aria-label="Case studies"><button type="button" role="tab" class="cstab on" aria-selected="true" aria-controls="cs-planetscale" id="cst-planetscale" data-logo="PlanetScale"><span class="sr">PlanetScale</span></button><button type="button" role="tab" class="cstab" aria-selected="false" aria-controls="cs-posthog" id="cst-posthog" data-logo="PostHog"><span class="sr">PostHog</span></button><button type="button" role="tab" class="cstab" aria-selected="false" aria-controls="cs-astral" id="cst-astral" data-logo="Astral"><span class="sr">Astral</span></button><button type="button" role="tab" class="cstab" aria-selected="false" aria-controls="cs-inference" id="cst-inference" data-logo="Inference"><span class="sr">Inference</span></button><button type="button" role="tab" class="cstab" aria-selected="false" aria-controls="cs-bastion" id="cst-bastion" data-logo="Bastion"><span class="sr">Bastion</span></button><button type="button" role="tab" class="cstab" aria-selected="false" aria-controls="cs-jane-app" id="cst-jane-app" data-logo="Jane"><span class="sr">Jane</span></button></div>
+    <div class="csstage"><article class="cspan on" id="cs-planetscale" role="tabpanel" aria-labelledby="cst-planetscale"><div class="csl"><h3>PlanetScale scrapped Buildkite for Depot <span>and stopped worrying about CI.</span></h3><blockquote><p>“I'm already seeing run times cut in half or even better on some of our CI jobs, just by moving to runners.”</p><footer class="mono">Joe Miller, Infrastructure Engineer</footer></blockquote><a class="link csl" href="https://depot.dev/customers/planetscale" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>~2<span class="u">x</span></dt><dd class="mono">faster on many jobs moved off self-hosted runners</dd></div><div><dt>4 min</dt><dd class="mono">dev-tooling builds, down from 10–12 min</dd></div><div><dt>½</dt><dd class="mono">the runtime on a medium-sized Terraform job</dd></div></dl></article><article class="cspan" id="cs-posthog" role="tabpanel" aria-labelledby="cst-posthog"><div class="csl"><h3>PostHog cut Docker builds by 55x <span>and keeps shipping “weirdly fast.”</span></h3><blockquote><p>“The most expensive mistake we can make as an engineering-driven company is slowing engineers down.”</p><footer class="mono">Paul D'Ambra, Technical Lead</footer></blockquote><a class="link csl" href="https://depot.dev/customers/posthog" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>55<span class="u">x</span></dt><dd class="mono">faster Docker builds, 193 min to under 3.5 min</dd></div><div><dt>&lt;3 min</dt><dd class="mono">Docker builds, down from two and a half hours</dd></div><div><dt>12–13<span class="u pc">%</span></dt><dd class="mono">average time saved on GitHub Actions jobs</dd></div></dl></article><article class="cspan" id="cs-astral" role="tabpanel" aria-labelledby="cst-astral"><div class="csl"><h3>Astral made CI runs up to 4.7x faster <span>and cut the cost of its test jobs.</span></h3><blockquote><p>“We care a lot about the speed of our CI and Depot is consistently faster.”</p><footer class="mono">Zanie Blue, Software Engineer</footer></blockquote><a class="link csl" href="https://depot.dev/customers/astral" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>4.7<span class="u k7">x</span></dt><dd class="mono">faster Ruff ecosystem tests, 14 min to 3 min</dd></div><div><dt>43<span class="u pc">%</span></dt><dd class="mono">faster Linux test runs in uv</dd></div><div><dt>~20<span class="u pc">%</span></dt><dd class="mono">lower cost on uv's Unix test jobs</dd></div></dl></article><article class="cspan" id="cs-inference" role="tabpanel" aria-labelledby="cst-inference"><div class="csl"><h3>Inference ships 4x faster <span>with zero CI infrastructure failures.</span></h3><blockquote><p>“We can now rely on the fact that when we push code our Actions will always run.”</p><footer class="mono">Harry Bairstow, Senior Engineer</footer></blockquote><a class="link csl" href="https://depot.dev/customers/inference" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>12<span class="u">x</span></dt><dd class="mono">faster end-to-end deployments, at peak</dd></div><div><dt>4<span class="u">x</span></dt><dd class="mono">faster cached builds</dd></div><div><dt>0</dt><dd class="mono">CI infrastructure failures since migrating</dd></div></dl></article><article class="cspan" id="cs-bastion" role="tabpanel" aria-labelledby="cst-bastion"><div class="csl"><h3>Bastion cut build times by 6x <span>and halved its GitHub Actions spend.</span></h3><blockquote><p>“Do you wanna save money and go faster? Use Depot.”</p><footer class="mono">Jameel Al-Aziz, CTO</footer></blockquote><a class="link csl" href="https://depot.dev/customers/bastion" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>6<span class="u">x</span></dt><dd class="mono">faster Rust Docker image builds</dd></div><div><dt>2<span class="u">x</span></dt><dd class="mono">increase in PR throughput</dd></div><div><dt>50<span class="u pc">%</span></dt><dd class="mono">reduction in GitHub Actions spend</dd></div></dl></article><article class="cspan" id="cs-jane-app" role="tabpanel" aria-labelledby="cst-jane-app"><div class="csl"><h3>Jane cut GitHub Actions costs in half <span>and increased throughput by 25%.</span></h3><blockquote><p>“Last year, the most impactful project we did for Engineering at Jane was migrating to Depot.”</p><footer class="mono">Alonso Suarez, Staff DevOps Engineer</footer></blockquote><a class="link csl" href="https://depot.dev/customers/jane-app" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>55<span class="u pc">%</span></dt><dd class="mono">reduction in GitHub Actions spend</dd></div><div><dt>2.4<span class="u">x</span></dt><dd class="mono">faster key end-to-end test jobs</dd></div><div><dt>25<span class="u pc">%</span></dt><dd class="mono">increase in build throughput</dd></div></dl></article></div>
   </div>
 </section>
 
@@ -1510,7 +1526,7 @@ body.hero-exp .whyturn .wmw{filter:none!important}
   </div>
 </footer>
 
-<script>try{ if(localStorage.getItem('defaults-v')!=='static1'){ localStorage.removeItem('pick-hero'); localStorage.removeItem('pick-acc'); localStorage.setItem('defaults-v','static1') } }catch(e){}   /* once per browser: forget older hero and accent picks so everyone lands on Strands */</script>
+<script>try{ if(localStorage.getItem('defaults-v')!=='energy1'){ localStorage.removeItem('pick-hero'); localStorage.removeItem('pick-acc'); localStorage.setItem('defaults-v','energy1') } }catch(e){}   /* once per browser: forget older hero and accent picks so everyone lands on the current default (Energy) */</script>
 <script>
 (function(){
   const links=[...document.querySelectorAll('.index a')], stops=[...document.querySelectorAll('.stop')];
@@ -1542,7 +1558,7 @@ body.hero-exp .whyturn .wmw{filter:none!important}
     <div class="row" data-k="rest"><span class="mono"></span></div>
   </details>
   <details name="pick"><summary class="mono">Concept<b></b><i></i></summary>
-    <div class="herorow"><button type="button" data-h="line">Static</button><button type="button" data-h="experiment">Strands</button><button type="button" data-h="streak">Experiment</button><button type="button" data-h="beam">Prism</button><button type="button" data-h="lights">Fiber</button><button type="button" data-h="fiber2">Fiber 2</button></div>
+    <div class="herorow"><button type="button" data-h="streak">Energy</button><button type="button" data-h="line">Static</button><button type="button" data-h="experiment">Strands</button><button type="button" data-h="beam">Prism</button><button type="button" data-h="lights">Fiber</button><button type="button" data-h="fiber2">Fiber 2</button></div>
   </details>
   <details name="pick" class="accpick"><summary class="mono">Accents<b></b><i></i></summary>
     <div class="herorow"><button type="button" data-a="static">Static</button><button type="button" data-a="strand">Strand</button><button type="button" data-a="flow">Flow</button></div>
@@ -1551,6 +1567,12 @@ body.hero-exp .whyturn .wmw{filter:none!important}
     <div class="herorow"><button type="button" data-s="text">Script</button><button type="button" data-s="static">Signal</button><button type="button" data-s="lines">Lines</button><button type="button" data-s="type">ASCII</button></div>
     <p class="picklab mono">Transition</p>
     <div class="herorow"><button type="button" data-m="fade">Fade</button><button type="button" data-m="wipe">Wipe</button></div>
+  </details>
+  <details name="pick"><summary class="mono">Copy<b></b><i></i></summary>
+    <p class="picklab mono">Headline</p>
+    <div class="herorow"><button type="button" data-ch="orig">Original</button><button type="button" data-ch="engineers">Engineers</button><button type="button" data-ch="push">Push</button></div>
+    <p class="picklab mono">Subtitle</p>
+    <div class="herorow"><button type="button" data-cs="parallel">Parallel</button><button type="button" data-cs="list">Full list</button><button type="button" data-cs="orig">Original</button></div>
   </details>
   <details name="pick"><summary class="mono">Logo<b></b><i></i></summary>
     <div class="herorow logorow"><button type="button" data-l="live">Live</button><button type="button" data-l="flat">Flat</button></div>
@@ -1571,7 +1593,7 @@ body.hero-exp .whyturn .wmw{filter:none!important}
 (function(){ const el=document.querySelector('.pick'), bar=el&&el.querySelector('.pickbar'), btn=bar&&bar.querySelector('.pickmin'); if(!bar) return;
   let pos=null, min=false; try{ pos=JSON.parse(localStorage.getItem('pick-pos')||'null'); min=localStorage.getItem('pick-min')==='1' }catch(e){}
   const save=()=>{ try{ localStorage.setItem('pick-pos',JSON.stringify(pos)); localStorage.setItem('pick-min',min?'1':'0') }catch(e){} };
-  const clamp=()=>{ if(!pos) return; const r=el.getBoundingClientRect(); pos.x=Math.max(8,Math.min(innerWidth-r.width-8,pos.x)); pos.y=Math.max(8,Math.min(innerHeight-40,pos.y)) };
+  const clamp=()=>{ if(!pos) return; const r=el.getBoundingClientRect(); pos.x=Math.max(8,Math.min(innerWidth-r.width-8,pos.x)); pos.y=Math.max(8,Math.min(innerHeight-r.height-8,pos.y)) };   /* the whole panel stays on screen, even with a tall group open */
   const place=()=>{ el.classList.toggle('min',min); btn.setAttribute('aria-expanded',!min); btn.setAttribute('aria-label',min?'Open options':'Minimise options');
     if(min||!pos){ el.style.left=el.style.top=''; el.style.right=el.style.bottom='' } else { clamp(); el.style.right=el.style.bottom='auto'; el.style.left=pos.x+'px'; el.style.top=pos.y+'px' } };
   let d=null, moved=false;
@@ -1581,7 +1603,7 @@ body.hero-exp .whyturn .wmw{filter:none!important}
   bar.addEventListener('pointerup',end); bar.addEventListener('pointercancel',end);
   btn.addEventListener('click',e=>{ e.stopPropagation(); min=!min; place(); save() });
   bar.addEventListener('click',e=>{ if(min&&!e.target.closest('.pickmin')){ min=false; place(); save() } });
-  addEventListener('resize',place); place() })();
+  addEventListener('resize',place); if('ResizeObserver' in window) new ResizeObserver(()=>{ if(!min&&pos) place() }).observe(el);   /* as a group opens (it animates), keep nudging the panel up so it stays on screen */ place() })();
 /* Each closed group shows its current choice beside its name. */
 (function(){ const groups=[...document.querySelectorAll('.pick details')];
   const sync=()=>groups.forEach(d=>{ const out=d.querySelector('summary b'), on=d.querySelector('.herorow button[aria-pressed=true]'); if(out) out.textContent=on?on.textContent:'' });
@@ -2089,13 +2111,17 @@ window.StrandFibres=(function(){
   // Experiment geometry: the same lanes, but each weaves a little, blue crosses the top track once, and at the far left the tracks start
   // spread apart like the bars of the Depot mark and step into place before Write (as in Strands)
   const bump=(x,c,w)=>Math.abs(x-c)<w?.5+.5*Math.cos(Math.PI*(x-c)/w):0, sm=(a,b,x)=>{const u=cl((x-a)/(b-a)); return u*u*(3-2*u)};
-  let XL=-200, XW=130; const st1=x=>{const sp=XW-XL; return 1-sm(XL+sp*.18,XW-8,x)}, st2=x=>{const sp=XW-XL; return 1-sm(XL+sp*.04,XW-30,x)};
-  const LD={0:x=>-18*st1(x),   // the top bar starts higher and steps down into place
-    22:x=>-13*st2(x),          // one crossing only: blue arcs over the top track on the flat, then settles back
-    44:x=>0,
-    66:x=>0,
-    88:x=>16*st2(x),           // the bottom bar starts lower and steps up
-    110:x=>0,
+  let XL=-200, XW=130;
+  /* The mark's rhythm: on the left, three evenly spaced bars; the short middle bar ends in a rounded tip, and only then
+     do the outer tracks ease inward, all on one shared curve, closing the gap it leaves. Our own colours and spacing, so it echoes the mark without tracing it. */
+  const MK=()=>{ const S=Math.max(120,XW-XL); return {xs:XL+S*.52, xe:XL+S*.9, R:13} };
+  const stp=x=>{ const m=MK(); return 1-sm(m.xs-8,m.xe,x) }, D=16;
+  const LD={0:x=>-D*stp(x),    // top track starts higher and eases down
+    22:x=>-D*stp(x),           // blue moves with it, on the same curve
+    44:x=>-7*stp(x),           // the faint tracks part a little around the middle bar
+    66:x=>7*stp(x),
+    88:x=>D*stp(x),            // bottom track starts lower and eases up
+    110:x=>D*stp(x),
     36:x=>0};
   const PE=[[-4000,650,0,1]]; for(let x=-700;x<640;x+=10) PE.push([x,650,0,1]); for(let i=1;i<P.length-2;i++) PE.push(P[i]); for(let x=1274;x<2600;x+=14) PE.push([x,250,0,1]); PE.push([5000,250,0,1]);
   const ptE=(q,o)=>[q[0]+q[2]*o,q[1]+q[3]*o];
@@ -2108,7 +2134,12 @@ window.StrandFibres=(function(){
   function buildE(xl,xw){ const key=Math.round(xl)+'/'+Math.round(xw); if(key===ekey) return; ekey=key; XL=xl; XW=xw;
     bandsE.length=creasesE.length=fineE.length=streaksE.length=sheensE.length=0;
     for(const L of LANES){ const f=LD[L.o]; for(const B of bands) if(B.lo===L.o) bandsE.push(Object.assign({},B,{p:stripE(B.x0,B.x1,f)})); for(const C of creases) if(C.lo===L.o) creasesE.push(Object.assign({},C,{p:lineE(C.oo,f)})) }
-    { const tp=x=>1-sm(XL+(XW-XL)*.5,XW-6,x); [[-4,2.6,1],[0,3.4,1],[4,2.6,.9]].forEach(([d,w,a])=>bandsE.push({p:stripW(52+d,x=>w*tp(x)),lo:52,sky:0,ph:d*7,a})) }   // the mark's short third bar: a bright piece between blue and bottom that tapers to a point before Write
+    { const m=MK(), C=55, FL=Math.min(90,(m.xs-XL)*.45);   // the middle bar: same weight and texture as the top track; no cap, it fades out and breaks into drifting pixels
+      const Q=PE.filter(q=>q[0]<m.xs); Q.push([m.xs,650,0,1]);
+      const strip=(a0,a1)=>{const p=new Path2D(); Q.forEach((q,i)=>{const r=ptE(q,C+a0); p[i?'lineTo':'moveTo'](r[0],r[1])}); for(let i=Q.length-1;i>=0;i--){const r=ptE(Q[i],C+a1); p.lineTo(r[0],r[1])} p.closePath(); return p};
+      for(const B of bands) if(B.lo===0) bandsE.push(Object.assign({},B,{p:strip(B.x0,B.x1),lo:C,stub:1}));
+      [-4,4].forEach(o=>{ const p=new Path2D(); Q.filter(q=>q[0]<m.xs-FL-10).forEach((q,i)=>{const r=ptE(q,C+o); p[i?'lineTo':'moveTo'](r[0],r[1])}); creasesE.push({p,lo:C,a:.32}) });
+      window.__stubE={xs:m.xs, x0:m.xs-FL, y:650+C} }
     fine.forEach((F,i)=>{ const {am,fq,ph}=fineP[i], f0=LD[nearL(F.o)]; fineE.push(Object.assign({},F,{p:lineE(F.o,x=>.8*f0(x)+am*Math.sin(x*fq+ph))})) });
     streaks.forEach((G,i)=>{ if(i%4!==3) streaksE.push(Object.assign({},G,{p:lineE(G.o,LD[nearL(G.o)])})) });
     [[0,13,0,0],[22,11,1,2.3],[88,12,0,4.6]].forEach(([o,w,sky,d])=>sheensE.push({o,sky,d,p:stripE(o-w/2-2,o+w/2+2,LD[o])})) }
@@ -2172,7 +2203,13 @@ window.StrandFibres=(function(){
     const EXPC=document.body.classList.contains('hero-streak'), PKC='rgb(206,140,255)';   /* Experiment: a few strands in the pinkish lilac of the corner line */
     ctx.lineWidth=.7; for(const F of (EXPC?fineE:fine)){ ctx.strokeStyle=F.sky?s:c; ctx.globalAlpha=F.a*(F.sky?1.25:1)*(.8+.2*Math.sin(t*.35+F.ph)); ctx.stroke(F.p) }
     if(!still) for(const o in glow) glow[o]+=((+o===hot?1:0)-glow[o])*.12;
-    for(const B of (EXPC?bandsE:bands)){ const g=glow[B.lo]||0, a=B.a*(.86+.14*Math.sin(B.ph*.9-t*.3)); ctx.fillStyle=B.sky?s:(EXPC&&((Math.abs(Math.sin(B.ph*12.9898)*43758.5453)%1)>.45)?PKC:c); ctx.globalAlpha=Math.min(1,a*(EXPC?2.1:1.4)*(1+.5*g)); ctx.fill(B.p); /* 1.4: tracks 40% brighter at rest */ if(g>.01){ ctx.globalAlpha=Math.min(1,a*.7*g); ctx.fill(B.p) } }
+    for(const B of (EXPC?bandsE:bands)){ const g=glow[B.lo]||0, a=B.a*(.86+.14*Math.sin(B.ph*.9-t*.3)); ctx.fillStyle=B.sky?s:(EXPC&&((Math.abs(Math.sin(B.ph*12.9898)*43758.5453)%1)>.45)?PKC:c); if(B.stub&&window.__stubE){ const Z=window.__stubE, gg=ctx.createLinearGradient(Z.x0,0,Z.xs,0); gg.addColorStop(0,ctx.fillStyle); gg.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=gg } ctx.globalAlpha=Math.min(1,a*(EXPC?2.1:1.4)*(1+.5*g)); ctx.fill(B.p); /* 1.4: tracks 40% brighter at rest */ if(g>.01){ ctx.globalAlpha=Math.min(1,a*.7*g); ctx.fill(B.p) } }
+    if(EXPC&&window.__stubE){ const Z=window.__stubE, L0=Z.x0+Z.xs*0-Z.x0*0, span=320, h=(n)=>{const v=Math.sin(n*12.9898)*43758.5453; return v-Math.floor(v)};   // the middle bar breaking up: faint pixels drift off to the right, stepping on a small grid
+      ctx.fillStyle='rgb(210,176,255)';
+      for(let i=0;i<170;i++){ const r1=h(i+.1), r2=h(i+.2), r3=h(i+.3), r4=h(i+.4), r5=h(i+.5), Lx=span*(.25+.75*r2*r2), v=8+26*r1, x0=Z.x0+(Z.xs-Z.x0)*.8*r5;   // many pixels, most travelling a short way and a few carrying on further, so the stream thins out naturally
+        const u=((t*v/Lx)+r3)%1, x=x0+u*Lx, y=Z.y+(r4-.5)*11*(1-.4*u), G=1.6, sz=G*(r1<.3?1.5:1);
+        ctx.globalAlpha=.42*Math.min(1,u/.1)*Math.pow(1-u,1.4)*(.4+.6*r2); ctx.fillRect(Math.round(x/G)*G,Math.round(y/G)*G,sz,sz) }
+      ctx.globalAlpha=1 }
     ctx.strokeStyle=p; ctx.lineWidth=.8; for(const C of (EXPC?creasesE:creases)){ const g=glow[C.lo]||0; ctx.globalAlpha=Math.min(1,C.a*1.35*(1+1.2*g)); ctx.stroke(C.p) }
     const EXP=document.body.classList.contains('hero-streak');
     if(EXP){
@@ -2234,7 +2271,7 @@ window.StrandFibres=(function(){
   const btns=[...document.querySelectorAll('.pick .herorow button[data-h]')]; if(!btns.length) return;
   function set(h){ document.body.classList.toggle('hero-line',h!=='beam'); document.body.classList.toggle('hero-ascii',h==='ascii'); document.body.classList.toggle('hero-lights',h==='lights'||h==='fiber2'); document.body.classList.toggle('hero-fiber2',h==='fiber2'); document.body.classList.toggle('hero-exp',h==='experiment'); document.body.classList.toggle('hero-streak',h==='streak');   /* Experiment: an iridescent folded swirl, drawn by a shader */   /* Fiber 2: denser, deeper blue, bigger slower swells, brighter sheen */   /* Lights: the track hero as soft glowing light, no grain */   /* Ascii is the track hero, set as characters */ btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===h)); try{localStorage.setItem('pick-hero',h)}catch(e){} const say=()=>{dispatchEvent(new Event('resize')); dispatchEvent(new Event('hero:change'))}; say(); requestAnimationFrame(()=>requestAnimationFrame(say)) }   // said again two frames later, once the newly shown hero has a size
   btns.forEach(b=>b.onclick=()=>set(b.dataset.h));
-  let saved=null; try{saved=localStorage.getItem('pick-hero')}catch(e){} set(['line','beam','lights','fiber2','experiment','streak'].includes(saved)?saved:'line')   /* Static is the default for anyone opening the link */;
+  let saved=null; try{saved=localStorage.getItem('pick-hero')}catch(e){} set(['line','beam','lights','fiber2','experiment','streak'].includes(saved)?saved:'streak')   /* Energy is the default for anyone opening the link */;
 })();
 </script>
 <script>
@@ -2462,7 +2499,7 @@ window.StrandFibres=(function(){
       return }
     if(mode==='text'){                                                                                                                     // text: the object drawn as rows of small type, like contour lines; each row lifts where the face is bright, so the rows bend over the form
       const CW=3.5, RS=9, F=5.6; ctx.clearRect(0,0,w,h); ctx.font=F+'px ui-monospace,SFMono-Regular,Menlo,monospace'; ctx.textBaseline='middle';
-      const NB=16, B=Array.from({length:NB},()=>[]), BM=[], al=B.map((_,i)=>.34+.66*Math.pow(i/(NB-1),1.1)),   /* sixteen even steps of brightness, so the light changes smoothly */ ip=0, fp=0, cyc=(T/7)%1, wy=gr?(cyc*cyc*(3-2*cyc))*(w+h+600)-300:-1e4;   /* the text stays put; a broad, soft light drifts diagonally across the form, easing in and out, every seven seconds */
+      const NB=16, B=Array.from({length:NB},()=>[]), BM=[], al=B.map((_,i)=>.62+.38*Math.pow(i/(NB-1),.8)),   /* sixteen even steps of brightness, so the light changes smoothly */ ip=0, fp=0, cyc=(T/7)%1, wy=gr?(cyc*cyc*(3-2*cyc))*(w+h+600)-300:-1e4;   /* the text stays put; a broad, soft light drifts diagonally across the form, easing in and out, every seven seconds */
       const isMk=k=>L[k]>150&&L[k+2]>=30&&L[k+2]<=80, BARS=[];   /* per text column: the centre of each bar of the Depot mark, and whether it is the short bar */
       for(let c=0;c*CW<w;c++){ const px=Math.min(RW-1,(c*CW*sc)|0), runs=[]; let t=-1, sh=0; for(let y=0;y<=RH;y++){ const k=(y*RW+px)*4, on=y<RH&&isMk(k); if(on){ if(t<0){t=y;sh=0} if(L[k+2]<55) sh++ } else if(t>=0){ runs.push([(t+y-1)/2/sc, sh>(y-t)/2]); t=-1 } } BARS.push(runs) }
       for(let r=0;r*RS<h+RS*2;r++){ const y0=r*RS, ln=TXT.length, st=r*53+ip; let lastLift=0, lastB=0; const cells=[];
@@ -2482,9 +2519,9 @@ window.StrandFibres=(function(){
           for(let k=1;k<=wd.length;k++){ if(k===wd.length||Math.abs(wd[k].f-wd[k-1].f)>.1||(wd[k].mk||wd[k].inMk)!==(wd[k-1].mk||wd[k-1].inMk)){ seg(s0,k); s0=k } } } }
       /* colour: the object is set in violet that brightens to lilac and then white on its lit faces, with sky letters sprinkled through (fixed to their spot, so they never flicker); the Depot mark's bars are violet */
       const LIL=[214,176,255], VIO=[176,96,255], fk=(x,y)=>{ const n=Math.sin(Math.round(x/3.5)*12.9898+Math.round(y/9)*78.233)*43758.5453; return n-Math.floor(n) };
-      const ramp=t=>{ const st=[[0,[150,98,255]],[.35,[184,128,255]],[.65,[220,184,255]],[1,INK]]; let k=0; while(k<st.length-2&&t>st[k+1][0]) k++; const [t0,c0]=st[k], [t1,c1]=st[k+1], u=Math.max(0,Math.min(1,(t-t0)/(t1-t0))); return c0.map((v,j)=>Math.round(v+(c1[j]-v)*u)) };   /* violet in the shadows, lilac in the mid tones, white only on the brightest letters */
+      const ramp=t=>{ const st=[[0,[150,88,255]],[.35,[176,118,255]],[.74,[206,156,255]],[.88,[255,255,255]],[1,[255,255,255]]];   /* saturated violet through the shadows and mid tones, lilac higher up, white only on the brightest faces; the blue comes from the sky letters */ let k=0; while(k<st.length-2&&t>st[k+1][0]) k++; const [t0,c0]=st[k], [t1,c1]=st[k+1], u=Math.max(0,Math.min(1,(t-t0)/(t1-t0))); return c0.map((v,j)=>Math.round(v+(c1[j]-v)*u)) };   /* violet in the shadows, lilac in the mid tones, white only on the brightest letters */
       for(let i=0;i<NB;i++){ const q=B[i]; if(!q.length) continue; const base='rgba('+ramp(i/(NB-1)).join(',')+','+al[i]+')', sky='rgba('+SKY.join(',')+','+Math.min(1,al[i]*1.15)+')';
-        for(let u=0;u<q.length;u+=3){ ctx.fillStyle=(i>=5&&fk(q[u+1],q[u+2])<.07)?sky:base; ctx.fillText(q[u],q[u+1],q[u+2]) } }
+        for(let u=0;u<q.length;u+=3){ ctx.fillStyle=(i>=3&&fk(q[u+1],q[u+2])<.13)?sky:base; ctx.fillText(q[u],q[u+1],q[u+2]) } }
       if(BM.length){ ctx.fillStyle='rgb('+VIO.join(',')+')'; for(let u=0;u<BM.length;u+=3) ctx.fillText(BM[u],BM[u+1],BM[u+2]) }
       if(step===1&&m>.6){   // API-first: between the braces a call is typed out in the Script's own letters, on its own rows: an engineer's, then an agent's, the same answer to both
         const TC=3.4, n=Math.floor(T/TC), u=still?.8:(T%TC)/TC, who=n%2?'agent':'engineer', L=[['"caller": ','"'+who+'",'],['"run": ','"build",'],['"status": ','"ok"']];
@@ -2513,6 +2550,24 @@ window.StrandFibres=(function(){
   if('IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(e=>{const v=e.isIntersecting; if(v&&!seen) t0=performance.now(); seen=v; if(still&&v) draw(performance.now())}),{threshold:.15}).observe(sec); else seen=true;
   addEventListener('resize',()=>{rail(still?1:Math.min(1,(performance.now()-t0)/STEP)); if(still) draw(performance.now())});
   show(0); if(still){items.forEach((b,i)=>b.addEventListener('click',()=>draw(performance.now())))} else requestAnimationFrame(tick);
+})();
+</script>
+<script>
+/* Hero copy toggle (temporary, for review): headline and subtitle options to compare in place, over the tracks */
+(function(){
+  const h1=document.querySelector('.hero h1'), sub=document.querySelector('.hero p.body'); if(!h1||!sub) return;
+  const HL={orig:['Software delivery','built for machine scale.'],
+    engineers:['Built for engineers.','Fast enough for agents.'],
+    push:['Your agents need','a better place to push.']};
+  const SB={parallel:'Run every agent in parallel. Depot gives each change its own sandbox, review and CI run, then ships it from source control to your registry.',
+    list:'Depot gives engineering teams the sandboxes, source control, review, CI and registries to ship at the speed of their agents.',
+    orig:'Depot gives engineering teams source control, CI and registries that move at the speed of their agents.'};
+  const hb=[...document.querySelectorAll('.pick .herorow button[data-ch]')], sbt=[...document.querySelectorAll('.pick .herorow button[data-cs]')];
+  const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  function setH(v){ if(!HL[v]) v='orig'; h1.innerHTML=esc(HL[v][0])+'<br><span class="grey">'+esc(HL[v][1])+'</span>'; hb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.ch===v)); try{localStorage.setItem('pick-copyh',v)}catch(e){} dispatchEvent(new Event('resize')) }
+  function setS(v){ if(!SB[v]) v='parallel'; sub.textContent=SB[v]; sbt.forEach(b=>b.setAttribute('aria-pressed',b.dataset.cs===v)); try{localStorage.setItem('pick-copys',v)}catch(e){} }
+  hb.forEach(b=>b.addEventListener('click',()=>setH(b.dataset.ch))); sbt.forEach(b=>b.addEventListener('click',()=>setS(b.dataset.cs)));
+  let h=null, sv=null; try{h=localStorage.getItem('pick-copyh'); sv=localStorage.getItem('pick-copys')}catch(e){} setH(h||'orig'); setS(sv||'parallel');
 })();
 </script>
 <script>
@@ -2607,7 +2662,7 @@ window.StrandFibres=(function(){
     const sv=t._cnx; requestAnimationFrame(()=>requestAnimationFrame(()=>{ sv.classList.add('lit');
       sv.querySelectorAll('path').forEach((p,k)=>{ p.style.transition=`stroke-dashoffset 1.5s cubic-bezier(.45,.05,.2,1) ${k*45}ms`; p.style.strokeDashoffset=0 }) })) }
   const all=()=>cards.forEach(lay);
-  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ io.unobserve(e.target); setTimeout(()=>draw(e.target),250) } }),{rootMargin:'0px 0px -25% 0px'});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ io.unobserve(e.target); setTimeout(()=>draw(e.target),1400) } }),{rootMargin:'0px 0px -30% 0px'});   /* waits while the heading is read, then leads the eye down to the subtitle */
   cards.forEach(t=>io.observe(t));
   addEventListener('resize',()=>requestAnimationFrame(all));
   (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>requestAnimationFrame(all)); requestAnimationFrame(all);
@@ -2840,9 +2895,16 @@ document.querySelectorAll('.advi').forEach(b=>{ const t=document.createElement('
   const idx=document.querySelector('#lifecycle .index'), ind=idx&&idx.querySelector('.ind'); if(!ind) return;
   const b=document.createElement('i'); b.className='railbridge'; b.setAttribute('aria-hidden','true'); idx.appendChild(b);
   const sync=()=>{ const cs=getComputedStyle(ind), stuck=Math.abs(idx.getBoundingClientRect().top-parseFloat(getComputedStyle(idx).top))<1.5;
-    b.style.left=cs.left; b.style.width=cs.width; b.style.backgroundImage=cs.backgroundImage; b.style.backgroundSize=cs.backgroundSize; b.style.backgroundRepeat=cs.backgroundRepeat; b.style.backgroundColor=cs.backgroundColor; b.style.backgroundBlendMode=cs.backgroundBlendMode;
+    b.style.left=cs.left; b.style.width=cs.width; b.style.backgroundImage=cs.backgroundImage; b.style.backgroundSize=cs.backgroundSize; b.style.backgroundRepeat=cs.backgroundRepeat; b.style.backgroundColor=cs.backgroundColor; b.style.backgroundBlendMode=cs.backgroundBlendMode; b.style.animation=cs.animation; requestAnimationFrame(()=>{ const ai=ind.getAnimations()[0], ab=b.getAnimations()[0]; if(ai&&ab) ab.currentTime=ai.currentTime });   // flickers in step with the rail, so the join never shows
     b.style.height=(parseFloat(getComputedStyle(idx).top)+2)+'px'; b.style.top=(-parseFloat(getComputedStyle(idx).top))+'px'; b.style.opacity=stuck?'1':'0' };
   addEventListener('scroll',sync,{passive:true}); addEventListener('resize',sync); new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']}); sync(); setTimeout(sync,600);
+})();
+</script>
+<script>
+/* Mark stat rows whose label runs to three or more lines, so their number can centre on it (measured live, so it follows rewrapping and tab changes) */
+(function(){ if(!('ResizeObserver' in window)) return;
+  const ro=new ResizeObserver(es=>es.forEach(e=>{ const dd=e.target, h=dd.getBoundingClientRect().height; if(!h) return; const lh=parseFloat(getComputedStyle(dd).lineHeight)||parseFloat(getComputedStyle(dd).fontSize)*1.4; dd.parentElement.classList.toggle('tall',h/lh>2.5) }));
+  document.querySelectorAll('.csstats div>dd').forEach(dd=>ro.observe(dd));
 })();
 </script>
 </body>
