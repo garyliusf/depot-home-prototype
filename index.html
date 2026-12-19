@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Depot · Home page redesign (prototype)</title>
-<meta name="robots" content="noindex,nofollow">
+<title>Depot · Home page redesign (prototype)</title><meta name="robots" content="noindex,nofollow">
 <meta name="claude:search" content="A home page design prototype for Depot, a software delivery platform. The dark hero shows a violet beam of light landing on a floor and fanning out into many fine strands, one of which carries five hover stops: Write, Commit, Review, CI, Deploy. Below are customer logos, product sections and quotes. Also called a landing page mockup or marketing site concept.">
 <style>
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -1154,6 +1153,22 @@ body.hero-exp .whyturn .wmw{filter:none!important}
 /* The rail under the active step stays dark until the corner line arrives, then fades up as the line joins it */
 #lifecycle .index .ind.wait,#lifecycle .index:has(.ind.wait) .railbridge{opacity:0!important;transition:opacity .25s ease}
 #lifecycle .index .ind{transition:opacity .12s linear}
+
+
+/* Commit: push traffic instead of a boxed diff. Agents' pushes stream in on lanes; Git servers are added as load rises */
+.ptraffic{position:relative;margin-top:clamp(28px,3vw,44px)}
+.ptraffic .pt-top,.ptraffic .pt-stats{display:flex;gap:28px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+.ptraffic .pt-top{justify-content:space-between}
+.ptraffic .pt-top b{color:var(--ink);font-weight:400}
+.ptraffic .pt-cv{display:block;width:100%;height:clamp(220px,21vw,280px);margin:14px 0 16px}
+.ptraffic .pt-stats{flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+.ptraffic .pt-stats b{display:inline-block;margin-left:10px;color:var(--ink);font-weight:400;min-width:3.2em}
+.ptraffic .pt-mir{margin-left:auto}
+@media(max-width:720px){.ptraffic .pt-mir{margin-left:0}}
+.ptraffic .pt-stats{border-top:0;padding-top:0}
+.ptraffic .pt-mir{margin-left:0;display:inline-flex;align-items:center;gap:10px}
+.ptraffic .pt-mir b{margin-left:0;min-width:0}
+.ptraffic .pt-mir i{width:6px;height:6px;border-radius:50%;background:var(--violet);opacity:.5}
 </style>
 </head>
 <body>
@@ -1328,16 +1343,13 @@ body.hero-exp .whyturn .wmw{filter:none!important}
       <article class="stop" id="s2">
         <p class="mono">Depot Code · Public beta</p>
         <div class="two">
-          <div class="hd"><h3>Git-backed source control <span class="grey">built for agent throughput.</span></h3><p class="body sub">That throughput comes from a diskless Git server that scales horizontally under heavy read and write load. Push to it directly, or mirror your GitHub repositories.</p></div>
+          <div class="hd"><h3>Git-backed source control <span class="grey">built for agent throughput.</span></h3><p class="body sub">Thousands of agents can push at once. Depot Code runs Git on servers that scale out under load, so pushes never queue. Push to it directly, or mirror your GitHub repositories.</p></div>
           <div><p class="rep"><span class="mono">Replaces</span><span>A Git host that pins repositories to file servers</span></p></div>
         </div>
-        <div class="ui dif" role="img" aria-label="The change committed to Depot Code, shown as a diff, sample data">
-          <header class="mono"><span>Code / Repositories</span><span>Change 4f2a91 · <b>Committed</b></span></header>
-          <div class="dif-bd">
-            <div class="dif-top"><b>fix: back off on retry</b><span class="mono">acme/api · fix-retry · 4f2a91</span><span class="chip">Mirror · github.com/acme/api</span></div>
-            <div class="dif-files mono"><span>src/retry.ts<em class="a">+12</em><em class="d">−3</em></span><span>test/retry.test.ts<em class="a">+6</em><em class="d">−1</em></span></div>
-            <pre class="dif-code mono"><span class="c" style="--k:0"> export async function retry(fn, attempts = 5) {</span><span class="d" style="--k:1">-  for (let i = 0; i &lt; attempts; i++) {</span><span class="d" style="--k:2">-    try { return await fn() } catch {}</span><span class="d" style="--k:3">-    await sleep(100)</span><span class="a" style="--k:4">+  for (let i = 1; i &lt;= attempts; i++) {</span><span class="a" style="--k:5">+    try { return await fn() } catch (err) {</span><span class="a" style="--k:6">+      if (i === attempts) throw err</span><span class="a" style="--k:7">+      await sleep(backoff(i) * jitter())</span><span class="a" style="--k:8">+    }</span><span class="c" style="--k:9">   }</span></pre>
-          </div>
+        <div class="ptraffic" role="img" aria-label="Pushes from many agents streaming into Depot Code, with Git servers added as load rises and no push queue, sample data">
+          <div class="pt-top mono"><span>Depot Code / acme/api</span><span>Change 4f2a91 · <b>Committed</b></span></div>
+          <canvas class="pt-cv" aria-hidden="true"></canvas>
+          <div class="pt-stats mono"><span class="pt-mir"><i></i>Mirroring to github.com/acme/api · <b>in sync</b></span></div>
         </div>
       </article>
       <article class="stop" id="s3">
@@ -2684,11 +2696,13 @@ window.StrandFibres=(function(){
   const ease=v=>v*v*(3-2*v), cl=v=>Math.max(0,Math.min(1,v));
   function paint(t){ const sv=t._cnx, q=reduce?1:(t._cur||0); sv.style.opacity=Math.min(1,q*3).toFixed(3);
     sv.querySelectorAll('path').forEach((p,k)=>{ if(p._len) p.style.strokeDashoffset=(p._len*(1-ease(cl(q*1.12-k*.06)))).toFixed(1) }) }
-  function target(t){ const sb=t.querySelector('.sub'), vh=innerHeight, y=sb.getBoundingClientRect().top; let g=cl((vh*.82-y)/(vh*.32));
-    const lw=t.closest('.linewrap'); if(lw&&t.closest('.stop')===lw.querySelector('.stop')){ const rv=parseFloat(getComputedStyle(lw).getPropertyValue('--rv')); if(!isNaN(rv)) g=Math.min(g,cl((rv-.55)/.45)) }   /* the first card is still dimmed while the section reveals it: its line waits for the reveal, then draws as the card lights up */
-    return g }
-  let raf=0; const step=()=>{ raf=0; let more=false;
-    cards.forEach(t=>{ const g=target(t); let c=t._cur==null?g:t._cur; c=Math.abs(g-c)<.002?g:c+(g-c)*.12; if(c!==t._cur){ t._cur=c; paint(t) } if(c!==g) more=true });
+  /* Played, not scrubbed: once the line reaches the middle of the screen it draws itself over 1.1s, then stays */
+  function ready(t){ const sv=t._cnx, pb=sv.querySelector('path').getBoundingClientRect(), y=pb.top+pb.height/2;   /* the middle of the drawn line itself */ if(!sv.classList.contains('on')||y>innerHeight*.5) return false;
+    const lw=t.closest('.linewrap'); if(lw&&t.closest('.stop')===lw.querySelector('.stop')){ const rv=parseFloat(getComputedStyle(lw).getPropertyValue('--rv')); if(!isNaN(rv)&&rv<.85) return false }   /* the first card waits until it has lit up */
+    return true }
+  const D=1100; let raf=0; const step=now=>{ raf=0; let more=false;
+    cards.forEach(t=>{ if(t._t0==null){ if(ready(t)){ t._t0=now; more=true } return }
+      const c=Math.min(1,(now-t._t0)/D); if(c!==t._cur){ t._cur=c; paint(t) } if(c<1) more=true });
     if(more) raf=requestAnimationFrame(step) };
   const kick=()=>{ if(!raf&&!reduce) raf=requestAnimationFrame(step) };
   const all=()=>{ cards.forEach(lay); kick() };
@@ -2934,6 +2948,66 @@ document.querySelectorAll('.advi').forEach(b=>{ const t=document.createElement('
 (function(){ if(!('ResizeObserver' in window)) return;
   const ro=new ResizeObserver(es=>es.forEach(e=>{ const dd=e.target, h=dd.getBoundingClientRect().height; if(!h) return; const lh=parseFloat(getComputedStyle(dd).lineHeight)||parseFloat(getComputedStyle(dd).fontSize)*1.4; dd.parentElement.classList.toggle('tall',h/lh>2.5) }));
   document.querySelectorAll('.csstats div>dd').forEach(dd=>ro.observe(dd));
+})();
+</script>
+<script>
+/* Commit panel: push traffic. Lanes come in from agents on the left and are balanced across the Git servers on the right.
+   Load rises and falls; servers are added and removed to match, so the queue stays at zero. 4f2a91 is the one bright lane. */
+(function(){
+  const box=document.querySelector('.ptraffic'), cv=box&&box.querySelector('.pt-cv'); if(!cv) return;
+  const ctx=cv.getContext('2d'), still=matchMedia('(prefers-reduced-motion: reduce)').matches, rateEl=box.querySelector('.pt-rate'), nodeEl=box.querySelector('.pt-nodes');
+  let W=0,H=0,DPR=1,vis=false,last=0,T0=0;
+  let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647, cl=v=>Math.max(0,Math.min(1,v)), sm=v=>v*v*(3-2*v);
+  const NL=16, MAXN=8, HERO=6;
+  /* noise: one tile eats tiny holes out of the streaks so they read as grain, another lays faint violet static over the lanes */
+  const tile=(n,f)=>{ const c=document.createElement('canvas'); c.width=c.height=n; const g=c.getContext('2d'), im=g.createImageData(n,n); for(let i=0;i<n*n;i++){ const v=f(); im.data[i*4]=v[0]; im.data[i*4+1]=v[1]; im.data[i*4+2]=v[2]; im.data[i*4+3]=v[3] } g.putImageData(im,0,0); return c };
+  const ERODE=tile(160,()=>[0,0,0,Math.random()<.42?255:Math.random()*90]);
+  const STATIC=tile(160,()=>{ const r=Math.random(); return r<.02?[200,160,255,150]:r<.028?[120,200,255,120]:r<.09?[150,100,230,40]:[0,0,0,0] });
+  let gx=0, gy=0, gt=0;
+  const lanes=[...Array(NL)].map((_,i)=>({y0:(i+.5)/NL+(rnd()-.5)*.02, sky:i!==HERO&&rnd()<.12, a:.32+.32*rnd()+(rnd()<.2?.3:0), ty:.5, cy:.5, n:0}));
+  const nodes=[...Array(MAXN)].map(()=>({a:0,lit:0}));
+  let packets=[], nOn=3, nCur=3;
+  const size=()=>{ const r=cv.getBoundingClientRect(); DPR=Math.min(2,devicePixelRatio||1); W=r.width; H=r.height; cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR) };
+  const NX=()=>W*.86-Math.min(96,W*.11), NW=()=>Math.min(96,W*.11);
+  const nodeY=k=>{ const g=Math.min(30,H*.8/Math.max(1,nCur)); return H/2+(k-(nCur-1)/2)*g };
+  const bez=(L,t)=>{ const x0=0,y0=L.y0*H,x3=NX(),y3=L.cy, u=1-t; const x1=x3*.42,y1=y0,x2=x3*.62,y2=y3; return [u*u*u*x0+3*u*u*t*x1+3*u*t*t*x2+t*t*t*x3, u*u*u*y0+3*u*u*t*y1+3*u*t*t*y2+t*t*t*y3] };
+  const load=t=>.5+.5*Math.sin(t*.42-1.2)*.8+.1*Math.sin(t*1.3);   // a slow rise and fall in traffic
+  function frame(now){ if(!vis&&!still){ last=0; return } requestAnimationFrame(frame);
+    if(!T0) T0=now; const t=still?14:(now-T0)/1000, dt=last?Math.min(.05,(now-last)/1000):0; last=now;
+    const L=cl(load(t)); nOn=Math.max(3,Math.min(MAXN,Math.round(3+L*5.4))); nCur+=(nOn-nCur)*Math.min(1,dt*2.2); if(still) nCur=nOn;
+    nodes.forEach((n,k)=>{ n.a+=((k<nOn?1:0)-n.a)*Math.min(1,dt*3); if(still) n.a=k<nOn?1:0; n.lit*=Math.pow(.004,dt) });
+    lanes.forEach((ln,i)=>{ ln.n=Math.min(nOn-1,Math.floor(i/NL*nOn));   /* lanes fan into the servers in order, so they never cross */ ln.ty=nodeY(ln.n); ln.cy=ln.cy===.5?ln.ty:ln.cy+(ln.ty-ln.cy)*Math.min(1,dt*2.4); if(still) ln.cy=ln.ty });
+    // spawn pushes in proportion to load
+    if(!still){ const rate=20+L*50; let k=rate*dt; while(k>0){ if(rnd()<k){ let li=Math.floor(rnd()*NL); if(li===HERO) li=(li+1)%NL; packets.push({l:li,p:0,v:.26+.18*rnd(),len:.02+.035*rnd()}) } k-=1 } }
+    if(!still&&!packets.some(q=>q.l===HERO)&&rnd()<dt*.5) packets.push({l:HERO,p:0,v:.22,len:.08});
+    ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H); ctx.lineCap='butt';
+    // lanes
+    lanes.forEach((ln,i)=>{ const hero=i===HERO; ctx.strokeStyle=hero?'rgba(160,51,255,.38)':ln.sky?'rgba(0,170,255,.09)':'rgba(160,51,255,.10)'; ctx.lineWidth=hero?1.6:1; ctx.beginPath(); for(let q=0;q<=40;q++){ const p=bez(ln,q/40); q?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]) } ctx.stroke() });
+    // pushes travelling along the lanes
+    packets=packets.filter(q=>{ q.p+=q.v*dt; if(q.p>=1){ nodes[lanes[q.l].n].lit=Math.min(1,nodes[lanes[q.l].n].lit+.5); return false } return true });
+    if(still) for(let i=0;i<26;i++) packets.push({l:i%NL,p:rnd()*.95,v:0,len:.03+.05*rnd()});
+    packets.forEach(q=>{ const ln=lanes[q.l], hero=q.l===HERO, p0=Math.max(0,q.p-q.len), steps=6, fade=sm(cl(q.p/.12));
+      ctx.lineWidth=hero?2.6:1.6; ctx.strokeStyle=hero?'rgba(214,176,255,'+(.95*fade)+')':ln.sky?'rgba(110,205,255,'+(.8*ln.a*fade)+')':'rgba(184,150,240,'+(.8*ln.a*fade)+')';
+      ctx.beginPath(); for(let s2=0;s2<=steps;s2++){ const p=bez(ln,p0+(q.p-p0)*s2/steps); s2?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]) } ctx.stroke() });
+    if(still) packets=[];
+    if(!still&&now-gt>90){ gt=now; gx=Math.random()*160|0; gy=Math.random()*160|0 }   // the grain shifts ~11 times a second, like the static elsewhere
+    ctx.save(); ctx.globalCompositeOperation='destination-out'; ctx.globalAlpha=.55; ctx.translate(-gx,-gy); ctx.fillStyle=ctx.createPattern(ERODE,'repeat'); ctx.fillRect(gx,gy,NX()+gx,H+gy); ctx.restore();
+    // static on its own layer, feathered on every side so it has no edge, then laid over the lanes
+    const sw=Math.ceil(NX()), sh=Math.ceil(H); if(!frame.sc){ frame.sc=document.createElement('canvas') } const sc=frame.sc; if(sc.width!==sw||sc.height!==sh){ sc.width=sw; sc.height=sh }
+    const sg=sc.getContext('2d'); sg.globalCompositeOperation='source-over'; sg.clearRect(0,0,sw,sh); sg.save(); sg.translate(-gy,-gx); sg.fillStyle=sg.createPattern(STATIC,'repeat'); sg.fillRect(gy,gx,sw+gy,sh+gx); sg.restore();
+    sg.globalCompositeOperation='destination-in'; let g1=sg.createLinearGradient(0,0,0,sh); g1.addColorStop(0,'rgba(0,0,0,0)'); g1.addColorStop(.3,'#000'); g1.addColorStop(.7,'#000'); g1.addColorStop(1,'rgba(0,0,0,0)'); sg.fillStyle=g1; sg.fillRect(0,0,sw,sh);
+    let g2=sg.createLinearGradient(0,0,sw,0); g2.addColorStop(0,'rgba(0,0,0,.15)'); g2.addColorStop(.3,'#000'); g2.addColorStop(.75,'#000'); g2.addColorStop(1,'rgba(0,0,0,0)'); sg.fillStyle=g2; sg.fillRect(0,0,sw,sh);
+    ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=.4; ctx.drawImage(sc,0,0,sw*DPR,sh*DPR); ctx.restore(); ctx.setTransform(DPR,0,0,DPR,0,0);
+    // the Git servers: added and removed as load changes
+    const nx=NX(), nw=NW(); ctx.font='9px ui-monospace,SFMono-Regular,Menlo,monospace';
+    nodes.forEach((n,k)=>{ if(n.a<.01) return; const y=nodeY(k), a=n.a; ctx.globalAlpha=a;
+      ctx.fillStyle='rgba(18,18,22,1)'; ctx.fillRect(nx,y-8,nw,16); ctx.strokeStyle='rgba(44,44,49,1)'; ctx.lineWidth=1; ctx.strokeRect(nx+.5,y-7.5,nw-1,15);
+      ctx.fillStyle='rgba(160,51,255,'+(.25+.75*cl(n.lit)).toFixed(3)+')'; ctx.fillRect(nx+1,y-7,2,14);   /* a thin tick that blinks as pushes land, rather than a filling bar */
+      ctx.fillStyle='rgba(107,107,115,1)'; ctx.fillText('git-0'+(k+1),nx+10,y+3); ctx.globalAlpha=1 });
+  }
+  size(); addEventListener('resize',()=>{ size(); if(still) requestAnimationFrame(frame) });
+  if(still){ vis=true; requestAnimationFrame(frame); return }
+  new IntersectionObserver(es=>{ const v=es[0].isIntersecting; if(v&&!vis){ vis=true; requestAnimationFrame(frame) } vis=v }).observe(cv);
 })();
 </script>
 </body>
