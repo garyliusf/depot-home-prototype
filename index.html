@@ -1166,9 +1166,20 @@ body.hero-exp .whyturn .wmw{filter:none!important}
 .ptraffic .pt-mir{margin-left:auto}
 @media(max-width:720px){.ptraffic .pt-mir{margin-left:0}}
 .ptraffic .pt-stats{border-top:0;padding-top:0}
+.ptraffic .pt-stats{justify-content:flex-end}
+.ptraffic .pt-cv{margin-bottom:6px!important}   /* the mirror status sits under the rack, so the link line meets it */
 .ptraffic .pt-mir{margin-left:0;display:inline-flex;align-items:center;gap:10px}
 .ptraffic .pt-mir b{margin-left:0;min-width:0}
-.ptraffic .pt-mir i{width:6px;height:6px;border-radius:50%;background:var(--violet);opacity:.5}
+.ptraffic .pt-mir i{width:6px;height:6px;border-radius:50%;background:var(--dim);transition:background .3s ease,box-shadow .3s ease}
+.ptraffic .pt-mir.on i{background:var(--violet);box-shadow:0 0 8px rgba(160,51,255,.6)}
+.ptraffic .pt-ms{opacity:0;transition:opacity .35s ease}
+.ptraffic .pt-ms:not(:empty){margin-left:4px}
+.ptraffic .pt-mir.on .pt-ms{opacity:1}   /* the mirror only reports when 4f2a91 lands, then goes quiet */
+
+/* Review: rule agents scanning the 4f2a91 diff in parallel, instead of a boxed report */
+.rscan .rs-cv{display:block;width:100%;height:clamp(250px,22vw,290px);margin:14px 0 6px}
+.rscan .pt-stats{justify-content:flex-end}
+.rscan .rs-sum b{color:var(--ink);font-weight:400;margin-left:0;min-width:0}
 </style>
 </head>
 <body>
@@ -1193,7 +1204,7 @@ body.hero-exp .whyturn .wmw{filter:none!important}
                 <a class="mi" href="#"><b>Managed Agents</b><span>Run Claude Code, OpenAI, Devin and Amp sessions in Depot sandboxes.</span></a>
               </div>
               <div class="stg" style="--i:1"><i aria-hidden="true"></i><p class="mono sh">Commit</p>
-                <a class="mi" href="#"><b>Depot Code <em>Beta</em></b><span>Git-backed source control built for agent throughput.</span></a>
+                <a class="mi" href="#"><b>Depot Code <em>Beta</em></b><span>Git-backed source control so agents never wait.</span></a>
               </div>
               <div class="stg" style="--i:2"><i aria-hidden="true"></i><p class="mono sh">Review</p>
                 <a class="mi" href="#"><b>Review Agents <em class="new">New</em></b><span>Review every change against rules you write.</span></a>
@@ -1343,13 +1354,13 @@ body.hero-exp .whyturn .wmw{filter:none!important}
       <article class="stop" id="s2">
         <p class="mono">Depot Code · Public beta</p>
         <div class="two">
-          <div class="hd"><h3>Git-backed source control <span class="grey">built for agent throughput.</span></h3><p class="body sub">Thousands of agents can push at once. Depot Code runs Git on servers that scale out under load, so pushes never queue. Push to it directly, or mirror your GitHub repositories.</p></div>
+          <div class="hd"><h3>Git-backed source control <span class="grey">so agents never wait.</span></h3><p class="body sub">Thousands of agents can push at once. Depot Code runs Git on servers that scale out under load, so pushes never queue. Push to it directly, or mirror your GitHub repositories.</p></div>
           <div><p class="rep"><span class="mono">Replaces</span><span>A Git host that pins repositories to file servers</span></p></div>
         </div>
         <div class="ptraffic" role="img" aria-label="Pushes from many agents streaming into Depot Code, with Git servers added as load rises and no push queue, sample data">
           <div class="pt-top mono"><span>Depot Code / acme/api</span><span>Change 4f2a91 · <b>Committed</b></span></div>
           <canvas class="pt-cv" aria-hidden="true"></canvas>
-          <div class="pt-stats mono"><span class="pt-mir"><i></i>Mirroring to github.com/acme/api · <b>in sync</b></span></div>
+          <div class="pt-stats mono"><span class="pt-mir"><i></i>Mirror · github.com/acme/api<b class="pt-ms"></b></span></div>
         </div>
       </article>
       <article class="stop" id="s3">
@@ -1358,17 +1369,10 @@ body.hero-exp .whyturn .wmw{filter:none!important}
           <div class="hd"><h3>Review every change <span class="grey">against rules you write.</span></h3><p class="body sub">Your rules become review agents that read the diff, confirm issues with real builds and tests, and flag what blocks a merge.</p></div>
           <div><p class="rep"><span class="mono">Replaces</span><span>The wait for a first review</span></p></div>
         </div>
-        <div class="ui" role="img" aria-label="A review in Depot Review Agents, sample data">
-          <header class="mono"><span>Agents / Review Agents</span><span>Change 4f2a91 · <b>Reviewed</b></span></header>
-          <div class="bd" style="padding-bottom:14px">
-            <h5>Security review <span class="pill"><span class="st"></span>Passed</span></h5>
-            <div class="src"><span>acme/api</span><span>fix-retry</span><span>9c1e07..4f2a91</span></div>
-            <div class="meta"><div><small>Started</small><span>1 minute ago</span></div><div><small>Duration</small><span>29s</span></div><div><small>Model</small><span>Claude Sonnet 5.5</span></div><div><small>Cost</small><span>$0.04</span></div></div>
-            <span class="lab">Summary</span>
-            <p class="sum">No blocking defects found. The retry now backs off with jitter and gives up after five attempts. It adds no new network calls and does not log request bodies.</p>
-            <div class="fold"><span class="st"></span><span style="color:var(--ink)">No findings</span></div>
-            <div class="fold"><span>›</span><span>Transcript</span><span class="tail" style="color:var(--grey)">8 messages</span></div>
-          </div>
+        <div class="ptraffic rscan" role="img" aria-label="Four review agents, one per rule, scan the 4f2a91 diff in parallel; one flags a line, a test run confirms it is fine, and the change is reviewed with nothing blocking, sample data">
+          <div class="pt-top mono"><span>Review Agents / acme/api</span><span>Change 4f2a91 · <b class="rs-st">Reviewing</b></span></div>
+          <canvas class="rs-cv" aria-hidden="true"></canvas>
+          <div class="pt-stats mono"><span class="rs-sum">4 rules · <b class="rs-blk">scanning</b></span></div>
         </div>
       </article>
       <article class="stop" id="s4">
@@ -2017,7 +2021,7 @@ window.StrandFibres=(function(){
   const stage=cv.parentNode, ctx=cv.getContext('2d'), still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cs=getComputedStyle(document.documentElement), hex=v=>{const m=/^#([0-9a-f]{6})$/i.exec(v.trim()); if(!m) return null; const n=parseInt(m[1],16); return [n>>16,(n>>8)&255,n&255]};
   const VI=hex(cs.getPropertyValue('--violet'))||[160,51,255], PALE=[238,228,255], SKY=[0,170,255];
-  const STOPS=[['Write','Agents write and run code in isolated sandboxes.','Sandboxes · Managed Agents'],['Commit','Git-backed source control built for agent throughput.','Depot Code'],['Review','Review every change against rules you write.','Review Agents'],
+  const STOPS=[['Write','Agents write and run code in isolated sandboxes.','Sandboxes · Managed Agents'],['Commit','Git-backed source control so agents never wait.','Depot Code'],['Review','Review every change against rules you write.','Review Agents'],
     ['CI','Tests and builds of any kind, cached and run in parallel.','Depot CI'],['Deploy','Published to a registry your deploys pull from.','Registry · Packages']];
   const SD=[.2,.32,.48,.68,.92], MX=-1.48;                 // the five depths along the floor, far to near (Write takes the nearest), and which strand carries them                                   // how far down the floor each stop sits: far to near, spreading out in perspective
   let seed=23; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647, gauss=()=>(rnd()+rnd()+rnd()+rnd()-2)/1.15;
@@ -2291,7 +2295,7 @@ window.StrandFibres=(function(){
 /* Hero line stops: a hover card on each ring, placed from the ring's position on screen */
 (()=>{
   const stage=document.querySelector('.stage'), rings=stage?[...stage.querySelectorAll('.rails .stops circle')]:[]; if(rings.length!==5) return;
-  const STOPS=[['Write','Agents write and run code in isolated sandboxes.','Sandboxes · Managed Agents','hi'],['Commit','Git-backed source control built for agent throughput.','Depot Code','hi'],['Review','Review every change against rules you write.','Review Agents','hi'],
+  const STOPS=[['Write','Agents write and run code in isolated sandboxes.','Sandboxes · Managed Agents','hi'],['Commit','Git-backed source control so agents never wait.','Depot Code','hi'],['Review','Review every change against rules you write.','Review Agents','hi'],
     ['CI','Tests and builds of any kind, cached and run in parallel.','Depot CI',''],['Deploy','Published to a registry your deploys pull from.','Registry · Packages','lf']];
   const box=document.createElement('div'); box.className='railstops'; stage.appendChild(box);
   const els=STOPS.map(([name,body,prod,pos])=>{const b=document.createElement('button'); b.type='button'; b.className='railstop'; b.setAttribute('aria-label',name+': '+body);
@@ -2955,7 +2959,9 @@ document.querySelectorAll('.advi').forEach(b=>{ const t=document.createElement('
    Load rises and falls; servers are added and removed to match, so the queue stays at zero. 4f2a91 is the one bright lane. */
 (function(){
   const box=document.querySelector('.ptraffic'), cv=box&&box.querySelector('.pt-cv'); if(!cv) return;
-  const ctx=cv.getContext('2d'), still=matchMedia('(prefers-reduced-motion: reduce)').matches, rateEl=box.querySelector('.pt-rate'), nodeEl=box.querySelector('.pt-nodes');
+  const ctx=cv.getContext('2d'), still=matchMedia('(prefers-reduced-motion: reduce)').matches, rateEl=box.querySelector('.pt-rate'), nodeEl=box.querySelector('.pt-nodes'), mir=box.querySelector('.pt-mir'), ms=box.querySelector('.pt-ms');
+  let mt=[]; const mirror=()=>{ if(!mir) return; mt.forEach(clearTimeout); ms.textContent='· syncing 4f2a91…'; mir.classList.add('on');
+    mt=[setTimeout(()=>{ ms.textContent='· 4f2a91 mirrored' },900), setTimeout(()=>mir.classList.remove('on'),3400)] };
   let W=0,H=0,DPR=1,vis=false,last=0,T0=0;
   let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647, cl=v=>Math.max(0,Math.min(1,v)), sm=v=>v*v*(3-2*v);
   const NL=16, MAXN=8, HERO=6;
@@ -2964,13 +2970,18 @@ document.querySelectorAll('.advi').forEach(b=>{ const t=document.createElement('
   const ERODE=tile(160,()=>[0,0,0,Math.random()<.42?255:Math.random()*90]);
   const STATIC=tile(160,()=>{ const r=Math.random(); return r<.02?[200,160,255,150]:r<.028?[120,200,255,120]:r<.09?[150,100,230,40]:[0,0,0,0] });
   let gx=0, gy=0, gt=0;
-  const lanes=[...Array(NL)].map((_,i)=>({y0:(i+.5)/NL+(rnd()-.5)*.02, sky:i!==HERO&&rnd()<.12, a:.32+.32*rnd()+(rnd()<.2?.3:0), ty:.5, cy:.5, n:0}));
+  const lanes=[...Array(NL)].map((_,i)=>({y0:(i+.5)/NL+(rnd()-.5)*.02, sky:i!==HERO&&(rnd(),[1,4,9,11,14].includes(i)),   /* five blue lanes spread through the bundle */ a:.32+.32*rnd()+(rnd()<.2?.3:0), ty:.5, cy:.5, n:0}));
   const nodes=[...Array(MAXN)].map(()=>({a:0,lit:0}));
   let packets=[], nOn=3, nCur=3;
   const size=()=>{ const r=cv.getBoundingClientRect(); DPR=Math.min(2,devicePixelRatio||1); W=r.width; H=r.height; cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR) };
-  const NX=()=>W*.86-Math.min(96,W*.11), NW=()=>Math.min(96,W*.11);
-  const nodeY=k=>{ const g=Math.min(30,H*.8/Math.max(1,nCur)); return H/2+(k-(nCur-1)/2)*g };
-  const bez=(L,t)=>{ const x0=0,y0=L.y0*H,x3=NX(),y3=L.cy, u=1-t; const x1=x3*.42,y1=y0,x2=x3*.62,y2=y3; return [u*u*u*x0+3*u*u*t*x1+3*u*t*t*x2+t*t*t*x3, u*u*u*y0+3*u*u*t*y1+3*u*t*t*y2+t*t*t*y3] };
+  const TOP=26, BOT=30;   /* room for the column labels above and the mirror link below */
+  const NW=()=>Math.min(108,W*.13), NX=()=>W-NW();   /* the rack sits inside the panel, flush with its right edge */
+  const RG=()=>Math.min(24,(H-TOP-BOT)/Math.max(1,nCur)), MID=()=>TOP+(H-TOP-BOT)/2;
+  const nodeY=k=>MID()+(k-(nCur-1)/2)*RG();
+  /* lanes funnel in over the first 60%, then run straight into their server like tracks */
+  const SP=.6, bez=(L,t)=>{ const y0=TOP+L.y0*(H-TOP-BOT), y3=L.cy, xm=NX()*SP;
+    if(t>=SP) return [xm+(NX()-xm)*(t-SP)/(1-SP), y3];
+    const u0=t/SP, u=1-u0, x1=xm*.45, x2=xm*.6; return [3*u*u*u0*x1+3*u*u0*u0*x2+u0*u0*u0*xm, u*u*u*y0+3*u*u*u0*y0+3*u*u0*u0*y3+u0*u0*u0*y3] };
   const load=t=>.5+.5*Math.sin(t*.42-1.2)*.8+.1*Math.sin(t*1.3);   // a slow rise and fall in traffic
   function frame(now){ if(!vis&&!still){ last=0; return } requestAnimationFrame(frame);
     if(!T0) T0=now; const t=still?14:(now-T0)/1000, dt=last?Math.min(.05,(now-last)/1000):0; last=now;
@@ -2984,11 +2995,14 @@ document.querySelectorAll('.advi').forEach(b=>{ const t=document.createElement('
     // lanes
     lanes.forEach((ln,i)=>{ const hero=i===HERO; ctx.strokeStyle=hero?'rgba(160,51,255,.38)':ln.sky?'rgba(0,170,255,.09)':'rgba(160,51,255,.10)'; ctx.lineWidth=hero?1.6:1; ctx.beginPath(); for(let q=0;q<=40;q++){ const p=bez(ln,q/40); q?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]) } ctx.stroke() });
     // pushes travelling along the lanes
-    packets=packets.filter(q=>{ q.p+=q.v*dt; if(q.p>=1){ nodes[lanes[q.l].n].lit=Math.min(1,nodes[lanes[q.l].n].lit+.5); return false } return true });
+    packets=packets.filter(q=>{ q.p+=q.v*dt; if(q.p>=1){ nodes[lanes[q.l].n].lit=Math.min(1,nodes[lanes[q.l].n].lit+.5); if(q.l===HERO) mirror(); return false } return true });
     if(still) for(let i=0;i<26;i++) packets.push({l:i%NL,p:rnd()*.95,v:0,len:.03+.05*rnd()});
     packets.forEach(q=>{ const ln=lanes[q.l], hero=q.l===HERO, p0=Math.max(0,q.p-q.len), steps=6, fade=sm(cl(q.p/.12));
-      ctx.lineWidth=hero?2.6:1.6; ctx.strokeStyle=hero?'rgba(214,176,255,'+(.95*fade)+')':ln.sky?'rgba(110,205,255,'+(.8*ln.a*fade)+')':'rgba(184,150,240,'+(.8*ln.a*fade)+')';
-      ctx.beginPath(); for(let s2=0;s2<=steps;s2++){ const p=bez(ln,p0+(q.p-p0)*s2/steps); s2?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]) } ctx.stroke() });
+      const col=hero?'214,176,255':ln.sky?'110,205,255':'184,150,240', al=hero?.95*fade:.8*ln.a*fade;
+      ctx.beginPath(); for(let s2=0;s2<=steps;s2++){ const p=bez(ln,p0+(q.p-p0)*s2/steps); s2?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]) }
+      ctx.lineWidth=hero?9:7; ctx.strokeStyle='rgba('+col+','+(al*.09).toFixed(3)+')'; ctx.stroke();   /* a faint, square-edged bloom around each streak */
+      if(!q.dash){ q.dash=[]; for(let d=0;d<8;d++) q.dash.push(1.5+rnd()*6, .8+rnd()*1.8) }
+      ctx.setLineDash(q.dash); ctx.lineWidth=hero?3.2:2.4; ctx.strokeStyle='rgba('+col+','+al.toFixed(3)+')'; ctx.stroke(); ctx.setLineDash([]) });   /* broken into small chunks, so each streak has grain of its own */
     if(still) packets=[];
     if(!still&&now-gt>90){ gt=now; gx=Math.random()*160|0; gy=Math.random()*160|0 }   // the grain shifts ~11 times a second, like the static elsewhere
     ctx.save(); ctx.globalCompositeOperation='destination-out'; ctx.globalAlpha=.55; ctx.translate(-gx,-gy); ctx.fillStyle=ctx.createPattern(ERODE,'repeat'); ctx.fillRect(gx,gy,NX()+gx,H+gy); ctx.restore();
@@ -2998,16 +3012,99 @@ document.querySelectorAll('.advi').forEach(b=>{ const t=document.createElement('
     sg.globalCompositeOperation='destination-in'; let g1=sg.createLinearGradient(0,0,0,sh); g1.addColorStop(0,'rgba(0,0,0,0)'); g1.addColorStop(.3,'#000'); g1.addColorStop(.7,'#000'); g1.addColorStop(1,'rgba(0,0,0,0)'); sg.fillStyle=g1; sg.fillRect(0,0,sw,sh);
     let g2=sg.createLinearGradient(0,0,sw,0); g2.addColorStop(0,'rgba(0,0,0,.15)'); g2.addColorStop(.3,'#000'); g2.addColorStop(.75,'#000'); g2.addColorStop(1,'rgba(0,0,0,0)'); sg.fillStyle=g2; sg.fillRect(0,0,sw,sh);
     ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=.4; ctx.drawImage(sc,0,0,sw*DPR,sh*DPR); ctx.restore(); ctx.setTransform(DPR,0,0,DPR,0,0);
-    // the Git servers: added and removed as load changes
-    const nx=NX(), nw=NW(); ctx.font='9px ui-monospace,SFMono-Regular,Menlo,monospace';
+    // the Git servers: one rack whose rows are added and removed as load changes
+    const nx=NX(), nw=NW(), rg=RG(), rt=Math.round(nodeY(0)-rg/2)+.5, rb=Math.round(nodeY(nCur-1)+rg/2)+.5;
+    ctx.fillStyle='rgba(16,16,20,1)'; ctx.fillRect(nx,rt,nw,rb-rt); ctx.strokeStyle='rgba(44,44,49,1)'; ctx.lineWidth=1; ctx.strokeRect(nx+.5,rt,nw-1,rb-rt);
+    ctx.save(); ctx.beginPath(); ctx.rect(nx,rt,nw,rb-rt); ctx.clip();   // rows leaving the rack never show outside it
+    ctx.font='9px ui-monospace,SFMono-Regular,Menlo,monospace';
     nodes.forEach((n,k)=>{ if(n.a<.01) return; const y=nodeY(k), a=n.a; ctx.globalAlpha=a;
-      ctx.fillStyle='rgba(18,18,22,1)'; ctx.fillRect(nx,y-8,nw,16); ctx.strokeStyle='rgba(44,44,49,1)'; ctx.lineWidth=1; ctx.strokeRect(nx+.5,y-7.5,nw-1,15);
-      ctx.fillStyle='rgba(160,51,255,'+(.25+.75*cl(n.lit)).toFixed(3)+')'; ctx.fillRect(nx+1,y-7,2,14);   /* a thin tick that blinks as pushes land, rather than a filling bar */
-      ctx.fillStyle='rgba(107,107,115,1)'; ctx.fillText('git-0'+(k+1),nx+10,y+3); ctx.globalAlpha=1 });
+      if(k) { ctx.strokeStyle='rgba(34,34,39,1)'; ctx.beginPath(); ctx.moveTo(nx+1,Math.round(y-rg/2)+.5); ctx.lineTo(nx+nw-1,Math.round(y-rg/2)+.5); ctx.stroke() }
+      ctx.fillStyle='rgba(160,51,255,'+(.25+.75*cl(n.lit)).toFixed(3)+')'; ctx.fillRect(nx+1,y-rg/2+3,2,rg-6);   /* a thin tick that blinks as pushes land */
+      ctx.fillStyle='rgba(107,107,115,1)'; ctx.fillText('git-0'+(k+1),nx+12,y+3); ctx.globalAlpha=1 });
+    ctx.restore();
+    // column labels: where the pushes come from, and where they land
+    ctx.font='10px ui-monospace,SFMono-Regular,Menlo,monospace'; if('letterSpacing' in ctx) ctx.letterSpacing='1.4px'; ctx.fillStyle='rgba(85,85,92,1)';
+    ctx.textAlign='left'; ctx.fillText('AGENTS',0,10); ctx.textAlign='right'; ctx.fillText('GIT SERVERS',W,10); ctx.textAlign='left'; if('letterSpacing' in ctx) ctx.letterSpacing='0px';
+    // the mirror hangs off the rack: a short line down to the mirror status
+    const on=mir&&mir.classList.contains('on'), lx=Math.round(W-14)+.5; ctx.strokeStyle=on?'rgba(160,51,255,.85)':'rgba(44,44,49,1)'; ctx.setLineDash([2,3]); ctx.beginPath(); ctx.moveTo(lx,rb); ctx.lineTo(lx,H); ctx.stroke(); ctx.setLineDash([]);
+  }
+  size(); addEventListener('resize',()=>{ size(); if(still) requestAnimationFrame(frame) });
+  if(still){ if(mir){ ms.textContent='· 4f2a91 mirrored'; mir.classList.add('on') } vis=true; requestAnimationFrame(frame); return }
+  new IntersectionObserver(es=>{ const v=es[0].isIntersecting; if(v&&!vis){ vis=true; requestAnimationFrame(frame) } vis=v }).observe(cv);
+})();
+</script>
+<script>
+/* Review panel: one agent per rule sweeps the diff at its own pace. Retries flags a line, a test run confirms it, the flag clears,
+   and once every rule has finished the change is Reviewed with nothing blocking. Loops while on screen. */
+(function(){
+  const box=document.querySelector('.rscan'), cv=box&&box.querySelector('.rs-cv'); if(!cv) return;
+  const ctx=cv.getContext('2d'), still=matchMedia('(prefers-reduced-motion: reduce)').matches, stEl=box.querySelector('.rs-st'), blkEl=box.querySelector('.rs-blk');
+  const CODE=[[' ','async function send(req) {'],['-','  return fetch(req.url, req.opts)'],['+','  for (let n = 1; n <= 5; n++) {'],['+','    try { return await fetch(req.url, req.opts) }'],['+','    catch (err) {'],['+','      if (n === 5) throw err'],['+','      await sleep(backoff(n) + jitter())'],['+','    }'],['+','  }'],[' ','}'],[' ',''],['+','const backoff = n => 200 * 2 ** n'],['+','const jitter = () => Math.random() * 100']];
+  const FLAG=6;   // the line Retries stops on
+  const RULES=[{n:'Security',c:'160,51,255',d:4.2},{n:'Retries',c:'190,140,255',d:5.4,flag:true},{n:'Tests',c:'0,170,255',d:3.6},{n:'Style',c:'160,51,255',d:4.8}];
+  const TOP=26, LH=19, HOLD=1.9, REST=2.6;
+  let W=0,H=0,DPR=1,vis=false,T0=0,lastStat='';
+  const cl=v=>Math.max(0,Math.min(1,v));
+  const STATIC=(()=>{ const c=document.createElement('canvas'); c.width=c.height=160; const g=c.getContext('2d'), im=g.createImageData(160,160); for(let i=0;i<160*160;i++){ const r=Math.random(); const v=r<.018?[200,160,255,140]:r<.026?[120,200,255,110]:r<.08?[150,100,230,34]:[0,0,0,0]; im.data.set(v,i*4) } g.putImageData(im,0,0); return c })();
+  const GRAIN=(()=>{ const c=document.createElement('canvas'); c.width=c.height=128; const g=c.getContext('2d'), im=g.createImageData(128,128); for(let i=0;i<128*128;i++) im.data.set([0,0,0,Math.random()<.3?255:Math.random()*110],i*4); g.putImageData(im,0,0); return c })();   // fine grain that eats into the light
+  const size=()=>{ const r=cv.getBoundingClientRect(); DPR=Math.min(2,devicePixelRatio||1); W=r.width; H=r.height; cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR) };
+  // one scan reads the diff, easing in, slowing into the flagged line, pausing briefly while Retries runs the tests, then easing out to the end
+  const N=CODE.length, T1=3.0, HD=1.3, T2=2.4, END=T1+HD+T2, ez=v=>v*v*(3-2*v);
+  const scanY=t=>t<T1?FLAG*ez(t/T1):t<T1+HD?FLAG:FLAG+(N-FLAG)*ez(Math.min(1,(t-T1-HD)/T2));
+  const at=(R,t,k)=>{ const y=scanY(t); let st='scan';
+    if(t>=T1&&t<T1+HD&&R.flag) st=t<T1+HD*.55?'flag':'ok';
+    if(t>=END) st=t>END+.1+k*.18?'done':'scan';   // the rules report clear one after another as the scan finishes
+    return {y,st} };
+  const LOOP=END+.1+RULES.length*.18+2.2;
+  let gx=0,gy=0,gt=0;
+  function frame(now){ if(!vis&&!still) return; requestAnimationFrame(frame);
+    if(!T0) T0=now; const t=still?LOOP-REST+.5:((now-T0)/1000)%LOOP;
+    ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
+    const narrow=W<640, cw=narrow?W:W*.64, rx=narrow?0:W*.72, mono='ui-monospace,SFMono-Regular,Menlo,monospace';
+    const A=RULES.map((R,k)=>Object.assign({R},at(R,t,k))), reach=scanY(t), SC={y:reach,st:t>END+.45?'done':'scan',a:Math.min(ez(Math.min(1,t/.4)),1-ez(Math.min(1,Math.max(0,(t-END)/.45))))};   /* the beam fades up at the start and away at the end */
+    // labels
+    ctx.font='10px '+mono; if('letterSpacing' in ctx) ctx.letterSpacing='1.4px'; ctx.fillStyle='rgba(85,85,92,1)'; ctx.textAlign='left';
+    ctx.fillText('DIFF · SRC/RETRY.TS',0,10); if(!narrow) ctx.fillText('RULES',rx,10); if('letterSpacing' in ctx) ctx.letterSpacing='0px';
+    // the diff: lines brighten once any agent has read them
+    ctx.font='12px '+mono;
+    CODE.forEach((L,i)=>{ const y=TOP+i*LH+LH*.7, read=cl(reach-i), add=L[0]==='+', del=L[0]==='-';
+      if(add||del){ ctx.fillStyle=add?'rgba(160,51,255,'+(.35+.45*read)+')':'rgba(107,107,115,.5)'; ctx.fillRect(0,TOP+i*LH+3,1,LH-7) }   /* a thin gutter mark, not a filled row */
+      ctx.fillStyle='rgba(85,85,92,'+(.6+.4*read)+')'; ctx.fillText(String(i+1).padStart(2,' '),0,y);
+      ctx.fillStyle=add?'rgba(180,125,255,'+(.55+.4*read)+')':del?'rgba(107,107,115,'+(.5+.2*read)+')':'rgba(107,107,115,'+(.55+.35*read)+')'; ctx.fillText(L[0],26,y);
+      const base=add?[198,176,255]:[150,150,158]; ctx.fillStyle='rgba('+base+','+(.35+.55*read)+')'; ctx.fillText(L[1],42,y) });
+    // the flag on the retry line, while it is being checked
+    const fl=A.find(a=>a.R.flag);
+    if(fl.st==='flag'||fl.st==='ok'){ const y=TOP+FLAG*LH, ok=fl.st==='ok';
+      ctx.fillStyle=ok?'rgba(0,170,255,.10)':'rgba(255,190,90,.10)'; ctx.fillRect(0,y,cw,LH-1); ctx.fillStyle=ok?'rgba(0,170,255,.9)':'rgba(255,190,90,.9)'; ctx.fillRect(0,y,2,LH-1) }
+    // the scanning beams, drawn like light: a soft haze trailing above a thin bright core, fine hairlines inside it,
+    // all on their own layer that is then eaten into fine grain and added onto the diff
+    if(!frame.bl){ frame.bl=document.createElement('canvas') } const bl=frame.bl, bw=Math.ceil(W*DPR), bh=Math.ceil(H*DPR); if(bl.width!==bw||bl.height!==bh){ bl.width=bw; bl.height=bh }
+    const b=bl.getContext('2d'); b.setTransform(1,0,0,1,0,0); b.globalCompositeOperation='source-over'; b.clearRect(0,0,bw,bh); b.setTransform(DPR,0,0,DPR,0,0);
+    [SC].forEach((a,k)=>{ if(a.st==='done') return; const y=TOP+a.y*LH, c='0,170,255', HZ=34;   /* every laser is brand blue */
+      const g=b.createLinearGradient(0,y-HZ,0,y+8); g.addColorStop(0,'rgba('+c+',0)'); g.addColorStop(.5,'rgba('+c+',.22)'); g.addColorStop(.8,'rgba('+c+',.62)'); g.addColorStop(.86,'rgba('+c+',.95)'); g.addColorStop(1,'rgba('+c+',0)');
+      b.fillStyle=g; b.fillRect(0,y-HZ,cw,HZ+8);
+      for(let h=0;h<9;h++){ const o=((k*37+h*53)%29)-24, al=.3+((k*11+h*7)%10)/22; b.fillStyle='rgba('+c+','+al.toFixed(3)+')'; b.fillRect(0,Math.round(y+o)+.5,cw,.6) }   // fine hairlines running through the haze
+      b.fillStyle='rgba(225,245,255,1)'; b.fillRect(0,y-.5,cw,1.2); b.fillStyle='rgba('+c+',.9)'; b.fillRect(0,y+.5,cw,1) });   // the core
+    b.setTransform(1,0,0,1,0,0); b.globalCompositeOperation='destination-out'; b.translate(-gx*DPR,-gy*DPR); b.fillStyle=b.createPattern(GRAIN,'repeat'); b.fillRect(gx*DPR,gy*DPR,bw,bh); b.setTransform(1,0,0,1,0,0);
+    b.globalCompositeOperation='destination-in'; const fx=b.createLinearGradient(0,0,cw*DPR,0); fx.addColorStop(0,'rgba(0,0,0,.35)'); fx.addColorStop(.12,'#000'); fx.addColorStop(.85,'#000'); fx.addColorStop(1,'rgba(0,0,0,0)'); b.fillStyle=fx; b.fillRect(0,0,bw,bh);   // fades out toward the right edge
+    ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=SC.a; ctx.drawImage(bl,0,0); ctx.restore();
+    if(!still&&now-gt>90){ gt=now; gx=Math.random()*160|0; gy=Math.random()*160|0 }   // the grain shifts ~11 times a second, like the static elsewhere
+    // the rules column
+    if(!narrow){ ctx.font='12px '+mono;
+      A.forEach((a,k)=>{ const y=TOP+8+k*46, done=a.st==='done', R=a.R;
+        ctx.fillStyle=a.st==='flag'?'rgba(255,190,90,.95)':a.st==='ok'?'rgba(0,170,255,.95)':done?'rgba(160,51,255,.95)':'rgba(85,85,92,'+(.55+.45*(0.5+0.5*Math.sin(now/180+k))).toFixed(3)+')'; ctx.fillRect(rx,y+5,6,6);   /* a small square like the step markers: grey and breathing while reading, amber when flagged, blue when tests pass, violet when clear */
+        ctx.fillStyle=done?'rgba(150,150,158,1)':'rgba(236,236,240,1)'; ctx.textBaseline='middle'; ctx.fillText(R.n,rx+14,y+8.5); ctx.textBaseline='alphabetic';   // the name is centred on the square
+        ctx.font='10px '+mono; if('letterSpacing' in ctx) ctx.letterSpacing='1px';
+        const msg=a.st==='flag'?'FLAGGED L'+(FLAG+1)+' · RUNNING TESTS':a.st==='ok'?'TESTS PASS · NOT AN ISSUE':done?'✓ CLEAR':'READING L'+Math.min(CODE.length,Math.floor(a.y)+1);
+        ctx.fillStyle=a.st==='flag'?'rgba(255,190,90,.95)':a.st==='ok'?'rgba(110,205,255,.95)':'rgba(107,107,115,1)'; ctx.fillText(msg,rx+14,y+28);
+        if('letterSpacing' in ctx) ctx.letterSpacing='0px'; ctx.font='12px '+mono }) }
+    // header and footer status
+    const all=A.every(a=>a.st==='done'), stat=all?'Reviewed':'Reviewing';
+    if(stat!==lastStat){ lastStat=stat; stEl.textContent=stat; blkEl.textContent=all?'0 blocking':'scanning' }
   }
   size(); addEventListener('resize',()=>{ size(); if(still) requestAnimationFrame(frame) });
   if(still){ vis=true; requestAnimationFrame(frame); return }
-  new IntersectionObserver(es=>{ const v=es[0].isIntersecting; if(v&&!vis){ vis=true; requestAnimationFrame(frame) } vis=v }).observe(cv);
+  new IntersectionObserver(es=>{ const v=es[0].isIntersecting; if(v&&!vis){ vis=true; T0=0; requestAnimationFrame(frame) } vis=v }).observe(cv);
 })();
 </script>
 </body>
