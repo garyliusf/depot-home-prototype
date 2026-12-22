@@ -223,8 +223,8 @@
   { const c=document.createElement('p'); c.className='chcap mono'; c.innerHTML='<span></span><b></b>'; sec.appendChild(c); capRun=c.firstChild; capState=c.lastChild; setCap('build') }
   { const PYR=(x,P)=>{ P.flat();
       const F=(pts,g)=>{ x.fillStyle=g; x.beginPath(); pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])); x.closePath(); x.fill() };
-      F([PA,PL,PF],cLin(x,-50,-40,0,54,244,172));     // the left face, in the light
-      F([PA,PF,PR],cLin(x,0,-54,60,40,128,80));      // the right face, in shadow
+      F([PA,PL,PF],cLin(x,0,-54,0,54,236,214));     // the left face, in the light: a flat face under one light is nearly even, so only a faint falloff toward the ground
+      F([PA,PF,PR],cLin(x,0,-54,0,54,104,90));      // the right face, in shadow, just as even
       // fade each face into the dark along its base edge, so the row ends there (where Script steps) melt away instead of showing as a staircase
       const fadeEdge=(face,p,q)=>{ const dx=q[0]-p[0], dy=q[1]-p[1], L=Math.hypot(dx,dy); let nx=-dy/L, ny=dx/L; if(ny>0){ nx=-nx; ny=-ny }   // the normal pointing up, into the face
         const mx=(p[0]+q[0])/2, my=(p[1]+q[1])/2, W=7, g=x.createLinearGradient(mx,my,mx+nx*W,my+ny*W);

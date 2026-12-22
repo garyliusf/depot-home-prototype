@@ -824,7 +824,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 .advi .mono{display:none}
 .advi .d{grid-column:2;margin-top:18px;font-size:clamp(16px,1.25vw,19px);line-height:1.45;color:var(--body);max-width:30em;text-wrap:pretty;opacity:.45;transition:opacity .3s}
 .advi.on .d{opacity:1}
-.advstage{order:-1;position:relative;aspect-ratio:2.7/1;border:1px solid var(--line);background:#08080a;overflow:hidden}
+.advstage{order:-1;position:relative;aspect-ratio:2.7/1;border:0;background:none;overflow:hidden}   /* open: no box around the object */
 .advstage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media(max-width:980px){.advlist{grid-template-columns:minmax(0,1fr)}.advstage{aspect-ratio:16/10}}
 @media(prefers-reduced-motion:reduce){.advfill{animation:none}.advi .d,.advi.on .d{transition:none}}
@@ -1202,6 +1202,30 @@ body.hero-exp .whyturn .wmw{filter:none!important}
 /* a hairline between each stage's text and its animation */
 .stop>.two+*{border-top:1px solid var(--line);padding-top:clamp(24px,2.4vw,32px);margin-top:clamp(36px,3.6vw,48px)!important}
 
+/* Write panel: the log is simply there, no row-by-row entrance */
+.ses .ses-log li,.ui.play.ses .ses-log li{opacity:1!important;transform:none!important;transition:none!important}
+
+/* Write panel: a live log. Four agents in their own sandboxes; new steps slide in at the top, the oldest fade out at the bottom */
+.slog .sl-win{position:relative;height:calc(7 * 44px);overflow:hidden;margin:14px 0 6px;border-top:1px solid var(--line)}
+.slog .sl-win::after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(to bottom,rgba(8,8,8,0),var(--bg));pointer-events:none}
+.slog .sl-rows{will-change:transform}
+.slog .sl-r{display:grid;grid-template-columns:120px 16px minmax(0,1fr) auto;align-items:center;gap:0 12px;height:44px;border-bottom:1px solid #1c1c21;font-size:13px}
+.slog .sl-a{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);white-space:nowrap}
+.slog .sl-i{color:var(--grey)}
+.slog .sl-c,.slog .sl-o,.slog .sl-i{text-transform:none;letter-spacing:0}
+.slog .sl-c{color:var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slog .sl-o{font-size:12px;color:var(--grey);white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.slog .sl-o.bad{color:#ff6b7a}
+.slog .sl-o.ok{color:var(--blue)}
+.slog .sl-o.dr{color:var(--ink);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.slog .sl-o.dr::before{content:"";width:7px;height:7px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.slog .sl-r.dr .sl-c{color:var(--ink)}
+.slog .sl-r.dr .sl-i{color:var(--violet)}
+.slog .sl-r.me .sl-a{color:#c6a8ff}
+.slog .pt-stats{justify-content:flex-end}
+.slog .pt-stats b{min-width:0}
+@media(max-width:720px){.slog .sl-r{grid-template-columns:84px 14px minmax(0,1fr) auto;gap:0 8px;font-size:12px}}
+
 /* Case studies and tweets: more vertical room inside each section (Kyle: they felt squished). Section gaps keep the site pattern: 150px + 50px = 200px where there is no divider */
 #cases .thead{margin-bottom:clamp(40px,4vw,64px)}
 #cases .csstage{margin-top:clamp(64px,7vw,110px)}
@@ -1384,19 +1408,10 @@ body.hero-exp .whyturn .wmw{filter:none!important}
           <div class="hd"><h3>Agents write and run code <span class="grey">in isolated machines.</span></h3><p class="body sub">Each one is a Linux microVM for code, tests and agents. Create them from your own code, or connect the agent provider you already use.</p></div>
           <div><p class="rep"><span class="mono">Replaces</span><span>Laptops and hand-rolled agent VMs</span></p></div>
         </div>
-        <div class="ui ses" role="img" aria-label="A Claude Code run in a Depot sandbox fixing a flaky test, sample data">
-          <header class="mono"><span>Depot Sandboxes / acme/api</span><span>Change 4f2a91 · <b>Drafted</b></span></header>
-          <div class="ses-bd">
-            <div class="ses-top"><span class="chip">Claude Code</span><b>Fix the flaky retry test</b><span class="ses-vm mono"><span class="st run"></span>Linux microVM</span></div>
-            <ol class="ses-log mono">
-              <li style="--k:0"><i>›</i><span>Read src/retry.ts</span></li>
-              <li style="--k:1"><i>$</i><span>npm test -- retry</span><em class="bad">1 failed</em></li>
-              <li style="--k:2"><i>›</i><span>Edit src/retry.ts</span><em>+12 −3</em></li>
-              <li style="--k:3"><i>$</i><span>npm test -- retry</span><em class="ok">14 passed</em></li>
-              <li style="--k:4" class="fin"><i>›</i><span>Drafted change 4f2a91</span></li>
-            </ol>
-            <div class="ses-also mono"><span>Also running</span><span class="chip">Devin</span><span class="chip">OpenAI</span><span class="chip">Amp</span></div>
-          </div>
+        <div class="ptraffic slog" role="img" aria-label="A live log of four coding agents, Claude Code, Devin, OpenAI and Amp, each working in its own Depot sandbox: reading files, running tests, editing and drafting changes, sample data">
+          <div class="pt-top mono"><span>Depot Sandboxes / acme/api</span><span>Change 4f2a91 · <b class="sl-st">Running</b></span></div>
+          <div class="sl-win"><div class="sl-rows"></div></div>
+          <div class="pt-stats mono"><span>Sandboxes<b>4 running</b></span><span>Changes drafted<b class="sl-n">128</b></span></div>
         </div>
       </article>
       <article class="stop" id="s2">
@@ -2325,9 +2340,9 @@ window.StrandFibres=(function(){
 /* Hero toggle (temporary, for review): Beam is the original v2 hero, Line is the band of light. */
 (function(){
   const btns=[...document.querySelectorAll('.pick .herorow button[data-h]')]; if(!btns.length) return;
-  function set(h){ document.body.classList.toggle('hero-line',h!=='beam'); document.body.classList.toggle('hero-ascii',h==='ascii'); document.body.classList.toggle('hero-lights',h==='lights'||h==='fiber2'); document.body.classList.toggle('hero-fiber2',h==='fiber2'); document.body.classList.toggle('hero-exp',h==='experiment'); document.body.classList.toggle('hero-streak',h==='streak');   /* Experiment: an iridescent folded swirl, drawn by a shader */   /* Fiber 2: denser, deeper blue, bigger slower swells, brighter sheen */   /* Lights: the track hero as soft glowing light, no grain */   /* Ascii is the track hero, set as characters */ btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===h)); try{localStorage.setItem('pick-hero',h)}catch(e){} const say=()=>{dispatchEvent(new Event('resize')); dispatchEvent(new Event('hero:change'))}; say(); requestAnimationFrame(()=>requestAnimationFrame(say)) }   // said again two frames later, once the newly shown hero has a size
+  function set(h,init){ document.body.classList.toggle('hero-line',h!=='beam'); document.body.classList.toggle('hero-ascii',h==='ascii'); document.body.classList.toggle('hero-lights',h==='lights'||h==='fiber2'); document.body.classList.toggle('hero-fiber2',h==='fiber2'); document.body.classList.toggle('hero-exp',h==='experiment'); document.body.classList.toggle('hero-streak',h==='streak');   /* Experiment: an iridescent folded swirl, drawn by a shader */   /* Fiber 2: denser, deeper blue, bigger slower swells, brighter sheen */   /* Lights: the track hero as soft glowing light, no grain */   /* Ascii is the track hero, set as characters */ btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===h)); try{localStorage.setItem('pick-hero',h)}catch(e){} const say=()=>{dispatchEvent(new Event('resize')); dispatchEvent(new Event('hero:change'))}; say(); if(!init) requestAnimationFrame(()=>requestAnimationFrame(say)) }   /* on load, no second page-wide resize two frames in: it cost ~95ms right as the hero energy starts and caused a hiccup */   // said again two frames later, once the newly shown hero has a size
   btns.forEach(b=>b.onclick=()=>set(b.dataset.h));
-  let saved=null; try{saved=localStorage.getItem('pick-hero')}catch(e){} set(['line','beam','lights','fiber2','experiment','streak'].includes(saved)?saved:'streak')   /* Energy is the default for anyone opening the link */;
+  let saved=null; try{saved=localStorage.getItem('pick-hero')}catch(e){} set(['line','beam','lights','fiber2','experiment','streak'].includes(saved)?saved:'streak',true)   /* Energy is the default for anyone opening the link */;
 })();
 </script>
 <script>
@@ -2481,8 +2496,8 @@ window.StrandFibres=(function(){
       for(let d=12;d>=1;d--){ P.plane(d); x.strokeStyle=cGrey(28+(12-d)*5); braces() }                                        // the thickness
       const flash=ez((u-.4)/.16); P.plane(0); x.strokeStyle=cLin(x,-56,-42,56,42,190+60*flash,120+100*flash); braces();
     },
-    (x,P,T)=>{ P.plane(5,.8); x.lineCap='butt'; x.lineJoin='round'; x.strokeStyle=cGrey(78); x.lineWidth=2.2; for(const p of CWIRES){ cPoly(x,p); x.stroke() }   // flat tracks, no tubes
-      x.strokeStyle=cGrey(255); x.lineWidth=2.6; CWIRES.forEach((p,k)=>{ const f=(T*.3+k*.37)%1, u=(k+(k>3?1:0))%2?f:1-f,   /* half the tracks carry work in, half carry results back out */ a=cAlong(p,Math.max(0,u-.035)), m=cAlong(p,u), b=cAlong(p,Math.min(1,u+.035)); x.beginPath(); x.moveTo(a[0],a[1]); x.lineTo(m[0],m[1]); x.lineTo(b[0],b[1]); x.stroke() });   /* a lit stretch of the line itself, running in or out */
+    (x,P,T)=>{ P.plane(5,.8); x.lineCap='butt'; x.lineJoin='round'; x.strokeStyle=cGrey(78); x.lineWidth=3.4; for(const p of CWIRES){ cPoly(x,p); x.stroke() }   // flat tracks, no tubes; thick enough that a row of text always lands on each straight run
+      x.strokeStyle=cGrey(255); x.lineWidth=3.6; CWIRES.forEach((p,k)=>{ const f=(T*.3+k*.37)%1, u=(k+(k>3?1:0))%2?f:1-f,   /* half the tracks carry work in, half carry results back out */ a=cAlong(p,Math.max(0,u-.035)), m=cAlong(p,u), b=cAlong(p,Math.min(1,u+.035)); x.beginPath(); x.moveTo(a[0],a[1]); x.lineTo(m[0],m[1]); x.lineTo(b[0],b[1]); x.stroke() });   /* a lit stretch of the line itself, running in or out */
       x.fillStyle=cGrey(150); for(const p of CWIRES) x.fillRect(p[3][0]-2.6,p[3][1]-2.6,5.2,5.2);   // square stops, like the markers elsewhere on the page
       x.globalCompositeOperation='darken'; x.lineCap='square'; x.lineWidth=12; x.strokeStyle='rgb(255,255,8)'; for(const p of CWIRES){ cPoly(x,p); x.stroke() }   // tag the connectors (blue channel 8) so Signal colours them grey, apart from the mark
       x.lineCap='butt'; x.globalCompositeOperation='source-over';
@@ -2960,7 +2975,7 @@ document.querySelectorAll('.advi').forEach(b=>{ const t=document.createElement('
 /* Commit panel: push traffic. Lanes come in from agents on the left and are balanced across the Git servers on the right.
    Load rises and falls; servers are added and removed to match, so the queue stays at zero. 4f2a91 is the one bright lane. */
 (function(){
-  const box=document.querySelector('.ptraffic'), cv=box&&box.querySelector('.pt-cv'); if(!cv) return;
+  const cv=document.querySelector('.ptraffic .pt-cv'), box=cv&&cv.closest('.ptraffic'); if(!cv) return;
   const ctx=cv.getContext('2d'), still=matchMedia('(prefers-reduced-motion: reduce)').matches, rateEl=box.querySelector('.pt-rate'), nodeEl=box.querySelector('.pt-nodes'), mir=box.querySelector('.pt-mir'), ms=box.querySelector('.pt-ms');
   let mt=[]; const mirror=()=>{ if(!mir) return; mt.forEach(clearTimeout); ms.textContent='· syncing 4f2a91…'; mir.classList.add('on');
     mt=[setTimeout(()=>{ ms.textContent='· 4f2a91 mirrored' },900), setTimeout(()=>mir.classList.remove('on'),3400)] };
@@ -3263,6 +3278,38 @@ document.querySelectorAll('.advi').forEach(b=>{ const t=document.createElement('
   size(); addEventListener('resize',()=>{ size(); if(still) requestAnimationFrame(frame) });
   if(still){ vis=true; requestAnimationFrame(frame); return }
   new IntersectionObserver(es=>{ const v=es[0].isIntersecting; if(v&&!vis){ vis=true; T0=0; requestAnimationFrame(frame) } vis=v }).observe(cv);
+})();
+</script>
+<script>
+/* Write panel live log: Claude Code, Devin, OpenAI and Amp each work through their own task in a sandbox.
+   Every ~1.3s one of them reports a step; it slides in at the top and older steps fade out at the bottom. Claude Code's run is change 4f2a91 */
+(function(){
+  const box=document.querySelector('.slog'), rows=box&&box.querySelector('.sl-rows'); if(!rows) return;
+  const st=box.querySelector('.sl-st'), nEl=box.querySelector('.sl-n'), still=matchMedia('(prefers-reduced-motion: reduce)').matches, RH=44, MAX=9;
+  const AG=[
+    {n:'Claude Code',me:1,id:'4f2a91',S:[['›','Read src/retry.ts',''],['$','npm test -- retry','1 failed','bad'],['›','Edit src/retry.ts','+12 −3'],['$','npm test -- retry','14 passed','ok'],['›','Drafted change 4f2a91','Drafted','dr']]},
+    {n:'Devin',id:'9c31e0',S:[['›','Read billing/invoice.go',''],['$','go test ./billing','2 failed','bad'],['›','Edit billing/invoice.go','+31 −8'],['$','go test ./billing','41 passed','ok'],['›','Drafted change 9c31e0','Drafted','dr']]},
+    {n:'OpenAI',id:'b72d14',S:[['›','Read web/Login.tsx',''],['$','pnpm test login','1 failed','bad'],['›','Edit web/Login.tsx','+9 −4'],['$','pnpm test login','22 passed','ok'],['›','Drafted change b72d14','Drafted','dr']]},
+    {n:'Amp',id:'e05a7c',S:[['›','Read jobs/queue.py',''],['$','pytest jobs/test_queue.py','3 failed','bad'],['›','Edit jobs/queue.py','+18 −11'],['$','pytest jobs/test_queue.py','37 passed','ok'],['›','Drafted change e05a7c','Drafted','dr']]}];
+  const pos=AG.map((_,i)=>[0,3,1,2][i]);   // the agents start part-way through their runs, so the log is mixed from the first row
+  let drafted=128, turn=0;
+  const make=(a,step)=>{ const r=document.createElement('div'); r.className='sl-r mono'+(step[3]==='dr'?' dr':'')+(a.me?' me':'');
+    r.innerHTML='<span class="sl-a"></span><span class="sl-i"></span><span class="sl-c"></span><span class="sl-o'+(step[3]?' '+step[3]:'')+'"></span>';
+    r.children[0].textContent=a.n; r.children[1].textContent=step[0]; r.children[2].textContent=step[1]; r.children[3].textContent=step[2]; return r };
+  function next(){ const order=[0,1,2,0,3,1,2,3], k=order[turn++%order.length], a=AG[k], step=a.S[pos[k]]; pos[k]=(pos[k]+1)%a.S.length;
+    if(step[3]==='dr'){ drafted++; nEl.textContent=drafted.toLocaleString('en-US') }
+    if(a.me) st.textContent=step[3]==='dr'?'Drafted':'Running';
+    return make(a,step) }
+  // fill the window so it never starts empty
+  for(let i=0;i<MAX;i++) rows.prepend(next());
+  if(still) return;
+  let vis=false, tm=0;
+  function tick(){ if(!vis){ tm=0; return }
+    const r=next(); rows.prepend(r); rows.style.transition='none'; rows.style.transform='translateY(-'+RH+'px)'; r.style.opacity='0';
+    rows.offsetHeight; rows.style.transition='transform .6s cubic-bezier(.2,.7,.2,1)'; rows.style.transform='translateY(0)'; r.style.transition='opacity .5s ease .1s'; r.style.opacity='1';
+    while(rows.children.length>MAX) rows.lastElementChild.remove();
+    tm=setTimeout(tick,1300) }
+  new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!tm) tm=setTimeout(tick,600) },{threshold:.3}).observe(box);
 })();
 </script>
 </body>
