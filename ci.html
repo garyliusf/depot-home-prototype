@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Depot CI · Product page (prototype)</title><meta name="robots" content="noindex,nofollow">
+<title>Depot CI · Product page (prototype)</title>
+<meta name="robots" content="noindex,nofollow">
 <meta name="claude:search" content="A product page design prototype for Depot CI, a programmable CI engine. Dark page with a side-by-side race of the same workflow on GitHub Actions and Depot CI, an engine diagram, features, CLI commands with a terminal, pricing and resources. Also called a product landing page mockup.">
 <style>
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -503,35 +504,72 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 @keyframes rcblink{0%{opacity:1}50%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.rc:hover .rcmd::after{animation:none;opacity:1}}
 
-/* Strand accents, as on the home page: the hero's fibre texture in miniature instead of the old static. Each line drifts at its own phase and pace. */
-.stg>i::after,
-.mi[aria-current] b::before,
-.mi::after,
-footer .fline,
-.fmark i,
-footer nav li a::before,
-.fstat i,
-.vs,
-.edge::before,
-.where span.on::before,
-.badge::before,
-.lane.dp .step .bar i,
-.caps span::before,
-.feat::after,
-.link::after,
-.mrun{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='48'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0032 0.55' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0 0 0 .04 .55 1 1'/%3E%3CfeFuncG type='table' tableValues='0 0 .05 .75 1'/%3E%3CfeFuncA type='table' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='matrix' values='.95 0 0 0 0.1 .5 .72 0 0 0.03 1.05 1.05 0 0 0.22 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='48'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0045 0.7' numOctaves='3' seed='23' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0 0 0 .12 .7 1 1'/%3E%3CfeFuncG type='table' tableValues='0 0 .05 .75 1'/%3E%3CfeFuncA type='table' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='matrix' values='.95 0 0 0 0 .5 .72 0 0 0 1.05 1.05 0 0 0 0 0 0 0 0.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")!important;background-blend-mode:screen;background-size:auto!important;background-repeat:repeat!important;animation:accstrand calc(22s*var(--sk,1)) linear calc(var(--sd,0)*-1s) infinite!important}
-.loop .rail i,
-.cmds button::before,
-.lsteps button::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='640'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55 0.0032' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0 0 0 .04 .55 1 1'/%3E%3CfeFuncG type='table' tableValues='0 0 .05 .75 1'/%3E%3CfeFuncA type='table' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='matrix' values='.95 0 0 0 0.1 .5 .72 0 0 0.03 1.05 1.05 0 0 0.22 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='640'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7 0.0045' numOctaves='3' seed='23' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0 0 0 .12 .7 1 1'/%3E%3CfeFuncG type='table' tableValues='0 0 .05 .75 1'/%3E%3CfeFuncA type='table' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='matrix' values='.95 0 0 0 0 .5 .72 0 0 0 1.05 1.05 0 0 0 0 0 0 0 0.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")!important;background-blend-mode:screen;background-size:auto!important;background-repeat:repeat!important;animation:accstrandv calc(22s*var(--sk,1)) linear calc(var(--sd,0)*-1s) infinite!important}
-@keyframes accstrand{0%{background-position:0 0,0 0}100%{background-position:1920px 0,1280px 0}}
-@keyframes accstrandv{0%{background-position:0 0,0 0}100%{background-position:0 1920px,0 1280px}}
-@media(prefers-reduced-motion:reduce){.stg>i::after,.mi[aria-current] b::before,.mi::after,footer .fline,.fmark i,footer nav li a::before,.fstat i,.vs,.edge::before,.where span.on::before,.badge::before,.lane.dp .step .bar i,.caps span::before,.feat::after,.link::after,.mrun,.loop .rail i,.cmds button::before,.lsteps button::before{animation:none!important}}
+/* Accents use the animated static (site rule): the Strand fibre texture that replaced it here has been removed */
 
-/* Footer logo, as on the home page under Strands: it builds in line by line, then rests as plain white with no static or colour split */
-.flogow{filter:none!important;position:relative}
-.flogo{position:relative}
-.flogo i{background:var(--ink)!important;animation:none!important}
-.flogo i::before,.flogo i::after{display:none!important}
+/* Footer logo, as on the home page: shaking purple-blue static, tunes in with a colour split; hover opens scan lines */
+.flogo i::before{content:"";position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;opacity:0;transition:opacity .35s ease}
+.flogo.tune i::before{opacity:1;transition:none}
+
+/* Loop steps: readable at rest (Kyle: the left column was hard to read). Inactive steps use body grey, not the dim grey;
+   the active step still stands out with white text, its violet bar and darker row */
+.lsteps b{color:var(--body)}
+.lsteps span{font-size:15px;line-height:1.45;color:var(--body);opacity:.8}
+.lsteps button.on b{color:var(--ink)}
+.lsteps button.on span{color:var(--ink);opacity:1}
+.lsteps button.done b{color:var(--body)}
+.lsteps button:hover span{opacity:1}
+
+/* Engine copy split into a lead and three short points (Kyle: the paragraph felt dense) */
+.engpts{list-style:none;margin:30px 0 48px!important;padding:0;display:grid;gap:16px}
+.engpts li{position:relative;padding-left:22px;color:var(--body);line-height:1.4}
+.engpts li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;background-color:#00aaff;background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.engpts b{font-weight:400;color:var(--ink)}
+.eng .txt .body:has(+.engpts){margin-bottom:0!important}
+.eng .txt .engpts+.link{display:inline-block}   /* the list's bottom margin sets the gap above the link */
+@media(prefers-reduced-motion:reduce){.engpts li::before{animation:none}}
+
+/* Pricing comparison: Depot's per-second bar above GitHub's minute-rounded bar, on one 12-minute scale */
+.meter.cmp .mrow{margin-top:22px}
+.meter.cmp .mlab{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+.meter.cmp .mlab b{font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums}
+.meter.cmp .gh .mlab b{color:var(--body)}
+.meter.cmp .mbar{margin:10px 0 0}
+.meter.cmp .mrun{flex:0 0 100%}
+.meter.cmp .mgh{flex:0 0 100%;transform-origin:0 50%;transform:scaleX(0);transition:transform .18s ease-out;background:#3a3a41}
+.meter.cmp .gh .mbar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/12 - 1px),#0a0a0a calc(100%/12 - 1px) calc(100%/12));pointer-events:none}   /* minute ticks, so the jumps read as whole minutes */
+.meter.cmp .mfoot{margin-top:18px}
+
+/* stopwatch beside the run clock */
+.meter .mtime{display:inline-flex;align-items:center;gap:8px}
+.meter .mtimer{color:var(--grey);flex:none;transform:translateY(-.5px)}
+
+/* Status in the CLI cards reads heavier as a small tinted chip (the mono face has only one weight, so no faux bold) */
+.rcmd em{padding:4px 8px 3px;border:1px solid rgba(143,227,181,.32);background:rgba(143,227,181,.1);color:#a6f0c6;line-height:1}
+/* Standard gap between a section header and the box below it: 48px (32px on small screens) */
+.sh2,.head2{margin-bottom:clamp(32px,3.4vw,48px)!important}
+/* text links dim slightly on hover while the scan-line underline draws in */
+.link{transition:color .3s ease}
+.link:hover,.link:focus-visible,.rc:hover .link{color:rgba(237,237,240,.75)}
+
+/* command tabs: the FAQ's travelling light rests on the selected tab and slides to the hovered one */
+.cmds.lit button[aria-selected=true]{background:transparent}
+.cmds.lit button::before{display:none}
+.cmds{position:relative}
+.cmds li{position:relative;z-index:1}
+.cmds li.cglow{border:0!important;box-shadow:none}   /* the light is a list item: keep the row hairline off it, or the line travels with it */
+.cmds .cglow{position:absolute;left:0;right:0;top:0;height:0;pointer-events:none;opacity:0;z-index:0;list-style:none;transition:transform .45s cubic-bezier(.2,.7,.2,1),height .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
+.cmds .cglow.now{transition:opacity .3s ease}
+.cmds .cglow::before{content:"";position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;opacity:.13;-webkit-mask:linear-gradient(90deg,#000 0,rgba(0,0,0,.4) 35%,rgba(0,0,0,.06) 80%,transparent 100%);mask:linear-gradient(90deg,#000 0,rgba(0,0,0,.4) 35%,rgba(0,0,0,.06) 80%,transparent 100%)}
+.cmds .cglow::after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.cmds button:not([aria-selected=true]):hover{background:transparent}
+.cmds button:focus-visible{outline:none}
+@media (prefers-reduced-motion:reduce){.cmds .cglow{transition:opacity .2s}}
+/* slider titles use the standard sans font; literal CLI commands stay mono */
+.cmds code{font-family:inherit;font-size:17px;font-weight:500;letter-spacing:-.005em}
+.cmds code.cl{font-weight:400}
+.cmds code.cl{font-family:var(--mono);font-size:15px;letter-spacing:normal}
+/* hero text pinned to the top, so the label and h1 start at the same spot on every product page */
+.cihero .wrap>:first-child{align-self:start;margin-top:18px}
 </style>
 </head>
 <body>
@@ -552,20 +590,20 @@ footer nav li a::before,
                 <a class="mi" href="#"><b>Managed Agents</b><span>Run Claude Code, OpenAI, Devin and Amp sessions in Depot sandboxes.</span></a>
               </div>
               <div class="stg" style="--i:1"><i aria-hidden="true"></i><p class="mono sh">Commit</p>
-                <a class="mi" href="#"><b>Depot Code <em>Beta</em></b><span>Git-backed source control built for agent throughput.</span></a>
+                <a class="mi" href="code.html"><b>Depot Code <em>Beta</em></b><span>Git-backed source control built for agent throughput.</span></a>
               </div>
               <div class="stg" style="--i:2"><i aria-hidden="true"></i><p class="mono sh">Review</p>
                 <a class="mi" href="#"><b>Review Agents <em class="new">New</em></b><span>Review every change against rules you write.</span></a>
               </div>
               <div class="stg lit" style="--i:3"><i aria-hidden="true"></i><p class="mono sh">CI</p>
                 <a class="mi" href="ci.html" aria-current="page"><b>Depot CI</b><span>Programmable CI engine. Bring your GitHub Actions workflows, run them 10× faster.</span></a>
-                <a class="mi" href="#"><b>Container Builds</b><span>Remote container builds, for CI and local development.</span></a>
-                <a class="mi" href="#"><b>Depot Cache</b><span>Remote caching for Bazel, Go, Gradle, Turborepo, Sccache and Pants.</span></a>
-                <a class="mi" href="#"><b>GitHub Actions Runners</b><span>Fully managed runners for GitHub Actions.</span></a>
+                <a class="mi" href="container-builds.html"><b>Container Builds</b><span>Remote container builds, for CI and local development.</span></a>
+                <a class="mi" href="cache.html"><b>Depot Cache</b><span>Remote caching for Bazel, Go, Gradle, Turborepo, Sccache and Pants.</span></a>
+                <a class="mi" href="actions.html"><b>GitHub Actions Runners</b><span>Fully managed runners for GitHub Actions.</span></a>
               </div>
               <div class="stg" style="--i:4"><i aria-hidden="true"></i><p class="mono sh">Deploy</p>
                 <a class="mi" href="#"><b>Depot Registry</b><span>Store, cache and distribute container images and OCI artifacts.</span></a>
-                <a class="mi" href="#"><b>Depot Packages</b><span>Publish private packages and cache upstream dependencies.</span></a>
+                <a class="mi" href="packages.html"><b>Depot Packages</b><span>Publish private packages and cache upstream dependencies.</span></a>
               </div>
               <span class="back mono" aria-hidden="true">↺ &nbsp;Use one stage, or run the whole loop</span>
             </div>
@@ -656,7 +694,8 @@ footer nav li a::before,
   <div class="wrap">
     <div class="txt">
       <h2>Your workflows. <span class="grey">A fundamentally faster engine.</span></h2>
-      <p class="body">Keep the GitHub Actions syntax you already know, without relying on GitHub Actions to run it. Depot CI runs your workflows with parallel steps inside a job, fast starts on pre-warmed sandboxes and caching built in, all on Switchyard, Depot's orchestration and compute engine.</p>
+      <p class="body">Keep the GitHub Actions syntax you know.<br>Depot CI runs it on its own engine.</p>
+      <ul class="engpts"><li><b>Parallel steps</b> inside a job</li><li><b>Fast starts</b> on pre-warmed sandboxes</li><li><b>Caching</b> built in</li></ul>
       <a class="link" href="#">See how it works</a>
     </div>
     <div class="dia" role="img" aria-label="Four ways in: Depot CI workflows, GitHub Actions, the CLI and the API, all feeding one engine, which runs on Switchyard's orchestration and compute layers">
@@ -706,12 +745,12 @@ footer nav li a::before,
     </div>
     <div class="cli">
       <ul class="cmds" role="tablist" aria-label="Depot CI commands">
-        <li><button role="tab" aria-selected="true" data-k="migrate"><code>depot ci migrate</code><span>Copy your GitHub Actions workflows into Depot CI, after a quick preflight check.</span></button></li>
-        <li><button role="tab" aria-selected="false" data-k="run"><code>depot ci run</code><span>Run a workflow against your uncommitted changes. No push needed.</span></button></li>
-        <li><button role="tab" aria-selected="false" data-k="ssh"><code>depot ci ssh</code><span>Open a shell in the sandbox running a job.</span></button></li>
-        <li><button role="tab" aria-selected="false" data-k="diagnose"><code>depot ci diagnose</code><span>Group a failed run's failures and suggest a likely fix.</span></button></li>
-        <li><button role="tab" aria-selected="false" data-k="logs"><code>depot ci logs</code><span>Fetch or follow the logs for any run, job or attempt.</span></button></li>
-        <li><button role="tab" aria-selected="false" data-k="secrets"><code>depot ci secrets</code><span>Set and list the encrypted secrets your workflows use.</span></button></li>
+        <li><button role="tab" aria-selected="true" data-k="migrate"><code class="cl">depot ci migrate</code><span>Copy your GitHub Actions workflows into Depot CI, after a quick preflight check.</span></button></li>
+        <li><button role="tab" aria-selected="false" data-k="run"><code class="cl">depot ci run</code><span>Run a workflow against your uncommitted changes. No push needed.</span></button></li>
+        <li><button role="tab" aria-selected="false" data-k="ssh"><code class="cl">depot ci ssh</code><span>Open a shell in the sandbox running a job.</span></button></li>
+        <li><button role="tab" aria-selected="false" data-k="diagnose"><code class="cl">depot ci diagnose</code><span>Group a failed run's failures and suggest a likely fix.</span></button></li>
+        <li><button role="tab" aria-selected="false" data-k="logs"><code class="cl">depot ci logs</code><span>Fetch or follow the logs for any run, job or attempt.</span></button></li>
+        <li><button role="tab" aria-selected="false" data-k="secrets"><code class="cl">depot ci secrets</code><span>Set and list the encrypted secrets your workflows use.</span></button></li>
       </ul>
       <div class="term" role="tabpanel">
         <header class="mono"><span>~/acme/api</span><i aria-hidden="true"><b></b><b></b><b></b></i></header>
@@ -732,14 +771,15 @@ footer nav li a::before,
       <h2>Pay for <span class="grey">what you use.</span></h2>
       <p class="body">Per-second billing. No seat fees, no idle costs and no rounding up to the minute.</p>
     </div>
-    <div class="meter">
-      <div class="mhead mono"><span>A 10-minute workflow on 2 vCPUs</span><span><b class="mclock">00:00</b> · <b class="mcost">$0.0000</b></span></div>
-      <div class="mbar"><i class="mrun"></i><i class="midle"></i></div>
-      <div class="mfoot mono"><span>Billed per second</span><span class="midlel">Idle: $0</span></div>
-    </div>
-    <div class="price">
+    <div class="meter cmp" role="img" aria-label="Six jobs of 1 minute 10 seconds on 2 vCPUs: Depot CI bills 7 minutes, $0.042; GitHub Actions rounds each job up and bills 12 minutes, $0.072">
+        <div class="mhead mono"><span>Six 1m10s jobs on 2 vCPUs</span><span class="mtime"><svg class="mtimer" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="9.2" r="5.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 9.2V6.3M6.2 1.6h3.6M12.4 4.2l1 -1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><b class="mclock">00:00</b></span></div>
+        <div class="mrow"><div class="mlab mono"><span>Depot CI · billed per second</span><b class="mcost">$0.000</b></div><div class="mbar"><i class="mrun"></i></div></div>
+        <div class="mrow gh"><div class="mlab mono"><span>GitHub Actions · each job rounded up to the minute</span><b class="mcostg">$0.000</b></div><div class="mbar"><i class="mgh"></i></div></div>
+        <div class="mfoot mono"><span>Same price per minute, different billing</span><span class="midlel">7 min billed vs 12 min</span></div>
+      </div>
+      <div class="price">
       <div><b>$0.00005</b><p class="mono">Per second, per vCPU</p></div>
-      <div><b>$0.06</b><p class="mono">That 10-minute workflow</p></div>
+      <div><b>$0.042</b><p class="mono">Those six jobs on Depot CI</p></div>
       <div><b>$0</b><p class="mono">For idle time</p></div>
     </div>
     <a class="link" href="#">View full pricing</a>
@@ -775,7 +815,7 @@ footer nav li a::before,
     <i class="fline" aria-hidden="true"></i>
     <div class="fgrid">
       <div class="fbrand"><div class="flogow"><div class="flogo" role="img" aria-label="Depot"><i></i></div></div><p class="ftag">Software delivery<br><span>built for machine scale.</span></p></div>
-      <nav aria-label="Products"><p class="mono fh">Products</p><ul><li><a href="#">Depot Registry</a></li><li><a href="#">Depot Packages</a></li><li><a href="#">Depot Code</a></li><li><a href="#">Managed Agents</a></li><li><a href="#">Sandboxes</a></li><li><a href="#">Pricing</a></li><li><a href="#">Customers</a></li><li><a href="#">Security</a></li><li><a href="#">Dockerfile Explorer</a></li></ul></nav>
+      <nav aria-label="Products"><p class="mono fh">Products</p><ul><li><a href="#">Depot Registry</a></li><li><a href="packages.html">Depot Packages</a></li><li><a href="code.html">Depot Code</a></li><li><a href="#">Managed Agents</a></li><li><a href="#">Sandboxes</a></li><li><a href="#">Pricing</a></li><li><a href="#">Customers</a></li><li><a href="#">Security</a></li><li><a href="#">Dockerfile Explorer</a></li></ul></nav>
       <nav aria-label="Support"><p class="mono fh">Support</p><ul><li><a href="#">Documentation</a></li><li><a href="#">Help</a></li><li><a href="#">Discord <em>[105 online]</em></a></li><li><a href="#">System status</a></li></ul></nav>
       <nav aria-label="Company"><p class="mono fh">Company</p><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li><li><a href="#">Newsletter</a></li><li><a href="#">Events</a></li><li><a href="#">Changelog</a></li><li><a href="#">Merch</a></li><li><a href="#">Brand assets</a></li></ul></nav>
       <nav aria-label="Social media"><p class="mono fh">Social media</p><ul><li><a href="#">Discord</a></li><li><a href="#">GitHub</a></li><li><a href="#">X</a></li><li><a href="#">YouTube</a></li><li><a href="#">LinkedIn</a></li></ul></nav>
@@ -800,6 +840,13 @@ footer nav li a::before,
     const fine=matchMedia('(hover:hover)');
     li.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse'&&fine.matches) set(true) });
     li.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') t=setTimeout(()=>set(false),140) });
+    /* the menu's backdrop spans the whole width, so leaving the content itself (the loop and the line under it) counts as leaving the menu */
+    const mega=li.querySelector('.mega'), inner=mega&&mega.querySelector('.wrap');
+    if(mega&&inner) mega.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse'||!li.classList.contains('mopen')) return;
+      const kids=[...inner.children].map(k=>k.getBoundingClientRect()).filter(r=>r.width); if(!kids.length) return;
+      const L=Math.min(...kids.map(r=>r.left))-24, R=Math.max(...kids.map(r=>r.right))+24, B=Math.max(...kids.map(r=>r.bottom))+24;
+      const out=e.clientX<L||e.clientX>R||e.clientY>B;
+      if(out){ if(!ot) ot=setTimeout(()=>{ ot=0; set(false) },140) } else { clearTimeout(ot); ot=0 } }); let ot=0;
     btn.addEventListener('click',()=>set(!li.classList.contains('mopen')));
     li.addEventListener('focusout',e=>{ if(!li.contains(e.relatedTarget)) set(false) });
     addEventListener('keydown',e=>{ if(e.key==='Escape'&&li.classList.contains('mopen')){ set(false); btn.focus() } });
@@ -1265,11 +1312,15 @@ footer nav li a::before,
 </script>
 
 <script>
-/* Pricing meter: a 10-minute, 2 vCPU workflow billed second by second ($0.00005 per vCPU-second), then idle at $0 */
+/* Pricing meter: six 1m10s jobs on 2 vCPUs. Depot CI bills each second ($0.00005 per vCPU-second); GitHub Actions bills the same
+   per-minute rate ($0.006 for a 2-core runner) but rounds every job up to the next minute, so its bar jumps in whole minutes */
 (function(){
   const m=document.querySelector('#pricing .meter'); if(!m) return;
-  const run=m.querySelector('.mrun'), clk=m.querySelector('.mclock'), cost=m.querySelector('.mcost'), still=matchMedia('(prefers-reduced-motion: reduce)').matches, DUR=4200;
-  const set=p=>{ const sec=Math.round(600*p); run.style.transform=`scaleX(${p})`; clk.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0'); cost.textContent='$'+(sec*2*0.00005).toFixed(4) };
+  const run=m.querySelector('.mrun'), gh=m.querySelector('.mgh'), clk=m.querySelector('.mclock'), cost=m.querySelector('.mcost'), costg=m.querySelector('.mcostg'), still=matchMedia('(prefers-reduced-motion: reduce)').matches, DUR=5200, JOB=70, N=6, SCALE=12*60;
+  const set=p=>{ const t=Math.round(N*JOB*p), k=Math.min(N,Math.floor(t/JOB)), e=t-k*JOB, billed=2*k+(k<N&&e>0?Math.ceil(e/60):0);
+    run.style.transform=`scaleX(${t/SCALE})`; gh.style.transform=`scaleX(${billed/12})`;
+    clk.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+    cost.textContent='$'+(t*2*0.00005).toFixed(3); costg.textContent='$'+(billed*0.006).toFixed(3) };
   if(still){ set(1); m.classList.add('done'); return }
   let t0=0, raf=0;
   const tick=now=>{ if(!t0) t0=now; const p=Math.min(1,(now-t0)/DUR); set(p); if(p<1) raf=requestAnimationFrame(tick); else m.classList.add('done') };
@@ -1289,31 +1340,122 @@ footer nav li a::before,
 
 <script>
 window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHeight; if(!w||!h){ done&&done(); return }
-  /* Line build: the logo is drawn in as a stack of horizontal lines, each sliding in from the left at its own pace with a violet or sky
-     tip, like the hero's strands arriving; the gaps between them close and it settles to the solid white logo */
+  /* Scan-line entrance (Kyle preferred the footer hover to the old line build): the logo draws in as the same 3px scan lines the hover opens into,
+     rows sliding in from the left top to bottom, brightest and thickest around a focus that sweeps down; then the lines close up into the solid logo */
   const dpr=Math.min(2,devicePixelRatio||1), cv=document.createElement('canvas'); cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
   Object.assign(cv.style,{position:'absolute',inset:'0',width:'100%',height:'100%',pointerEvents:'none'}); host.appendChild(cv);
   const x=cv.getContext('2d'); x.scale(dpr,dpr);
   let bg=getComputedStyle(document.body).backgroundColor; if(!bg||bg==='rgba(0, 0, 0, 0)') bg='#0a0a0a';
-  /* finer lines; each has its own start and speed (a loose wave from top to bottom), a soft glowing tip, and a trail that cools from colour to white */
-  const N=Math.max(10,Math.round(h/3.6)), bh=h/N, tips=['128,82,255','0,170,255'],   /* a bluer violet: the brand purple reads magenta at this size */ t0=performance.now(), D=1700,
-        cl=v=>Math.max(0,Math.min(1,v)), eo=t=>1-Math.pow(1-t,3), L=[];
-  for(let i=0;i<N;i++){ const r=((i*7919)%97)/97, r2=((i*104729)%89)/89; L.push({d:.03+.32*(i/N)*.6+.22*r, s:.42+.18*r2, c:tips[(i%5===2)?1:0]})   /* brand violet tips, with sky on about one line in five */ }
+  const P=3, n=Math.ceil(h/P), t0=performance.now(), D=1500, cl=v=>Math.max(0,Math.min(1,v)), eo=v=>1-Math.pow(1-v,3), sm=v=>v*v*(3-2*v);
   (function f(now){ const T=(now-t0)/D; x.fillStyle=bg; x.fillRect(0,0,w,h);
-    const close=eo(cl((T-.68)/.3)), gap=bh*.42*(1-close);
-    for(let i=0;i<N;i++){ const l=L[i], p=eo(cl((T-l.d)/l.s)), xe=p*w, y=i*bh+gap/2, hh=bh-gap; if(p<=0) continue;
-      const tl=Math.min(w*.5,90)*(1-p*.6);
-      const g=x.createLinearGradient(xe-tl*2.2,0,xe,0);                 /* white trail warming into the coloured tip */
-      g.addColorStop(0,'#f2f2f5'); g.addColorStop(.7,'rgba('+l.c+',1)'); g.addColorStop(1,'rgba('+l.c+',1)');   /* white straight into the brand colour, no pastel in between */
-      x.fillStyle='#f2f2f5'; x.fillRect(0,y,Math.max(0,xe-tl*2.2),hh);
-      x.fillStyle=p<1?g:'#f2f2f5'; x.fillRect(Math.max(0,xe-tl*2.2),y,Math.min(xe,tl*2.2),hh);
-      if(p<1){ const a=1-p; x.globalCompositeOperation='source-over'; const gl=x.createRadialGradient(xe,y+hh/2,0,xe,y+hh/2,bh*2.2);
-        gl.addColorStop(0,'rgba('+l.c+','+(.35*a)+')'); gl.addColorStop(1,'rgba('+l.c+',0)'); x.fillStyle=gl; x.fillRect(xe-bh*2.2,y-bh*2,bh*4.4,bh*4+hh);
-        x.globalCompositeOperation='source-over' } }
+    const d=cl(T/.55), fy=sm(cl(T/.8))*h, a=1-sm(cl((T-.55)/.45));   // draw-in, focus sweep, then the lines close
+    x.fillStyle='#f2f2f5';
+    for(let y=0,i=0;y<h;y+=P,i++){ const k=Math.max(0,1-Math.abs(y-fy)/(h*.95)), th=P-a*(P-Math.max(1,Math.round(P*Math.pow(k,1.15)))), o=1-a*(1-(.06+.94*Math.pow(k,1.45))), ww=w*eo(cl(d*1.7-.7*i/n));
+      if(ww<=0) continue; x.globalAlpha=o; x.fillRect(0,y,ww,th) }
+    x.globalAlpha=1;
     if(T<1) requestAnimationFrame(f); else { cv.remove(); done&&done() } })(t0) };
 
 (()=>{ const fw=document.querySelector('.flogow'), fl=fw&&fw.querySelector('.flogo'); if(!fl||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  new IntersectionObserver((es,io)=>{ if(es[0].isIntersecting){ io.disconnect(); setTimeout(()=>logoTravel(fl),150) } },{rootMargin:'0px 0px -10% 0px'}).observe(fw);
+  fl.style.opacity='0';
+  function tune(){ const SX=document.body.classList.contains('hero-exp'); if(SX&&window.logoTravel){ fl.style.opacity=''; return logoTravel(fl) } const t0=performance.now(), D=SX?900:450; fl.classList.add('tune');   /* under Strands it glides in: no flicker, no jitter */
+    (function f(now){ const t=Math.min(1,(now-t0)/D), lock=t>=1, fl_=SX?1:t<.5?(Math.random()<.35+.6*t?1:.15):1, sp=1.5+6*(1-t*t);
+      fl.style.opacity=lock?'':(SX?(t*t*(3-2*t)):fl_*Math.min(1,t*3)).toFixed(2); fw.style.filter=lock?'':SX?'drop-shadow(-'+sp.toFixed(2)+'px 0 0 rgba(160,51,255,.55)) drop-shadow('+sp.toFixed(2)+'px 0 0 rgba(0,170,255,.5))':'drop-shadow(-'+sp.toFixed(2)+'px 0 0 rgba(255,70,110,.6)) drop-shadow('+sp.toFixed(2)+'px 0 0 rgba(90,214,245,.6))';
+      fl.style.transform=lock||SX?'':'translate3d('+(((Math.floor(now/50)*7919)%9)-4)*(1-t)+'px,0,0)';
+      if(lock){ fl.classList.remove('tune') } else requestAnimationFrame(f) })(t0) }
+  new IntersectionObserver((es,io)=>{ if(es[0].isIntersecting){ io.disconnect(); setTimeout(tune,150) } },{rootMargin:'0px 0px -10% 0px'}).observe(fw);
+})();
+</script>
+<script>
+/* Footer logo hover, as on the home page: the logo opens into scan lines, thickest near the cursor */
+(()=>{const m=document.querySelector('.flogo'); if(!m) return; const el=m.firstElementChild, P=3, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let t=0,f=0,raf=0,h=0,d=1,a=0,ta=0;   // a: how far the scan lines have opened (0 at rest = solid logo, 1 while hovered)
+  const cl=v=>Math.min(1,Math.max(0,v)), ease=v=>1-Math.pow(1-v,3);
+  const draw=()=>{h=Math.round(m.clientHeight); if(!h) return; let r=''; const fy=f*h, n=Math.ceil(h/P);
+    for(let y=0,i=0;y<h;y+=P,i++){const k=Math.max(0,1-Math.abs(y-fy)/(h*.95)), th=P-a*(P-Math.max(1,Math.round(P*Math.pow(k,1.15)))), o=(1-a*(1-(.06+.94*Math.pow(k,1.45)))).toFixed(3), w=Math.round(1000*ease(cl(d*1.7-.7*i/n)));
+      if(w) r+="<rect y='"+y+"' width='"+w+"' height='"+th+"' fill-opacity='"+o+"'/>"}
+    const u='url("data:image/svg+xml,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='"+h+"' preserveAspectRatio='none' viewBox='0 0 1000 "+h+"'>"+r+"</svg>")+'")';
+    el.style.webkitMaskImage=u; el.style.maskImage=u};
+  const tick=()=>{f+=(t-f)*.14; a+=(ta-a)*.14; draw(); raf=Math.abs(t-f)>.003||Math.abs(ta-a)>.003?requestAnimationFrame(tick):0};
+  const go=v=>{t=v; if(!raf) raf=requestAnimationFrame(tick)};
+  m.addEventListener('pointermove',e=>{const b=m.getBoundingClientRect(); ta=1; go(cl((e.clientY-b.top)/b.height))});
+  m.addEventListener('pointerleave',()=>{ta=0; go(t)});
+  addEventListener('resize',draw); draw();
+})();
+</script>
+<script>
+/* Page-wide momentum scrolling: each wheel movement sets a target and the page eases towards it */
+(()=>{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(pointer: coarse)').matches) return;
+  const root=document.documentElement; root.style.scrollBehavior='auto';
+  let cur=scrollY, tgt=scrollY, raf=0, mine=false;
+  const max=()=>root.scrollHeight-innerHeight;
+  const inner=el=>{ for(;el instanceof Element&&el!==document.body;el=el.parentElement){ const o=getComputedStyle(el).overflowY; if((o==='auto'||o==='scroll')&&el.scrollHeight>el.clientHeight+1) return true } return false };
+  function step(){
+    cur+=(tgt-cur)*.1;
+    if(Math.abs(tgt-cur)<.4){ cur=tgt; raf=0 } else raf=requestAnimationFrame(step);
+    mine=true; scrollTo(0,cur);
+  }
+  addEventListener('wheel',e=>{
+    if(e.ctrlKey||e.metaKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||inner(e.target)) return;
+    e.preventDefault();
+    const d=e.deltaMode===1?e.deltaY*32:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY;
+    tgt=Math.max(0,Math.min(max(),tgt+d)); if(!raf) raf=requestAnimationFrame(step);
+  },{passive:false});
+  // Keys, the scrollbar and in-page links still scroll natively; pick up from wherever they leave the page
+  addEventListener('scroll',()=>{ if(mine){ mine=false; return } if(!raf){ cur=tgt=scrollY } },{passive:true});
+  addEventListener('click',e=>{ const l=e.target.closest&&e.target.closest('a[href^="#"]'); if(!l||l.getAttribute('href').length<2) return; const to=document.querySelector(l.getAttribute('href')); if(!to) return;
+    e.preventDefault(); let y=0; for(let n=to;n;n=n.offsetParent) y+=n.offsetTop; tgt=Math.max(0,Math.min(max(),y-(parseFloat(getComputedStyle(to).scrollMarginTop)||0))); if(!raf) raf=requestAnimationFrame(step) });
+  addEventListener('resize',()=>{ tgt=Math.min(tgt,max()) });
+})();
+</script>
+<script>
+/* command tabs light: follows the hovered or focused tab, skips the selected one, fades when the cursor leaves */
+(function(){ document.querySelectorAll('.cmds').forEach(ul=>{
+  const g=document.createElement('li'); g.className='cglow'; g.setAttribute('aria-hidden','true'); g.setAttribute('role','presentation'); ul.appendChild(g);
+  const bs=[...ul.querySelectorAll('button')]; let hov=null;
+  const sel=()=>bs.find(x=>x.getAttribute('aria-selected')==='true');
+  const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
+    const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
+    const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
+    if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
+  bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
+  ul.addEventListener('mouseleave',()=>{ hov=null; to(null) });
+  ul.classList.add('lit'); to(null); addEventListener('load',()=>to(hov)); addEventListener('resize',()=>to(hov)) }) })();
+</script>
+<style>
+/* command tabs rotate on their own: the violet bar on the selected tab fills as its terminal plays, then the next tab starts */
+.cmds>li{position:relative}
+.cmds .sbar{position:absolute;left:0;top:0;width:2px;height:100%;z-index:2;pointer-events:none;transform:scaleY(0);transform-origin:top;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.cmds .cglow.onsel::after{opacity:0}   /* on the selected tab the filling bar replaces the light's own bar */
+@media (prefers-reduced-motion:reduce){.cmds .sbar{animation:none}}
+</style>
+<script>
+/* Command tabs rotate on their own, so every tab's terminal gets played: the bar fills while the terminal types, then for a short read,
+   then the next tab starts. Hovering the slider pauses it; a click stops the rotation and draws the bar in. Only runs while on screen */
+(function(){ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cli').forEach(cli=>{ const ul=cli.querySelector('.cmds'), pre=cli.querySelector('pre'); if(!ul||!pre) return;
+    const bs=[...ul.querySelectorAll('button')]; if(bs.length<2) return;
+    bs.forEach(b=>{ const i=document.createElement('i'); i.className='sbar'; i.setAttribute('aria-hidden','true'); b.parentElement.appendChild(i) });
+    const bar=b=>b.parentElement.querySelector('.sbar'), sel=()=>Math.max(0,bs.findIndex(b=>b.getAttribute('aria-selected')==='true'));
+    const READ=3200; let auto=!still, vis=false, hover=false, last=performance.now(), t=0, tDone=0, pDone=0, cur=sel(), prev=0, raf=0;
+    new MutationObserver(()=>{ last=performance.now() }).observe(pre,{childList:true,subtree:true,characterData:true});
+    const zero=()=>bs.forEach(b=>{ const s=bar(b); s.style.transition='none'; s.style.transform='scaleY(0)' });
+    const reset=()=>{ cur=sel(); t=0; tDone=0; pDone=0; zero() };
+    bs.forEach(b=>b.addEventListener('click',e=>{ if(!e.isTrusted) return; auto=false; requestAnimationFrame(()=>{ zero(); const s=bar(b); s.offsetHeight; s.style.transition=still?'none':'transform .55s cubic-bezier(.2,.7,.2,1)'; s.style.transform='scaleY(1)'; cur=sel() }) }));
+    cli.addEventListener('mouseenter',()=>hover=true); cli.addEventListener('mouseleave',()=>hover=false);
+    const g=()=>ul.querySelector('.cglow');
+    const step=now=>{ raf=0; const dt=Math.min(64,now-(prev||now)); prev=now;
+      const gl=g(); if(gl){ const li=bs[sel()].parentElement, m=/translateY\(([-\d.]+)px\)/.exec(gl.style.transform||''); gl.classList.toggle('onsel',!!m&&Math.abs(parseFloat(m[1])-li.offsetTop)<4) }
+      if(auto){ if(sel()!==cur) reset();
+        if(!hover) t+=dt;
+        let p;
+        if(!tDone){ p=.72*(1-Math.exp(-t/5000)); if(t>1200&&now-last>900){ tDone=t; pDone=p } }
+        else { p=pDone+(1-pDone)*Math.min(1,(t-tDone)/READ); if(p>=1){ bs[(cur+1)%bs.length].click(); reset(); p=0 } }
+        const s=bar(bs[cur]); s.style.transition='none'; s.style.transform='scaleY('+p+')' }
+      if(vis) raf=requestAnimationFrame(step) };
+    new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!raf){ prev=0; raf=requestAnimationFrame(step) } },{threshold:.3}).observe(cli);
+  });
 })();
 </script>
 </body>

@@ -1,0 +1,1455 @@
+<!doctype html>
+<html lang="en" data-stage="text">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Depot Cache · Product page (prototype)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
+<style>
+@font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Neue Montreal Var";src:url(fonts/PPNeueMontrealText-Variable.woff2) format("woff2");font-weight:200 700;font-display:swap}
+@font-face{font-family:"Favorit Mono";src:url(fonts/ABCFavoritMono-Book.woff2) format("woff2");font-weight:400;font-display:swap}
+
+:root{--wm:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%27130%200%20385%20112%27%3E%3Cpath%20d%3D%27M348.675%2021.9541C362.657%2022.1314%20373.937%2033.5216%20373.937%2047.5459V69.4834L373.935%2069.8135C373.757%2083.7958%20362.368%2095.0761%20348.344%2095.0762H315.438V111.65H300.813V21.9521H348.344L348.675%2021.9541ZM102.049%2087.748H72.8916C69.3494%2087.7482%2066.2008%2089.4396%2064.2012%2092.0596C64.1963%2092.0717%2064.1884%2092.0821%2064.1787%2092.0918C64.1448%2092.1356%2064.1106%2092.1798%2064.0791%2092.2236L64.0674%2092.2305C60.1458%2097.4149%2054.3046%20101.059%2047.5986%20102.08C46.3401%20102.273%2045.0498%20102.373%2043.7354%20102.373H0V87.9922H36.4463C37.7729%2087.9922%2039.0752%2087.8907%2040.3457%2087.6963L40.6631%2087.6465C47.2837%2086.553%2053.0453%2082.9224%2056.9414%2077.792L56.957%2077.7832L56.9873%2077.7412C57.0144%2077.7035%2057.0443%2077.6652%2057.0762%2077.624C57.089%2077.6096%2057.1024%2077.5912%2057.1152%2077.5693C59.0715%2075.0149%2062.1456%2073.3673%2065.6025%2073.3672H102.049V87.748ZM180.491%207.3291C194.473%207.50641%20205.753%2018.8966%20205.753%2032.9209V69.4824L205.751%2069.8135C205.574%2083.7957%20194.184%2095.0761%20180.16%2095.0762H132.63V7.32715H180.16L180.491%207.3291ZM264.585%2021.9541C278.457%2022.1299%20289.67%2033.3426%20289.846%2047.2148L289.848%2047.5459V65.8271H275.223V65.8262H231.349V69.4834C231.349%2075.5409%20236.26%2080.4511%20242.317%2080.4512H282.535V95.0762H242.317C228.183%2095.0761%20216.725%2083.618%20216.725%2069.4834V47.5459L216.727%2047.2148C216.902%2033.3427%20228.114%2022.1299%20241.986%2021.9541L242.317%2021.9521H264.254L264.585%2021.9541ZM432.769%2021.9541C446.751%2022.1313%20458.031%2033.5207%20458.031%2047.5449V69.4824L458.029%2069.8135C457.852%2083.7957%20446.462%2095.0762%20432.438%2095.0762H410.501C396.366%2095.0761%20384.908%2083.6172%20384.908%2069.4824V47.5449C384.908%2033.5207%20396.188%2022.1313%20410.17%2021.9541L410.501%2021.9521H432.438L432.769%2021.9541ZM494.62%2021.9521H514.09V36.5771H494.591V75.8203H494.598C494.723%2078.3575%20496.787%2080.3844%20499.34%2080.4492L499.466%2080.4512H514.09V95.0762H497.028L496.808%2095.0742C487.56%2094.9571%20480.084%2087.4825%20479.967%2078.2344L479.966%2078.0137V36.5771H465.341V21.9521H479.995V7.32715H494.62V21.9521ZM147.255%2080.4512H180.16C186.218%2080.4511%20191.129%2075.5402%20191.129%2069.4824V32.9209C191.129%2026.8632%20186.218%2021.9522%20180.16%2021.9521H147.255V80.4512ZM315.438%2080.4512H348.344C354.401%2080.4511%20359.312%2075.5409%20359.312%2069.4834V47.5459C359.312%2041.4882%20354.401%2036.5772%20348.344%2036.5771H315.438V80.4512ZM410.501%2036.5771C404.443%2036.5772%20399.532%2041.4873%20399.532%2047.5449V69.4824C399.532%2075.5401%20404.443%2080.4511%20410.501%2080.4512H432.438C438.495%2080.4512%20443.406%2075.5402%20443.406%2069.4824V47.5449C443.406%2041.4873%20438.495%2036.5771%20432.438%2036.5771H410.501ZM34.3057%2058.7422C39.5613%2058.7422%2044.1555%2061.5809%2046.6504%2065.8115C44.1554%2070.0418%2039.5611%2072.8799%2034.3057%2072.8799H0V58.7422H34.3057ZM43.7354%2029.4932C45.0375%2029.4932%2046.316%2029.5925%2047.5625%2029.7832L47.873%2029.832C54.3838%2030.9074%2060.0491%2034.4838%2063.873%2039.5391L63.9033%2039.5781L63.915%2039.585C63.9386%2039.6166%2063.9625%2039.6483%2063.9854%2039.6777L63.9883%2039.6836L64.0078%2039.71C66.0513%2042.3877%2069.2702%2044.118%2072.8916%2044.1182H102.049V58.2549H65.6025C62.1455%2058.2548%2059.0715%2056.6072%2057.1152%2054.0527C57.1024%2054.0308%2057.089%2054.0124%2057.0762%2053.998C57.0443%2053.9569%2057.0144%2053.9185%2056.9873%2053.8809L56.957%2053.8389L56.9414%2053.8291C53.0453%2048.6989%2047.2836%2045.0691%2040.6631%2043.9756L40.3457%2043.9258C39.0752%2043.7314%2037.7729%2043.6299%2036.4463%2043.6299H0V29.4932H43.7354ZM242.317%2036.5771C236.26%2036.5772%20231.349%2041.4881%20231.349%2047.5459V51.2012H275.223V47.5459C275.223%2041.4881%20270.312%2036.5771%20264.254%2036.5771H242.317ZM58.3135%200C59.6279%200%2060.9182%200.100423%2062.1768%200.292969C68.8828%201.31428%2074.7239%204.95816%2078.6455%2010.1426L78.6582%2010.1494C78.6897%2010.1932%2078.7229%2010.2375%2078.7568%2010.2812C78.7665%2010.2909%2078.7744%2010.3004%2078.7793%2010.3125C80.779%2012.9328%2083.9282%2014.625%2087.4707%2014.625H102.049V29.0059H80.1816C76.7246%2029.0059%2073.6506%2027.3581%2071.6943%2024.8037C71.6814%2024.7817%2071.6672%2024.7635%2071.6543%2024.749C71.6224%2024.7078%2071.5926%2024.6686%2071.5654%2024.6309L71.5352%2024.5889L71.5195%2024.5801C67.6234%2019.4498%2061.8618%2015.82%2055.2412%2014.7266L54.9238%2014.6768C53.6533%2014.4824%2052.351%2014.3809%2051.0244%2014.3809H0V0H58.3135Z%27%2F%3E%3C%2Fsvg%3E");--grain:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27180%27%20height%3D%27180%27%3E%3Cfilter%20id%3D%27g%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%271.1%27%20numOctaves%3D%271%27%20seed%3D%277%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200.93%200%200%200%200%200.9%200%200%200%200%201%200%200%200%203.2%20-1.45%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23g%29%27%2F%3E%3C%2Fsvg%3E");--streak:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27320%27%20height%3D%27320%27%3E%3Cfilter%20id%3D%27s%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.012%200.7%27%20numOctaves%3D%272%27%20seed%3D%273%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200.16%200%200%200%200%200.1%200%200%200%200%200.62%200%200%200%203.4%20-1.3%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23s%29%27%2F%3E%3C%2Fsvg%3E");
+  --bg:#080808;          /* Primary dark */
+  --ink:#eaecf0;         /* Primary light */
+  --grey:#6b6b73;        /* New grey: second-tone headlines, labels */
+  --body:#acaeb1;        /* Body copy on dark */
+  --violet:#a033ff;      /* bright brand purple: lines and accents */
+  --btn:#6e3ff2;         /* deep purple for buttons: white text on it is 5.7:1 */
+  --on-violet:#fff;
+  --blue:#00aaff;        /* Depot Blue, rails only */
+  --line:#1e1f1f;        /* Hairlines, ghost tracks */
+  --panel:#111111;
+  --display:"Neue Montreal","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"Favorit Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --pad:clamp(20px,4vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--display);font-size:18px;line-height:1.4;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);line-height:1.5}
+.grey{color:var(--grey)}
+.body{color:var(--body);max-width:34em}
+h1,h2,h3{font-weight:500;text-wrap:balance}
+h1{font-size:clamp(40px,6.05vw,84px);line-height:.92;letter-spacing:-.03em}
+h2{font-size:clamp(36px,5vw,72px);line-height:.96;letter-spacing:-.03em}
+section{padding:clamp(72px,10vw,150px) 0;border-top:1px solid var(--line)}
+/* section dividers stop at the container edges instead of running the full width of the window */
+section{--gx:max(var(--pad),calc(50% - 720px + var(--pad)));border-image:linear-gradient(to right,transparent var(--gx),var(--line) var(--gx),var(--line) calc(100% - var(--gx)),transparent calc(100% - var(--gx))) 1}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:32px 64px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.head .mono{grid-column:1/-1}
+.head.solo h2{grid-column:1/-1;max-width:18em}
+.head>.body{justify-self:end;text-align:right;text-wrap:balance}
+@media(max-width:860px){.head>.body{justify-self:start;text-align:left}}
+@media(max-width:860px){.head{grid-template-columns:1fr}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;border-radius:6px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:background .18s,border-color .18s,color .18s}
+.btn-primary{background:var(--btn);color:var(--on-violet,#0b0b10)}
+.btn{position:relative;overflow:hidden;transition:background-color .25s ease,border-color .25s ease,color .25s ease}
+.btn-primary:hover,.btn-primary:focus-visible{background-color:color-mix(in srgb,var(--btn) 85%,#000)}   /* simple hover for now: the primary darkens a little */
+.btn-ghost:hover,.btn-ghost:focus-visible{background-color:#1a1a1d;border-color:#3a3a40}   /* the bordered one fills with dark grey */
+/* Hover: the label rolls up and a fresh copy rolls in from below; the colour only lifts a little */
+@media(prefers-reduced-motion:reduce){.btn .bl>span{transition:none}.btn:hover .bl>span,.btn:focus-visible .bl>span{transform:none}}
+.btn-ghost{border:1px solid #2c2c31;color:var(--ink)}
+.link{position:relative;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid #2c2c31;padding-bottom:4px}
+.link::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left center;transition:transform .45s cubic-bezier(.65,0,.25,1)}   /* on hover a bright line draws in over the dim one, left to right */
+.link:hover::after,.link:focus-visible::after,.rc:hover .link::after{transform:scaleX(1)}
+
+/* Nav */
+.notice{border-bottom:1px solid var(--line);padding:10px var(--pad);text-align:center}
+.notice a{color:var(--body)}
+.notice a:hover{color:var(--ink)}
+nav{position:sticky;top:0;z-index:20;background:rgba(8,8,8,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:40px;height:68px}
+nav img{height:22px;display:block}
+nav ul{display:flex;gap:28px;list-style:none;margin-right:auto}
+nav li a{font-size:15px;color:var(--body);transition:color .18s}
+nav li a:hover{color:var(--ink)}
+nav .right{display:flex;align-items:center;gap:20px}
+nav .right>a:first-child{font-size:15px;color:var(--body)}
+.btn{min-width:200px;justify-content:center}   /* page buttons share one minimum width; the nav button stays compact */
+nav .btn{height:36px;padding:0 14px;min-width:0}
+@media(max-width:980px){nav ul{display:none}nav .right{margin-left:auto}}
+/* Products menu: a full-width panel that drops out of the nav and lays the products out on the lifecycle loop */
+nav ul{align-self:stretch;align-items:center}
+nav li.hasmega{align-self:stretch;display:flex;align-items:center}
+.megabtn{display:inline-flex;align-items:center;gap:7px;font-size:15px;color:var(--body);transition:color .18s;height:100%}
+.megabtn .chev{width:8px;height:5px;margin-top:1px;fill:none;stroke:var(--grey);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.2,.8,.2,1),stroke .2s}   /* a fine grey chevron */
+.megabtn:hover .chev{transform:translateY(1px);stroke:var(--body)}
+.hasmega.mopen .megabtn .chev{transform:rotate(180deg);stroke:var(--body)}
+.hasmega.mopen .megabtn,.megabtn:hover{color:var(--ink)}
+.mega{position:absolute;left:0;right:0;top:100%;background:#080808;border-bottom:1px solid var(--line);
+  opacity:0;visibility:hidden;transform:translate3d(0,-6px,0);transition:opacity .2s ease,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .2s}
+.hasmega.mopen .mega{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.mega::after{content:"";position:absolute;left:0;right:0;top:calc(100% + 1px);height:100vh;background:rgba(4,4,6,.62);pointer-events:none}
+.mega>.wrap{display:block;height:auto;padding-top:40px;padding-bottom:36px}
+/* the loop: the lifecycle runs along the top; the dashed return brings it back round, so no stage is the start or the end */
+.loop{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:40px}
+.loop::before{content:"";position:absolute;inset:0;border:1px dashed #2c2c31;border-top:0;border-radius:0 0 14px 14px;pointer-events:none}
+.loop .rail{position:absolute;left:0;right:0;top:0;height:1px;background:#2c2c31}
+.loop .rail i{position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;transform:scaleX(0);transform-origin:0 50%;transition:transform .2s ease}
+.hasmega.mopen .loop .rail i{transform:none;transition:transform .9s cubic-bezier(.5,0,.2,1) .05s}
+.loop .back{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);padding:0 12px;background:#080808;font-size:10px;white-space:nowrap}
+.stg{position:relative;padding:30px 22px 0;display:flex;flex-direction:column}
+.stg+.stg{border-left:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.stg>i{position:absolute;left:18px;top:-5px;width:9px;height:9px;background:#080808;border:1px solid var(--grey);transition:border-color .2s}
+.stg>i::after{content:"";position:absolute;inset:1px;background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;opacity:0;transition:opacity .2s}
+.stg.lit>i,.stg:hover>i{border-color:var(--blue)}
+.stg.lit>i::after,.stg:hover>i::after{opacity:1}
+.stg .mono.sh{font-size:11px;margin-bottom:10px;transition:color .2s}
+.stg .mono.sh b{font-weight:400;color:#3c3c42;margin-right:8px;transition:color .2s}
+.stg:hover .mono.sh,.stg.lit .mono.sh{color:var(--ink)}
+.stg:hover .mono.sh b,.stg.lit .mono.sh b{color:var(--violet)}
+.mi{position:relative;display:block;padding:12px 0 14px}
+.mi+.mi{border-top:1px solid var(--line)}
+.mi b{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-weight:500;font-size:15px;line-height:1.25;color:var(--ink);margin-bottom:5px}
+.mi b em{font-style:normal;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);border:1px solid #2c2c31;border-radius:3px;padding:2px 5px 1px}
+.mi b em.new{color:var(--ink);border-color:color-mix(in srgb,var(--violet) 60%,transparent)}
+.mi span{display:block;font-size:13px;line-height:1.42;color:var(--grey);transition:color .2s}
+.mi:hover span,.mi:focus-visible span{color:var(--body)}
+.mi[aria-current] b::before{content:"";width:6px;height:6px;background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+/* a product answers the pointer with one violet scan line drawing in beneath it, like the footer links */
+.mi::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;pointer-events:none;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%);
+  opacity:0;transform:scaleX(.2);transform-origin:0 50%;transition:opacity .2s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.mi:hover::after,.mi:focus-visible::after{opacity:1;transform:none;animation:vstatic .5s steps(1,end) infinite}
+.mi:focus-visible{outline:0}
+/* stages settle in along the line as it draws */
+.hasmega .stg{opacity:0;transform:translate3d(0,6px,0);transition:opacity .2s ease,transform .3s ease}
+.hasmega.mopen .stg{opacity:1;transform:none;transition:opacity .3s ease,transform .45s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*70ms + 60ms)}
+.mbase{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:28px;font-size:14px;color:var(--grey)}
+.mbase b{font-weight:400;color:var(--body)}
+@media(max-width:1180px){.loop{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.stg:nth-child(5){border-left:0}.loop .back{display:none}}
+@media(prefers-reduced-motion:reduce){.mega,.hasmega .stg,.loop .rail i{transition:none!important}.mi::after,.stg>i::after,.loop .rail i{animation:none!important}}
+
+footer{position:relative;border-top:0;padding:0 0 40px}
+/* scan-line top edge: the same short stack of fading violet lines as the card tops */
+footer .fline{display:block;height:18px;margin-bottom:calc(clamp(64px,7vw,104px) - 17px);background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 72%,transparent 100%),linear-gradient(90deg,rgba(0,0,0,.72) 0,rgba(0,0,0,.72) 52%,transparent 96%),linear-gradient(90deg,rgba(0,0,0,.5) 0,rgba(0,0,0,.5) 36%,transparent 86%),linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 24%,transparent 72%);
+  mask-image:linear-gradient(90deg,#000 0,#000 72%,transparent 100%),linear-gradient(90deg,rgba(0,0,0,.72) 0,rgba(0,0,0,.72) 52%,transparent 96%),linear-gradient(90deg,rgba(0,0,0,.5) 0,rgba(0,0,0,.5) 36%,transparent 86%),linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 24%,transparent 72%);
+  -webkit-mask-size:100% 2px,100% 1px,100% 1px,100% 1px;mask-size:100% 2px,100% 1px,100% 1px,100% 1px;
+  -webkit-mask-position:0 0,0 6px,0 11px,0 16px;mask-position:0 0,0 6px,0 11px,0 16px;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+@media(prefers-reduced-motion:reduce){footer .fline,.fstat i{animation:none!important}}
+/* the footer shares the divider above it with nobody: its own edge is the scan lines */
+footer{border-image:none}
+.fgrid{display:grid;grid-template-columns:minmax(240px,1.5fr) repeat(4,minmax(0,1fr));gap:48px 32px}
+.ftag{font-size:clamp(19.5px,1.62vw,23.8px);line-height:1.15;letter-spacing:-.02em;font-weight:500;color:var(--ink)}
+.ftag span{color:var(--grey)}
+.flogo{position:relative;height:clamp(30px,2.6vw,38px);aspect-ratio:4.5982;margin-bottom:28px;-webkit-mask:url(depot-logo-horizontal-on-dark.svg) center/100% 100% no-repeat;mask:url(depot-logo-horizontal-on-dark.svg) center/100% 100% no-repeat}
+.flogow{width:max-content;filter:drop-shadow(-1.5px 0 0 rgba(255,70,110,.6)) drop-shadow(1.5px 0 0 rgba(90,214,245,.6))}
+@media(prefers-reduced-motion:reduce){.flogo i,.whyturn .wm::before{animation:none}}
+/* flat in whichever purple the Rest swatch is set to; only the grain on top of it shifts, and slowly */
+.flogo i{position:absolute;inset:0;background-color:#6f8bff;background-image:var(--grain),var(--streak),linear-gradient(90deg,var(--violet),var(--blue));background-size:180px 180px,320px 320px,100% 100%;animation:vstatic .5s steps(1,end) infinite;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+@media(prefers-reduced-motion:reduce){.flogo i::after{animation:none}}
+.ftag{margin:0}
+.fmark{position:relative;margin-top:clamp(64px,7vw,112px);aspect-ratio:385/112;-webkit-mask:var(--wm) center/100% 100% no-repeat;mask:var(--wm) center/100% 100% no-repeat}
+.fmark i{position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+@media(prefers-reduced-motion:reduce){.fmark i{animation:none}}
+footer .fh{color:var(--ink);margin-bottom:20px}
+footer nav{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
+footer nav ul{list-style:none;display:grid;gap:13px;margin:0}
+footer nav li a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);transition:color .2s}
+footer nav li a em{font-style:normal;color:var(--blue);-webkit-text-stroke:.4px var(--blue)}
+footer a:hover{color:var(--ink)}
+/* links answer quietly: one violet scan line draws in under the one beneath the pointer */
+footer nav li a{position:relative}
+footer nav li a::before{content:"";position:absolute;left:0;right:-10px;bottom:-7px;height:5px;pointer-events:none;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%);
+  -webkit-mask-size:100% 1px;mask-size:100% 1px;-webkit-mask-position:0 0;mask-position:0 0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  opacity:0;transform:scaleX(.2);transform-origin:0 50%;transition:opacity .2s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;transform:none;animation:vstatic .5s steps(1,end) infinite}
+@media(prefers-reduced-motion:reduce){footer nav li a::before{transition:none;animation:none!important}}
+/* one live line in the base bar */
+.fstat{margin-left:auto;display:inline-flex;align-items:center;gap:10px;color:var(--grey)}
+.fstat i{width:8px;height:8px;background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.fbase .ftheme{margin-left:0}
+@media(max-width:980px){.fstat{margin-left:0}}
+.fbase{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:clamp(28px,3vw,44px);padding-top:24px;border-top:1px solid var(--line);color:var(--grey)}
+.fbase ul{display:flex;gap:24px;list-style:none;flex-wrap:wrap}
+.ftheme{margin-left:auto;display:flex;border:1px solid var(--line)}
+.ftheme button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--grey);background:none;border:0;padding:8px 14px;cursor:pointer}
+.ftheme button+button{border-left:1px solid var(--line)}
+.ftheme button.on{color:var(--ink);background:#141416}
+@media(max-width:980px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.ftag{grid-column:1/-1}.ftheme{margin-left:0}}
+
+.end{text-align:center;padding-bottom:clamp(72px,9vw,130px)}
+.end .cta{justify-content:center}   /* the closing call to action sits on the centre line */
+.end h2{font-size:clamp(40px,6vw,84px);line-height:.92;letter-spacing:-.03em;margin-bottom:40px}
+.thead{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.thead h2{font-family:var(--mono);font-weight:400;font-size:13px;letter-spacing:.14em;text-transform:uppercase;line-height:1;color:var(--grey)}
+@keyframes vstatic{0%{background-position:0 0,0 0}20%{background-position:-47px 23px,61px -14px}40%{background-position:31px -58px,-92px 37px}60%{background-position:-73px 11px,18px 83px}80%{background-position:56px 69px,-41px -66px}}
+/* ---------- Depot CI page ---------- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vs{background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.edge{position:relative}
+.edge::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:18px;pointer-events:none;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 72%,transparent 100%),linear-gradient(90deg,rgba(0,0,0,.72) 0,rgba(0,0,0,.72) 52%,transparent 96%),linear-gradient(90deg,rgba(0,0,0,.5) 0,rgba(0,0,0,.5) 36%,transparent 86%);
+  mask-image:linear-gradient(90deg,#000 0,#000 72%,transparent 100%),linear-gradient(90deg,rgba(0,0,0,.72) 0,rgba(0,0,0,.72) 52%,transparent 96%),linear-gradient(90deg,rgba(0,0,0,.5) 0,rgba(0,0,0,.5) 36%,transparent 86%);
+  -webkit-mask-size:100% 2px,100% 1px,100% 1px;mask-size:100% 2px,100% 1px,100% 1px;-webkit-mask-position:0 0,0 6px,0 11px;mask-position:0 0,0 6px,0 11px;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+@media(prefers-reduced-motion:reduce){.vs,.edge::before{animation:none}}
+
+/* Hero */
+.cihero{border-top:0;padding:clamp(56px,7vw,104px) 0 clamp(72px,9vw,130px)}
+.cihero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px clamp(40px,5vw,88px);align-items:center}
+.where{display:flex;align-items:center;gap:0;margin-bottom:44px;font-size:11px}
+.where span{display:flex;align-items:center;gap:8px;padding-right:14px;color:#3c3c42}
+.where span::before{content:"";width:7px;height:7px;border:1px solid #3c3c42}
+.where span+span{padding-left:14px;border-left:1px solid var(--line)}
+.where span.on{color:var(--ink)}
+.where span.on::before{border-color:var(--blue);background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.cihero h1 .grey{display:block}
+.cihero h1 .nw{white-space:nowrap}
+/* Product name: a plain mono eyebrow, the same as every section's label, only brighter */
+.pname{margin-bottom:26px;font-size:12px;color:var(--ink)}
+.cihero .cta{margin-top:0}
+.cihero p.body{font-size:clamp(18px,1.5vw,22px);margin:32px 0 36px;max-width:30em}   /* same as the home hero */   /* the home hero's rhythm: a tight heading, then 32-36px to what follows */
+/* hero visual: the Script cube from the home page, turning its layers */
+.cicube{position:relative;align-self:stretch;min-height:440px}
+.cicube .advstage{position:absolute;inset:-90px -70px -90px -170px}   /* a big stage, spilling past the column, so the cheetah runs large */
+.cicube canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media(max-width:960px){.cihero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.fine{margin-top:16px;font-size:11px}
+@media(max-width:980px){.cihero .wrap{grid-template-columns:1fr}}
+
+/* Fast by design: the same workflow on two engines, side by side */
+.cmp .head2{margin-bottom:clamp(40px,5vw,64px)}
+.cmp .head2 .mono{margin-bottom:22px}
+.cmp .head2 .body{margin-top:24px;max-width:38em}
+.cmp .head2 .link{display:inline-block;margin-top:28px}
+.cmp .head2{text-align:center}   /* centred, like Why and Pricing */
+.cmp .head2 .body{margin-left:auto;margin-right:auto;max-width:34em;text-wrap:balance}
+.cmp .head2 h2 .grey{display:block}   /* two stacked lines, like the other centred headers */
+.cmpbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:11px}
+.cmpbar button{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);transition:color .2s}
+.cmpbar button:hover{color:var(--ink)}
+.lanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px;align-items:stretch}
+.lane{border:1px solid var(--line);background:#0a0a0c;padding:30px 28px 26px}
+.lane.dp{border-color:#2c2c31;background:#0c0c0f}
+.lane .lh{display:flex;align-items:center;gap:12px;margin-bottom:22px;font-size:22px;font-weight:500;letter-spacing:-.015em}
+.lane .lh svg,.lane .lh img{width:20px;height:20px;flex:none}
+.lane.gh .lh{color:var(--body)}
+.badge{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);opacity:0;transform:translateY(3px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.badge::before{content:"";width:7px;height:7px;background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.lane.fin .badge{opacity:1;transform:none}
+.step{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 0 14px;font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+.step .ck{width:14px;height:10px;opacity:0;transition:opacity .2s}
+.step .ck path{fill:none;stroke:var(--body);stroke-width:1.5}
+.lane.dp .step .ck path{stroke:var(--blue)}
+.step .t{font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.step .bar{grid-column:2/-1;position:relative;height:4px;background:#17171a;overflow:hidden}
+.step .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:#4a4a52}
+.lane.dp .step .bar i{background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.step.go{color:var(--body)}
+.step.done{color:var(--ink)}
+.step.done .ck{opacity:1}
+.step .t,.lane .tot b{text-transform:none}
+.lane .tot{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;margin-top:14px;padding-top:16px;border-top:1px dashed #232327;font-family:var(--mono);font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+.lane .tot b{grid-column:3;font-weight:400;font-variant-numeric:tabular-nums;color:var(--body)}
+.lane .tot span{grid-column:2}
+.lane.dp.fin .tot b{color:var(--ink)}
+.cmpnote{margin-top:16px;font-size:10px;color:#3c3c42}
+@media(max-width:860px){.lanes{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.lane.dp .step .bar i,.badge::before{animation:none}}
+
+/* Section heads */
+.sh2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 64px;align-items:end;margin-bottom:clamp(44px,5vw,72px)}
+.sh2 .mono{grid-column:1/-1}
+.sh2 h2 .grey{display:block}
+.sh2 .body{justify-self:end;text-wrap:pretty}
+@media(max-width:860px){.sh2{grid-template-columns:1fr}.sh2 .body{justify-self:start}}
+
+/* Engine diagram */
+.eng .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px clamp(40px,5vw,96px);align-items:start}
+.eng .txt{position:sticky;top:120px}
+.eng .txt .mono{margin-bottom:24px}
+.eng .txt .body{margin:28px 0 32px}
+.dia{display:grid;gap:0}
+.ins{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ins span{display:flex;align-items:center;justify-content:center;height:46px;border:1px solid #2c2c31;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--body);background:#0b0b0d}
+.wires{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;height:44px}
+.wires i,.down i{position:relative;justify-self:center;width:1px;height:100%;background:#2c2c31;overflow:hidden}
+.wires i::after,.down i::after{content:"";position:absolute;left:0;width:1px;height:14px;top:-14px;background:var(--violet);box-shadow:0 0 6px var(--violet);animation:drip 2.4s cubic-bezier(.5,0,.5,1) infinite;animation-delay:var(--d,0s)}
+@keyframes drip{0%{top:-14px}60%,100%{top:100%}}
+.box{border:1px solid #2c2c31;background:#0b0b0d;padding:30px 24px 24px}
+.box .bh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}
+.box .bh b{font-weight:500;font-size:22px;letter-spacing:-.015em}
+.box .bh .mono{font-size:11px}
+.caps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.caps span{display:flex;align-items:center;gap:10px;padding:15px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:var(--body);transition:color .2s,background .2s}
+.caps span::before{content:"";flex:none;width:6px;height:6px;background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;opacity:.55;transition:opacity .2s}
+.caps span:hover{color:var(--ink);background:#111114}
+.caps span:hover::before{opacity:1}
+.down{display:grid;grid-template-columns:1fr 1fr;height:44px}
+.layers{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.layers div{padding:18px 18px 4px 0}
+.layers div+div{padding-left:18px;border-left:1px solid var(--line)}
+.layers small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
+.layers p{font-size:14px;line-height:1.45;color:var(--grey)}
+.box.sw{background:repeating-linear-gradient(180deg,transparent 0 5px,rgba(160,51,255,.025) 5px 6px),#0b0b0d}
+@media(max-width:980px){.eng .wrap{grid-template-columns:1fr}.eng .txt{position:static}}
+@media(max-width:620px){.caps{grid-template-columns:1fr 1fr}.ins{grid-template-columns:1fr 1fr}.wires{display:none}}
+@media(prefers-reduced-motion:reduce){.wires i::after,.down i::after{animation:none;display:none}}
+
+/* Features */
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.feat{position:relative;padding:34px 32px 38px 0;border-bottom:1px solid var(--line)}
+.feat:not(:nth-child(3n+1)){padding-left:32px;border-left:1px solid var(--line)}
+.feat p.n{font-size:11px;margin-bottom:44px;max-width:none;color:var(--grey);transition:color .25s}
+.feat h3{font-size:clamp(22px,1.9vw,28px);line-height:1.05;letter-spacing:-.02em;margin-bottom:14px}
+.feat p{font-size:16px;line-height:1.45;color:var(--grey);max-width:24em;transition:color .25s}
+.feat::after{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;opacity:0;transform:scaleX(.15);transform-origin:0 50%;transition:opacity .25s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.feat:hover::after{opacity:1;transform:none;animation:vstatic .5s steps(1,end) infinite}
+.feat:hover p{color:var(--body)}
+.feat:hover p.n{color:var(--ink)}
+@media(max-width:900px){.feats{grid-template-columns:1fr 1fr}.feat,.feat:not(:nth-child(3n+1)){padding:28px 24px 32px 0;border-left:0}.feat:nth-child(2n){padding-left:24px;border-left:1px solid var(--line)}}
+@media(max-width:600px){.feats{grid-template-columns:1fr}.feat:nth-child(2n){padding-left:0;border-left:0}}
+
+/* CLI */
+.cli{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:0;border:1px solid #2c2c31}
+.cmds{list-style:none;border-right:1px solid #2c2c31}
+.cmds li+li{border-top:1px solid var(--line)}
+.cmds button{position:relative;display:block;width:100%;text-align:left;padding:18px 22px 18px 24px;transition:background .2s}
+.cmds code{display:block;font-family:var(--mono);font-size:14px;color:var(--body);margin-bottom:5px;transition:color .2s}
+.cmds span{display:block;font-size:14px;line-height:1.4;color:var(--grey)}
+.cmds button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;opacity:0;transition:opacity .2s}
+.cmds button:hover code{color:var(--ink)}
+.cmds button[aria-selected=true]{background:#0e0e11}
+.cmds button[aria-selected=true] code{color:var(--ink)}
+.cmds button[aria-selected=true]::before{opacity:1;animation:vstatic .5s steps(1,end) infinite}
+.term{display:flex;flex-direction:column;background:#060607;min-height:100%}
+.term header{display:flex;justify-content:space-between;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line);font-size:11px}
+.term header i{display:inline-flex;gap:6px}
+.term header i b{width:8px;height:8px;border:1px solid #2c2c31}
+.term pre{flex:1;margin:0;padding:22px 22px 26px;font-family:var(--mono);font-size:13px;line-height:1.75;color:var(--body);white-space:pre-wrap;word-break:break-word}
+.term pre .p{color:var(--grey)}
+.term pre .c{color:var(--ink)}
+.term pre .ok{color:#8fe3b5}
+.term pre .bad{color:#ff8a8a}
+.term pre .v{color:#c79bff}
+.term pre .cur{display:inline-block;width:8px;height:15px;vertical-align:-3px;background:var(--ink);animation:blink 1.1s steps(1,end) infinite}
+@keyframes blink{50%{opacity:0}}
+.term pre .ln{display:block;opacity:0;animation:lnin .01s forwards;animation-delay:calc(var(--k)*90ms)}
+@keyframes lnin{to{opacity:1}}
+.term footer{display:flex;gap:24px;padding:14px 22px;border-top:1px solid var(--line)}
+.clirefs{display:flex;gap:28px;margin-top:28px}
+@media(max-width:900px){.cli{grid-template-columns:1fr}.cmds{border-right:0;border-bottom:1px solid #2c2c31}}
+@media(prefers-reduced-motion:reduce){.term pre .ln{animation:none;opacity:1}.term pre .cur{animation:none}}
+
+/* Debuggable */
+.dbg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}   /* one joined row, like Why and Pricing */
+.dbg div{display:flex;flex-direction:column;align-items:center;padding:38px 32px 40px}
+.dbg div+div{border-left:1px solid var(--line)}
+@media(max-width:860px){.dbg{grid-template-columns:1fr}.dbg div+div{border-left:0;border-top:1px solid var(--line)}}
+.dbg b{display:block;font-weight:500;font-size:20px;letter-spacing:-.01em;margin-bottom:10px}
+.dbg p{font-size:16px;color:var(--grey);line-height:1.45;max-width:24em}
+.dbg code{font-family:var(--mono);font-size:12px;color:var(--body);display:inline-block;margin-top:22px;padding:7px 12px;border:1px solid #232327;background:#0c0c0f;letter-spacing:.02em}
+@media(max-width:860px){.dbg{grid-template-columns:1fr;gap:28px}}
+
+/* Pricing */
+.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.price div{padding:30px 24px 0 0}
+.price div+div{padding-left:24px;border-left:1px solid var(--line)}
+.price b{display:block;font-weight:500;font-size:clamp(44px,5.6vw,84px);letter-spacing:-.035em;line-height:1;margin-bottom:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.price div:first-child b{color:var(--ink)}
+.price div+div b{color:var(--grey)}
+.price .mono{font-size:11px}
+.price+.link{display:inline-block;margin-top:44px}
+/* pricing is set centred: header, the three figures and the link on one axis */
+#why .sh2,#why .feat,#debug .sh2,.dbg div{text-align:center}
+#why .sh2,#debug .sh2{display:flex;flex-direction:column;align-items:center;gap:0}
+#why .sh2 h2,#debug .sh2 h2{margin-top:22px}
+#why .sh2 .body,#debug .sh2 .body{justify-self:auto;margin-top:26px;max-width:30em}
+#why .feat,#why .feat:not(:nth-child(3n+1)){padding:38px 32px 42px}
+#why .feat p{margin-left:auto;margin-right:auto}
+@media(max-width:860px){#why .feat,#why .feat:not(:nth-child(3n+1)){padding:32px 20px 36px}}
+#pricing .price div{padding:34px 24px 0}
+#pricing .price+.link{margin-top:48px}
+@media(max-width:700px){#pricing .price{grid-template-columns:1fr}#pricing .price div+div{border-left:0;border-top:1px solid var(--line);padding-bottom:30px}}
+@media(max-width:860px){.price{grid-template-columns:1fr}.price div+div{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:28px}}
+
+/* Resources */
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rc{display:flex;flex-direction:column;min-height:250px;padding:34px 26px 24px;border:1px solid var(--line);background:#0a0a0c;transition:border-color .25s,background .25s}
+.rc::before{opacity:0;transition:opacity .25s}
+.rc:hover{border-color:#2c2c31;background:#0d0d10}
+.rc:hover::before{opacity:1}
+.rc .mono{font-size:11px}
+.rc b{display:block;font-weight:500;font-size:26px;letter-spacing:-.02em;margin:40px 0 10px}
+.rc p{font-size:15px;color:var(--grey);line-height:1.45;margin-bottom:28px}
+.rc .link{align-self:flex-start;margin-top:auto}
+
+@media(max-width:860px){.res{grid-template-columns:1fr}}
+
+.pick{position:fixed;right:16px;bottom:16px;z-index:50;display:grid;gap:0;padding:2px 12px;width:356px;box-sizing:border-box;overflow-x:hidden;max-height:calc(100vh - 32px);overflow:auto;background:#111;border:1px solid #2c2c31;border-radius:8px}
+.pick details+details{border-top:1px solid #232327}
+.pick .pickbar{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;margin:0 -12px;padding:7px 8px 7px 12px;background:#111;border-bottom:1px solid #232327;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);cursor:grab;user-select:none;touch-action:none}   /* drag the panel by this bar */
+.pick.drag .pickbar{cursor:grabbing}
+.pick .pickbar span::before{content:"";display:inline-block;width:8px;height:5px;margin-right:9px;vertical-align:1px;background:repeating-linear-gradient(#55555c 0 1px,transparent 1px 2px)}   /* grip */
+.pick .pickbar .pickmin{width:22px;height:22px;padding:0;border:0;border-radius:4px;background:none;cursor:pointer;display:grid;place-items:center}
+.pick .pickbar .pickmin:hover{background:#1c1c20}
+.pick .pickbar .pickmin i{width:9px;height:1px;background:var(--grey)}
+.pick.min{width:auto;padding:0 12px;overflow:hidden}
+.pick.min details{display:none}
+.pick.min .pickbar{margin:0 -12px;border-bottom:0;cursor:pointer;gap:14px}
+.pick.min .pickbar .pickmin i{height:9px;width:9px;background:none;border:1px solid var(--grey);border-radius:1px}   /* minimised: a small bar in the corner; click it to open */
+.pick{interpolate-size:allow-keywords}
+.pick .dots{display:flex;gap:5px;margin-left:auto;transition:opacity .24s ease,transform .32s cubic-bezier(.3,.7,.2,1)}
+.pick .dots u{width:12px;height:12px;border-radius:50%;text-decoration:none}
+.pick summary .dots+i{margin-left:0!important}
+.pick details[open] .dots{opacity:0;transform:translateY(6px) scale(.8)}
+.pick details::details-content{height:0;opacity:0;overflow:hidden;transition:height .32s cubic-bezier(.3,.7,.2,1),opacity .24s ease,content-visibility .32s allow-discrete}
+.pick details[open]::details-content{height:auto;opacity:1}
+@media(prefers-reduced-motion:reduce){.pick details::details-content{transition:none}}
+.pick summary{display:flex;align-items:center;gap:10px;padding:10px 0;cursor:pointer;list-style:none;user-select:none}
+.pick summary::-webkit-details-marker{display:none}
+.pick summary b{font-weight:400;color:var(--ink);margin-left:auto}
+.pick summary i{width:6px;height:6px;border-right:1px solid var(--grey);border-bottom:1px solid var(--grey);transform:rotate(45deg);margin:-3px 2px 0 0;transition:transform .2s}
+.pick summary b+i{margin-left:0}.pick summary i:first-of-type:not(b+i){margin-left:auto}
+.pick details[open] summary i{transform:rotate(-135deg);margin-top:3px}
+.pick details>div{margin-bottom:8px}.pick details>div:last-child{margin-bottom:12px}
+.pick .herorow{flex-wrap:wrap}
+.pick .picklab{margin:9px 0 7px;font-size:9px;letter-spacing:.16em;color:var(--grey)}
+.pick .row{display:flex;gap:8px;align-items:center}
+.pick .row span{min-width:118px}
+.pick button{width:26px;height:26px;border-radius:50%;border:2px solid transparent}
+.pick button[aria-pressed=true]{border-color:var(--ink)}
+.pick .herorow{display:flex;gap:8px;align-items:center}.pick .herorow span{min-width:118px}
+.pick .herorow button{width:auto;height:26px;padding:0 12px;border-radius:13px;border:1px solid #2c2c31;background:none;color:var(--grey);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.pick .herorow button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.pname.chip{display:inline-block;padding:9px 14px;border:1px solid #2c2c31;background:#0c0c0f;letter-spacing:.16em;line-height:1.5;overflow:hidden}   /* the Chip variant of the product name */
+
+/* Every text link uses the violet scan-line underline: short at rest, extends left to right on hover */
+.link{border-bottom:0!important;padding-bottom:10px}
+.link::after{bottom:0;height:1px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%);
+  animation:none;transform-origin:0 50%;transform:scaleX(.32)!important;transition:transform .55s cubic-bezier(.45,.05,.2,1)}
+.link:hover::after,.link:focus-visible::after,.rc:hover .link::after{transform:scaleX(1)!important}
+
+/* The line runs 10% past the word, so on hover its faded tail clears the right edge; the rest length stays the same */
+.link::after,.link.csl::after{right:-10%!important;transform:scaleX(.29)!important}
+.link:hover::after,.link:focus-visible::after,.rc:hover .link::after,.link.csl:hover::after,.link.csl:focus-visible::after{transform:scaleX(1)!important}
+
+/* Bottleneck cards: no eyebrows; colour comes from the violet scan line on each card's top edge, short at rest and running across on hover */
+#why .feat::after{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%)}
+#why .feat:hover::after{transform:none}
+#why .feat h3{margin-top:6px}
+
+#why .ficon{display:block;width:168px;height:112px;margin:0 auto 10px}
+#why .feat h3{margin-top:0}
+
+/* No separator above the CLI section; with no line the gap between sections is 200px */
+#cli{border-top:0!important;padding-top:50px!important}
+#engine{border-top:0!important;padding-top:50px!important}
+#loop{border-top:0!important;padding-top:50px!important}
+#pricing{border-top:0!important;padding-top:50px!important}
+.end{border-top:0!important;padding-top:50px!important}
+
+/* Agent loop: the steps on the left light up in turn as the agent's session plays out on the right */
+#loop .sh2 h2{max-width:none} #loop .sh2 h2 .grey{white-space:nowrap}
+#loop .sh2 code{font-family:var(--mono);font-size:.9em;color:var(--ink)}
+.loopbox{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);border:1px solid #2c2c31}
+.lsteps{list-style:none;margin:0;padding:0;border-right:1px solid #2c2c31}
+.lsteps li+li{border-top:1px solid var(--line)}
+.lsteps{display:flex;flex-direction:column} .lsteps li{flex:1;display:flex} .lsteps button{flex:1}   /* the six steps share the full height, so no gap under Commit */
+.lsteps button{position:relative;display:block;width:100%;text-align:left;padding:16px 22px 16px 24px;transition:background .25s}
+.lsteps b{display:block;font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-bottom:5px;transition:color .25s}
+.lsteps span{display:block;font-size:14px;line-height:1.4;color:var(--grey);transition:color .25s}
+.lsteps button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;opacity:0;transition:opacity .25s}
+.lsteps button.on{background:#0e0e11}
+.lsteps button.on b{color:var(--ink)} .lsteps button.on span{color:var(--body)}
+.lsteps button.on::before{opacity:1;animation:vstatic .5s steps(1,end) infinite}
+.lsteps button.done b{color:var(--body)}
+.lsteps button[data-s="2"].on b{color:#ff8a8a} .lsteps button[data-s="4"].on b{color:#8fe3b5}
+.lterm .ln{display:block}
+.lterm .ln.old{opacity:.45}
+@media(max-width:900px){.loopbox{grid-template-columns:1fr}.lsteps{border-right:0;border-bottom:1px solid #2c2c31}}
+
+/* Pricing: split header like the other sections, then a live meter that bills a 10-minute run by the second */
+.meter{border:1px solid #2c2c31;padding:26px 28px 24px;margin-bottom:0}
+.mhead,.mfoot{display:flex;justify-content:space-between;font-size:11px;color:var(--grey)}
+.mhead b{font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums}
+.mbar{position:relative;display:flex;height:14px;margin:18px 0 14px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px)}
+.mrun{flex:0 0 72%;transform-origin:0 50%;transform:scaleX(0);background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.midle{flex:1;opacity:0;transition:opacity .6s;background:repeating-linear-gradient(90deg,#2c2c31 0 1px,transparent 1px 6px)}
+.midlel{opacity:0;transition:opacity .6s}
+.meter.done .midle,.meter.done .midlel{opacity:1}
+#pricing .price{border-top:0;border:1px solid #2c2c31;border-top:0}
+#pricing .price div{padding:30px 28px 32px}
+#pricing .price div+div{padding-left:28px}
+#pricing .price+.link{margin-top:40px}
+
+/* Resource cards: interesting at rest. Dim scan-line top edge always on, a real command in a mini terminal line; hover brightens both */
+.rc::before{opacity:.38!important;transition:opacity .25s}
+.rc:hover::before{opacity:1!important}
+.rc b{margin-top:22px!important}
+.rcmd{display:flex;align-items:center;gap:10px;margin-top:28px;padding:12px 14px;border:1px solid var(--line);background:#060607;font-family:'Favorit Mono',ui-monospace,monospace;font-size:12.5px;color:#c9c9d1;white-space:nowrap;overflow:hidden;transition:border-color .25s,color .25s}
+.rcmd i{font-style:normal;color:var(--violet)}
+.rcmd em{font-style:normal;margin-left:auto;color:#8fe3b5;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.rcmd::after{content:"";width:7px;height:14px;background:var(--violet);opacity:0;margin-left:2px}
+.rcmd:has(em)::after{display:none}
+.rc:hover .rcmd{border-color:#2c2c31;color:#fff}
+.rc:hover .rcmd::after{animation:rcblink 1s steps(1,end) infinite}
+@keyframes rcblink{0%{opacity:1}50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.rc:hover .rcmd::after{animation:none;opacity:1}}
+
+/* Accents use the animated static (site rule): the Strand fibre texture that replaced it here has been removed */
+
+/* Footer logo, as on the home page: shaking purple-blue static, tunes in with a colour split; hover opens scan lines */
+.flogo i::before{content:"";position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;opacity:0;transition:opacity .35s ease}
+.flogo.tune i::before{opacity:1;transition:none}
+
+/* Loop steps: readable at rest (Kyle: the left column was hard to read). Inactive steps use body grey, not the dim grey;
+   the active step still stands out with white text, its violet bar and darker row */
+.lsteps b{color:var(--body)}
+.lsteps span{font-size:15px;line-height:1.45;color:var(--body);opacity:.8}
+.lsteps button.on b{color:var(--ink)}
+.lsteps button.on span{color:var(--ink);opacity:1}
+.lsteps button.done b{color:var(--body)}
+.lsteps button:hover span{opacity:1}
+
+/* Engine copy split into a lead and three short points (Kyle: the paragraph felt dense) */
+.engpts{list-style:none;margin:30px 0 48px!important;padding:0;display:grid;gap:16px}
+.engpts li{position:relative;padding-left:22px;color:var(--body);line-height:1.4}
+.engpts li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;background-color:#00aaff;background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.engpts b{font-weight:400;color:var(--ink)}
+.eng .txt .body:has(+.engpts){margin-bottom:0!important}
+.eng .txt .engpts+.link{display:inline-block}   /* the list's bottom margin sets the gap above the link */
+@media(prefers-reduced-motion:reduce){.engpts li::before{animation:none}}
+
+/* Pricing comparison: Depot's per-second bar above GitHub's minute-rounded bar, on one 12-minute scale */
+.meter.cmp .mrow{margin-top:22px}
+.meter.cmp .mlab{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+.meter.cmp .mlab b{font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums}
+.meter.cmp .gh .mlab b{color:var(--body)}
+.meter.cmp .mbar{margin:10px 0 0}
+.meter.cmp .mrun{flex:0 0 100%}
+.meter.cmp .mgh{flex:0 0 100%;transform-origin:0 50%;transform:scaleX(0);transition:transform .18s ease-out;background:#3a3a41}
+.meter.cmp .gh .mbar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/12 - 1px),#0a0a0a calc(100%/12 - 1px) calc(100%/12));pointer-events:none}   /* minute ticks, so the jumps read as whole minutes */
+.meter.cmp .mfoot{margin-top:18px}
+
+/* stopwatch beside the run clock */
+.meter .mtime{display:inline-flex;align-items:center;gap:8px}
+.meter .mtimer{color:var(--grey);flex:none;transform:translateY(-.5px)}
+
+/* Status in the CLI cards reads heavier as a small tinted chip (the mono face has only one weight, so no faux bold) */
+.rcmd em{padding:4px 8px 3px;border:1px solid rgba(143,227,181,.32);background:rgba(143,227,181,.1);color:#a6f0c6;line-height:1}
+
+/* ===== Depot Code page ===== */
+/* Commit: push traffic instead of a boxed diff. Agents' pushes stream in on lanes; Git servers are added as load rises */
+.ptraffic{position:relative;margin-top:clamp(28px,3vw,44px)}
+.ptraffic .pt-top,.ptraffic .pt-stats{display:flex;gap:28px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+.ptraffic .pt-top{justify-content:space-between}
+.ptraffic .pt-top b{color:var(--ink);font-weight:400}
+.ptraffic .pt-cv{display:block;width:100%;height:clamp(220px,21vw,280px);margin:14px 0 16px}
+.ptraffic .pt-stats{flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+.ptraffic .pt-stats b{display:inline-block;margin-left:10px;color:var(--ink);font-weight:400;min-width:3.2em}
+.ptraffic .pt-mir{margin-left:auto}
+.ptraffic .pt-mir{margin-left:0}
+.ptraffic .pt-stats{border-top:0;padding-top:0}
+.ptraffic .pt-stats{justify-content:flex-end}
+.ptraffic .pt-cv{margin-bottom:6px!important}
+/* the mirror status sits under the rack, so the link line meets it */
+.ptraffic .pt-mir{margin-left:0;display:inline-flex;align-items:center;gap:10px}
+.ptraffic .pt-mir b{margin-left:0;min-width:0}
+.ptraffic .pt-mir i{width:6px;height:6px;border-radius:50%;background:var(--dim);transition:background .3s ease,box-shadow .3s ease}
+.ptraffic .pt-mir.on i{background:var(--violet);box-shadow:0 0 8px rgba(160,51,255,.6)}
+.ptraffic .pt-ms{opacity:0;transition:opacity .35s ease}
+.ptraffic .pt-ms:not(:empty){margin-left:4px}
+.ptraffic .pt-mir.on .pt-ms{opacity:1}
+/* hero visual: live push traffic into Depot Code */
+.cihero .ptraffic{margin-top:0;align-self:center}
+.cihero .ptraffic .pt-cv{height:clamp(280px,27vw,380px)}
+.pname em{font-style:normal;margin-left:10px;padding:3px 7px 2px;border:1px solid #2c2c31;color:var(--grey);font-size:10px;letter-spacing:.14em}
+
+#ways{border-top:0!important;padding-top:50px!important}   /* no divider: 150px + 50px = 200px, the site pattern */
+/* section subtitles on the right: lines are balanced, then the box shrinks to its longest line, so that line ends on the panel's right edge */
+.sh2 .body{text-wrap:balance}
+/* tighter gap between a section's header and the box under it (was 44-72px) */
+.sh2{margin-bottom:clamp(32px,3.4vw,48px)}
+#arch,#onpush,#faq,#resources{border-top:0!important;padding-top:50px!important}   /* no dividers: 150px + 50px = 200px, the site pattern */
+
+/* ===== Depot Cache page ===== */
+/* hero: the same build run twice. Run 1 builds every target; run 2, on another machine with one file changed, takes the rest from the cache */
+.cbuild{border:1px solid #2c2c31;padding:24px 28px 22px;align-self:center}
+.cbuild .cb-top,.cbuild .cb-foot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--grey)}
+.cbuild .cb-cmd{text-transform:none;color:var(--body);letter-spacing:.02em}.cbuild .cb-cmd i{font-style:normal;color:var(--grey);margin-right:6px}
+.cbuild .cb-run{letter-spacing:.12em;text-transform:uppercase;transition:color .3s}
+.cbuild.warm .cb-run{color:var(--ink)}
+.cbuild .cb-rows{margin:18px 0 20px;border-top:1px solid #222227}
+.cbuild .cbr{display:grid;grid-template-columns:minmax(0,170px) 1fr 74px;align-items:center;gap:16px;height:34px;border-bottom:1px solid #222227}
+.cbuild .cbn{text-transform:none;letter-spacing:.02em;font-size:12px;color:var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbuild .cbb{height:8px;position:relative}
+.cbuild .cbb i{position:absolute;left:0;top:0;bottom:0;width:0;background:#3a3a41}
+.cbuild .cbr.hit .cbb i{background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.cbuild .cbs{font-weight:400;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#4a4a52;text-align:right;white-space:nowrap}
+.cbuild .cbr.run .cbs{color:var(--grey)}
+.cbuild .cbr.done .cbs{color:var(--body)}
+.cbuild .cbr.hit .cbs{color:var(--ink)}
+.cbuild .cb-time{display:inline-flex;align-items:center;gap:8px}.cbuild .cb-time b{font-weight:400;color:var(--body);font-variant-numeric:tabular-nums}
+.cbuild .mtimer{color:var(--grey)}
+.cbuild .cb-hits{display:inline-flex;align-items:center;gap:8px;letter-spacing:.04em}
+.cbuild .cb-hits i{width:8px;height:8px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.cbuild .cb-hits b{font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums}
+@media (max-width:560px){.cbuild{padding:20px 18px}.cbuild .cbr{grid-template-columns:minmax(0,120px) 1fr 64px;gap:10px}}
+
+/* tool logos: the live page's ten integrations, white marks on the grid lines; a static bar runs along the bottom on hover */
+#why .tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #222227;border-left:1px solid #222227}
+#why .tl{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:34px;height:150px;padding:24px 22px 20px;border-right:1px solid #222227;border-bottom:1px solid #222227;color:var(--body);transition:background .25s}
+#why .tlg{display:flex;align-items:center;height:28px;color:var(--ink)}#why .tlg svg{height:28px;width:auto;max-width:44px;display:block}#why .tlg.wide svg{height:44px;max-width:none;margin-left:-4px}
+#why .tl b{font-weight:400;font-family:var(--mono);font-size:13px;letter-spacing:.02em;text-transform:none;color:var(--grey);transition:color .25s}   /* small mono caption under each logo, in the tool's own capitalisation */
+#why .tlx{position:absolute;right:22px;bottom:22px;font-style:normal;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);opacity:0;transform:translateX(-4px);transition:opacity .25s,transform .25s}
+#why .tl::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1);background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+#why .tl:hover,#why .tl:focus-visible{background:rgba(255,255,255,.02);outline:none}
+#why .tl:hover b,#why .tl:focus-visible b{color:var(--ink)}
+#why .tl:hover .tlx,#why .tl:focus-visible .tlx{opacity:1;transform:none}
+#why .tl:hover::after,#why .tl:focus-visible::after{transform:scaleX(1)}
+@media (max-width:900px){#why .tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){#why .tools{grid-template-columns:repeat(2,minmax(0,1fr))}#why .tl{height:120px}}
+/* three steps: panel on the left, steps on the right; the selected step fills its bar, then the next one takes over */
+#steps{border-top:0!important;padding-top:50px!important}
+#steps .stp{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;border:1px solid #2c2c31}
+#steps .spanel{position:relative;min-height:480px;border-right:1px solid #2c2c31;background:#0b0b0d}
+#steps .sp{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+#steps .sp.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+#steps .sp header,#steps .sp footer{display:flex;justify-content:space-between;font-size:11px;color:var(--grey);padding:16px 22px;letter-spacing:.02em}
+#steps .sp header{border-bottom:1px solid #222227}#steps .sp footer{margin-top:auto;border-top:1px solid #222227;letter-spacing:.12em;text-transform:uppercase;font-size:10px}
+#steps .sp-ep{color:var(--body)}
+#steps .envs{list-style:none;margin:0;padding:10px 22px 14px;flex:1;display:flex;flex-direction:column}
+#steps .envs li{flex:1}
+#steps .envs li{display:flex;justify-content:space-between;align-items:center;height:44px;border-bottom:1px solid #1c1c21;font-size:13px;color:var(--body)}
+#steps .envs b{font-weight:400;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#4a4a52;display:inline-flex;align-items:center;gap:8px;transition:color .3s}
+#steps .envs b::before{content:"";width:7px;height:7px;background:#2a2a30;transition:background .3s}
+#steps .envs li.ok b{color:var(--ink)}
+#steps .envs li.ok b::before{background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+#steps .sp pre,#steps .envs span,#steps .dtab>div:not(.dh) span{text-transform:none;letter-spacing:.01em}
+#steps .sp pre{margin:0;padding:18px 22px;font-size:12.5px;line-height:1.85;color:var(--body);white-space:pre;overflow:hidden}
+#steps .sp pre .cm{color:#5d5d66}#steps .sp pre .ok{color:#8fe3b5}
+#steps .sp pre span{opacity:0;transition:opacity .3s}#steps .sp.on pre span.in{opacity:1}
+#steps .dash{padding:14px 22px;font-size:12px;color:var(--body)}
+#steps .drow{display:flex;justify-content:space-between;align-items:center;height:48px;border-bottom:1px solid #1c1c21}
+#steps .drow>span:first-child{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+#steps .seg{display:inline-flex;border:1px solid #2c2c31}
+#steps .seg i{font-style:normal;padding:6px 12px;font-size:11px;color:var(--grey);border-left:1px solid #2c2c31;transition:background .3s,color .3s}#steps .seg i:first-child{border-left:0}
+#steps .seg i{position:relative}
+#steps .seg i.on{color:var(--ink);background:#1a1a20}
+#steps .seg i.on::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}   /* selected option underline uses the animated static */
+@media (prefers-reduced-motion:reduce){#steps .seg i.on::after{animation:none}}
+#steps .dtab{margin-top:14px}
+#steps .dtab>div.hit{background:rgba(160,51,255,.08)}
+#steps .dtab>div.hit span:first-child{color:var(--ink)}
+#steps .dtab>div{transition:background .5s;display:grid;grid-template-columns:1.6fr .6fr .7fr;height:36px;align-items:center;border-bottom:1px solid #1c1c21}
+#steps .dtab>div span:not(:first-child){text-align:right;color:var(--grey)}
+#steps .dtab .dh span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#5d5d66!important}
+#steps .slist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;position:relative}
+#steps .slist li{flex:1;display:flex;border-bottom:1px solid #2c2c31;position:relative;z-index:1}#steps .slist li:last-child{border-bottom:0}
+#steps .slist button{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;gap:0;text-align:left;padding:26px 30px;background:none;border:0;cursor:pointer;color:var(--grey)}
+#steps .slist .sn{margin-bottom:10px;font-size:11px;letter-spacing:.12em;color:var(--grey)}
+#steps .slist b{font-weight:500;font-size:17px;letter-spacing:-.005em;color:var(--body);transition:color .25s}   /* sans titles: easier to read than mono */
+#steps .slist p{margin:5px 0 0;font-size:14px;line-height:1.4;color:var(--grey);transition:color .25s}   /* always shown, as in the standard tabs: switching only changes colour, nothing moves */
+#steps .slist button[aria-selected=true] b{color:var(--ink)}
+#steps .slist button[aria-selected=true] .sn{background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:vstatic .5s steps(1,end) infinite}
+@media (prefers-reduced-motion:reduce){#steps .slist .sn,#steps .sbar,#steps .slist li.cglow::before,#steps .envs li.ok b::before{animation:none}}
+#steps .slist button[aria-selected=true] p{color:var(--body)}
+#steps .slist button:hover b{color:var(--ink)}#steps .slist button:focus{outline:none}
+#steps .sbar{position:absolute;left:-1px;top:0;width:2px;height:100%;transform:scaleY(0);transform-origin:top;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+#steps .slist li.cglow{position:absolute;left:0;right:0;top:0;height:0;border:0!important;pointer-events:none;opacity:0;z-index:0;list-style:none;transition:transform .45s cubic-bezier(.2,.7,.2,1),height .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
+#steps .slist li.cglow.now{transition:opacity .3s ease}
+#steps .slist li.cglow::before{content:"";position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;opacity:.13;-webkit-mask:linear-gradient(90deg,#000 0,rgba(0,0,0,.4) 35%,rgba(0,0,0,.06) 80%,transparent 100%);mask:linear-gradient(90deg,#000 0,rgba(0,0,0,.4) 35%,rgba(0,0,0,.06) 80%,transparent 100%)}
+@media (max-width:900px){#steps .stp{grid-template-columns:1fr}#steps .spanel{border-right:0;border-bottom:1px solid #2c2c31}}
+/* six feature cards: three across */
+#why .feats.f6{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){#why .feats.f6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){#why .feats.f6{grid-template-columns:1fr}}
+/* ten build tools: compact rows, name on the left and where it's set on the right */
+#ways .cmds{display:flex;flex-direction:column}#ways .cmds li{flex:1;display:flex}
+#ways .cmds button{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 22px 12px 24px}
+#ways .cmds code{margin-bottom:0}
+#ways .cmds button span{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--grey);text-align:right}
+/* the Skip steps intro sits on two lines */ #why .sh2 .body{max-width:720px}
+/* repository paths: tabs on the left, a terminal on the right (same parts as the CI page's CLI section) */
+#ways .cmds{display:flex;flex-direction:column}#ways .cmds li{flex:1;display:flex}#ways .cmds button{flex:1}   /* the three rows share the full height, so there's no empty space under the last one */
+#ways .term pre .cm{color:var(--grey)}
+#ways .term pre .url{color:#c79bff}
+
+/* architecture: three ways in, stateless workers, durable storage below */
+#arch .ins,#arch .wires{grid-template-columns:repeat(3,1fr)}
+#arch .box .bh .mono{color:var(--grey)}
+#arch h2 .grey{display:block}   /* two lines: Storage stays. / Servers scale. */
+
+/* Depot CI on push: the workflow file beside the copy */
+#onpush .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px clamp(40px,5vw,96px);align-items:center}
+#onpush .term{border:1px solid #2c2c31;min-height:0}
+#onpush .term pre{line-height:1.8}
+#onpush .term pre .k{color:var(--grey)}
+#onpush .term pre .s{color:#c79bff}
+#onpush .txt .body{margin:28px 0 0}
+#onpush .txt .note{margin:22px 0 32px;font-size:14px;line-height:1.5;color:var(--grey);max-width:30em}
+#onpush .txt .note code,#onpush .engpts code{font-family:var(--mono);font-size:.8em;letter-spacing:0;color:var(--grey)}
+#onpush h2 .grey{display:block}   /* two lines: Push code. / CI starts. */
+#onpush .wrap{align-items:stretch}
+#onpush .txt{align-self:center}
+#onpush .term pre{flex:none}
+#onpush .txt .note{margin:22px 0 28px}
+/* the small print: a mono caption with a hollow marker, so it reads as a footnote rather than body copy */
+#onpush .oplinks{margin-top:40px}
+#onpush .txt .note{display:flex;align-items:center;gap:12px;margin:26px 0 30px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;line-height:1.5;color:var(--grey);max-width:none}
+#onpush .ninfo{position:relative;flex:none;display:inline-flex;margin-left:10px;vertical-align:-1px;color:var(--grey);cursor:help;outline-offset:3px;transition:color .2s}
+#onpush .ninfo svg{display:block}
+#onpush .ninfo svg{opacity:0}
+#onpush .ninfo::before{content:"";position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Ccircle%20cx%3D%228%22%20cy%3D%228%22%20r%3D%226.6%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.3%22/%3E%3Cpath%20d%3D%22M8%207.2V11.4%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%228%22%20cy%3D%224.9%22%20r%3D%22.9%22%20fill%3D%22%23000%22/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Ccircle%20cx%3D%228%22%20cy%3D%228%22%20r%3D%226.6%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.3%22/%3E%3Cpath%20d%3D%22M8%207.2V11.4%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%228%22%20cy%3D%224.9%22%20r%3D%22.9%22%20fill%3D%22%23000%22/%3E%3C/svg%3E") center/100% 100% no-repeat;transition:filter .2s}   /* the info mark in the animated violet static, like every accent */
+#onpush .ninfo:hover::before,#onpush .ninfo:focus-visible::before{filter:brightness(1.35)}
+
+#onpush .ninfo:hover,#onpush .ninfo:focus-visible{color:var(--ink)}
+#onpush .ninfo .tip{position:absolute;left:-12px;bottom:calc(100% + 12px);width:300px;padding:14px 16px;border:1px solid #2c2c31;background:#0e0e11;font-family:var(--display);font-size:13px;line-height:1.5;letter-spacing:0;text-transform:none;color:var(--body);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .2s,transform .2s,visibility 0s .2s;pointer-events:none;z-index:5}
+#onpush .ninfo .tip::after{content:"";position:absolute;left:15px;top:100%;width:8px;height:8px;background:#0e0e11;border-right:1px solid #2c2c31;border-bottom:1px solid #2c2c31;transform:translateY(-4px) rotate(45deg)}
+#onpush .ninfo:hover .tip,#onpush .ninfo:focus-visible .tip{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+#onpush .oplinks{display:flex;gap:28px;flex-wrap:wrap}
+/* the run: a push types in, then the workflow's three steps tick off */
+#onpush .oprun{margin-top:auto;border-top:1px solid var(--line);padding:20px 22px 24px;font-size:12.5px}
+#onpush .opcmd{margin:0 0 18px;min-height:1.6em;color:var(--body);font-size:13px}
+#onpush .opcmd .p{color:var(--grey)}
+#onpush .opcmd .c{color:var(--ink)}
+#onpush .opcmd .cur{display:inline-block;width:8px;height:15px;vertical-align:-3px;background:var(--ink);animation:blink 1.1s steps(1,end) infinite}
+#onpush .ophead{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:var(--grey);opacity:0;transition:opacity .3s}
+#onpush .opst{font-weight:400;color:var(--grey)}
+#onpush .opst.ok{color:#8fe3b5}
+#onpush .opsteps{list-style:none;margin:0;padding:0;opacity:0;transition:opacity .3s}
+#onpush .oprun.go .ophead,#onpush .oprun.go .opsteps{opacity:1}
+#onpush .opsteps li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);color:var(--grey);transition:color .2s}
+#onpush .opsteps li i{flex:none;width:6px;height:6px;background:#2c2c31}
+#onpush .opsteps li b{margin-left:auto;font-weight:400;color:var(--grey)}
+#onpush .opsteps li.run{color:var(--ink)}
+#onpush .opsteps li.run i{background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+#onpush .opsteps li.done{color:var(--body)}
+#onpush .opsteps li.done i{background:#8fe3b5}
+#onpush .opsteps li.done b{color:#8fe3b5}
+/* the run reads as part of the same terminal: plain mono like the file above, lowercase commands; only the run header is a label */
+#onpush .oprun{letter-spacing:0;text-transform:none}
+#onpush .opcmd,#onpush .opsteps li{font-size:13px;letter-spacing:0;text-transform:none}
+#onpush .ophead{letter-spacing:.12em;text-transform:uppercase}
+#onpush .opsteps li:last-child{border-bottom:0;padding-bottom:0}
+@media (max-width:900px){#onpush .txt{align-self:auto}}
+#onpush .engpts{margin:30px 0 0!important}
+@media (max-width:900px){#onpush .wrap{grid-template-columns:1fr}#onpush .term{order:2}}
+
+/* FAQ: a plain accordion; the open question gets the animated static bar on its left edge */
+#faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px clamp(40px,5vw,96px);align-items:start}
+#faq .fh2 .mono{margin-bottom:22px;font-size:12px}
+#faq .qa{border-top:1px solid var(--line)}
+#faq details{position:relative;border-bottom:1px solid var(--line)}
+#faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 4px 24px 22px;cursor:pointer;font-size:clamp(18px,1.5vw,21px);letter-spacing:-.01em;color:var(--body);transition:color .2s}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary i{position:relative;flex:none;width:12px;height:12px}
+#faq summary i::before,#faq summary i::after{content:"";position:absolute;left:0;top:5.5px;width:12px;height:1px;background:var(--grey);transition:transform .25s ease,background .2s}
+#faq summary i::after{transform:rotate(90deg)}
+#faq details[open] summary i::after{transform:rotate(0)}
+#faq summary:hover,#faq details[open] summary{color:var(--ink)}
+#faq summary:hover i::before,#faq summary:hover i::after{background:var(--ink)}
+#faq details::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;opacity:0;transition:opacity .2s}
+#faq details[open]::before{opacity:1;animation:vstatic .5s steps(1,end) infinite}
+#faq .qa p{padding:0 48px 28px 22px;font-size:16px;line-height:1.55;color:var(--grey);max-width:40em}
+#faq .qa p code{font-family:var(--mono);font-size:.9em;color:var(--body)}
+@media (max-width:900px){#faq .wrap{grid-template-columns:1fr}}
+/* FAQ, refined: numbered questions, answers that slide open, the static bar drawing down the open item, and a quiet help block under the heading.
+   The left column sits on the vertical centre of the list. */
+:root{interpolate-size:allow-keywords}
+#faq .wrap{align-items:start}   /* the heading block sits at the top, level with the list, and doesn't move as answers open */
+#faq .fmore{margin-top:32px}
+#faq .fmore b{display:block;font-weight:400;font-size:18px;letter-spacing:-.01em;color:var(--ink);margin-bottom:8px}
+#faq .fmore p{font-size:15px;line-height:1.5;color:var(--grey);margin:0 0 22px}
+#faq .fml{display:flex;gap:28px;flex-wrap:wrap}
+/* a light travels down the list: a faint wash of violet static slides to the question under the cursor (or keyboard focus), and fades when the cursor leaves; the open question keeps only its static bar */
+#faq .qa{position:relative}
+#faq .qglow{position:absolute;left:0;right:0;top:0;height:0;pointer-events:none;opacity:0;z-index:0;transition:transform .45s cubic-bezier(.2,.7,.2,1),height .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
+#faq .qglow.now{transition:opacity .3s ease}
+#faq .qglow::before{content:"";position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;opacity:.13;-webkit-mask:linear-gradient(90deg,#000 0,rgba(0,0,0,.4) 35%,rgba(0,0,0,.06) 80%,transparent 100%);mask:linear-gradient(90deg,#000 0,rgba(0,0,0,.4) 35%,rgba(0,0,0,.06) 80%,transparent 100%)}
+#faq .qglow::after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+#faq summary{position:relative;z-index:1}
+#faq summary:focus{outline:none}
+#faq summary:focus-visible{outline:none}   /* keyboard focus is shown by the travelling light instead of a box */
+@media (prefers-reduced-motion:reduce){#faq .qglow{transition:opacity .2s}}
+
+#faq summary{justify-content:flex-start;gap:0}
+#faq summary .qn{flex:none;width:52px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--grey);transition:color .2s}
+#faq summary .qt{flex:1}
+#faq summary i{margin-left:24px}
+#faq details[open] .qn{background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:vstatic .5s steps(1,end) infinite}
+#faq details::details-content{block-size:0;overflow:hidden;transition:block-size .4s cubic-bezier(.2,.7,.2,1),content-visibility .4s allow-discrete}
+#faq details[open]::details-content{block-size:auto}
+#faq .ans p{padding:0 48px 28px 74px;margin:0;opacity:0;transform:translateY(-4px);transition:opacity .3s ease,transform .4s cubic-bezier(.2,.7,.2,1)}
+#faq details[open] .ans p{opacity:1;transform:none;transition-delay:.08s}
+#faq details::before{opacity:1!important;transform:scaleY(0);transform-origin:top;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+#faq details[open]::before{transform:none}
+@media (max-width:900px){#faq .wrap{align-items:start}#faq .ans p{padding-left:22px}#faq summary .qn{width:40px}}
+@media (prefers-reduced-motion:reduce){#faq details::details-content,#faq .ans p,#faq details::before{transition:none}}
+
+.end .endnote{margin:24px 0 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);text-align:center}
+/* text links dim slightly on hover while the scan-line underline draws in */
+.link{transition:color .3s ease}
+.link:hover,.link:focus-visible,.rc:hover .link{color:rgba(237,237,240,.75)}
+
+/* text column sits at the top and stays in view while the panel scrolls, like the architecture section */
+#onpush .txt{align-self:start;position:sticky;top:120px}
+@media (max-width:900px){#onpush .txt{position:static}}
+
+/* command tabs: the FAQ's travelling light rests on the selected tab and slides to the hovered one */
+.cmds.lit button[aria-selected=true]{background:transparent}
+.cmds.lit button::before{display:none}
+.cmds{position:relative}
+.cmds li{position:relative;z-index:1}
+.cmds li.cglow{border:0!important;box-shadow:none}   /* the light is a list item: keep the row hairline off it, or the line travels with it */
+.cmds .cglow{position:absolute;left:0;right:0;top:0;height:0;pointer-events:none;opacity:0;z-index:0;list-style:none;transition:transform .45s cubic-bezier(.2,.7,.2,1),height .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
+.cmds .cglow.now{transition:opacity .3s ease}
+.cmds .cglow::before{content:"";position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;opacity:.13;-webkit-mask:linear-gradient(90deg,#000 0,rgba(0,0,0,.4) 35%,rgba(0,0,0,.06) 80%,transparent 100%);mask:linear-gradient(90deg,#000 0,rgba(0,0,0,.4) 35%,rgba(0,0,0,.06) 80%,transparent 100%)}
+.cmds .cglow::after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.cmds button:not([aria-selected=true]):hover{background:transparent}
+.cmds button:focus-visible{outline:none}
+@media (prefers-reduced-motion:reduce){.cmds .cglow{transition:opacity .2s}}
+/* slider titles use the standard sans font; literal CLI commands stay mono */
+.cmds code{font-family:inherit;font-size:17px;font-weight:500;letter-spacing:-.005em}
+.cmds code.cl{font-weight:400}
+.cmds code.cl{font-family:var(--mono);font-size:15px;letter-spacing:normal}
+/* hero text pinned to the top, so the label and h1 start at the same spot on every product page */
+.cihero .wrap>:first-child{align-self:start;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="notice mono"><a href="#">Depot Review Agents are now available &nbsp;→</a></div>
+
+<nav>
+  <div class="wrap">
+    <a href="./" aria-label="Depot home"><img src="depot-logo-horizontal-on-dark.svg" alt="Depot"></a>
+    <ul>
+      <li class="hasmega">
+        <button class="megabtn" type="button" aria-expanded="false" aria-controls="mega-products">Products<svg class="chev" viewBox="0 0 8 5" aria-hidden="true"><path d="M.6.6 4 4 7.4.6"/></svg></button>
+        <div class="mega" id="mega-products">
+          <div class="wrap">
+            <div class="loop">
+              <span class="rail" aria-hidden="true"><i></i></span>
+              <div class="stg" style="--i:0"><i aria-hidden="true"></i><p class="mono sh">Write</p>
+                <a class="mi" href="#"><b>Sandboxes</b><span>Isolated machines for agents and engineers, from the Sandbox SDK.</span></a>
+                <a class="mi" href="#"><b>Managed Agents</b><span>Run Claude Code, OpenAI, Devin and Amp sessions in Depot sandboxes.</span></a>
+              </div>
+              <div class="stg" style="--i:1"><i aria-hidden="true"></i><p class="mono sh">Commit</p>
+                <a class="mi" href="code.html"><b>Depot Code <em>Beta</em></b><span>Git-backed source control built for agent throughput.</span></a>
+              </div>
+              <div class="stg" style="--i:2"><i aria-hidden="true"></i><p class="mono sh">Review</p>
+                <a class="mi" href="#"><b>Review Agents <em class="new">New</em></b><span>Review every change against rules you write.</span></a>
+              </div>
+              <div class="stg lit" style="--i:3"><i aria-hidden="true"></i><p class="mono sh">CI</p>
+                <a class="mi" href="ci.html"><b>Depot CI</b><span>Programmable CI engine. Bring your GitHub Actions workflows, run them 10× faster.</span></a>
+                <a class="mi" href="container-builds.html"><b>Container Builds</b><span>Remote container builds, for CI and local development.</span></a>
+                <a class="mi" href="cache.html" aria-current="page"><b>Depot Cache</b><span>Remote caching for Bazel, Go, Gradle, Turborepo, Sccache and Pants.</span></a>
+                <a class="mi" href="actions.html"><b>GitHub Actions Runners</b><span>Fully managed runners for GitHub Actions.</span></a>
+              </div>
+              <div class="stg" style="--i:4"><i aria-hidden="true"></i><p class="mono sh">Deploy</p>
+                <a class="mi" href="#"><b>Depot Registry</b><span>Store, cache and distribute container images and OCI artifacts.</span></a>
+                <a class="mi" href="packages.html"><b>Depot Packages</b><span>Publish private packages and cache upstream dependencies.</span></a>
+              </div>
+              <span class="back mono" aria-hidden="true">↺ &nbsp;Use one stage, or run the whole loop</span>
+            </div>
+            <div class="mbase"><span><b>Every stage runs on Switchyard,</b> one compute layer for agents and engineers.</span><a class="link" href="#">See pricing</a></div>
+          </div>
+        </div>
+      </li>
+      <li><a href="#">Resources</a></li>
+      <li><a href="#cases">Customers</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Docs</a></li>
+      <li><a href="#">Pricing</a></li>
+    </ul>
+    <div class="right">
+      <a href="#">Log in</a>
+      <a class="btn btn-ghost" href="#">Get started</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<!-- 1. Hero -->
+<section class="cihero">
+  <div class="wrap">
+    <div>
+      <p class="pname mono">Depot Cache</p>
+      <h1><span class="nw">Build it once.</span> <span class="grey nw">Never again.</span></h1>
+      <p class="body" style="max-width:720px">Remote caching for Bazel, Go, Gradle, Turborepo, Nx, sccache, Pants, moonrepo and Maven, on your laptop or in any CI.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#">Get started</a>
+        <a class="btn btn-ghost" href="#">Read the docs</a>
+      </div>
+      <p class="mono fine">No credit card required · 7-day free trial</p>
+    </div>
+    <div id="cachehero" class="cicube portal" aria-hidden="true"><div class="pstage"><canvas></canvas></div></div>
+  </div>
+</section>
+
+<!-- 2. Skip steps -->
+<section id="why">
+  <div class="wrap">
+    <div class="sh2">
+      <h2>Skip steps. <span class="grey">Build faster.</span></h2>
+      <p class="body">Build tools split work into small, reusable steps. Depot Cache saves each result, so no one on your team builds it twice.</p>
+    </div>
+    <div class="tools" aria-label="Supported build tools">
+        <a class="tl" href="https://depot.dev/docs/cache/integrations/bazel"><span class="tlg"><svg aria-hidden="true" fill="none" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg"><path d="M7.875 1.75L14 7.875L7.875 14L1.75 7.875L7.875 1.75Z" fill="currentColor"></path><path d="M1.75 7.875V14L7.875 20.125V14L1.75 7.875Z" fill="currentColor"></path><path d="M20.125 1.75L26.25 7.875L20.125 14L14 7.875L20.125 1.75Z" fill="currentColor"></path><path d="M26.25 7.875V14L20.125 20.125V14L26.25 7.875ZM14 7.875L20.125 14L14 20.125L7.875 14L14 7.875Z" fill="currentColor"></path><path d="M14 20.125V26.25L7.875 20.125V14L14 20.125Z" fill="currentColor"></path><path d="M14 20.125L20.125 14V20.125L14 26.25V20.125Z" fill="currentColor"></path></svg></span><b>Bazel</b><i class="tlx mono">Docs</i></a>
+        <a class="tl" href="https://depot.dev/docs/cache/integrations/turbo"><span class="tlg"><svg aria-hidden="true" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.538 2.887V0C18.813 0.335 23.798 5.531 23.798 11.890C23.798 18.249 18.813 23.443 12.538 23.780V20.893C17.215 20.558 20.918 16.650 20.918 11.890C20.918 7.129 17.215 3.221 12.538 2.887ZM5.070 17.794C3.830 16.362 3.031 14.539 2.888 12.538H0C0.149 15.338 1.270 17.880 3.025 19.837L5.068 17.794H5.070ZM11.242 23.780V20.893C9.239 20.750 7.416 19.952 5.984 18.711L3.941 20.754C5.899 22.511 8.441 23.630 11.240 23.780H11.242Z" fill="currentColor"></path></svg></span><b>Turborepo</b><i class="tlx mono">Docs</i></a>
+        <a class="tl" href="https://depot.dev/docs/cache/integrations/nx"><span class="tlg"><svg aria-hidden="true" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.987 14.138l-3.132 4.923-5.193-8.427-.012 8.822H0V4.544h3.691l5.247 8.833.005-3.998 3.044 4.759zm.601-5.761c.024-.048 0-3.784.008-3.833h-3.65c.002.059-.005 3.776-.003 3.833h3.645zm5.634 4.134a2.061 2.061 0 0 0-1.969 1.336 1.963 1.963 0 0 1 2.343-.739c.396.161.917.422 1.33.283a2.1 2.1 0 0 0-1.704-.88zm3.39 1.061c-.375-.13-.8-.277-1.109-.681-.06-.08-.116-.17-.176-.265a2.143 2.143 0 0 0-.533-.642c-.294-.216-.68-.322-1.18-.322a2.482 2.482 0 0 0-2.294 1.536 2.325 2.325 0 0 1 4.002.388.75.75 0 0 0 .836.334c.493-.105.46.36 1.203.518v-.133c-.003-.446-.246-.55-.75-.733zm2.024 1.266a.723.723 0 0 0 .347-.638c-.01-2.957-2.41-5.487-5.37-5.487a5.364 5.364 0 0 0-4.487 2.418c-.01-.026-1.522-2.39-1.538-2.418H8.943l3.463 5.423-3.379 5.32h3.54l1.54-2.366 1.568 2.366h3.541l-3.21-5.052a.7.7 0 0 1-.084-.32 2.69 2.69 0 0 1 2.69-2.691h.001c1.488 0 1.736.89 2.057 1.308.634.826 1.9.464 1.9 1.541a.707.707 0 0 0 1.066.596zm.35.133c-.173.372-.56.338-.755.639-.176.271.114.412.114.412s.337.156.538-.311c.104-.231.14-.488.103-.74z" fill="currentColor"></path></svg></span><b>Nx</b><i class="tlx mono">Docs</i></a>
+        <a class="tl" href="https://depot.dev/docs/cache/integrations/gocache"><span class="tlg wide"><svg aria-hidden="true" fill="none" viewBox="0 0 28 24" xmlns="http://www.w3.org/2000/svg"><path d="M4.290 10.784C4.247 10.784 4.236 10.762 4.258 10.730L4.482 10.442C4.503 10.410 4.556 10.389 4.599 10.389H8.407C8.450 10.389 8.460 10.421 8.439 10.453L8.258 10.730C8.236 10.762 8.183 10.794 8.151 10.794L4.290 10.784ZM2.679 11.765C2.636 11.765 2.626 11.744 2.647 11.712L2.871 11.424C2.892 11.392 2.946 11.370 2.988 11.370H7.852C7.895 11.370 7.916 11.402 7.906 11.434L7.820 11.690C7.810 11.733 7.767 11.754 7.724 11.754L2.679 11.765ZM5.260 12.746C5.218 12.746 5.207 12.714 5.228 12.682L5.378 12.416C5.399 12.384 5.442 12.352 5.484 12.352H7.618C7.660 12.352 7.682 12.384 7.682 12.426L7.660 12.682C7.660 12.725 7.618 12.757 7.586 12.757L5.260 12.746Z" fill="currentColor"></path><path d="M16.330 10.592C15.658 10.762 15.199 10.890 14.538 11.061C14.378 11.104 14.367 11.114 14.229 10.954C14.069 10.773 13.951 10.656 13.727 10.549C13.055 10.218 12.405 10.314 11.797 10.709C11.071 11.178 10.698 11.872 10.709 12.736C10.719 13.589 11.306 14.293 12.149 14.410C12.874 14.506 13.482 14.250 13.962 13.706C14.058 13.589 14.143 13.461 14.250 13.312H12.191C11.967 13.312 11.914 13.173 11.989 12.992C12.127 12.661 12.383 12.106 12.533 11.829C12.565 11.765 12.639 11.658 12.799 11.658H16.682C16.661 11.946 16.661 12.234 16.618 12.522C16.501 13.290 16.213 13.994 15.743 14.613C14.975 15.626 13.973 16.256 12.703 16.426C11.658 16.565 10.687 16.362 9.834 15.722C9.044 15.125 8.596 14.336 8.479 13.354C8.340 12.192 8.682 11.146 9.386 10.229C10.143 9.237 11.146 8.607 12.373 8.383C13.375 8.202 14.335 8.319 15.199 8.906C15.765 9.279 16.170 9.791 16.437 10.410C16.501 10.506 16.458 10.56 16.330 10.592Z" fill="currentColor"></path><path d="M19.863 16.490C18.892 16.469 18.007 16.192 17.260 15.552C16.631 15.008 16.236 14.314 16.108 13.493C15.916 12.288 16.247 11.221 16.972 10.272C17.751 9.248 18.689 8.714 19.959 8.490C21.047 8.298 22.071 8.405 22.999 9.034C23.841 9.610 24.364 10.389 24.503 11.413C24.684 12.853 24.268 14.026 23.276 15.029C22.572 15.744 21.708 16.192 20.716 16.394C20.428 16.448 20.140 16.458 19.863 16.490ZM22.401 12.181C22.391 12.042 22.391 11.936 22.369 11.829C22.177 10.773 21.207 10.176 20.193 10.410C19.201 10.634 18.561 11.264 18.327 12.266C18.135 13.098 18.540 13.941 19.308 14.282C19.895 14.538 20.481 14.506 21.047 14.218C21.889 13.781 22.348 13.098 22.401 12.181Z" fill="currentColor"></path></svg></span><b>Go</b><i class="tlx mono">Docs</i></a>
+        <a class="tl" href="https://depot.dev/docs/cache/integrations/gradle"><span class="tlg"><svg aria-hidden="true" fill="none" viewBox="0 0 21 16" xmlns="http://www.w3.org/2000/svg"><path d="M19.857 0.974C19.247 0.363 18.423 0.014 17.559 0.000C16.696 -0.013 15.861 0.308 15.231 0.899C15.199 0.927 15.174 0.962 15.157 1.000C15.139 1.039 15.131 1.081 15.131 1.124C15.130 1.166 15.138 1.208 15.154 1.248C15.170 1.287 15.193 1.323 15.223 1.354L15.643 1.773C15.697 1.827 15.769 1.860 15.845 1.866C15.921 1.871 15.997 1.849 16.058 1.802C16.386 1.553 16.787 1.419 17.199 1.421C17.577 1.421 17.945 1.533 18.259 1.743C18.573 1.953 18.817 2.251 18.962 2.599C19.106 2.948 19.144 3.331 19.071 3.701C18.997 4.071 18.816 4.412 18.549 4.679C15.915 7.328 12.375 -0.078 4.371 3.733C4.111 3.855 3.909 4.075 3.811 4.346C3.712 4.616 3.725 4.915 3.846 5.176C3.859 5.204 3.873 5.231 3.889 5.258L5.259 7.633C5.402 7.880 5.637 8.061 5.912 8.137C6.187 8.213 6.481 8.177 6.731 8.038L6.765 8.018L6.738 8.038L7.347 7.696C8.026 7.277 8.668 6.800 9.265 6.271C9.324 6.216 9.400 6.184 9.481 6.181C9.561 6.179 9.640 6.205 9.702 6.257C9.733 6.282 9.760 6.314 9.779 6.351C9.799 6.387 9.811 6.426 9.815 6.467C9.819 6.508 9.816 6.550 9.804 6.589C9.792 6.628 9.773 6.665 9.747 6.697C9.733 6.713 9.718 6.728 9.702 6.742C9.078 7.303 8.407 7.809 7.696 8.255L7.674 8.267L7.066 8.606C6.809 8.752 6.519 8.828 6.225 8.827C5.918 8.827 5.617 8.747 5.352 8.594C5.086 8.441 4.866 8.221 4.713 7.955L3.414 5.714C0.921 7.475 -0.591 10.868 0.220 15.160C0.234 15.232 0.273 15.298 0.330 15.345C0.387 15.392 0.459 15.417 0.533 15.417H2.010C2.089 15.420 2.166 15.394 2.226 15.342C2.287 15.291 2.325 15.219 2.335 15.140C2.403 14.618 2.658 14.138 3.054 13.791C3.449 13.443 3.958 13.252 4.485 13.252C5.011 13.252 5.520 13.443 5.915 13.791C6.311 14.138 6.566 14.618 6.634 15.140C6.643 15.216 6.680 15.286 6.736 15.337C6.793 15.387 6.866 15.416 6.942 15.417H8.382C8.460 15.417 8.534 15.389 8.592 15.338C8.650 15.287 8.688 15.217 8.698 15.140C8.764 14.617 9.018 14.135 9.414 13.786C9.809 13.437 10.319 13.245 10.846 13.245C11.374 13.245 11.883 13.437 12.279 13.786C12.675 14.135 12.929 14.617 12.995 15.140C13.004 15.217 13.041 15.287 13.099 15.338C13.156 15.389 13.231 15.417 13.308 15.417H14.733C14.815 15.417 14.895 15.385 14.954 15.326C15.013 15.268 15.046 15.189 15.048 15.107C15.082 13.099 15.623 10.793 17.167 9.638C22.5 5.642 21.094 2.216 19.857 0.974ZM14.409 7.019L13.390 6.508C13.39 6.398 13.417 6.290 13.470 6.194C13.523 6.098 13.600 6.018 13.693 5.960C13.787 5.902 13.893 5.869 14.003 5.865C14.112 5.860 14.221 5.883 14.319 5.933C14.417 5.982 14.501 6.056 14.562 6.147C14.623 6.238 14.660 6.343 14.669 6.452C14.678 6.561 14.659 6.671 14.613 6.771C14.568 6.870 14.497 6.957 14.409 7.022V7.019Z" fill="currentColor"></path></svg></span><b>Gradle</b><i class="tlx mono">Docs</i></a>
+        <a class="tl" href="https://depot.dev/docs/cache/integrations/pants"><span class="tlg"><svg aria-hidden="true" fill="none" viewBox="0 0 12 20" xmlns="http://www.w3.org/2000/svg"><path d="M0 0.627C0.062 0.320 0.260 0.001 0.613 0.010C2.018 -0.010 3.424 0.010 4.831 0.001L4.827 0.638C3.218 0.620 1.609 0.640 0 0.627ZM5.444 0.002C6.438 0.011 7.431 -0.014 8.424 0.013C8.763 0.014 8.916 0.363 9.026 0.627C7.825 0.635 6.625 0.628 5.424 0.632C5.431 0.422 5.438 0.212 5.444 0.002ZM0.055 1.294C0.733 1.293 1.411 1.297 2.089 1.291C1.881 2.329 1.022 3.073 0.156 3.593C0.116 2.828 0.083 2.061 0.055 1.294ZM2.7 1.292C3.403 1.297 4.106 1.294 4.809 1.293C4.599 7.202 4.430 13.113 4.219 19.022C4.2 19.311 3.925 19.541 3.638 19.538C2.875 19.553 2.110 19.544 1.347 19.543C0.982 19.581 0.667 19.252 0.685 18.895C0.498 14.026 0.362 9.157 0.148 4.291C1.326 3.669 2.484 2.677 2.7 1.292ZM5.424 1.292C6.297 1.294 7.171 1.299 8.046 1.288C8.409 2.305 9.146 3.160 10.090 3.682C10.545 4.979 11.013 6.272 11.463 7.570C11.656 8.080 11.524 8.717 11.052 9.027C9.036 10.559 7.024 12.100 5.000 13.625C5.090 12.227 5.058 10.825 5.157 9.428C5.76 8.722 6.542 8.170 7.192 7.501C6.568 6.619 5.941 5.738 5.308 4.862C5.300 3.671 5.380 2.481 5.424 1.292ZM8.704 1.298C8.882 1.294 9.06 1.291 9.237 1.288C9.418 1.769 9.584 2.255 9.752 2.741C9.304 2.342 8.941 1.851 8.704 1.298Z" fill="currentColor"></path></svg></span><b>Pants</b><i class="tlx mono">Docs</i></a>
+        <a class="tl" href="https://depot.dev/docs/cache/integrations/sccache"><span class="tlg"><svg aria-hidden="true" fill="none" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M15.923 14.089C12.444 14.089 9.282 14.507 6.942 15.189V21.012C9.282 21.694 12.444 22.112 15.923 22.112C19.906 22.112 23.471 21.564 25.866 20.701V15.501C23.471 14.637 19.906 14.089 15.923 14.089ZM29.452 18.820L29.044 17.975C29.047 17.943 29.048 17.911 29.048 17.879C29.048 16.921 28.052 16.038 26.376 15.332V20.426C27.158 20.097 27.793 19.729 28.246 19.332C28.113 19.869 27.656 20.955 27.292 21.719C26.694 22.812 26.477 23.763 26.505 23.810C26.523 23.839 26.727 23.525 27.028 23.014C27.728 22.016 29.056 20.110 29.321 19.625C29.622 19.075 29.452 18.820 29.452 18.820ZM3.058 17.935C3.058 18.119 3.095 18.301 3.166 18.479L2.922 18.914C2.922 18.914 2.726 19.168 3.071 19.704C3.375 20.176 4.897 22.024 5.701 22.992C6.046 23.489 6.280 23.794 6.300 23.765C6.333 23.718 6.086 22.786 5.400 21.723C5.081 21.152 4.699 20.396 4.469 19.837C5.109 20.242 5.947 20.610 6.942 20.926V14.944C4.544 15.706 3.058 16.764 3.058 17.935Z" fill="currentColor"></path><path d="M31.821 18.816L29.140 16.841C29.115 16.753 29.09 16.665 29.064 16.578L29.944 15.302C30.034 15.172 30.052 15.004 29.994 14.856C29.935 14.708 29.807 14.603 29.656 14.577L28.167 14.324C28.11 14.207 28.049 14.091 27.988 13.976L28.614 12.543C28.678 12.397 28.665 12.228 28.579 12.095C28.494 11.962 28.350 11.885 28.196 11.891L26.685 11.946C26.607 11.844 26.527 11.743 26.446 11.644L26.794 10.109C26.829 9.953 26.784 9.789 26.676 9.676C26.568 9.563 26.411 9.517 26.262 9.553L24.790 9.915C24.694 9.831 24.597 9.748 24.499 9.666L24.553 8.090C24.558 7.931 24.484 7.779 24.356 7.690C24.229 7.601 24.066 7.588 23.927 7.654L22.554 8.307C22.443 8.244 22.332 8.181 22.219 8.120L21.977 6.567C21.952 6.409 21.851 6.276 21.709 6.215C21.568 6.153 21.406 6.173 21.282 6.267L20.058 7.185C19.937 7.145 19.815 7.107 19.693 7.070L19.166 5.597C19.112 5.447 18.988 5.337 18.837 5.306C18.687 5.275 18.532 5.327 18.428 5.444L17.397 6.597C17.273 6.582 17.148 6.569 17.023 6.559L16.227 5.218C16.147 5.082 16.004 5 15.851 5C15.698 5 15.555 5.082 15.475 5.218L14.679 6.559C14.554 6.569 14.429 6.582 14.305 6.597L13.274 5.444C13.170 5.327 13.014 5.275 12.865 5.306C12.714 5.337 12.590 5.447 12.537 5.597L12.008 7.070C11.886 7.107 11.765 7.145 11.644 7.185L10.420 6.267C10.296 6.173 10.134 6.153 9.992 6.215C9.851 6.276 9.749 6.409 9.725 6.567L9.482 8.120C9.370 8.181 9.258 8.243 9.148 8.307L7.775 7.654C7.635 7.588 7.472 7.601 7.345 7.690C7.218 7.779 7.143 7.931 7.149 8.090L7.202 9.666C7.104 9.748 7.007 9.831 6.912 9.915L5.440 9.553C5.290 9.517 5.134 9.563 5.025 9.676C4.916 9.789 4.872 9.953 4.907 10.109L5.254 11.644C5.173 11.743 5.094 11.844 5.016 11.946L3.505 11.891C3.352 11.886 3.207 11.962 3.122 12.095C3.036 12.228 3.023 12.397 3.087 12.543L3.713 13.976C3.652 14.091 3.592 14.207 3.533 14.324L2.044 14.577C1.893 14.602 1.766 14.708 1.707 14.856C1.648 15.004 1.668 15.172 1.756 15.302L2.638 16.578C2.631 16.600 2.624 16.623 2.617 16.646L0.127 19.291C0.127 19.291 -0.253 19.590 0.301 20.293C0.791 20.913 3.307 23.371 4.636 24.659C5.197 25.313 5.581 25.717 5.621 25.682C5.685 25.627 5.352 24.437 4.247 23.042C3.395 21.790 2.289 19.864 2.548 19.642C2.548 19.642 2.843 19.267 3.435 18.998C3.457 19.015 3.413 18.981 3.435 18.998C3.435 18.998 15.924 24.759 27.508 19.095C28.831 18.858 29.633 19.567 29.633 19.567C29.909 19.727 29.193 21.707 28.605 23.018C27.805 24.507 27.688 25.668 27.756 25.708C27.798 25.734 28.09 25.291 28.505 24.586C29.529 23.158 31.466 20.436 31.821 19.775C32.223 19.026 31.821 18.816 31.821 18.816Z" fill="currentColor"></path><path d="M11.706 22.512C11.658 22.471 11.633 22.447 11.633 22.447L15.724 22.112C12.387 17.710 9.714 21.217 9.429 21.609V22.512H11.706ZM20.224 22.465C20.272 22.424 20.297 22.400 20.297 22.400L16.365 22.112C19.704 17.529 22.216 21.169 22.501 21.561V22.465H20.224Z" fill="#0a0a0b"></path><path d="M26.506 18.094C26.506 18.094 26.059 19.875 23.279 21.746L22.499 21.929C22.499 21.929 19.977 17.329 16.404 22.512C16.404 22.512 17.517 21.864 20.503 22.653C20.503 22.653 19.129 24.755 16.363 24.691C16.363 24.691 19.014 27.871 23.048 23.277C23.048 23.277 27.313 21.628 27.659 18.094H26.506Z" fill="currentColor"></path><path d="M18.217 15.813C18.217 15.813 19.465 14.446 20.713 15.813C20.713 15.813 21.694 17.635 20.713 18.546C20.713 18.546 19.109 19.822 18.217 18.546C18.217 18.546 17.147 17.544 18.217 15.813Z" fill="#0a0a0b"></path><path d="M19.662 16.320C19.662 16.852 19.349 17.284 18.962 17.284C18.575 17.284 18.261 16.852 18.261 16.320C18.261 15.788 18.575 15.356 18.962 15.356C19.349 15.356 19.662 15.788 19.662 16.320Z" fill="currentColor"></path><path d="M12.649 15.440C12.649 15.440 14.790 14.492 15.374 16.608C15.374 16.608 15.987 19.074 13.616 19.213C13.616 19.213 10.594 18.631 12.649 15.440Z" fill="#0a0a0b"></path><path d="M13.726 16.355C13.726 16.904 13.402 17.349 13.003 17.349C12.604 17.349 12.281 16.904 12.281 16.355C12.281 15.806 12.604 15.361 13.003 15.361C13.402 15.361 13.726 15.806 13.726 16.355Z" fill="currentColor"></path><path d="M11.446 22.845C14.081 22.512 15.604 22.481 15.604 22.481C12.078 17.830 9.217 22.041 9.217 22.041C8.500 21.785 7.769 20.789 7.223 19.872L5.035 19.224C7.557 23.504 9.434 23.569 9.434 23.569C13.344 28.580 15.195 24.553 15.195 24.553C13.001 24.304 11.446 22.845 11.446 22.845Z" fill="currentColor"></path></svg></span><b>sccache</b><i class="tlx mono">Docs</i></a>
+        <a class="tl" href="https://depot.dev/docs/cache/integrations/moonrepo"><span class="tlg"><svg aria-hidden="true" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.516 0C21.991 0 23.998 2.006 23.999 4.481C23.999 6.719 22.358 8.574 20.213 8.909C20.787 10.209 21.108 11.645 21.108 13.157C21.108 18.985 16.383 23.710 10.554 23.710C4.725 23.710 0.000 18.985 0 13.157C0 7.328 4.725 2.602 10.554 2.602C12.188 2.602 13.734 2.976 15.114 3.639C15.508 1.567 17.329 0.000 19.516 0ZM15.038 4.340C12.629 4.416 10.699 6.391 10.699 8.819C10.699 11.294 12.705 13.300 15.180 13.300C17.608 13.300 19.584 11.370 19.659 8.959C19.612 8.961 19.564 8.963 19.516 8.963C17.041 8.963 15.035 6.956 15.035 4.481C15.035 4.434 15.036 4.387 15.038 4.340Z" fill="currentColor"></path></svg></span><b>moonrepo</b><i class="tlx mono">Docs</i></a>
+        <a class="tl" href="https://depot.dev/docs/cache/integrations/maven"><span class="tlg"><svg aria-hidden="true" fill="none" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><path d="M23.902 10.133a38.039 38.039 0 0 0-1.597 10.62l5.707 2.763a72.4 72.4 0 0 1 .398-10.164c.024-.23.047-.368.047-.368 0 .125-.035.243-.047.368a64.129 64.129 0 0 0-.012 10.027 110.54 110.54 0 0 0 8.457-8 12.174 12.174 0 0 0-6.37-6.805s-5.055-2.039-6.583 1.559Zm0 0" fill="currentColor" fill-rule="nonzero"></path><path d="M29.52 40.367a231.874 231.874 0 0 1-.72-5.597 112.17 112.17 0 0 1-.523-5.633c0-.114-.02-.227 0-.325a89.502 89.502 0 0 1-.277-5.3l-5.7-2.746c0 .343-.038.699-.054 1.074-.055 1.363-.098 2.8-.11 4.34 0 1.718 0 3.511.032 5.386.039 1.73.113 3.532.203 5.364.094 1.566.195 3.148.324 4.765v.184l7.625 3.86c-.254-1.801-.53-3.594-.8-5.372Zm0 0" fill="currentColor" fill-rule="nonzero"></path><path d="M40.8 85.45c.4 1.421.848 2.89 1.313 4.378v.059c.063.218.114.422.196.629.304 1.004.593 1.894 1.226 3.937A7.694 7.694 0 0 1 47.91 95.5a6.244 6.244 0 0 0-4.164-2.266 13.38 13.38 0 0 0 7.309-11.906 15.897 15.897 0 0 0-.188-1.305 5.387 5.387 0 0 1-3.062 4.61 15.057 15.057 0 0 0 2.437-9.492 29.88 29.88 0 0 0-.297-2.477 12.23 12.23 0 0 1-7.09 9.848l-2.312 2.129c.086.265.156.53.258.808Zm0 0" fill="currentColor" fill-rule="nonzero"></path><path d="M37.813 78.941c-.485-1.808-.97-3.644-1.461-5.496A361.37 361.37 0 0 1 35 68.06c-.445-1.817-.871-3.645-1.297-5.47-.422-1.827-.84-3.737-1.23-5.6-.395-1.864-.762-3.723-1.13-5.575-.132-.672-.25-1.324-.37-2-.211-1.14-.403-2.293-.61-3.45a.618.618 0 0 0-.039-.187l-7.582-3.87c.02.12.028.241.031.366.153 1.715.297 3.457.504 5.2.203 1.738.422 3.558.688 5.363.223 1.52.465 3.027.715 4.55.05.301.113.618.164.915a109.705 109.705 0 0 0 2.555 10.828c.328 1.101.652 2.168.984 3.176.289.847.601 1.699.902 2.539a73.593 73.593 0 0 0 2.399 5.754l7.66 3.879c-.399-1.41-.801-2.84-1.2-4.293-.113-.418-.214-.825-.331-1.243Zm0 0" fill="currentColor" fill-rule="nonzero"></path><path d="M31.79 80.832a59.387 59.387 0 0 0 3.523 6.508c.042.062.085.152.132.215a15.505 15.505 0 0 0-5.84-.45 21.445 21.445 0 0 1 9.41 5.485 9.865 9.865 0 0 1-4.449 2.23 9.838 9.838 0 0 0 4.883-.433 12.014 12.014 0 0 0-2.969 5.789 12.343 12.343 0 0 1 4.82-5.106c2.302 7.625 5.067 15.89 8.138 24.563.476-.617.609-1.43.359-2.164-.567-1.559-4.219-11.871-8.383-25.871-.117-.403-.223-.801-.355-1.203-.036-.114-.063-.215-.098-.336a749.886 749.886 0 0 1-1.305-4.528c-.097-.36-.199-.695-.297-1.058l-7.66-3.88c.024.083.051.16.09.239Zm0 0" fill="currentColor" fill-rule="nonzero"></path><path d="M31.223 45.902c.047.258.093.485.136.746.149.758.282 1.528.438 2.301.16.844.336 1.703.504 2.586.082.445.168.89.261 1.344.278 1.36.579 2.754.887 4.187.399 1.766.797 3.579 1.242 5.465.403 1.785.871 3.645 1.344 5.535.461 1.805.926 3.653 1.438 5.567.449 1.691.93 3.43 1.418 5.199 0 .082.058.176.074.262a632.38 632.38 0 0 0 1.543 5.41.305.305 0 0 0 .035.117l2.312-2.129c-.058 0-.101.051-.18.082a22.18 22.18 0 0 0 5.634-12.453 29.749 29.749 0 0 0-.075-6.95 47.27 47.27 0 0 0-1.109-5.944 78.476 78.476 0 0 0-1.7-5.825 11.615 11.615 0 0 1-1.765 2.551l-.398.438c-.133.148-.282.277-.43.433a13.5 13.5 0 0 0 1.664-10.027 12.698 12.698 0 0 1-2.289 3.965c-.152.183-.332.363-.512.543-.047.035-.082.082-.144.133a13.94 13.94 0 0 0 1.484-3.258c.07-.223.13-.45.172-.68.082-.348.137-.7.188-1.05.02-.235.058-.45.078-.684a9.725 9.725 0 0 0 0-1.653c0-.183 0-.347-.043-.52-.047-.257-.078-.495-.125-.73a41.03 41.03 0 0 0-.598-2.8c-.102-.399-.2-.766-.305-1.098-.047-.133-.07-.262-.117-.403-.125-.363-.226-.699-.336-.976a10.217 10.217 0 0 0-.422-.969 2.14 2.14 0 0 1-.168.457 15.014 15.014 0 0 1-2.597 3.739l2.129-1.95-2.145 1.938a.08.08 0 0 0-.035.05 4.49 4.49 0 0 0-.313.348c0-.027.04-.05.043-.074l-7.28 6.66c.058.05.066.09.062.117Zm0 0" fill="currentColor" fill-rule="nonzero"></path><path d="M28.398 23.379c.09 1.601.23 3.394.403 5.379.004.101.015.207.035.308.164 1.735.375 3.602.648 5.637.23 1.758.489 3.602.801 5.602.258 1.73.578 3.543.906 5.468l7.282-6.668a11.974 11.974 0 0 0 1.828-6.59c0-.57-.043-1.171-.09-1.788A56.41 56.41 0 0 0 39.578 25a49.186 49.186 0 0 0-1.082-5.148 28.214 28.214 0 0 0-.836-2.614 32.462 32.462 0 0 0-.8-1.812 115.46 115.46 0 0 1-8.462 7.953Zm0 0" fill="currentColor" fill-rule="nonzero"></path><path d="M43.309 54.398c-.133.149-.282.278-.43.434a5.68 5.68 0 0 1 .43-.434Zm0 0" fill="currentColor" fill-rule="nonzero"></path><path d="M41.602 49.438c.046-.04.082-.086.14-.133-.047.035-.082.082-.14.133Zm0 0" fill="currentColor" fill-rule="nonzero"></path><path d="M98.508 11.563a43.16 43.16 0 0 0-9.707 7.289l2.398 6.761a80.326 80.326 0 0 1 8.403-7.86c.203-.167.328-.265.328-.265-.106.098-.227.168-.328.266a71.75 71.75 0 0 0-8 8.05c4.375.325 8.765.423 13.152.29a13.78 13.78 0 0 0 .281-10.559s-2.445-5.656-6.527-3.973Zm0 0" fill="currentColor" fill-rule="nonzero"></path><path d="M79.004 40.363a318.718 318.718 0 0 1 3.871-5.086 138.623 138.623 0 0 1 4.055-4.949c.078-.101.164-.195.238-.277a135.156 135.156 0 0 1 4-4.465l-2.398-6.742c-.286.27-.59.535-.899.82a136.81 136.81 0 0 0-3.535 3.402 222.161 222.161 0 0 0-4.258 4.368 220.475 220.475 0 0 0-4.09 4.472 260.517 260.517 0 0 0-3.527 4.098l-.137.156 3.067 9.164c1.222-1.652 2.418-3.324 3.613-4.96Zm0 0" fill="currentColor" fill-rule="nonzero"></path><path d="M52.254 85.602c-.8 1.476-1.602 3-2.422 4.566 0 .02-.027.039-.031.059-.121.23-.242.433-.34.66-.555 1.05-1.023 2-2.137 4.144a8.72 8.72 0 0 1 2.692 4.32 7.08 7.08 0 0 0-1.551-5.128c6.23 1.203 11.89.402 15.344-3.778.3-.379.597-.777.882-1.203a6.088 6.088 0 0 1-6.129 1.274 17.043 17.043 0 0 0 9.504-5.715 35.594 35.594 0 0 0 1.727-2.235 13.818 13.818 0 0 1-13.531 2.297l-3.555-.125c-.152.305-.309.575-.453.864Zm0 0" fill="currentColor" fill-rule="nonzero"></path><path d="M55.031 78c1.047-1.844 2.117-3.703 3.2-5.602a296.203 296.203 0 0 1 3.203-5.406c1.097-1.808 2.195-3.625 3.3-5.437a282.35 282.35 0 0 1 3.47-5.5c1.175-1.825 2.347-3.598 3.515-5.383a86.9 86.9 0 0 1 1.3-1.914c.739-1.09 1.497-2.18 2.254-3.262.032-.059.082-.121.114-.184l-3.028-9.136a2.994 2.994 0 0 1-.265.316c-1.242 1.504-2.504 3.024-3.739 4.598-1.23 1.57-2.488 3.2-3.707 4.867a265.274 265.274 0 0 0-3.039 4.23c-.199.282-.402.586-.593.868-1.2 1.797-2.364 3.558-3.387 5.25a113.286 113.286 0 0 0-3.156 5.5 134.34 134.34 0 0 0-1.735 3.34c-.441.91-.867 1.843-1.289 2.757a85.328 85.328 0 0 0-2.644 6.535l3.082 9.2c.8-1.461 1.625-2.914 2.445-4.403.219-.394.469-.8.7-1.234Zm0 0" fill="currentColor" fill-rule="nonzero"></path><path d="M48.68 74.742a67.607 67.607 0 0 0-2.332 8.043c0 .086-.051.192-.063.278a17.542 17.542 0 0 0-4.344-5.004 24.348 24.348 0 0 1 3.22 11.894 11.167 11.167 0 0 1-5.356-1.742 11.088 11.088 0 0 0 4.27 3.531 13.604 13.604 0 0 0-6.985 2.301 13.928 13.928 0 0 1 7.933-.273c-4.222 7.957-8.543 16.808-12.964 26.23a2.598 2.598 0 0 0 2-1.457c.8-1.703 6.043-12.902 13.812-27.488.219-.399.453-.82.672-1.254l.184-.348c.824-1.52 1.671-3.082 2.55-4.68.207-.37.399-.722.602-1.09v-.019l-3.082-9.2c-.047.09-.086.184-.117.278Zm0 0" fill="currentColor" fill-rule="nonzero"></path><path d="M75.977 46.176c-.168.238-.313.465-.48.703-.485.73-.99 1.453-1.477 2.2a208.44 208.44 0 0 1-1.653 2.483c-.281.426-.566.848-.855 1.293-.86 1.317-1.723 2.676-2.617 4.075a347.967 347.967 0 0 0-3.34 5.383 502.867 502.867 0 0 0-3.317 5.523c-1.062 1.816-2.152 3.676-3.261 5.602-.985 1.718-1.977 3.5-3 5.324-.055.078-.094.183-.149.265a529.846 529.846 0 0 0-3.058 5.602.298.298 0 0 0-.067.125l3.555.121c-.063-.031-.13-.04-.215-.074a25.118 25.118 0 0 0 14.43-5.559 33.84 33.84 0 0 0 5.472-5.64 55.376 55.376 0 0 0 3.825-5.668 86.801 86.801 0 0 0 3.257-6.043c-1.113.37-2.27.59-3.441.648l-.676.035h-.687a15.28 15.28 0 0 0 9.304-6.75 14.342 14.342 0 0 1-4.992 1.375c-.27.028-.558.028-.847.031h-.22a15.9 15.9 0 0 0 3.778-1.437c.234-.121.465-.254.684-.402.343-.215.664-.453.984-.696.207-.168.402-.32.606-.488.472-.41.906-.855 1.304-1.34.137-.156.266-.293.375-.457.168-.238.332-.457.477-.683a40.85 40.85 0 0 0 1.758-2.735c.234-.398.445-.777.629-1.129.066-.144.148-.265.218-.398.192-.403.375-.746.508-1.059.16-.36.305-.73.426-1.11a2.336 2.336 0 0 1-.5.235 16.92 16.92 0 0 1-5.059.946l3.266.125-3.266-.125c-.023-.012-.047-.012-.066 0a5.675 5.675 0 0 0-.516 0c.028 0 .07 0 .094-.032l-11.16-.402c.02.074-.008.113-.031.133Zm0 0" fill="currentColor" fill-rule="nonzero"></path><path d="M91.602 25.809a161.424 161.424 0 0 0-3.946 4.656c-.082.086-.156.18-.219.277a178.511 178.511 0 0 0-3.957 5.055c-1.199 1.598-2.48 3.297-3.816 5.16-1.168 1.598-2.348 3.316-3.602 5.121l11.16.402a13.554 13.554 0 0 0 6.712-3.847 45.42 45.42 0 0 0 1.351-1.508A66.175 66.175 0 0 0 99.313 36a56.266 56.266 0 0 0 3.199-5.004 29.64 29.64 0 0 0 1.402-2.766c.309-.73.566-1.421.8-2.097-4.374.113-8.75.004-13.112-.324Zm0 0" fill="currentColor" fill-rule="nonzero"></path><path d="M78.953 62.621h-.687a6.56 6.56 0 0 1 .687 0Zm0 0" fill="currentColor" fill-rule="nonzero"></path></svg></span><b>Maven</b><i class="tlx mono">Docs</i></a>
+        <a class="tl" href="https://depot.dev/docs/cache/integrations/xcode"><span class="tlg"><svg aria-hidden="true" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.06 5.332c.4517-.1936.774-.2581 1.097-.1936.516.1291.774.5163.968.709.1936.387.9034.774 1.226.8389.258.0645.709-.6453 1.032-1.290.3227-.5808.516-1.355.4517-1.548-.0645-.1936-.968-.5808-1.161-.5808-.1291 0-.3872.129-.8389.064-.4517-.0645-.9034-.5808-1.161-.968-.4517-.6453-1.097-1.032-1.677-1.355-.6453-.3227-1.355-.5163-2.065-.6453-1.032-.2581-2.065-.4517-3.097-.3227-.5808.064-1.290.1291-1.806.3227-.0645 0-.1936.193-.0645.193s.5808.064.5808.064-.5807.129-.5807.258c0 .1291.064.1291.129.1291.064 0 1.484-.0645 2.065 0 .6453.129 1.355.4517 1.806 1.226.7744 1.419.4517 2.774.2581 3.226-.968 2.129-8.647 15.229-9.034 16.132-.3873.903-.5163 1.484.5807 2.065s1.677.3227 2.000-.0645c.3872-.5163 7.033-17.165 9.292-18.262zm-3.613 8.711h1.548c1.032 0 1.226.5163 1.226.7098.064.5163-.1936 1.161-1.226 1.161h-.968l.7744 1.290c.4517.774.2581 1.161 0 1.419-.3872.387-1.226.3872-1.677-.4517l-.9034-1.548c-.6453 1.419-1.290 2.968-2.065 4.775h4.000c1.935 0 3.549-1.613 3.549-3.549V6.558c-.0645-.1291-.1936-.0645-.2581 0-.3872.451-1.484 2.000-4.001 7.485zm-9.808 8.001h-.3227c-2.323 0-4.194-1.871-4.194-4.194V7.010c0-2.323 1.871-4.194 4.194-4.194h9.357c-.1936-.1936-.968-.5163-1.742-.4517-.3227 0-.968.129-1.355-.1291-.3872-.3227-.3227-.5163-.9034-.5163H4.927c-2.645 0-4.775 2.129-4.775 4.775v11.744c0 2.645 2.129 4.775 4.452 4.710.6452 0 .8388-.5162 1.032-.9034zM20.415 6.945v10.905c0 2.323-1.871 4.194-4.194 4.194H11.897s-.3872 1.032.8389 1.032h3.871c2.645 0 4.775-2.129 4.775-4.775V8.817c.0646-.9034-.7098-1.484-.9679-1.871zm-18.585.0646v10.841c0 1.935 1.613 3.549 3.549 3.549h.5808c0-.0645.774-1.419 2.452-4.259.1936-.3872.451-.7744.709-1.226H4.411c-.5808 0-.9034-.3872-.968-.7098-.1291-.5163.193-1.161.9034-1.161h2.387l3.033-5.291s-.7098-1.290-.9034-1.613c-.2582-.4517-.1291-.9034.129-1.161.3872-.3872 1.032-.5808 1.677.4517l.2581.387.2581-.3872c.5808-.8389.968-.7744 1.290-.7098.516.1291.838.7098.387 1.613L8.864 14.044h1.355c.4517-.7744.903-1.548 1.355-2.387-.0645-.3227-.1291-.7098-.0645-1.032.0645-.5163.322-.968.645-1.355l.3872.645c1.226-2.129 2.129-3.936 2.387-4.646.1291-.3872.322-1.161.1291-1.806H5.379c-2.000.0001-3.549 1.613-3.549 3.549zM4.605 17.787c0-.0645.774-1.419.7744-1.419 1.226-.3227 1.806.4517 1.871.5163 0 0-.8389 1.484-1.097 1.742s-.5808.322-.9034.258c-.5164-.129-.839-.6453-.6454-1.097z" fill="currentColor"></path></svg></span><b>Xcode</b><i class="tlx mono">Docs</i></a>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Three steps -->
+<section id="steps">
+  <div class="wrap">
+    <div class="sh2">
+      <h2>Set it once. <span class="grey">Forget it.</span></h2>
+      <p class="body">Connect any machine in minutes, let Depot runners do it for you, and manage it all from the dashboard.</p>
+    </div>
+    <div class="stp">
+      <div class="spanel" aria-live="polite">
+        <div class="sp on" data-s="0">
+          <header class="mono"><span>Where your builds run</span><span class="sp-ep">cache.depot.dev</span></header>
+          <ul class="envs mono"><li><span>Your laptop</span><b>Connected</b></li><li><span>GitHub Actions</span><b>Connected</b></li><li><span>GitLab CI</span><b>Connected</b></li><li><span>CircleCI</span><b>Connected</b></li><li><span>Buildkite</span><b>Connected</b></li><li><span>Jenkins</span><b>Connected</b></li></ul>
+          <footer class="mono"><span>Same endpoint, same token, everywhere</span><span class="envn">0 of 6 connected</span></footer>
+        </div>
+        <div class="sp" data-s="1">
+          <header class="mono"><span>.github/workflows/ci.yml</span><span>No cache config</span></header>
+          <pre class="mono"><span class="o">jobs:</span>
+<span class="o">  build:</span>
+<span class="o">    runs-on: depot-ubuntu-24.04</span>
+<span class="o">    steps:</span>
+<span class="o">      - uses: actions/checkout@v4</span>
+<span class="o">      - run: turbo run build</span>
+<span class="cm"># Turborepo, Nx, Bazel, Go and Pants come pre-configured</span>
+<span class="cm"># for Depot Cache on this runner</span>
+<span class="o"> </span>
+<span class="o">$ turbo run build</span>
+<span class="cm">  # every task was built by an earlier run</span>
+<span class="o">Cached:    12 cached, 12 total</span>
+<span class="ok">  Time:    412ms &gt;&gt;&gt; FULL TURBO</span></pre>
+          <footer class="mono">Turn it off with one organization setting</footer>
+        </div>
+        <div class="sp" data-s="2">
+          <header class="mono"><span>Depot · Cache · acme</span><span>Settings</span></header>
+          <div class="dash mono">
+            <div class="drow"><span>Retention</span><span class="seg"><i>7 days</i><i class="on">14 days</i><i>30 days</i></span></div>
+            <div class="drow"><span>Size limit</span><span class="seg"><i>50 GB</i><i>250 GB</i><i class="on">No limit</i></span></div>
+            <div class="dtab"><div class="dh"><span>Entry</span><span>Size</span><span>Last used</span></div>
+              <div><span>bazel · //services:api</span><span>412 MB</span><span>2 min ago</span></div>
+              <div><span>turbo · web#build</span><span>88 MB</span><span>6 min ago</span></div>
+              <div><span>gocache · acme/api</span><span>1.2 GB</span><span>11 min ago</span></div>
+              <div><span>gradle · :app:compileJava</span><span>264 MB</span><span>1 hr ago</span></div></div>
+          </div>
+          <footer class="mono">Cache Explorer, in the Depot dashboard</footer>
+        </div>
+      </div>
+      <ul class="slist" role="tablist" aria-label="Setup steps">
+        <li><button type="button" role="tab" aria-selected="true"><b>Effortless setup</b><p>Set an endpoint and a token, and your builds get faster. Configure Depot Cache on your laptop and in any CI provider to share results across your organization.</p><i class="sbar"></i></button></li>
+        <li><button type="button" role="tab" aria-selected="false"><b>Automatic integration</b><p>Already on Depot's GitHub Actions runners? Supported build tools connect to the cache automatically, with no extra configuration.</p><i class="sbar"></i></button></li>
+        <li><button type="button" role="tab" aria-selected="false"><b>Stay in control</b><p>Browse your cache, set retention by age and total size, and see what's stored from the Depot dashboard.</p><i class="sbar"></i></button></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Setup per tool -->
+<section id="ways">
+  <div class="wrap">
+    <div class="sh2">
+      <h2>One endpoint. <span class="grey">One token.</span></h2>
+      <p class="body">Point your build tool at cache.depot.dev with a Depot token. On Depot runners, most tools are set up for you.</p>
+    </div>
+    <div class="cli">
+      <ul class="cmds" role="tablist" aria-label="Build tools">
+        <li><button role="tab" aria-selected="true" data-k="bazel"><code>Bazel</code><span>.bazelrc</span></button></li>
+        <li><button role="tab" aria-selected="false" data-k="turbo"><code>Turborepo</code><span>env vars</span></button></li>
+        <li><button role="tab" aria-selected="false" data-k="nx"><code>Nx</code><span>env vars</span></button></li>
+        <li><button role="tab" aria-selected="false" data-k="go"><code>Go</code><span>GOCACHEPROG</span></button></li>
+        <li><button role="tab" aria-selected="false" data-k="gradle"><code>Gradle</code><span>settings.gradle</span></button></li>
+        <li><button role="tab" aria-selected="false" data-k="pants"><code>Pants</code><span>pants.toml</span></button></li>
+        <li><button role="tab" aria-selected="false" data-k="sccache"><code>sccache</code><span>env vars</span></button></li>
+        <li><button role="tab" aria-selected="false" data-k="moon"><code>moonrepo</code><span>workspace.yml</span></button></li>
+        <li><button role="tab" aria-selected="false" data-k="maven"><code>Maven</code><span>build cache extension</span></button></li>
+        <li><button role="tab" aria-selected="false" data-k="xcode"><code>Xcode</code><span>Depot macOS runners</span></button></li>
+      </ul>
+      <div class="term" role="tabpanel">
+        <header class="mono"><span>.bazelrc</span><i aria-hidden="true"><b></b><b></b><b></b></i></header>
+        <pre aria-live="polite"></pre>
+        <footer><a class="link" href="#">Quickstart</a><a class="link" href="#">Integration guide</a></footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="fh2"><p class="mono">The details</p><h2>Good to know.</h2>
+      <div class="fmore"><div class="fml"><a class="link" href="#">Read the docs</a><a class="link" href="#">Join Discord</a></div></div></div>
+    <div class="qa"><span class="qglow" aria-hidden="true"></span>
+      <details name="faq" open><summary><span class="qn">01</span><span class="qt">Which build tools work with Depot Cache?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Bazel, Go, Gradle, Turborepo, Nx, sccache, Pants, moonrepo and Maven. Xcode 26 compilation caching also works on Depot's macOS runners.</p></div></details>
+      <details name="faq"><summary><span class="qn">02</span><span class="qt">Do I need Depot&#39;s runners to use it?</span><i aria-hidden="true"></i></summary><div class="ans"><p>No. Depot Cache works from your laptop and from any CI provider with a Depot token. On Depot's GitHub Actions runners, supported tools are pre-configured, and an organization setting turns that off.</p></div></details>
+      <details name="faq"><summary><span class="qn">03</span><span class="qt">How long are cache entries kept?</span><i aria-hidden="true"></i></summary><div class="ans"><p>14 days by default, with no size limit. You can choose 7, 14 or 30 days, and cap the total size from 25 GB up to 500 GB.</p></div></details>
+      <details name="faq"><summary><span class="qn">04</span><span class="qt">How is Depot Cache billed?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Each plan includes a block of storage: 25 GB on Developer and 250 GB on Startup. Storage beyond that is $0.20 per GB per month, measured from hourly snapshots.</p></div></details>
+      <details name="faq"><summary><span class="qn">05</span><span class="qt">Does it work inside Docker builds?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Yes, but credentials aren't passed into a container build automatically. Pass your Depot token as a build secret, for example --secret id=DEPOT_TOKEN,env=DEPOT_TOKEN.</p></div></details>
+      <details name="faq"><summary><span class="qn">06</span><span class="qt">Can I use Xcode caching on my own Mac?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Not yet. Xcode compilation caching runs on Depot's macOS runners, with no configuration. For local workstations, reach out to support.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Resources -->
+<section id="resources">
+  <div class="wrap">
+    <div class="thead"><h2>Learn more about Depot Cache</h2></div>
+    <div class="res">
+      <a class="rc edge" href="#"><p class="mono">Quickstart</p><code class="rcmd"><i>+</i> build --remote_cache=https://cache.depot.dev</code><b>Connect your first build</b><p>Create a token, set the endpoint, and run your next build against the cache.</p><span class="link">Read the guide</span></a>
+      <a class="rc edge" href="#"><p class="mono">Retention</p><code class="rcmd"><i>#</i> 7 · 14 · 30 days</code><b>Set retention policies</b><p>Choose how long entries are kept and cap the total size for your organization.</p><span class="link">Read the guide</span></a>
+      <a class="rc edge" href="actions.html"><p class="mono">GitHub Actions runners</p><code class="rcmd"><i>+</i> runs-on: depot-ubuntu-24.04</code><b>Get the cache for free</b><p>Depot runners connect supported tools to Depot Cache automatically.</p><span class="link">Explore runners</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <h2>Start building<br><span class="grey">in minutes.</span></h2>
+    <div class="cta">
+      <a class="btn btn-primary" href="#">Get started for free</a>
+      <a class="btn btn-ghost" href="#">Read the docs</a>
+    </div>
+    <p class="endnote mono">No credit card required · 7-day free trial</p>
+  </div>
+</section>
+
+</main>
+<script>
+/* FAQ light: follows the hovered or focused question, skips the open one, fades when the cursor leaves */
+(function(){ const qa=document.querySelector('#faq .qa'), g=qa&&qa.querySelector('.qglow'); if(!g) return;
+  const sums=[...qa.querySelectorAll('summary')];
+  const to=(el)=>{ if(!el||el.parentElement.open){ g.style.opacity=0; return }   /* never on the open question: it has its own bar */
+    const r=el.getBoundingClientRect(), q=qa.getBoundingClientRect(), jump=g.style.opacity!=='1';
+    g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-q.top)+'px)'; g.style.height=r.height+'px';
+    if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
+  const home=()=>to(null);
+  let hov=null;
+  sums.forEach(s=>{ s.addEventListener('mouseenter',()=>{ hov=s; to(s) }); s.addEventListener('focus',()=>to(s)) });
+  qa.addEventListener('mouseleave',()=>{ hov=null; home() });
+  /* while an answer opens or closes, keep the light on its row */
+  qa.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{ const t0=performance.now();
+    (function f(){ to(hov); if(performance.now()-t0<500) requestAnimationFrame(f) })() }));
+  addEventListener('resize',()=>to(hov));
+  addEventListener('load',home); home() })();
+</script>
+
+
+<footer>
+  <div class="wrap">
+    <i class="fline" aria-hidden="true"></i>
+    <div class="fgrid">
+      <div class="fbrand"><div class="flogow"><div class="flogo" role="img" aria-label="Depot"><i></i></div></div><p class="ftag">Software delivery<br><span>built for machine scale.</span></p></div>
+      <nav aria-label="Products"><p class="mono fh">Products</p><ul><li><a href="#">Depot Registry</a></li><li><a href="packages.html">Depot Packages</a></li><li><a href="code.html">Depot Code</a></li><li><a href="#">Managed Agents</a></li><li><a href="#">Sandboxes</a></li><li><a href="#">Pricing</a></li><li><a href="#">Customers</a></li><li><a href="#">Security</a></li><li><a href="#">Dockerfile Explorer</a></li></ul></nav>
+      <nav aria-label="Support"><p class="mono fh">Support</p><ul><li><a href="#">Documentation</a></li><li><a href="#">Help</a></li><li><a href="#">Discord <em>[105 online]</em></a></li><li><a href="#">System status</a></li></ul></nav>
+      <nav aria-label="Company"><p class="mono fh">Company</p><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li><li><a href="#">Newsletter</a></li><li><a href="#">Events</a></li><li><a href="#">Changelog</a></li><li><a href="#">Merch</a></li><li><a href="#">Brand assets</a></li></ul></nav>
+      <nav aria-label="Social media"><p class="mono fh">Social media</p><ul><li><a href="#">Discord</a></li><li><a href="#">GitHub</a></li><li><a href="#">X</a></li><li><a href="#">YouTube</a></li><li><a href="#">LinkedIn</a></li></ul></nav>
+    </div>
+    <div class="fbase mono">
+      <span>© 2026 Depot Technologies Inc.</span>
+      <ul><li><a href="#">Terms of Service</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Cookies</a></li></ul>
+      <a class="fstat" href="#"><i aria-hidden="true"></i>All systems operational</a>
+      <div class="ftheme" role="group" aria-label="Theme"><button type="button" class="on">Dark</button><button type="button">Light</button><button type="button">System</button></div>
+    </div>
+  </div>
+</footer>
+
+<div class="pick" aria-label="Design options (temporary)">
+  <div class="pickbar mono"><span>Options</span><button type="button" class="pickmin" aria-label="Minimise options" aria-expanded="true"><i></i></button></div>
+  <details name="pick"><summary class="mono">Color<span class="dots" aria-hidden="true"><u style="background:var(--btn)"></u><u style="background:var(--violet)"></u></span><i></i></summary>
+    <div class="row" data-k="cta"><span class="mono"></span></div>
+    <div class="row" data-k="rest"><span class="mono"></span></div>
+  </details>
+</div>
+
+<script>
+// Products menu: opens on hover (with a short grace period on the way out), on click, and from the keyboard; Escape closes it
+(function(){
+  document.querySelectorAll('.hasmega').forEach(li=>{
+    const btn=li.querySelector('.megabtn'); let t=0;
+    const set=o=>{ clearTimeout(t); li.classList.toggle('mopen',o); btn.setAttribute('aria-expanded',o) };
+    const fine=matchMedia('(hover:hover)');
+    li.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse'&&fine.matches) set(true) });
+    li.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') t=setTimeout(()=>set(false),140) });
+    /* the menu's backdrop spans the whole width, so leaving the content itself (the loop and the line under it) counts as leaving the menu */
+    const mega=li.querySelector('.mega'), inner=mega&&mega.querySelector('.wrap');
+    if(mega&&inner) mega.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse'||!li.classList.contains('mopen')) return;
+      const kids=[...inner.children].map(k=>k.getBoundingClientRect()).filter(r=>r.width); if(!kids.length) return;
+      const L=Math.min(...kids.map(r=>r.left))-24, R=Math.max(...kids.map(r=>r.right))+24, B=Math.max(...kids.map(r=>r.bottom))+24;
+      const out=e.clientX<L||e.clientX>R||e.clientY>B;
+      if(out){ if(!ot) ot=setTimeout(()=>{ ot=0; set(false) },140) } else { clearTimeout(ot); ot=0 } }); let ot=0;
+    btn.addEventListener('click',()=>set(!li.classList.contains('mopen')));
+    li.addEventListener('focusout',e=>{ if(!li.contains(e.relatedTarget)) set(false) });
+    addEventListener('keydown',e=>{ if(e.key==='Escape'&&li.classList.contains('mopen')){ set(false); btn.focus() } });
+  });
+})();
+</script>
+<script>
+/* Hero variant: the galloping cheetah or the cube, both drawn in Script. */
+(function(){ const btns=[...document.querySelectorAll('.pick button[data-ho]')], el=document.querySelector('#advantages'); if(!btns.length||!el) return;
+  function set(v){ el.dataset.obj=v; btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.ho===v)); try{localStorage.setItem('pick-ci-hero',v)}catch(e){} }
+  btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.ho)));
+  let saved=null; try{saved=localStorage.getItem('pick-ci-hero')}catch(e){} set(saved==='cube'?'cube':'cheetah') })();
+/* Product name variant: a plain eyebrow, the scan-line chip, or nothing above the headline. */
+(function(){ const btns=[...document.querySelectorAll('.pick button[data-pn]')], el=document.querySelector('.pname'); if(!btns.length||!el) return;
+  function set(v){ el.classList.toggle('chip',v==='chip'); el.classList.toggle('edge',v==='chip'); el.hidden=v==='none'; btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.pn===v)); try{localStorage.setItem('pick-pname',v)}catch(e){} }
+  btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.pn)));
+  let saved=null; try{saved=localStorage.getItem('pick-pname')}catch(e){} set(['chip','none'].includes(saved)?saved:'eyebrow') })();
+/* Options panel: drag it by its top bar; the button tucks it into the bottom-right corner, and clicking the bar there opens it again where it was. */
+(function(){ const el=document.querySelector('.pick'), bar=el&&el.querySelector('.pickbar'), btn=bar&&bar.querySelector('.pickmin'); if(!bar) return;
+  let pos=null, min=false; try{ pos=JSON.parse(localStorage.getItem('pick-pos')||'null'); min=localStorage.getItem('pick-min')==='1' }catch(e){}
+  const save=()=>{ try{ localStorage.setItem('pick-pos',JSON.stringify(pos)); localStorage.setItem('pick-min',min?'1':'0') }catch(e){} };
+  const clamp=()=>{ if(!pos) return; const r=el.getBoundingClientRect(); pos.x=Math.max(8,Math.min(innerWidth-r.width-8,pos.x)); pos.y=Math.max(8,Math.min(innerHeight-40,pos.y)) };
+  const place=()=>{ el.classList.toggle('min',min); btn.setAttribute('aria-expanded',!min); btn.setAttribute('aria-label',min?'Open options':'Minimise options');
+    if(min||!pos){ el.style.left=el.style.top=''; el.style.right=el.style.bottom='' } else { clamp(); el.style.right=el.style.bottom='auto'; el.style.left=pos.x+'px'; el.style.top=pos.y+'px' } };
+  let d=null, moved=false;
+  bar.addEventListener('pointerdown',e=>{ if(min||e.button!==0||e.target.closest('.pickmin')) return; const r=el.getBoundingClientRect(); d={dx:e.clientX-r.left,dy:e.clientY-r.top}; moved=false; bar.setPointerCapture(e.pointerId); el.classList.add('drag') });
+  bar.addEventListener('pointermove',e=>{ if(!d) return; moved=true; pos={x:e.clientX-d.dx,y:e.clientY-d.dy}; place() });
+  const end=()=>{ if(!d) return; d=null; el.classList.remove('drag'); if(moved) save() };
+  bar.addEventListener('pointerup',end); bar.addEventListener('pointercancel',end);
+  btn.addEventListener('click',e=>{ e.stopPropagation(); min=!min; place(); save() });
+  bar.addEventListener('click',e=>{ if(min&&!e.target.closest('.pickmin')){ min=false; place(); save() } });
+  addEventListener('resize',place); place() })();
+/* Each closed group shows its current choice beside its name. */
+(function(){ const groups=[...document.querySelectorAll('.pick details')];
+  const sync=()=>groups.forEach(d=>{ const out=d.querySelector('summary b'), on=d.querySelector('.herorow button[aria-pressed=true]'); if(out) out.textContent=on?on.textContent:'' });
+  document.querySelector('.pick').addEventListener('click',()=>setTimeout(sync,0)); addEventListener('load',sync); setTimeout(sync,0) })();
+</script>
+<script>
+(function(){
+  const root=document.documentElement;
+  const lum=c=>{const v=[1,3,5].map(i=>{const x=parseInt(c.substr(i,2),16)/255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*v[0]+.7152*v[1]+.0722*v[2]};   // button text is whichever of near-black or white contrasts more with the purple (they tie at a luminance of about .187)
+  /* five per row, each measured. CTA: text on the button is 5.7:1 or better (dark text on the three light ones, white on the two deep ones).
+     Rest: the accent against the black page. Both rows end with the two colours in use now, #6e3ff2 and #a033ff, so either can be tried in either role;
+     those two are the weaker ones: white text on #a033ff is 4.8:1, and #6e3ff2 against the black page is 3.5:1. */
+  const rows={cta:{name:'CTA',key:'pick3-cta',def:'#6e3ff2',opts:['#b9aeff','#a89bff','#9a88ff','#6e3ff2','#a033ff','#00aaff'],apply(c){const dark=lum(c)>.187; root.style.setProperty('--btn',c);root.style.setProperty('--on-violet',dark?'#0b0b10':'#fff');root.style.setProperty('--btn-hover',dark?'color-mix(in srgb,'+c+' 80%,#fff)':'color-mix(in srgb,'+c+' 58%,#080808)')}},   /* hover goes lighter under dark text and darker under white text, so contrast only ever rises */
+              rest:{name:'Rest',def:'#a033ff',opts:['#b07cff','#a56bff','#9a5cff','#6e3ff2','#a033ff','#00aaff'],apply(c){root.style.setProperty('--violet',c)}}};
+  document.querySelectorAll('.pick .row').forEach(row=>{ const k=row.dataset.k, r=rows[k], label=row.querySelector('span');
+    function set(c){ r.apply(c); label.textContent=r.name+' '+c; row.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c)); try{localStorage.setItem(r.key||'pick-'+k,c)}catch(e){} }
+    const opts=r.opts; opts.forEach(c=>{const b=document.createElement('button');b.dataset.c=c;b.style.background=c;b.title=c;b.setAttribute('aria-label',r.name+' colour '+c);b.onclick=()=>set(c);row.appendChild(b)});
+    let saved=null; try{saved=localStorage.getItem(r.key||'pick-'+k)}catch(e){} set(opts.includes(saved)?saved:r.def); });
+})();
+</script>
+<script>
+/* Bottleneck cards: each gets a small scan-line icon (same method as the home page security deck):
+   the shape is rasterised into horizontal lines, bright edges, a violet face and a dim side face swept below */
+(function(){
+  const cvs=[...document.querySelectorAll('#why .ficon')]; if(!cvs.length) return;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const PATHS={
+    jobs:['M4 7 L12 3 L20 7 V17 L12 21 L4 17 Z','M4 7 L12 11 L20 7 M12 11 V21'],
+    billing:['M12 21.5 A8 8 0 1 0 12 5.5 A8 8 0 1 0 12 21.5 Z','M12 9.5 V13.5 L14.8 15.5 M9.5 2.5 H14.5 M12 2.5 V5.5'],
+    debug:['M3 4.5 H21 V19.5 H3 Z','M6.5 9 L9.5 12 L6.5 15 M11.5 15 H16.5'],
+    images:['M12 3 L21 8 L12 13 L3 8 Z','M3 12 L12 17 L21 12 M3 16 L12 21 L21 16'],
+    parallel:['M2.5 10 H7.5 V14 H2.5 Z M16.5 3 H21.5 V7 H16.5 Z M16.5 10 H21.5 V14 H16.5 Z M16.5 17 H21.5 V21 H16.5 Z','M7.5 12 H16.5 M12 5 V19 M12 5 H16.5 M12 19 H16.5'],
+    agents:['','M8 6 L2.5 12 L8 18 M16 6 L21.5 12 L16 18 M13.5 4 L10.5 20'],
+    blocks:['M2.5 15 H9 V21.5 H2.5 Z M8.75 8.75 H15.25 V15.25 H8.75 Z M15 2.5 H21.5 V9 H15 Z',''],
+    team:['M12 3 A3.2 3.2 0 1 0 12 9.4 A3.2 3.2 0 1 0 12 3 Z M5.2 6.2 A2.4 2.4 0 1 0 5.2 11 A2.4 2.4 0 1 0 5.2 6.2 Z M18.8 6.2 A2.4 2.4 0 1 0 18.8 11 A2.4 2.4 0 1 0 18.8 6.2 Z M6 21 A6 6 0 0 1 18 21 Z M0.8 19 A4.4 4.4 0 0 1 8.4 15.4 L6.6 19 Z M23.2 19 A4.4 4.4 0 0 0 15.6 15.4 L17.4 19 Z',''],
+    laptop:['M5 5 H19 V15.5 H5 Z','M2.5 19 H21.5'],
+    gear:['M19.17 10.16 L21.87 10.37 L21.87 13.63 L19.17 13.84 L18.37 15.77 L20.13 17.83 L17.83 20.13 L15.77 18.37 L13.84 19.17 L13.63 21.87 L10.37 21.87 L10.16 19.17 L8.23 18.37 L6.17 20.13 L3.87 17.83 L5.63 15.77 L4.83 13.84 L2.13 13.63 L2.13 10.37 L4.83 10.16 L5.63 8.23 L3.87 6.17 L6.17 3.87 L8.23 5.63 L10.16 4.83 L10.37 2.13 L13.63 2.13 L13.84 4.83 L15.77 5.63 L17.83 3.87 L20.13 6.17 L18.37 8.23 Z','M12 8.6 A3.4 3.4 0 1 0 12 15.4 A3.4 3.4 0 1 0 12 8.6'],
+    calendar:['M3.5 5 H20.5 V20.5 H3.5 Z','M3.5 10 H20.5 M8 2.5 V7 M16 2.5 V7'],
+    lens:['M10.5 3 A7.5 7.5 0 1 0 10.5 18 A7.5 7.5 0 1 0 10.5 3 Z','M16 16 L21.5 21.5'],
+    git:['M3 4.5 H21 V19.5 H3 Z','M6.5 9 L9.5 12 L6.5 15 M11.5 15 H16.5'],
+    store:['M7 18 H17.5 A4 4 0 0 0 18 10 A6 6 0 0 0 6.5 9 A4.5 4.5 0 0 0 7 18 Z',''],
+    scale:['M2.5 10 H7.5 V14 H2.5 Z M16.5 3 H21.5 V7 H16.5 Z M16.5 10 H21.5 V14 H16.5 Z M16.5 17 H21.5 V21 H16.5 Z','M7.5 12 H16.5 M12 5 V19 M12 5 H16.5 M12 19 H16.5']};
+  const PITCH=3, SAMPLE=2, EXTRUDE=14, EDGE=4;
+  function build(icon,w,h){
+    const rows=Math.floor(h/PITCH), cols=Math.ceil(w/SAMPLE), c=document.createElement('canvas'); c.width=w|0; c.height=h|0;
+    const x=c.getContext('2d',{willReadFrequently:true}), sc=Math.min(h*.86,w*.7)*.92/24, def=PATHS[icon], body=def[0]?new Path2D(def[0]):null, extra=new Path2D(def[1]);
+    const place=(dx,dy)=>{x.setTransform(1,0,0,1,0,0);x.translate(w*.54+dx,h*.44+dy);x.transform(1,0,-.32,.78,0,0);x.scale(sc,sc);x.translate(-12,-12)};
+    x.lineCap=x.lineJoin='round'; x.strokeStyle=x.fillStyle='#fff';
+    const cells=new Uint8Array(cols*rows);
+    const read=level=>{const d=x.getImageData(0,0,c.width,c.height).data;
+      for(let r=0;r<rows;r++){const y=Math.min(c.height-1,r*PITCH+2);for(let q=0;q<cols;q++){const px=Math.min(c.width-1,q*SAMPLE);if(d[(y*c.width+px)*4+3]>110)cells[r*cols+q]=level}}
+      x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height)};
+    const solid=()=>{ if(body){x.fill(body);x.lineWidth=2.6;x.stroke(body)} x.lineWidth=body?2.6:3.4; x.stroke(extra) };
+    for(let d=1;d<=EXTRUDE;d++){place(d*.35,d);solid()} read(1);
+    place(0,0);solid();read(2);
+    place(0,0);x.lineWidth=EDGE/sc;if(body)x.stroke(body);x.stroke(extra);read(3);
+    const lines=[];let top=rows,bottom=0;
+    for(let r=0;r<rows;r++){const runs=[];let start=0,level=0;
+      for(let q=0;q<=cols;q++){const nx=q<cols?cells[r*cols+q]:0;if(nx===level)continue;if(level){runs.push([start*SAMPLE,(q-start)*SAMPLE,level]);top=Math.min(top,r);bottom=Math.max(bottom,r)}start=q;level=nx}
+      lines.push(runs)}
+    return {lines,top,bottom};
+  }
+  let V=[160,51,255]; const m=/^#([0-9a-f]{6})$/i.exec(getComputedStyle(document.documentElement).getPropertyValue('--violet').trim()); if(m){const n=parseInt(m[1],16);V=[n>>16,(n>>8)&255,n&255]}
+  const F=cvs.map((cv,i)=>({cv,icon:cv.dataset.icon,ph:i*1.3,w:0}));
+  function paint(f,now){
+    const dpr=Math.min(2,devicePixelRatio||1), w=f.cv.clientWidth, h=f.cv.clientHeight; if(!w||!h) return;
+    if(w!==f.w){f.w=w;f.h=h;f.cv.width=Math.round(w*dpr);f.cv.height=Math.round(h*dpr);f.ctx=f.cv.getContext('2d');f.ctx.setTransform(dpr,0,0,dpr,0,0);f.mask=build(f.icon,w,h)}
+    const {ctx,mask}=f, [R,G,B]=V; ctx.clearRect(0,0,w,h);
+    const float=still?2:(Math.sin(now/1500+f.ph)+1)*2, hot=f.cv.parentElement.matches(':hover')?1:0;
+    for(let r=mask.top;r<=mask.bottom;r++){ const runs=mask.lines[r]; if(!runs.length) continue;
+      const jolt=!still&&Math.random()<.02, sh=jolt?(Math.random()-.5)*8:0, y=r*PITCH+2-float;
+      for(const [rx,rw,lv] of runs){
+        ctx.fillStyle=lv===3?'rgba('+(R+(255-R)*.42|0)+','+(G+(255-G)*.42|0)+','+(B+(255-B)*.42|0)+','+(.8+.15*hot)+')':lv===2?'rgba('+R+','+G+','+B+','+(.5+.15*hot)+')':'rgba('+(R*.5|0)+','+(G*.5|0)+','+(B*.5|0)+',.5)';
+        const hh=lv===3?2:1; ctx.fillRect(rx+sh,y-(hh-1)/2,rw,hh) } } }
+  let on=false;
+  function tick(now){ F.forEach(f=>paint(f,now)); if(on&&!still) requestAnimationFrame(tick) }
+  new IntersectionObserver(es=>{ const v=es.some(e=>e.isIntersecting); if(v&&!on){on=true;requestAnimationFrame(tick)} else if(!v) on=false }).observe(document.querySelector('#why .feats'));
+  requestAnimationFrame(t=>F.forEach(f=>paint(f,t)));
+})();
+</script>
+<script>
+/* Strand accents: every line gets its own phase and pace, so the strands never move in step */
+(function(){
+  const sel=['.stg>i', '.mi[aria-current] b', '.mi', 'footer .fline', '.fmark i', 'footer nav li a', '.fstat i', '.vs', '.edge', '.where span.on', '.badge', '.lane.dp .step .bar i', '.caps span', '.feat', '.link', '.mrun', '.loop .rail i', '.cmds button', '.lsteps button'];
+  const tag=()=>sel.forEach(q=>{ try{ document.querySelectorAll(q).forEach(e=>{ if(e.style.getPropertyValue('--sd')) return; e.style.setProperty('--sd',(Math.random()*30).toFixed(2)); e.style.setProperty('--sk',(.75+Math.random()*.7).toFixed(2)) }) }catch(_){} });
+  tag(); addEventListener('load',tag); new MutationObserver(tag).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<script>
+window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHeight; if(!w||!h){ done&&done(); return }
+  /* Scan-line entrance (Kyle preferred the footer hover to the old line build): the logo draws in as the same 3px scan lines the hover opens into,
+     rows sliding in from the left top to bottom, brightest and thickest around a focus that sweeps down; then the lines close up into the solid logo */
+  const dpr=Math.min(2,devicePixelRatio||1), cv=document.createElement('canvas'); cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+  Object.assign(cv.style,{position:'absolute',inset:'0',width:'100%',height:'100%',pointerEvents:'none'}); host.appendChild(cv);
+  const x=cv.getContext('2d'); x.scale(dpr,dpr);
+  let bg=getComputedStyle(document.body).backgroundColor; if(!bg||bg==='rgba(0, 0, 0, 0)') bg='#0a0a0a';
+  const P=3, n=Math.ceil(h/P), t0=performance.now(), D=1500, cl=v=>Math.max(0,Math.min(1,v)), eo=v=>1-Math.pow(1-v,3), sm=v=>v*v*(3-2*v);
+  (function f(now){ const T=(now-t0)/D; x.fillStyle=bg; x.fillRect(0,0,w,h);
+    const d=cl(T/.55), fy=sm(cl(T/.8))*h, a=1-sm(cl((T-.55)/.45));   // draw-in, focus sweep, then the lines close
+    x.fillStyle='#f2f2f5';
+    for(let y=0,i=0;y<h;y+=P,i++){ const k=Math.max(0,1-Math.abs(y-fy)/(h*.95)), th=P-a*(P-Math.max(1,Math.round(P*Math.pow(k,1.15)))), o=1-a*(1-(.06+.94*Math.pow(k,1.45))), ww=w*eo(cl(d*1.7-.7*i/n));
+      if(ww<=0) continue; x.globalAlpha=o; x.fillRect(0,y,ww,th) }
+    x.globalAlpha=1;
+    if(T<1) requestAnimationFrame(f); else { cv.remove(); done&&done() } })(t0) };
+
+(()=>{ const fw=document.querySelector('.flogow'), fl=fw&&fw.querySelector('.flogo'); if(!fl||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  fl.style.opacity='0';
+  function tune(){ const SX=document.body.classList.contains('hero-exp'); if(SX&&window.logoTravel){ fl.style.opacity=''; return logoTravel(fl) } const t0=performance.now(), D=SX?900:450; fl.classList.add('tune');   /* under Strands it glides in: no flicker, no jitter */
+    (function f(now){ const t=Math.min(1,(now-t0)/D), lock=t>=1, fl_=SX?1:t<.5?(Math.random()<.35+.6*t?1:.15):1, sp=1.5+6*(1-t*t);
+      fl.style.opacity=lock?'':(SX?(t*t*(3-2*t)):fl_*Math.min(1,t*3)).toFixed(2); fw.style.filter=lock?'':SX?'drop-shadow(-'+sp.toFixed(2)+'px 0 0 rgba(160,51,255,.55)) drop-shadow('+sp.toFixed(2)+'px 0 0 rgba(0,170,255,.5))':'drop-shadow(-'+sp.toFixed(2)+'px 0 0 rgba(255,70,110,.6)) drop-shadow('+sp.toFixed(2)+'px 0 0 rgba(90,214,245,.6))';
+      fl.style.transform=lock||SX?'':'translate3d('+(((Math.floor(now/50)*7919)%9)-4)*(1-t)+'px,0,0)';
+      if(lock){ fl.classList.remove('tune') } else requestAnimationFrame(f) })(t0) }
+  new IntersectionObserver((es,io)=>{ if(es[0].isIntersecting){ io.disconnect(); setTimeout(tune,150) } },{rootMargin:'0px 0px -10% 0px'}).observe(fw);
+})();
+</script>
+<script>
+/* Footer logo hover, as on the home page: the logo opens into scan lines, thickest near the cursor */
+(()=>{const m=document.querySelector('.flogo'); if(!m) return; const el=m.firstElementChild, P=3, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let t=0,f=0,raf=0,h=0,d=1,a=0,ta=0;   // a: how far the scan lines have opened (0 at rest = solid logo, 1 while hovered)
+  const cl=v=>Math.min(1,Math.max(0,v)), ease=v=>1-Math.pow(1-v,3);
+  const draw=()=>{h=Math.round(m.clientHeight); if(!h) return; let r=''; const fy=f*h, n=Math.ceil(h/P);
+    for(let y=0,i=0;y<h;y+=P,i++){const k=Math.max(0,1-Math.abs(y-fy)/(h*.95)), th=P-a*(P-Math.max(1,Math.round(P*Math.pow(k,1.15)))), o=(1-a*(1-(.06+.94*Math.pow(k,1.45)))).toFixed(3), w=Math.round(1000*ease(cl(d*1.7-.7*i/n)));
+      if(w) r+="<rect y='"+y+"' width='"+w+"' height='"+th+"' fill-opacity='"+o+"'/>"}
+    const u='url("data:image/svg+xml,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='"+h+"' preserveAspectRatio='none' viewBox='0 0 1000 "+h+"'>"+r+"</svg>")+'")';
+    el.style.webkitMaskImage=u; el.style.maskImage=u};
+  const tick=()=>{f+=(t-f)*.14; a+=(ta-a)*.14; draw(); raf=Math.abs(t-f)>.003||Math.abs(ta-a)>.003?requestAnimationFrame(tick):0};
+  const go=v=>{t=v; if(!raf) raf=requestAnimationFrame(tick)};
+  m.addEventListener('pointermove',e=>{const b=m.getBoundingClientRect(); ta=1; go(cl((e.clientY-b.top)/b.height))});
+  m.addEventListener('pointerleave',()=>{ta=0; go(t)});
+  addEventListener('resize',draw); draw();
+})();
+</script>
+
+
+<script>
+/* Setup per tool: each tab writes the config for its build tool. Config from the Depot Cache docs, sample output */
+(function(){
+  const sec=document.querySelector('#ways'); if(!sec) return;
+  const pre=sec.querySelector('pre'), btns=[...sec.querySelectorAll('.cmds button')], still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const D={bazel:'~/acme/monorepo',gradle:'~/acme/app',pants:'~/acme/monorepo',moon:'~/acme/web',maven:'~/acme/service'};   /* config tabs switch to the repo folder once the command runs */
+const F={bazel:'.bazelrc',turbo:'~/acme/web',nx:'~/acme/web',go:'~/acme/api',gradle:'settings.gradle',pants:'pants.toml',sccache:'~/acme/engine',moon:'.moon/workspace.yml',maven:'.mvn/maven-build-cache-config.xml',xcode:'.github/workflows/ci.yml'}, hd=sec.querySelector('.term header span');
+  const S={
+    bazel:[['cm','# at the root of your workspace'],['o','build --remote_cache=https://cache.depot.dev'],['o','build --remote_header=authorization=DEPOT_TOKEN'],['cm','# then build as usual'],['c','bazel build //...'],['o','INFO: 1284 processes: 1201 remote cache hit, 83 linux-sandbox.'],['ok','INFO: Build completed successfully, 1284 total actions']],
+    turbo:[['cm','# locally or in any CI'],['c','export TURBO_API=https://cache.depot.dev'],['c','export TURBO_TOKEN=DEPOT_TOKEN'],['c','export TURBO_TEAM=DEPOT_ORG_ID'],['c','turbo run build'],['o',' Tasks:    12 successful, 12 total'],['o','Cached:    12 cached, 12 total'],['ok','  Time:    412ms &gt;&gt;&gt; FULL TURBO']],
+    nx:[['cm','# locally or in any CI'],['c','export NX_SELF_HOSTED_REMOTE_CACHE_SERVER=https://cache.depot.dev'],['c','export NX_SELF_HOSTED_REMOTE_CACHE_ACCESS_TOKEN=DEPOT_TOKEN'],['c','nx run-many -t build'],['ok',' NX   Successfully ran target build for 8 projects'],['o','Nx read the output from the cache instead of running the command for 8 out of 8 tasks.']],
+    go:[['cm','# Go 1.24+, with the depot CLI logged in'],['c','export GOCACHEPROG="depot gocache"'],['c','go test ./...'],['o','ok  \tacme/api/auth\t(cached)'],['o','ok  \tacme/api/billing\t(cached)'],['ok','ok  \tacme/api/db\t(cached)']],
+    gradle:[['cm','# gradle.properties: org.gradle.caching=true'],['o','buildCache {'],['o','    remote(HttpBuildCache) {'],['o',"        url = 'https://cache.depot.dev'"],['o','        enabled = true'],['o','        push = true'],['o','        credentials {'],['o',"            username = ''"],['o',"            password = 'DEPOT_TOKEN'"],['o','        }'],['o','    }'],['o','}'],['c','./gradlew build'],['o','&gt; Task :app:compileJava FROM-CACHE'],['ok','BUILD SUCCESSFUL in 3s']],
+    pants:[['cm','# at the root of your repo'],['o','[GLOBAL]'],['o','remote_cache_read = true'],['o','remote_cache_write = true'],['o','remote_store_address = "grpcs://cache.depot.dev"'],['o','remote_store_headers = { "Authorization" = "DEPOT_TOKEN" }'],['c','pants test ::'],['o','✓ src/api/test_auth.py:tests succeeded (cached remotely).'],['ok','✓ src/api/test_billing.py:tests succeeded (cached remotely).']],
+    sccache:[['cm','# sccache speaks WebDAV to Depot Cache'],['c','export SCCACHE_WEBDAV_ENDPOINT=https://cache.depot.dev'],['c','export SCCACHE_WEBDAV_TOKEN=DEPOT_TOKEN'],['c','export RUSTC_WRAPPER=sccache'],['c','cargo build --release'],['o','   Compiling proc-macro2 v1.0.92'],['o','   Compiling libc v0.2.167'],['ok','    Finished `release` profile [optimized] target(s) in 9.84s']],
+    moon:[['cm','# with DEPOT_TOKEN set in your environment'],['o','unstable_remote:'],['o',"  host: 'grpcs://cache.depot.dev'"],['o','  auth:'],['o',"    token: 'DEPOT_TOKEN'"],['c','moon run :build'],['ok','Tasks: 4 completed (4 cached)']],
+    maven:[['cm','# needs maven-build-cache-extension and an org token'],['o','&lt;remote enabled="true" saveToRemote="true" id="depot-cache"&gt;'],['o','    &lt;url&gt;https://cache.depot.dev&lt;/url&gt;'],['o','&lt;/remote&gt;'],['cm','# ~/.m2/settings.xml sends the token for server depot-cache:'],['cm','#   Authorization: Bearer ${env.DEPOT_TOKEN}'],['c','mvn verify'],['o','[INFO] Found cached build, restoring acme:service from cache'],['ok','[INFO] BUILD SUCCESS']],
+    xcode:[['cm','# Xcode 26+: automatic on Depot macOS runners, no config'],['o','jobs:'],['o','  build:'],['o','    runs-on: depot-macos-26'],['o','    steps:'],['o','      - uses: actions/checkout@v4'],['o','      - run: xcodebuild build -scheme App'],['o','      - uses: depot/xcode-compilation-cache-summary@v1']]
+  };
+  let tm=[];
+  const lines=k=>S[k].map(([t,x])=>t==='c'?'<span class="p">$ </span><span class="c">'+x+'</span>':t==='cm'?'<span class="cm">'+x+'</span>':t==='ok'?'<span class="ok">'+x+'</span>':x);
+  /* the terminal is held at the height of its longest session, so the box never grows while a session types out */
+  function lock(){ const keep=pre.innerHTML; pre.style.minHeight=''; let m=0;
+    Object.keys(S).forEach(k=>{ pre.innerHTML=lines(k).join('\n'); m=Math.max(m,pre.offsetHeight) });
+    pre.innerHTML=keep; pre.style.minHeight=m+'px' }
+  lock(); addEventListener('resize',lock); if(document.fonts) document.fonts.ready.then(lock);
+  function show(k){ tm.forEach(clearTimeout); tm=[]; btns.forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k)); hd.textContent=F[k];
+    const L=lines(k);
+    if(still){ pre.innerHTML=L.join('\n'); if(D[k]) hd.textContent=D[k]; return }
+    pre.innerHTML=''; let i=0;
+    const next=()=>{ if(i>=L.length){ pre.innerHTML=L.join('\n'); return }
+      pre.innerHTML=L.slice(0,i+1).join('\n')+'<span class="cur"></span>'; const t=S[k][i][0]; if(t==='c'&&D[k]) hd.textContent=D[k]; i++; tm.push(setTimeout(next,t==='c'?420:t==='cm'?340:110)) };
+    next() }
+  btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)));
+  let started=false; new IntersectionObserver(es=>{ if(es[0].isIntersecting&&!started){ started=true; show('bazel') } },{threshold:.3}).observe(sec);
+})();
+</script>
+<script>
+/* Right-hand subtitles: shrink each one to its longest wrapped line, so it ends exactly on the right edge of the box below (no forced line breaks) */
+(function(){
+  const ps=[...document.querySelectorAll('.sh2 .body')].filter(p=>getComputedStyle(p).justifySelf==='end'); if(!ps.length) return;
+  const fit=()=>ps.forEach(p=>{ p.style.width=''; const r=document.createRange(); r.selectNodeContents(p); const L=p.getBoundingClientRect().left;
+    const w=Math.max(...[...r.getClientRects()].map(x=>x.right-L)); if(w>0) p.style.width=Math.ceil(w+1)+'px' });
+  fit(); addEventListener('resize',fit); if(document.fonts) document.fonts.ready.then(fit);
+})();
+</script>
+
+<script>
+/* Page-wide momentum scrolling: each wheel movement sets a target and the page eases towards it */
+(()=>{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(pointer: coarse)').matches) return;
+  const root=document.documentElement; root.style.scrollBehavior='auto';
+  let cur=scrollY, tgt=scrollY, raf=0, mine=false;
+  const max=()=>root.scrollHeight-innerHeight;
+  const inner=el=>{ for(;el instanceof Element&&el!==document.body;el=el.parentElement){ const o=getComputedStyle(el).overflowY; if((o==='auto'||o==='scroll')&&el.scrollHeight>el.clientHeight+1) return true } return false };
+  function step(){
+    cur+=(tgt-cur)*.1;
+    if(Math.abs(tgt-cur)<.4){ cur=tgt; raf=0 } else raf=requestAnimationFrame(step);
+    mine=true; scrollTo(0,cur);
+  }
+  addEventListener('wheel',e=>{
+    if(e.ctrlKey||e.metaKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||inner(e.target)) return;
+    e.preventDefault();
+    const d=e.deltaMode===1?e.deltaY*32:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY;
+    tgt=Math.max(0,Math.min(max(),tgt+d)); if(!raf) raf=requestAnimationFrame(step);
+  },{passive:false});
+  // Keys, the scrollbar and in-page links still scroll natively; pick up from wherever they leave the page
+  addEventListener('scroll',()=>{ if(mine){ mine=false; return } if(!raf){ cur=tgt=scrollY } },{passive:true});
+  addEventListener('click',e=>{ const l=e.target.closest&&e.target.closest('a[href^="#"]'); if(!l||l.getAttribute('href').length<2) return; const to=document.querySelector(l.getAttribute('href')); if(!to) return;
+    e.preventDefault(); let y=0; for(let n=to;n;n=n.offsetParent) y+=n.offsetTop; tgt=Math.max(0,Math.min(max(),y-(parseFloat(getComputedStyle(to).scrollMarginTop)||0))); if(!raf) raf=requestAnimationFrame(step) });
+  addEventListener('resize',()=>{ tgt=Math.min(tgt,max()) });
+})();
+</script>
+<script>
+/* command tabs light: follows the hovered or focused tab, skips the selected one, fades when the cursor leaves */
+(function(){ document.querySelectorAll('.cmds').forEach(ul=>{
+  const g=document.createElement('li'); g.className='cglow'; g.setAttribute('aria-hidden','true'); g.setAttribute('role','presentation'); ul.appendChild(g);
+  const bs=[...ul.querySelectorAll('button')]; let hov=null;
+  const sel=()=>bs.find(x=>x.getAttribute('aria-selected')==='true');
+  const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
+    const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
+    const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
+    if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
+  bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
+  ul.addEventListener('mouseleave',()=>{ hov=null; to(null) });
+  ul.classList.add('lit'); to(null); addEventListener('load',()=>to(hov)); addEventListener('resize',()=>to(hov)) }) })();
+</script>
+<style>
+/* command tabs rotate on their own: the violet bar on the selected tab fills as its terminal plays, then the next tab starts */
+.cmds>li{position:relative}
+.cmds .sbar{position:absolute;left:0;top:0;width:2px;height:100%;z-index:2;pointer-events:none;transform:scaleY(0);transform-origin:top;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.cmds .cglow.onsel::after{opacity:0}   /* on the selected tab the filling bar replaces the light's own bar */
+@media (prefers-reduced-motion:reduce){.cmds .sbar{animation:none}}
+</style>
+<script>
+/* Command tabs rotate on their own, so every tab's terminal gets played: the bar fills while the terminal types, then for a short read,
+   then the next tab starts. Hovering the slider pauses it; a click stops the rotation and draws the bar in. Only runs while on screen */
+(function(){ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cli').forEach(cli=>{ const ul=cli.querySelector('.cmds'), pre=cli.querySelector('pre'); if(!ul||!pre) return;
+    const bs=[...ul.querySelectorAll('button')]; if(bs.length<2) return;
+    bs.forEach(b=>{ const i=document.createElement('i'); i.className='sbar'; i.setAttribute('aria-hidden','true'); b.parentElement.appendChild(i) });
+    const bar=b=>b.parentElement.querySelector('.sbar'), sel=()=>Math.max(0,bs.findIndex(b=>b.getAttribute('aria-selected')==='true'));
+    const READ=3200; let auto=!still, vis=false, hover=false, last=performance.now(), t=0, tDone=0, pDone=0, cur=sel(), prev=0, raf=0;
+    new MutationObserver(()=>{ last=performance.now() }).observe(pre,{childList:true,subtree:true,characterData:true});
+    const zero=()=>bs.forEach(b=>{ const s=bar(b); s.style.transition='none'; s.style.transform='scaleY(0)' });
+    const reset=()=>{ cur=sel(); t=0; tDone=0; pDone=0; zero() };
+    bs.forEach(b=>b.addEventListener('click',e=>{ if(!e.isTrusted) return; auto=false; requestAnimationFrame(()=>{ zero(); const s=bar(b); s.offsetHeight; s.style.transition=still?'none':'transform .55s cubic-bezier(.2,.7,.2,1)'; s.style.transform='scaleY(1)'; cur=sel() }) }));
+    cli.addEventListener('mouseenter',()=>hover=true); cli.addEventListener('mouseleave',()=>hover=false);
+    const g=()=>ul.querySelector('.cglow');
+    const step=now=>{ raf=0; const dt=Math.min(64,now-(prev||now)); prev=now;
+      const gl=g(); if(gl){ const li=bs[sel()].parentElement, m=/translateY\(([-\d.]+)px\)/.exec(gl.style.transform||''); gl.classList.toggle('onsel',!!m&&Math.abs(parseFloat(m[1])-li.offsetTop)<4) }
+      if(auto){ if(sel()!==cur) reset();
+        if(!hover) t+=dt;
+        let p;
+        if(!tDone){ p=.72*(1-Math.exp(-t/5000)); if(t>1200&&now-last>900){ tDone=t; pDone=p } }
+        else { p=pDone+(1-pDone)*Math.min(1,(t-tDone)/READ); if(p>=1){ bs[(cur+1)%bs.length].click(); reset(); p=0 } }
+        const s=bar(bs[cur]); s.style.transition='none'; s.style.transform='scaleY('+p+')' }
+      if(vis) raf=requestAnimationFrame(step) };
+    new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!raf){ prev=0; raf=requestAnimationFrame(step) } },{threshold:.3}).observe(cli);
+  });
+})();
+</script>
+<script>
+/* Hero: the same Bazel build, run twice (illustrative timings). Run 1 builds all eight targets in dependency waves;
+   run 2, on another machine with one file changed, pulls seven from the cache in a quick cascade and rebuilds only //web:app */
+(function(){ const box=document.querySelector('.cbuild'); if(!box) return;
+  const rows=[...box.querySelectorAll('.cbr')].map(r=>({r,a:+r.dataset.a,b:+r.dataset.b,chg:r.hasAttribute('data-chg'),bar:r.querySelector('i'),st:r.querySelector('.cbs')}));
+  const run=box.querySelector('.cb-run'), clock=box.querySelector('.cb-clock'), hits=box.querySelector('.cb-n');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const COLD=252, WARM=26, D1=5200, D2=2600, HOLD1=1600, HOLD2=4200;
+  const fmt=t=>{ t=Math.round(t); return Math.floor(t/60)+'m '+String(t%60).padStart(2,'0')+'s' };
+  const cl=x=>Math.max(0,Math.min(1,x));
+  function cold(p){ box.classList.remove('warm'); run.textContent='Run 1 · Cold cache'; hits.textContent='0';
+    rows.forEach(o=>{ const q=cl((p-o.a)/(o.b-o.a)); o.bar.style.width=(q*100)+'%'; o.r.classList.remove('hit');
+      o.r.classList.toggle('run',q>0&&q<1); o.r.classList.toggle('done',q>=1); o.st.textContent=q>=1?'Built':q>0?'Building':'Queued' });
+    clock.textContent=fmt(COLD*p) }
+  function warm(p){ box.classList.add('warm'); run.textContent='Run 2 · New machine, 1 file changed'; let n=0;
+    rows.forEach((o,i)=>{ o.r.classList.remove('run','done');
+      if(o.chg){ const q=cl((p-.12)/.82); o.bar.style.width=(q*100)+'%'; o.r.classList.remove('hit'); o.r.classList.toggle('run',q>0&&q<1); o.r.classList.toggle('done',q>=1); o.st.textContent=q>=1?'Rebuilt':q>0?'Building':'Queued' }
+      else { const on=p>=.04+i*.045; o.bar.style.width=on?'100%':'0%'; o.r.classList.toggle('hit',on); o.st.textContent=on?'Cached':'Queued'; if(on) n++ } });
+    hits.textContent=n; clock.textContent=fmt(WARM*p) }
+  if(still){ warm(1); return }
+  let t0=0, phase=0, vis=false, raf=0;
+  const tick=now=>{ raf=0; if(!t0) t0=now; const e=now-t0;
+    if(phase===0){ cold(Math.min(1,e/D1)); if(e>=D1+HOLD1){ phase=1; t0=now } }
+    else { warm(Math.min(1,e/D2)); if(e>=D2+HOLD2){ phase=0; t0=now } }
+    if(vis) raf=requestAnimationFrame(tick) };
+  cold(0);
+  new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!raf){ t0=0; raf=requestAnimationFrame(tick) } },{threshold:.3}).observe(box);
+})();
+</script>
+<script>
+/* Three steps: each runs for a few seconds (its bar fills), then hands over to the next; clicking picks one and stops the rotation.
+   The FAQ light rests on the selected step and slides to the hovered one */
+(function(){ const sec=document.getElementById('steps'); if(!sec) return;
+  const btns=[...sec.querySelectorAll('.slist button')], ps=[...sec.querySelectorAll('.sp')], ul=sec.querySelector('.slist');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches, DUR=6500;
+  let cur=0, auto=true, raf=0, t0=0, seen=false, tm=[];
+  function play(k){ tm.forEach(clearTimeout); tm=[]; const p=ps[k];
+    if(k===0){ const li=[...p.querySelectorAll('.envs li')], n=p.querySelector('.envn'); let c=0; li.forEach(x=>x.classList.remove('ok')); n.textContent='0 of 6 connected'; li.forEach((x,i)=>tm.push(setTimeout(()=>{ x.classList.add('ok'); n.textContent=(++c)+' of 6 connected' },still?0:500+i*900))) }
+    if(k===1){ const sp=[...p.querySelectorAll('pre span')]; sp.forEach(x=>x.classList.remove('in')); const L=sp.length; sp.forEach((x,i)=>tm.push(setTimeout(()=>x.classList.add('in'),still?0:(i<L-2?200+i*230:3800+(i-(L-2))*700)))) }
+    if(k===2){ const seg=[...p.querySelectorAll('.seg')][0].querySelectorAll('i'); let j=0; seg.forEach(x=>x.classList.toggle('on',x.textContent==='14 days'));
+      const rows=[...p.querySelectorAll('.dtab>div:not(.dh)')]; rows.forEach(x=>x.classList.remove('hit')); if(!still){ tm.push(setTimeout(()=>{ seg.forEach(x=>x.classList.toggle('on',x.textContent==='30 days')) },1500)); rows.forEach((x,i)=>{ tm.push(setTimeout(()=>x.classList.add('hit'),2300+i*450)); tm.push(setTimeout(()=>x.classList.remove('hit'),3300+i*450)) }) } } }
+  function show(k){ cur=k; btns.forEach((b,i)=>{ b.setAttribute('aria-selected',i===k?'true':'false'); b.querySelector('.sbar').style.transform='scaleY(0)'; b.querySelector('.sbar').style.transition='' });
+    ps.forEach((p,i)=>p.classList.toggle('on',i===k)); play(k); t0=0; light(hov) }
+  const tick=now=>{ raf=0; if(!t0) t0=now; const q=Math.min(1,(now-t0)/DUR); btns[cur].querySelector('.sbar').style.transform='scaleY('+(auto?q:1)+')';
+    if(auto&&q>=1){ show((cur+1)%btns.length) } if(seen) raf=requestAnimationFrame(tick) };
+  btns.forEach((b,i)=>b.addEventListener('click',()=>{ auto=false; show(i); const sb=btns[i].querySelector('.sbar'); sb.offsetHeight; sb.style.transition=matchMedia('(prefers-reduced-motion: reduce)').matches?'none':'transform .55s cubic-bezier(.2,.7,.2,1)'; sb.style.transform='scaleY(1)' }   /* a click draws the bar down from the top instead of snapping it on */));
+  /* travelling light */
+  const g=document.createElement('li'); g.className='cglow'; g.setAttribute('aria-hidden','true'); g.setAttribute('role','presentation'); ul.appendChild(g); let hov=null;
+  function light(b,snap){ b=b||btns[cur]; const li=b.parentElement, r=li.getBoundingClientRect(), u=ul.getBoundingClientRect(), bb=parseFloat(getComputedStyle(li).borderBottomWidth)||0, jump=snap||g.style.opacity!=='1';
+    g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top)+'px)'; g.style.height=(r.height-bb)+'px'; if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 }
+  btns.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; light(b) }); b.addEventListener('focus',()=>light(b)) });
+  ul.addEventListener('mouseleave',()=>{ hov=null; light(null) });
+  /* the description opening changes row heights: follow them while they animate */
+  const ro=new ResizeObserver(()=>light(hov,true)); btns.forEach(b=>ro.observe(b.parentElement));
+  show(0);
+  new IntersectionObserver(es=>{ seen=es[0].isIntersecting; if(seen){ if(!still&&!raf) raf=requestAnimationFrame(tick) } },{threshold:.35}).observe(sec.querySelector('.stp'));
+})();
+</script>
+<script src="cache-hero.js"></script>
+</body>
+</html>

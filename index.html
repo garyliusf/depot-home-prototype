@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Depot · Home page redesign (prototype)</title><meta name="robots" content="noindex,nofollow">
+<title>Depot · Home page redesign (prototype)</title>
+<meta name="robots" content="noindex,nofollow">
 <meta name="claude:search" content="A home page design prototype for Depot, a software delivery platform. The dark hero shows a violet beam of light landing on a floor and fanning out into many fine strands, one of which carries five hover stops: Write, Commit, Review, CI, Deploy. Below are customer logos, product sections and quotes. Also called a landing page mockup or marketing site concept.">
 <style>
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -1185,6 +1186,22 @@ body.hero-exp .whyturn .wmw{filter:none!important}
 .dfan .df-cv{display:block;width:100%;height:clamp(260px,23vw,300px);margin:14px 0 6px}
 .dfan .pt-stats b{min-width:0}
 
+/* CI panel: open like Commit, Review and Deploy. One push fans out into five jobs that run side by side as tapered streaks over faint static */
+.cirun .cr-cv{display:block;width:100%;height:clamp(260px,23vw,300px);margin:14px 0 6px}
+.cirun .pt-stats b{min-width:0}
+
+/* Write panel: open like the other stages, no outer box */
+.stop .ui.ses{background:none;border:0;border-top:1px solid var(--line);border-radius:0;overflow:visible}
+.stop .ui.ses>header{padding:0;border:0;justify-content:space-between;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+.stop .ui.ses>header span:first-child{display:inline}
+.stop .ui.ses>header b{color:var(--ink);font-weight:400}
+.ses .ses-bd{padding:28px 0 0}
+.ses .ses-log{background:none;border:0;border-radius:0;padding:0;border-top:1px solid var(--line);line-height:1.6}
+.ses .ses-log li{padding:12px 0;border-bottom:1px solid #1c1c21}
+
+/* a hairline between each stage's text and its animation */
+.stop>.two+*{border-top:1px solid var(--line);padding-top:clamp(24px,2.4vw,32px);margin-top:clamp(36px,3.6vw,48px)!important}
+
 /* Case studies and tweets: more vertical room inside each section (Kyle: they felt squished). Section gaps keep the site pattern: 150px + 50px = 200px where there is no divider */
 #cases .thead{margin-bottom:clamp(40px,4vw,64px)}
 #cases .csstage{margin-top:clamp(64px,7vw,110px)}
@@ -1192,19 +1209,30 @@ body.hero-exp .whyturn .wmw{filter:none!important}
 .cspan blockquote{margin-top:clamp(36px,3.6vw,56px)}
 #voices .thead{margin-bottom:clamp(64px,6vw,100px)}
 .vq figcaption img{margin-bottom:24px}
-.vbar{margin-top:clamp(72px,7vw,110px)}
-.vstops{margin-top:40px}
+.vbar{margin-top:48px}   /* the standard 48px between the quote and the slider */
+.vstops{margin-top:32px}
 @media(max-width:720px){#voices .thead{margin-bottom:48px}.vbar{margin-top:48px}}
 
 /* "min" is a unit like x and %: smaller and lilac, with a word space */
 .csstats dt .u.mn{margin-left:.22em}
 /* the less-than in mono, light and lilac like the units, so "<3" doesn't read as a heart */
 .csstats dt .u.lt{font-family:var(--mono);font-weight:300;font-size:.5em;margin:0 .18em 0 0;vertical-align:.32em}
+
+/* Stat units (x, %, min, <) carry the same animated static as the accents, clipped to the letters */
+.csstats dt .u{background-color:#b47dff;background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:vstatic .5s steps(1,end) infinite}
+@media(prefers-reduced-motion:reduce){.csstats dt .u{animation:none}}
+/* Standard gap between a section header and the box below it: 48px (32px on small screens); the tweets section keeps its extra room */
+#cases .thead{margin-bottom:clamp(32px,3.4vw,48px)!important}
+/* text links dim slightly on hover while the scan-line underline draws in */
+.link{transition:color .3s ease}
+.link:hover,.link:focus-visible,.rc:hover .link{color:rgba(237,237,240,.75)}
+/* home h1 sits on the same line as the product pages' h1 (their top padding + the 44px label above it) */
+.stage .wrap{padding-top:calc(clamp(56px,7vw,104px) + 62px)}
 </style>
 </head>
 <body>
 <script>/* Set the hero concept on <body> before anything draws, so the hero starts once with the right concept instead of starting as Static and restarting */
-(function(){ var h='streak'; try{ if(localStorage.getItem('defaults-v')==='energy3'){ var v=localStorage.getItem('pick-hero'); if(['line','beam','lights','fiber2','experiment','streak'].indexOf(v)>=0) h=v } }catch(e){}
+(function(){ var h='streak'; try{ if(localStorage.getItem('defaults-v')==='energy4'){ var v=localStorage.getItem('pick-hero'); if(['line','beam','lights','fiber2','experiment','streak'].indexOf(v)>=0) h=v } }catch(e){}
   var c=document.body.classList; if(h!=='beam') c.add('hero-line'); if(h==='lights'||h==='fiber2') c.add('hero-lights'); if(h==='fiber2') c.add('hero-fiber2'); if(h==='experiment') c.add('hero-exp'); if(h==='streak') c.add('hero-streak') })();</script>
 
 <div class="notice mono"><a href="#">Depot Review Agents are now available &nbsp;→</a></div>
@@ -1224,20 +1252,20 @@ body.hero-exp .whyturn .wmw{filter:none!important}
                 <a class="mi" href="#"><b>Managed Agents</b><span>Run Claude Code, OpenAI, Devin and Amp sessions in Depot sandboxes.</span></a>
               </div>
               <div class="stg" style="--i:1"><i aria-hidden="true"></i><p class="mono sh">Commit</p>
-                <a class="mi" href="#"><b>Depot Code <em>Beta</em></b><span>Git-backed source control so agents never wait.</span></a>
+                <a class="mi" href="code.html"><b>Depot Code <em>Beta</em></b><span>Git-backed source control so agents never wait.</span></a>
               </div>
               <div class="stg" style="--i:2"><i aria-hidden="true"></i><p class="mono sh">Review</p>
                 <a class="mi" href="#"><b>Review Agents <em class="new">New</em></b><span>Review every change against rules you write.</span></a>
               </div>
               <div class="stg" style="--i:3"><i aria-hidden="true"></i><p class="mono sh">CI</p>
                 <a class="mi" href="ci.html"><b>Depot CI</b><span>Programmable CI engine. Bring your GitHub Actions workflows, run them 10× faster.</span></a>
-                <a class="mi" href="#"><b>Container Builds</b><span>Remote container builds, for CI and local development.</span></a>
-                <a class="mi" href="#"><b>Depot Cache</b><span>Remote caching for Bazel, Go, Gradle, Turborepo, Sccache and Pants.</span></a>
-                <a class="mi" href="#"><b>GitHub Actions Runners</b><span>Fully managed runners for GitHub Actions.</span></a>
+                <a class="mi" href="container-builds.html"><b>Container Builds</b><span>Remote container builds, for CI and local development.</span></a>
+                <a class="mi" href="cache.html"><b>Depot Cache</b><span>Remote caching for Bazel, Go, Gradle, Turborepo, Sccache and Pants.</span></a>
+                <a class="mi" href="actions.html"><b>GitHub Actions Runners</b><span>Fully managed runners for GitHub Actions.</span></a>
               </div>
               <div class="stg" style="--i:4"><i aria-hidden="true"></i><p class="mono sh">Deploy</p>
                 <a class="mi" href="#"><b>Depot Registry</b><span>Store, cache and distribute container images and OCI artifacts.</span></a>
-                <a class="mi" href="#"><b>Depot Packages</b><span>Publish private packages and cache upstream dependencies.</span></a>
+                <a class="mi" href="packages.html"><b>Depot Packages</b><span>Publish private packages and cache upstream dependencies.</span></a>
               </div>
               <span class="back mono" aria-hidden="true">↺ &nbsp;Use one stage, or run the whole loop</span>
             </div>
@@ -1293,7 +1321,7 @@ body.hero-exp .whyturn .wmw{filter:none!important}
       <h1>Software delivery<br><span class="grey">built for machine scale.</span></h1>
       <p class="body">Run every agent in parallel. Depot gives each change its own sandbox, review and CI run, then ships it from source control to your registry.</p><script>/* apply the saved headline and subtitle before first paint, so the copy never swaps after the hero has started */
 (function(){ try{ var HL={machine:['Software delivery.','Built for machine scale.'],engineers:['Built for engineers.','Fast enough for agents.'],push:['Your agents need','a better place to push.'],keepup:['Agents move fast.','Depot keeps up.'],lanes:['Every change gets its own lane.','Nothing waits in line.'],shipall:['Ship everything','your agents write.']}, SB={list:'Depot gives engineering teams the sandboxes, source control, review, CI and registries to ship at the speed of their agents.',orig:'Depot gives engineering teams source control, CI and registries that move at the speed of their agents.'};
-  var fresh=localStorage.getItem('defaults-v')!=='energy3', h=fresh?null:localStorage.getItem('pick-copyh'), v=fresh?null:localStorage.getItem('pick-copys'); if(!HL[h]&&h!=='orig') h='machine'; var h1=document.querySelector('.hero h1'), p=document.querySelector('.hero p.body');
+  var fresh=localStorage.getItem('defaults-v')!=='energy4', h=fresh?null:localStorage.getItem('pick-copyh'), v=fresh?null:localStorage.getItem('pick-copys'); if(!HL[h]&&h!=='orig') h='machine'; var h1=document.querySelector('.hero h1'), p=document.querySelector('.hero p.body');
   if(HL[h]&&h1) h1.innerHTML=HL[h][0]+'<br><span class="grey">'+HL[h][1]+'</span>'; if(SB[v]&&p) p.textContent=SB[v] }catch(e){} })();</script>
       <div class="cta">
         <a class="btn btn-primary" href="#">Start building for free</a>
@@ -1357,7 +1385,7 @@ body.hero-exp .whyturn .wmw{filter:none!important}
           <div><p class="rep"><span class="mono">Replaces</span><span>Laptops and hand-rolled agent VMs</span></p></div>
         </div>
         <div class="ui ses" role="img" aria-label="A Claude Code run in a Depot sandbox fixing a flaky test, sample data">
-          <header class="mono"><span>Managed Runs</span><span>Change 4f2a91 · <b>Drafted</b></span></header>
+          <header class="mono"><span>Depot Sandboxes / acme/api</span><span>Change 4f2a91 · <b>Drafted</b></span></header>
           <div class="ses-bd">
             <div class="ses-top"><span class="chip">Claude Code</span><b>Fix the flaky retry test</b><span class="ses-vm mono"><span class="st run"></span>Linux microVM</span></div>
             <ol class="ses-log mono">
@@ -1401,20 +1429,10 @@ body.hero-exp .whyturn .wmw{filter:none!important}
           <div class="hd"><h3>A 10<svg class="x" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1L9 9M9 1L1 9"/></svg><span class="sr">×</span> faster, <span class="grey">programmable CI engine.</span></h3><p class="body sub">One engine for your GitHub Actions workflows, with Depot Cache in every job and an API your agents can drive.</p></div>
           <div><p class="rep"><span class="mono">Replaces</span><span>Slow hosted CI you can only drive through YAML</span></p></div>
         </div>
-        <div class="ui cig" role="img" aria-label="One Depot CI run fanning out into lint, unit tests, integration tests, a container image build and a Gradle build, all running in parallel, sample data">
-          <header class="mono"><span>Depot CI / Run</span><span>Change 4f2a91 · <b class="cig-state">Running</b></span></header>
-          <div class="cig-bd">
-            <div class="cig-src"><span class="mono">Push</span><b>acme/api</b><em>fix-retry · 4f2a91</em></div>
-            <svg class="cig-wires" aria-hidden="true"></svg>
-            <div class="cig-rows">
-              <div class="cig-row" data-s="0" data-d="6"><span class="nm">Lint</span><span class="tr"><i></i></span><span class="t">–</span><span class="ch"></span></div>
-              <div class="cig-row" data-s="0" data-d="31"><span class="nm">Unit tests</span><span class="tr"><i></i></span><span class="t">–</span><span class="ch"></span></div>
-              <div class="cig-row" data-s="0" data-d="44"><span class="nm">Integration tests</span><span class="tr"><i></i></span><span class="t">–</span><span class="ch"></span></div>
-              <div class="cig-row" data-s="0" data-d="9" data-c="Layers cached"><span class="nm">Container image</span><span class="tr"><i></i></span><span class="t">–</span><span class="ch"></span></div>
-              <div class="cig-row" data-s="0" data-d="7" data-c="Cache hit"><span class="nm">Gradle build</span><span class="tr"><i></i></span><span class="t">–</span><span class="ch"></span></div>
-              <p class="cig-foot mono"><span class="cig-sum">5 jobs in parallel</span><span class="cig-tot">0s</span></p>
-            </div>
-          </div>
+        <div class="ptraffic cirun" role="img" aria-label="One push of change 4f2a91 fans out into lint, unit tests, integration tests, a container image build and a Gradle build, all running in parallel on Depot CI; the image and Gradle build hit the cache, sample data">
+          <div class="pt-top mono"><span>Depot CI / acme/api</span><span>Change 4f2a91 · <b class="cr-st">Running</b></span></div>
+          <canvas class="cr-cv" aria-hidden="true"></canvas>
+          <div class="pt-stats mono"><span>Jobs<b class="cr-jobs">5 in parallel</b></span><span>Cached<b class="cr-hit">0</b></span><span>Run<b class="cr-tot">0s</b></span></div>
         </div>
       </article>
       <article class="stop" id="s5">
@@ -1550,7 +1568,7 @@ body.hero-exp .whyturn .wmw{filter:none!important}
     <i class="fline" aria-hidden="true"></i>
     <div class="fgrid">
       <div class="fbrand"><div class="flogow"><div class="flogo" role="img" aria-label="Depot"><i></i></div></div><p class="ftag">Software delivery<br><span>built for machine scale.</span></p></div>
-      <nav aria-label="Products"><p class="mono fh">Products</p><ul><li><a href="#">Depot Registry</a></li><li><a href="#">Depot Packages</a></li><li><a href="#">Depot Code</a></li><li><a href="#">Managed Agents</a></li><li><a href="#">Sandboxes</a></li><li><a href="#">Pricing</a></li><li><a href="#">Customers</a></li><li><a href="#">Security</a></li><li><a href="#">Dockerfile Explorer</a></li></ul></nav>
+      <nav aria-label="Products"><p class="mono fh">Products</p><ul><li><a href="#">Depot Registry</a></li><li><a href="packages.html">Depot Packages</a></li><li><a href="code.html">Depot Code</a></li><li><a href="#">Managed Agents</a></li><li><a href="#">Sandboxes</a></li><li><a href="#">Pricing</a></li><li><a href="#">Customers</a></li><li><a href="#">Security</a></li><li><a href="#">Dockerfile Explorer</a></li></ul></nav>
       <nav aria-label="Support"><p class="mono fh">Support</p><ul><li><a href="#">Documentation</a></li><li><a href="#">Help</a></li><li><a href="#">Discord <em>[105 online]</em></a></li><li><a href="#">System status</a></li></ul></nav>
       <nav aria-label="Company"><p class="mono fh">Company</p><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li><li><a href="#">Newsletter</a></li><li><a href="#">Events</a></li><li><a href="#">Changelog</a></li><li><a href="#">Merch</a></li><li><a href="#">Brand assets</a></li></ul></nav>
       <nav aria-label="Social media"><p class="mono fh">Social media</p><ul><li><a href="#">Discord</a></li><li><a href="#">GitHub</a></li><li><a href="#">X</a></li><li><a href="#">YouTube</a></li><li><a href="#">LinkedIn</a></li></ul></nav>
@@ -1564,7 +1582,7 @@ body.hero-exp .whyturn .wmw{filter:none!important}
   </div>
 </footer>
 
-<script>try{ if(localStorage.getItem('defaults-v')!=='energy3'){ ['pick-hero','pick-acc','pick-copyh','pick-copys','pick-logo'].forEach(k=>localStorage.removeItem(k)); localStorage.setItem('defaults-v','energy3') } }catch(e){}   /* once per browser: forget older hero and accent picks so everyone lands on the current default (Energy) */</script>
+<script>try{ if(localStorage.getItem('defaults-v')!=='energy4'){ ['pick-hero','pick-acc','pick-copyh','pick-copys','pick-logo'].forEach(k=>localStorage.removeItem(k)); localStorage.setItem('defaults-v','energy4') } }catch(e){}   /* once per browser: forget older hero and accent picks so everyone lands on the current default (Energy) */</script>
 <script>
 (function(){
   const links=[...document.querySelectorAll('.index a')], stops=[...document.querySelectorAll('.stop')];
@@ -1909,7 +1927,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const root=document.documentElement; root.style.scrollBehavior='auto';
   let cur=scrollY, tgt=scrollY, raf=0, mine=false;
   const max=()=>root.scrollHeight-innerHeight;
-  const inner=el=>{ for(;el&&el!==document.body;el=el.parentElement){ const o=getComputedStyle(el).overflowY; if((o==='auto'||o==='scroll')&&el.scrollHeight>el.clientHeight+1) return true } return false };
+  const inner=el=>{ for(;el instanceof Element&&el!==document.body;el=el.parentElement){ const o=getComputedStyle(el).overflowY; if((o==='auto'||o==='scroll')&&el.scrollHeight>el.clientHeight+1) return true } return false };
   function step(){
     cur+=(tgt-cur)*.1;
     if(Math.abs(tgt-cur)<.4){ cur=tgt; raf=0 } else raf=requestAnimationFrame(step);
@@ -2614,7 +2632,7 @@ window.StrandFibres=(function(){
   const btns=[...document.querySelectorAll('.pick .herorow button[data-l]')]; if(!btns.length) return;
   function set(v){ document.documentElement.dataset.logo=v; btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===v)); try{localStorage.setItem('pick-logo',v)}catch(e){} }
   btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.l)));
-  let saved=null; try{saved=localStorage.getItem('pick-logo')}catch(e){} set(['live','flat'].includes(saved)?saved:'flat');
+  let saved=null; try{saved=localStorage.getItem('pick-logo')}catch(e){} set(['live','flat'].includes(saved)?saved:'live');   /* Live (violet to blue) is the default, to match the CI page */
 })();
 </script>
 <script>
@@ -2626,6 +2644,13 @@ window.StrandFibres=(function(){
     const fine=matchMedia('(hover:hover)');
     li.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse'&&fine.matches) set(true) });
     li.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') t=setTimeout(()=>set(false),140) });
+    /* the menu's backdrop spans the whole width, so leaving the content itself (the loop and the line under it) counts as leaving the menu */
+    const mega=li.querySelector('.mega'), inner=mega&&mega.querySelector('.wrap');
+    if(mega&&inner) mega.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse'||!li.classList.contains('mopen')) return;
+      const kids=[...inner.children].map(k=>k.getBoundingClientRect()).filter(r=>r.width); if(!kids.length) return;
+      const L=Math.min(...kids.map(r=>r.left))-24, R=Math.max(...kids.map(r=>r.right))+24, B=Math.max(...kids.map(r=>r.bottom))+24;
+      const out=e.clientX<L||e.clientX>R||e.clientY>B;
+      if(out){ if(!ot) ot=setTimeout(()=>{ ot=0; set(false) },140) } else { clearTimeout(ot); ot=0 } }); let ot=0;
     btn.addEventListener('click',()=>set(!li.classList.contains('mopen')));
     li.addEventListener('focusout',e=>{ if(!li.contains(e.relatedTarget)) set(false) });
     addEventListener('keydown',e=>{ if(e.key==='Escape'&&li.classList.contains('mopen')){ set(false); btn.focus() } });
@@ -2651,29 +2676,7 @@ window.StrandFibres=(function(){
   addEventListener('resize',fit); (document.fonts&&document.fonts.ready||Promise.resolve()).then(fit); fit();
 })();
 
-/* CI card graph: wires fan out from the push to every job; the run plays when the card is on screen, holds on Passed, then plays again */
-(()=>{ const ui=document.querySelector('.cig'); if(!ui) return;
-  const svg=ui.querySelector('.cig-wires'), rows=[...ui.querySelectorAll('.cig-row')], state=ui.querySelector('.cig-state'), tot=ui.querySelector('.cig-tot'), sum=ui.querySelector('.cig-sum');
-  const J=rows.map(r=>({r,s:+r.dataset.s,d:+r.dataset.d,c:r.dataset.c||'',bar:r.querySelector('.tr i'),t:r.querySelector('.t'),ch:r.querySelector('.ch')}));
-  const END=Math.max(...J.map(j=>j.s+j.d)), RATE=10, HOLD=2600, NS='http://www.w3.org/2000/svg';   // RATE: simulated seconds per real second
-  let paths=[];
-  function wire(){ svg.innerHTML=''; const b=svg.getBoundingClientRect(); if(!b.width) return; const y0=b.height/2;
-    paths=J.map(j=>{ const rb=j.r.getBoundingClientRect(), y=rb.top+rb.height/2-b.top, p=document.createElementNS(NS,'path'); p.setAttribute('d','M0 '+y0.toFixed(1)+' C'+(b.width*.55).toFixed(1)+' '+y0.toFixed(1)+' '+(b.width*.45).toFixed(1)+' '+y.toFixed(1)+' '+b.width.toFixed(1)+' '+y.toFixed(1)); svg.appendChild(p); return p }) }
-  const fmt=v=>Math.floor(v)+'s';
-  function show(t){ let all=true;
-    J.forEach((j,i)=>{ const q=Math.max(0,Math.min(1,(t-j.s)/j.d)), done=q>=1, run=q>0&&!done; if(!done) all=false;
-      j.bar.style.marginLeft=(j.s/END*100).toFixed(2)+'%'; j.bar.style.left=(j.s/END*100).toFixed(2)+'%'; j.bar.style.marginLeft='0'; j.bar.style.width=(j.d/END*100*q).toFixed(2)+'%';
-      j.t.textContent=q>0?fmt(Math.min(t-j.s,j.d)):'–'; j.r.classList.toggle('done',done&&!j.c); j.r.classList.toggle('hit',done&&!!j.c); j.ch.textContent=j.c; j.bar.dataset.c=j.c;
-      const p=paths[i]; if(p){ p.classList.toggle('run',run); p.classList.toggle('ok',done&&!j.c); p.classList.toggle('hit',done&&!!j.c) } });
-    tot.textContent=fmt(Math.min(t,END)); ui.classList.toggle('fin',all); state.textContent=all?'Passed':'Running';
-    sum.textContent=all?'5 jobs passed · 2 cached':'5 jobs in parallel' }
-  let raf=0, t0=0, on=false;
-  function loop(now){ const t=(now-t0)/1000*RATE; if(t>END+HOLD/1000*RATE){ t0=now } show(Math.min(t,END)); if(on) raf=requestAnimationFrame(loop) }
-  wire(); addEventListener('resize',wire); (document.fonts&&document.fonts.ready||Promise.resolve()).then(wire);
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){ show(END); return }
-  show(0);
-  new IntersectionObserver(es=>{ const v=es[0].isIntersecting; if(v&&!on){ on=true; wire(); t0=performance.now(); raf=requestAnimationFrame(loop) } else if(!v&&on){ on=false; cancelAnimationFrame(raf) } },{threshold:.35}).observe(ui);
-})();
+
 
 /* Card connector: elbow from the heading's last line to the subtitle; recomputed on resize, drawn once per card */
 (function(){
@@ -3009,10 +3012,10 @@ document.querySelectorAll('.advi').forEach(b=>{ const t=document.createElement('
     ctx.save(); ctx.globalCompositeOperation='destination-out'; ctx.globalAlpha=.55; ctx.translate(-gx,-gy); ctx.fillStyle=ctx.createPattern(ERODE,'repeat'); ctx.fillRect(gx,gy,NX()+gx,H+gy); ctx.restore();
     // static on its own layer, feathered on every side so it has no edge, then laid over the lanes
     const sw=Math.ceil(NX()), sh=Math.ceil(H); if(!frame.sc){ frame.sc=document.createElement('canvas') } const sc=frame.sc; if(sc.width!==sw||sc.height!==sh){ sc.width=sw; sc.height=sh }
-    const sg=sc.getContext('2d'); sg.globalCompositeOperation='source-over'; sg.clearRect(0,0,sw,sh); sg.save(); sg.translate(-gy,-gx); sg.fillStyle=sg.createPattern(STATIC,'repeat'); sg.fillRect(gy,gx,sw+gy,sh+gx); sg.restore();
+    const sg=sc.getContext('2d'); sg.globalCompositeOperation='source-over'; sg.clearRect(0,0,sw,sh); sg.save(); const sdx=0, sdy=0;   /* still: a fixed texture, no movement */ sg.translate(-sdx,-sdy); sg.fillStyle=sg.createPattern(STATIC,'repeat'); sg.fillRect(sdx,sdy,sw+sdx,sh+sdy); sg.restore();
     sg.globalCompositeOperation='destination-in'; let g1=sg.createLinearGradient(0,0,0,sh); g1.addColorStop(0,'rgba(0,0,0,0)'); g1.addColorStop(.3,'#000'); g1.addColorStop(.7,'#000'); g1.addColorStop(1,'rgba(0,0,0,0)'); sg.fillStyle=g1; sg.fillRect(0,0,sw,sh);
     let g2=sg.createLinearGradient(0,0,sw,0); g2.addColorStop(0,'rgba(0,0,0,.15)'); g2.addColorStop(.3,'#000'); g2.addColorStop(.75,'#000'); g2.addColorStop(1,'rgba(0,0,0,0)'); sg.fillStyle=g2; sg.fillRect(0,0,sw,sh);
-    ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=.4; ctx.drawImage(sc,0,0,sw*DPR,sh*DPR); ctx.restore(); ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=0   /* background static switched off; was .26 with ctx.drawImage(sc,…) */; ctx.restore(); ctx.setTransform(DPR,0,0,DPR,0,0);
     // the Git servers: one rack whose rows are added and removed as load changes
     const nx=NX(), nw=NW(), rg=RG(), rt=Math.round(nodeY(0)-rg/2)+.5, rb=Math.round(nodeY(nCur-1)+rg/2)+.5;
     ctx.fillStyle='rgba(16,16,20,1)'; ctx.fillRect(nx,rt,nw,rb-rt); ctx.strokeStyle='rgba(44,44,49,1)'; ctx.lineWidth=1; ctx.strokeRect(nx+.5,rt,nw-1,rb-rt);
@@ -3139,6 +3142,13 @@ document.querySelectorAll('.advi').forEach(b=>{ const t=document.createElement('
     // base lanes
     ctx.lineWidth=1; [Lin,...LD].forEach((L,i)=>{ path(ctx,L,0,1); ctx.strokeStyle=i&&pulled[i-1]?'rgba('+VI+',.35)':i===0&&saved?'rgba('+VI+',.3)':'rgba(255,255,255,.08)'; ctx.stroke() });
     [Lup,...LC].forEach(L=>{ path(ctx,L,0,1); ctx.strokeStyle='rgba('+SK+',.16)'; ctx.stroke() });
+    // faint violet static behind the lanes, as in the Commit panel: its own layer, feathered on every side so it has no edge
+    if(!frame.STATIC){ const c=document.createElement('canvas'); c.width=c.height=160; const g=c.getContext('2d'), im=g.createImageData(160,160); for(let k=0;k<160*160;k++){ const r=Math.random(); im.data.set(r<.02?[200,160,255,150]:r<.028?[120,200,255,120]:r<.09?[150,100,230,40]:[0,0,0,0],k*4) } g.putImageData(im,0,0); frame.STATIC=c }
+    { const sw=Math.max(1,Math.ceil(xe)), sh=Math.max(1,Math.ceil(H)); if(!frame.sc) frame.sc=document.createElement('canvas'); const sc=frame.sc; if(sc.width!==sw||sc.height!==sh){ sc.width=sw; sc.height=sh }
+      const sg=sc.getContext('2d'); sg.globalCompositeOperation='source-over'; sg.clearRect(0,0,sw,sh); sg.save(); const sdx=0, sdy=0;   /* still: a fixed texture, no movement */ sg.translate(-sdx,-sdy); sg.fillStyle=sg.createPattern(frame.STATIC,'repeat'); sg.fillRect(sdx,sdy,sw+sdx,sh+sdy); sg.restore();
+      sg.globalCompositeOperation='destination-in'; let g1=sg.createLinearGradient(0,0,0,sh); g1.addColorStop(0,'rgba(0,0,0,0)'); g1.addColorStop(.18,'#000'); g1.addColorStop(.82,'#000'); g1.addColorStop(1,'rgba(0,0,0,0)'); sg.fillStyle=g1; sg.fillRect(0,0,sw,sh);
+      let g2=sg.createLinearGradient(0,0,sw,0); g2.addColorStop(0,'rgba(0,0,0,.15)'); g2.addColorStop(.3,'#000'); g2.addColorStop(.8,'#000'); g2.addColorStop(1,'rgba(0,0,0,0)'); sg.fillStyle=g2; sg.fillRect(0,0,sw,sh);
+      ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=0   /* background static switched off; was .26 with ctx.drawImage(sc,…) */; ctx.restore(); ctx.setTransform(DPR,0,0,DPR,0,0) }
     // packets on their own layer, eaten into grain, added on
     if(!frame.bl) frame.bl=document.createElement('canvas'); const bl=frame.bl, bw=Math.ceil(W*DPR), bh=Math.ceil(H*DPR); if(bl.width!==bw||bl.height!==bh){ bl.width=bw; bl.height=bh }
     const b=bl.getContext('2d'); b.setTransform(1,0,0,1,0,0); b.globalCompositeOperation='source-over'; b.clearRect(0,0,bw,bh); b.setTransform(DPR,0,0,DPR,0,0); b.lineCap='butt';
@@ -3148,8 +3158,13 @@ document.querySelectorAll('.advi').forEach(b=>{ const t=document.createElement('
       for(let i=0;i<n;i++){ const a=cl(u-len+len*i/n), z=cl(u-len+len*(i+1)/n); if(z<=a) continue; const f=Math.pow((i+1)/n,1.6)*out;
         path(b,L,a,z); b.lineWidth=1.8; b.strokeStyle='rgba('+cc+','+(.95*f).toFixed(3)+')'; b.stroke() }
       if(u<1){ const h=pt(L,u); b.fillStyle='rgba(255,255,255,'+(.9*out).toFixed(3)+')'; b.fillRect(h[0]-1,h[1]-1,2,2) } b.lineCap='butt' };
+    /* lit lanes and hub bars live on the grain layer too, so they shimmer with the same animated static as the streaks */
+    const tex=(L,c,al,w)=>{ path(b,L,0,1); b.lineWidth=w||1.6; b.strokeStyle='rgba('+c+','+al+')'; b.stroke() };
+    if(saved) tex(Lin,VIc,.34); LD.forEach((L,k)=>{ if(pulled[k]) tex(L,VIc,.34) }); tex(Lup,SKc,.24,1.4); LC.forEach(L=>tex(L,SKc,.24,1.4));
+    b.fillStyle=saved?'rgba('+VIc+',1)':'rgba(107,107,115,.8)'; b.fillRect(hx-1.5,yR-15,3,30); b.fillStyle='rgba('+SKc+',1)'; b.fillRect(hx-1.5,yP-15,3,30);
     if(!still){
-      pk(Lin,ez(cl((t-.3)/1.5))*1.4,.4,VI,VIc);   // eased over the whole trip, tail included, so it leaves the lane
+      pk(Lin,ez(cl((t-.3)/1.5))*1.4,.4,VI,VIc);
+      DEP.forEach((d,k)=>{ if(!pulled[k]) return; for(let m=Math.floor(tg/1.7)-1;m<=Math.floor(tg/1.7);m++) pk(LD[k],(tg-m*1.7-k*.55)/1.6,.3,VI,VIc) });   // live deploys keep pulling: a steady trickle along each lit lane   // eased over the whole trip, tail included, so it leaves the lane
       DEP.forEach((d,k)=>pk(LD[k],ez(cl((t-1.9-k*.35)/1.4))*1.42,.42,VI,VIc));
       for(let m=Math.floor(tg/2.6)-1;m<=Math.floor(tg/2.6);m++) pk(Lup,(tg-m*2.6)/1.4,.22,SK,SKc);   // an occasional fetch from upstream
       for(let m=Math.floor(tg/.45)-3;m<=Math.floor(tg/.45);m++) pk(LC[((m%2)+2)%2],(tg-m*.45)/1.0,.18,SK,SKc);   // frequent installs served from cache
@@ -3158,8 +3173,7 @@ document.querySelectorAll('.advi').forEach(b=>{ const t=document.createElement('
     ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalCompositeOperation='lighter'; ctx.drawImage(bl,0,0); ctx.restore();
     if(!still&&now-gt>90){ gt=now; gx=Math.random()*128|0; gy=Math.random()*128|0 }
     // hubs: a short bar where each stream lands
-    ctx.fillStyle=saved?'rgba('+VI+',.95)':'rgba(107,107,115,.8)'; ctx.fillRect(hx-1.5,yR-15,3,30);
-    ctx.fillStyle='rgba('+SK+',.9)'; ctx.fillRect(hx-1.5,yP-15,3,30);
+    /* (hub bars are drawn on the grain layer above) */
     // labels
     const lab=(txt,x,y,col,al)=>{ ctx.font='10px '+mono; if('letterSpacing' in ctx) ctx.letterSpacing='1.4px'; ctx.textAlign=al||'left'; ctx.fillStyle=col||'rgba(107,107,115,1)'; ctx.fillText(txt,x,y); if('letterSpacing' in ctx) ctx.letterSpacing='0px'; ctx.textAlign='left' };
     lab('BUILD · 4F2A91',0,yR-10); lab('UPSTREAM · NPM, PYPI',0,yP-10);
@@ -3176,6 +3190,79 @@ document.querySelectorAll('.advi').forEach(b=>{ const t=document.createElement('
   size(); addEventListener('resize',()=>{ size(); if(still) requestAnimationFrame(frame) });
   if(still){ vis=true; requestAnimationFrame(frame); return }
   new IntersectionObserver(es=>{ const v=es[0].isIntersecting; if(v&&!vis){ vis=true; requestAnimationFrame(frame) } vis=v }).observe(cv);
+})();
+</script>
+<script>
+/* CI panel: push 4f2a91 travels in, then fans out to five jobs that run at the same time. Each job is a track as long as its run;
+   a tapered streak draws it in violet static, cached jobs finish early in blue. Holds on Passed, then plays again. Only runs on screen */
+(function(){
+  const box=document.querySelector('.cirun'), cv=box&&box.querySelector('.cr-cv'); if(!cv) return;
+  const ctx=cv.getContext('2d'), still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stEl=box.querySelector('.cr-st'), hitEl=box.querySelector('.cr-hit'), totEl=box.querySelector('.cr-tot');
+  const mono='ui-monospace,SFMono-Regular,Menlo,monospace', VI='160,51,255', VIc='214,184,255', SK='0,170,255', SKc='176,228,255';
+  const JOBS=[['Lint',6,''],['Unit tests',31,''],['Integration tests',44,''],['Container image',9,'Layers cached'],['Gradle build',7,'Cache hit']];
+  const END=44, RATE=10, IN=.9, HOLD=3;   /* simulated seconds per real second; the push takes IN seconds to arrive */
+  const tile=(n,f)=>{ const c=document.createElement('canvas'); c.width=c.height=n; const g=c.getContext('2d'), im=g.createImageData(n,n); for(let i=0;i<n*n;i++) im.data.set(f(),i*4); g.putImageData(im,0,0); return c };
+  const GRAIN=tile(128,()=>[0,0,0,Math.random()<.3?255:Math.random()*110]);
+  const STATIC=tile(160,()=>{ const r=Math.random(); return r<.02?[200,160,255,150]:r<.028?[120,200,255,120]:r<.09?[150,100,230,40]:[0,0,0,0] });
+  let W=0,H=0,DPR=1,vis=false,T0=0,gx=0,gy=0,gt=0,last='';
+  const size=()=>{ const r=cv.getBoundingClientRect(); DPR=Math.min(2,devicePixelRatio||1); W=r.width; H=r.height; cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR) };
+  const cl=v=>Math.max(0,Math.min(1,v)), ez=v=>v*v*(3-2*v);
+  const pt=(L,u)=>{ const xm=(L[0]+L[2])/2, v=1-u; return [v*v*v*L[0]+3*v*v*u*xm+3*v*u*u*xm+u*u*u*L[2], v*v*v*L[1]+3*v*v*u*L[1]+3*v*u*u*L[3]+u*u*u*L[3]] };
+  const path=(c,L,u0,u1)=>{ c.beginPath(); for(let i=0;i<=24;i++){ const p=pt(L,u0+(u1-u0)*i/24); i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]) } };
+  const lab=(txt,x,y,col,al)=>{ ctx.font='10px '+mono; if('letterSpacing' in ctx) ctx.letterSpacing='1.4px'; ctx.textAlign=al||'left'; ctx.fillStyle=col; ctx.fillText(txt,x,y); if('letterSpacing' in ctx) ctx.letterSpacing='0px'; ctx.textAlign='left' };
+  function frame(now){ if(!vis&&!still) return; requestAnimationFrame(frame);
+    if(!T0) T0=now; const loop=IN+END/RATE+HOLD, tr=still?loop:((now-T0)/1000)%loop, ts=Math.max(0,(tr-IN)*RATE);   /* ts: simulated run seconds */
+    ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
+    const hx=W*.22, fx=W*.40, xe=W-48, my=H*.5, yJ=JOBS.map((_,i)=>H*(.12+i*.19)), span=xe-fx;
+    // faint static behind everything, feathered on every side
+    { const sw=Math.ceil(W), sh=Math.ceil(H); if(!frame.sc) frame.sc=document.createElement('canvas'); const sc=frame.sc; if(sc.width!==sw||sc.height!==sh){ sc.width=sw; sc.height=sh }
+      const sg=sc.getContext('2d'); sg.globalCompositeOperation='source-over'; sg.clearRect(0,0,sw,sh); sg.save(); const sdx=0, sdy=0;   /* still: a fixed texture, no movement */ sg.translate(-sdx,-sdy); sg.fillStyle=sg.createPattern(STATIC,'repeat'); sg.fillRect(sdx,sdy,sw+sdx,sh+sdy); sg.restore();
+      sg.globalCompositeOperation='destination-in'; let g1=sg.createLinearGradient(0,0,0,sh); g1.addColorStop(0,'rgba(0,0,0,0)'); g1.addColorStop(.18,'#000'); g1.addColorStop(.82,'#000'); g1.addColorStop(1,'rgba(0,0,0,0)'); sg.fillStyle=g1; sg.fillRect(0,0,sw,sh);
+      let g2=sg.createLinearGradient(0,0,sw,0); g2.addColorStop(0,'rgba(0,0,0,.15)'); g2.addColorStop(.3,'#000'); g2.addColorStop(.8,'#000'); g2.addColorStop(1,'rgba(0,0,0,0)'); sg.fillStyle=g2; sg.fillRect(0,0,sw,sh);
+      ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=0   /* background static switched off; was .26 with ctx.drawImage(sc,…) */; ctx.restore(); ctx.setTransform(DPR,0,0,DPR,0,0) }
+    const Lin=[0,my,hx,my], LF=yJ.map(y=>[hx,my,fx,y]);
+    const st=JOBS.map(([n,d,c])=>{ const q=cl(ts/d); return {q,done:q>=1,run:q>0&&q<1,c} }), all=st.every(j=>j.done), arrived=tr>=IN;
+    // base lines
+    ctx.lineWidth=1;
+    path(ctx,Lin,0,1); ctx.strokeStyle=arrived?'rgba('+VI+',.35)':'rgba(255,255,255,.08)'; ctx.stroke();
+    LF.forEach((L,i)=>{ const j=st[i]; path(ctx,L,0,1); ctx.strokeStyle=j.q>0?(j.c&&j.done?'rgba('+SK+',.35)':'rgba('+VI+',.35)'):'rgba(255,255,255,.08)'; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(fx,yJ[i]); ctx.lineTo(xe,yJ[i]); ctx.strokeStyle='rgba(255,255,255,.06)'; ctx.stroke() });
+    // streaks and filled tracks on their own layer, eaten into grain, added on
+    if(!frame.bl) frame.bl=document.createElement('canvas'); const bl=frame.bl, bw=Math.ceil(W*DPR), bh=Math.ceil(H*DPR); if(bl.width!==bw||bl.height!==bh){ bl.width=bw; bl.height=bh }
+    const b=bl.getContext('2d'); b.setTransform(1,0,0,1,0,0); b.globalCompositeOperation='source-over'; b.clearRect(0,0,bw,bh); b.setTransform(DPR,0,0,DPR,0,0);
+    const pk=(L,u,len,c,cc)=>{ if(u<=0||u-len>=1) return; const out=1-ez(cl((u-1)/len)), n=12; b.lineCap='round';
+      path(b,L,cl(u-len),cl(u)); b.lineWidth=5; b.strokeStyle='rgba('+c+','+(.07*out).toFixed(3)+')'; b.stroke();
+      for(let i=0;i<n;i++){ const a=cl(u-len+len*i/n), z=cl(u-len+len*(i+1)/n); if(z<=a) continue; const f=Math.pow((i+1)/n,1.6)*out; path(b,L,a,z); b.lineWidth=1.8; b.strokeStyle='rgba('+cc+','+(.95*f).toFixed(3)+')'; b.stroke() }
+      if(u<1){ const h=pt(L,u); b.fillStyle='rgba(255,255,255,'+(.9*out).toFixed(3)+')'; b.fillRect(h[0]-1,h[1]-1,2,2) } b.lineCap='butt' };
+    /* lit wires and the hub bar live on the grain layer, so they shimmer with the same animated static as the streaks */
+    const tex=(L,c,al)=>{ path(b,L,0,1); b.lineWidth=1.6; b.strokeStyle='rgba('+c+','+al+')'; b.stroke() };
+    if(arrived) tex(Lin,VIc,.34); LF.forEach((L,i)=>{ const j=st[i]; if(j.q>0) tex(L,j.c?SKc:VIc,j.done?.22:.34) });
+    b.fillStyle=arrived?'rgba('+VIc+',1)':'rgba(107,107,115,.8)'; b.fillRect(hx-1.5,my-15,3,30);
+    if(!still) pk(Lin,ez(cl(tr/IN))*1.35,.35,VI,VIc);   /* the push arrives */
+    if(!still&&!all) st.forEach((j,i)=>{ if(!j.run) return; for(let m=Math.floor(tr/1.1)-1;m<=Math.floor(tr/1.1);m++) pk(LF[i],(tr-m*1.1-i*.2)/.8,.35,VI,VIc) });   /* work keeps flowing to every running job */
+    if(!still) LF.forEach((L,i)=>pk(L,ez(cl((tr-IN)/.5))*1.4,.4,st[i].c?SK:VI,st[i].c?SKc:VIc));   /* and fans out to every job at once */
+    st.forEach((j,i)=>{ if(j.q<=0) return; const y=yJ[i], len=span*JOBS[i][1]/END, x1=fx+len*j.q, c=j.c?SK:VI, cc=j.c?SKc:VIc;
+      // the track drawn so far: a dim static band, brightening toward the head while it runs
+      const g=b.createLinearGradient(fx,0,Math.max(fx+1,x1),0); g.addColorStop(0,'rgba('+c+',.35)'); g.addColorStop(1,j.run?'rgba('+cc+',.95)':'rgba('+c+',.7)');
+      b.fillStyle=g; b.fillRect(fx,y-1.5,x1-fx,3);
+      if(j.run){ b.fillStyle='rgba('+c+',.08)'; b.fillRect(fx,y-5,x1-fx,10); b.fillStyle='#fff'; b.fillRect(x1-1.5,y-1.5,3,3) } });
+    b.setTransform(1,0,0,1,0,0); b.globalCompositeOperation='destination-out'; b.globalAlpha=.55; b.translate(-gx*DPR,-gy*DPR); b.fillStyle=b.createPattern(GRAIN,'repeat'); b.fillRect(gx*DPR,gy*DPR,bw,bh); b.globalAlpha=1; b.setTransform(1,0,0,1,0,0);
+    ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalCompositeOperation='lighter'; ctx.drawImage(bl,0,0); ctx.restore();
+    if(!still&&now-gt>90){ gt=now; gx=Math.random()*128|0; gy=Math.random()*128|0 }
+    // the push hub and labels
+    lab('PUSH · ACME/API',0,my-12,'rgba(107,107,115,1)'); lab('FIX-RETRY · 4F2A91',0,my+22,arrived?'rgba(214,184,255,1)':'rgba(107,107,115,1)');
+    st.forEach((j,i)=>{ const y=yJ[i], len=span*JOBS[i][1]/END;
+      ctx.font='12px '+mono; ctx.fillStyle=j.q>0?'rgba(236,236,240,1)':'rgba(150,150,158,1)'; ctx.fillText(JOBS[i][0],fx,y-9);
+      if(j.done&&j.c) lab(j.c.toUpperCase(),fx+len+12,y+3.5,'rgba(140,210,255,1)');
+      const sec=j.q>0?Math.floor(Math.min(ts,JOBS[i][1]))+'s':'–'; ctx.font='11px '+mono; ctx.textAlign='right'; ctx.fillStyle=j.done?'rgba(236,236,240,1)':'rgba(107,107,115,1)'; ctx.fillText(sec,W,y+4); ctx.textAlign='left' });
+    // header and footer
+    const nh=st.filter(j=>j.done&&j.c).length, tot=Math.floor(Math.min(ts,END)), sig=all+'|'+nh+'|'+tot;
+    if(sig!==last){ last=sig; stEl.textContent=all?'Passed':'Running'; hitEl.textContent=nh+' of 5'; totEl.textContent=tot+'s' }
+  }
+  size(); addEventListener('resize',()=>{ size(); if(still) requestAnimationFrame(frame) });
+  if(still){ vis=true; requestAnimationFrame(frame); return }
+  new IntersectionObserver(es=>{ const v=es[0].isIntersecting; if(v&&!vis){ vis=true; T0=0; requestAnimationFrame(frame) } vis=v }).observe(cv);
 })();
 </script>
 </body>

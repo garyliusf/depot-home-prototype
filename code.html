@@ -1,0 +1,1379 @@
+<!doctype html>
+<html lang="en" data-stage="text">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Depot Code · Product page (prototype)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
+<style>
+@font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Neue Montreal Var";src:url(fonts/PPNeueMontrealText-Variable.woff2) format("woff2");font-weight:200 700;font-display:swap}
+@font-face{font-family:"Favorit Mono";src:url(fonts/ABCFavoritMono-Book.woff2) format("woff2");font-weight:400;font-display:swap}
+
+:root{--wm:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%27130%200%20385%20112%27%3E%3Cpath%20d%3D%27M348.675%2021.9541C362.657%2022.1314%20373.937%2033.5216%20373.937%2047.5459V69.4834L373.935%2069.8135C373.757%2083.7958%20362.368%2095.0761%20348.344%2095.0762H315.438V111.65H300.813V21.9521H348.344L348.675%2021.9541ZM102.049%2087.748H72.8916C69.3494%2087.7482%2066.2008%2089.4396%2064.2012%2092.0596C64.1963%2092.0717%2064.1884%2092.0821%2064.1787%2092.0918C64.1448%2092.1356%2064.1106%2092.1798%2064.0791%2092.2236L64.0674%2092.2305C60.1458%2097.4149%2054.3046%20101.059%2047.5986%20102.08C46.3401%20102.273%2045.0498%20102.373%2043.7354%20102.373H0V87.9922H36.4463C37.7729%2087.9922%2039.0752%2087.8907%2040.3457%2087.6963L40.6631%2087.6465C47.2837%2086.553%2053.0453%2082.9224%2056.9414%2077.792L56.957%2077.7832L56.9873%2077.7412C57.0144%2077.7035%2057.0443%2077.6652%2057.0762%2077.624C57.089%2077.6096%2057.1024%2077.5912%2057.1152%2077.5693C59.0715%2075.0149%2062.1456%2073.3673%2065.6025%2073.3672H102.049V87.748ZM180.491%207.3291C194.473%207.50641%20205.753%2018.8966%20205.753%2032.9209V69.4824L205.751%2069.8135C205.574%2083.7957%20194.184%2095.0761%20180.16%2095.0762H132.63V7.32715H180.16L180.491%207.3291ZM264.585%2021.9541C278.457%2022.1299%20289.67%2033.3426%20289.846%2047.2148L289.848%2047.5459V65.8271H275.223V65.8262H231.349V69.4834C231.349%2075.5409%20236.26%2080.4511%20242.317%2080.4512H282.535V95.0762H242.317C228.183%2095.0761%20216.725%2083.618%20216.725%2069.4834V47.5459L216.727%2047.2148C216.902%2033.3427%20228.114%2022.1299%20241.986%2021.9541L242.317%2021.9521H264.254L264.585%2021.9541ZM432.769%2021.9541C446.751%2022.1313%20458.031%2033.5207%20458.031%2047.5449V69.4824L458.029%2069.8135C457.852%2083.7957%20446.462%2095.0762%20432.438%2095.0762H410.501C396.366%2095.0761%20384.908%2083.6172%20384.908%2069.4824V47.5449C384.908%2033.5207%20396.188%2022.1313%20410.17%2021.9541L410.501%2021.9521H432.438L432.769%2021.9541ZM494.62%2021.9521H514.09V36.5771H494.591V75.8203H494.598C494.723%2078.3575%20496.787%2080.3844%20499.34%2080.4492L499.466%2080.4512H514.09V95.0762H497.028L496.808%2095.0742C487.56%2094.9571%20480.084%2087.4825%20479.967%2078.2344L479.966%2078.0137V36.5771H465.341V21.9521H479.995V7.32715H494.62V21.9521ZM147.255%2080.4512H180.16C186.218%2080.4511%20191.129%2075.5402%20191.129%2069.4824V32.9209C191.129%2026.8632%20186.218%2021.9522%20180.16%2021.9521H147.255V80.4512ZM315.438%2080.4512H348.344C354.401%2080.4511%20359.312%2075.5409%20359.312%2069.4834V47.5459C359.312%2041.4882%20354.401%2036.5772%20348.344%2036.5771H315.438V80.4512ZM410.501%2036.5771C404.443%2036.5772%20399.532%2041.4873%20399.532%2047.5449V69.4824C399.532%2075.5401%20404.443%2080.4511%20410.501%2080.4512H432.438C438.495%2080.4512%20443.406%2075.5402%20443.406%2069.4824V47.5449C443.406%2041.4873%20438.495%2036.5771%20432.438%2036.5771H410.501ZM34.3057%2058.7422C39.5613%2058.7422%2044.1555%2061.5809%2046.6504%2065.8115C44.1554%2070.0418%2039.5611%2072.8799%2034.3057%2072.8799H0V58.7422H34.3057ZM43.7354%2029.4932C45.0375%2029.4932%2046.316%2029.5925%2047.5625%2029.7832L47.873%2029.832C54.3838%2030.9074%2060.0491%2034.4838%2063.873%2039.5391L63.9033%2039.5781L63.915%2039.585C63.9386%2039.6166%2063.9625%2039.6483%2063.9854%2039.6777L63.9883%2039.6836L64.0078%2039.71C66.0513%2042.3877%2069.2702%2044.118%2072.8916%2044.1182H102.049V58.2549H65.6025C62.1455%2058.2548%2059.0715%2056.6072%2057.1152%2054.0527C57.1024%2054.0308%2057.089%2054.0124%2057.0762%2053.998C57.0443%2053.9569%2057.0144%2053.9185%2056.9873%2053.8809L56.957%2053.8389L56.9414%2053.8291C53.0453%2048.6989%2047.2836%2045.0691%2040.6631%2043.9756L40.3457%2043.9258C39.0752%2043.7314%2037.7729%2043.6299%2036.4463%2043.6299H0V29.4932H43.7354ZM242.317%2036.5771C236.26%2036.5772%20231.349%2041.4881%20231.349%2047.5459V51.2012H275.223V47.5459C275.223%2041.4881%20270.312%2036.5771%20264.254%2036.5771H242.317ZM58.3135%200C59.6279%200%2060.9182%200.100423%2062.1768%200.292969C68.8828%201.31428%2074.7239%204.95816%2078.6455%2010.1426L78.6582%2010.1494C78.6897%2010.1932%2078.7229%2010.2375%2078.7568%2010.2812C78.7665%2010.2909%2078.7744%2010.3004%2078.7793%2010.3125C80.779%2012.9328%2083.9282%2014.625%2087.4707%2014.625H102.049V29.0059H80.1816C76.7246%2029.0059%2073.6506%2027.3581%2071.6943%2024.8037C71.6814%2024.7817%2071.6672%2024.7635%2071.6543%2024.749C71.6224%2024.7078%2071.5926%2024.6686%2071.5654%2024.6309L71.5352%2024.5889L71.5195%2024.5801C67.6234%2019.4498%2061.8618%2015.82%2055.2412%2014.7266L54.9238%2014.6768C53.6533%2014.4824%2052.351%2014.3809%2051.0244%2014.3809H0V0H58.3135Z%27%2F%3E%3C%2Fsvg%3E");--grain:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27180%27%20height%3D%27180%27%3E%3Cfilter%20id%3D%27g%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%271.1%27%20numOctaves%3D%271%27%20seed%3D%277%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200.93%200%200%200%200%200.9%200%200%200%200%201%200%200%200%203.2%20-1.45%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23g%29%27%2F%3E%3C%2Fsvg%3E");--streak:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27320%27%20height%3D%27320%27%3E%3Cfilter%20id%3D%27s%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.012%200.7%27%20numOctaves%3D%272%27%20seed%3D%273%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200.16%200%200%200%200%200.1%200%200%200%200%200.62%200%200%200%203.4%20-1.3%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23s%29%27%2F%3E%3C%2Fsvg%3E");
+  --bg:#080808;          /* Primary dark */
+  --ink:#eaecf0;         /* Primary light */
+  --grey:#6b6b73;        /* New grey: second-tone headlines, labels */
+  --body:#acaeb1;        /* Body copy on dark */
+  --violet:#a033ff;      /* bright brand purple: lines and accents */
+  --btn:#6e3ff2;         /* deep purple for buttons: white text on it is 5.7:1 */
+  --on-violet:#fff;
+  --blue:#00aaff;        /* Depot Blue, rails only */
+  --line:#1e1f1f;        /* Hairlines, ghost tracks */
+  --panel:#111111;
+  --display:"Neue Montreal","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"Favorit Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --pad:clamp(20px,4vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--display);font-size:18px;line-height:1.4;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);line-height:1.5}
+.grey{color:var(--grey)}
+.body{color:var(--body);max-width:34em}
+h1,h2,h3{font-weight:500;text-wrap:balance}
+h1{font-size:clamp(40px,6.05vw,84px);line-height:.92;letter-spacing:-.03em}
+h2{font-size:clamp(36px,5vw,72px);line-height:.96;letter-spacing:-.03em}
+section{padding:clamp(72px,10vw,150px) 0;border-top:1px solid var(--line)}
+/* section dividers stop at the container edges instead of running the full width of the window */
+section{--gx:max(var(--pad),calc(50% - 720px + var(--pad)));border-image:linear-gradient(to right,transparent var(--gx),var(--line) var(--gx),var(--line) calc(100% - var(--gx)),transparent calc(100% - var(--gx))) 1}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:32px 64px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.head .mono{grid-column:1/-1}
+.head.solo h2{grid-column:1/-1;max-width:18em}
+.head>.body{justify-self:end;text-align:right;text-wrap:balance}
+@media(max-width:860px){.head>.body{justify-self:start;text-align:left}}
+@media(max-width:860px){.head{grid-template-columns:1fr}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;border-radius:6px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:background .18s,border-color .18s,color .18s}
+.btn-primary{background:var(--btn);color:var(--on-violet,#0b0b10)}
+.btn{position:relative;overflow:hidden;transition:background-color .25s ease,border-color .25s ease,color .25s ease}
+.btn-primary:hover,.btn-primary:focus-visible{background-color:color-mix(in srgb,var(--btn) 85%,#000)}   /* simple hover for now: the primary darkens a little */
+.btn-ghost:hover,.btn-ghost:focus-visible{background-color:#1a1a1d;border-color:#3a3a40}   /* the bordered one fills with dark grey */
+/* Hover: the label rolls up and a fresh copy rolls in from below; the colour only lifts a little */
+@media(prefers-reduced-motion:reduce){.btn .bl>span{transition:none}.btn:hover .bl>span,.btn:focus-visible .bl>span{transform:none}}
+.btn-ghost{border:1px solid #2c2c31;color:var(--ink)}
+.link{position:relative;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid #2c2c31;padding-bottom:4px}
+.link::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left center;transition:transform .45s cubic-bezier(.65,0,.25,1)}   /* on hover a bright line draws in over the dim one, left to right */
+.link:hover::after,.link:focus-visible::after,.rc:hover .link::after{transform:scaleX(1)}
+
+/* Nav */
+.notice{border-bottom:1px solid var(--line);padding:10px var(--pad);text-align:center}
+.notice a{color:var(--body)}
+.notice a:hover{color:var(--ink)}
+nav{position:sticky;top:0;z-index:20;background:rgba(8,8,8,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:40px;height:68px}
+nav img{height:22px;display:block}
+nav ul{display:flex;gap:28px;list-style:none;margin-right:auto}
+nav li a{font-size:15px;color:var(--body);transition:color .18s}
+nav li a:hover{color:var(--ink)}
+nav .right{display:flex;align-items:center;gap:20px}
+nav .right>a:first-child{font-size:15px;color:var(--body)}
+.btn{min-width:200px;justify-content:center}   /* page buttons share one minimum width; the nav button stays compact */
+nav .btn{height:36px;padding:0 14px;min-width:0}
+@media(max-width:980px){nav ul{display:none}nav .right{margin-left:auto}}
+/* Products menu: a full-width panel that drops out of the nav and lays the products out on the lifecycle loop */
+nav ul{align-self:stretch;align-items:center}
+nav li.hasmega{align-self:stretch;display:flex;align-items:center}
+.megabtn{display:inline-flex;align-items:center;gap:7px;font-size:15px;color:var(--body);transition:color .18s;height:100%}
+.megabtn .chev{width:8px;height:5px;margin-top:1px;fill:none;stroke:var(--grey);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.2,.8,.2,1),stroke .2s}   /* a fine grey chevron */
+.megabtn:hover .chev{transform:translateY(1px);stroke:var(--body)}
+.hasmega.mopen .megabtn .chev{transform:rotate(180deg);stroke:var(--body)}
+.hasmega.mopen .megabtn,.megabtn:hover{color:var(--ink)}
+.mega{position:absolute;left:0;right:0;top:100%;background:#080808;border-bottom:1px solid var(--line);
+  opacity:0;visibility:hidden;transform:translate3d(0,-6px,0);transition:opacity .2s ease,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .2s}
+.hasmega.mopen .mega{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.mega::after{content:"";position:absolute;left:0;right:0;top:calc(100% + 1px);height:100vh;background:rgba(4,4,6,.62);pointer-events:none}
+.mega>.wrap{display:block;height:auto;padding-top:40px;padding-bottom:36px}
+/* the loop: the lifecycle runs along the top; the dashed return brings it back round, so no stage is the start or the end */
+.loop{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:40px}
+.loop::before{content:"";position:absolute;inset:0;border:1px dashed #2c2c31;border-top:0;border-radius:0 0 14px 14px;pointer-events:none}
+.loop .rail{position:absolute;left:0;right:0;top:0;height:1px;background:#2c2c31}
+.loop .rail i{position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;transform:scaleX(0);transform-origin:0 50%;transition:transform .2s ease}
+.hasmega.mopen .loop .rail i{transform:none;transition:transform .9s cubic-bezier(.5,0,.2,1) .05s}
+.loop .back{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);padding:0 12px;background:#080808;font-size:10px;white-space:nowrap}
+.stg{position:relative;padding:30px 22px 0;display:flex;flex-direction:column}
+.stg+.stg{border-left:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.stg>i{position:absolute;left:18px;top:-5px;width:9px;height:9px;background:#080808;border:1px solid var(--grey);transition:border-color .2s}
+.stg>i::after{content:"";position:absolute;inset:1px;background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;opacity:0;transition:opacity .2s}
+.stg.lit>i,.stg:hover>i{border-color:var(--blue)}
+.stg.lit>i::after,.stg:hover>i::after{opacity:1}
+.stg .mono.sh{font-size:11px;margin-bottom:10px;transition:color .2s}
+.stg .mono.sh b{font-weight:400;color:#3c3c42;margin-right:8px;transition:color .2s}
+.stg:hover .mono.sh,.stg.lit .mono.sh{color:var(--ink)}
+.stg:hover .mono.sh b,.stg.lit .mono.sh b{color:var(--violet)}
+.mi{position:relative;display:block;padding:12px 0 14px}
+.mi+.mi{border-top:1px solid var(--line)}
+.mi b{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-weight:500;font-size:15px;line-height:1.25;color:var(--ink);margin-bottom:5px}
+.mi b em{font-style:normal;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);border:1px solid #2c2c31;border-radius:3px;padding:2px 5px 1px}
+.mi b em.new{color:var(--ink);border-color:color-mix(in srgb,var(--violet) 60%,transparent)}
+.mi span{display:block;font-size:13px;line-height:1.42;color:var(--grey);transition:color .2s}
+.mi:hover span,.mi:focus-visible span{color:var(--body)}
+.mi[aria-current] b::before{content:"";width:6px;height:6px;background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+/* a product answers the pointer with one violet scan line drawing in beneath it, like the footer links */
+.mi::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;pointer-events:none;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%);
+  opacity:0;transform:scaleX(.2);transform-origin:0 50%;transition:opacity .2s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.mi:hover::after,.mi:focus-visible::after{opacity:1;transform:none;animation:vstatic .5s steps(1,end) infinite}
+.mi:focus-visible{outline:0}
+/* stages settle in along the line as it draws */
+.hasmega .stg{opacity:0;transform:translate3d(0,6px,0);transition:opacity .2s ease,transform .3s ease}
+.hasmega.mopen .stg{opacity:1;transform:none;transition:opacity .3s ease,transform .45s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*70ms + 60ms)}
+.mbase{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:28px;font-size:14px;color:var(--grey)}
+.mbase b{font-weight:400;color:var(--body)}
+@media(max-width:1180px){.loop{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.stg:nth-child(5){border-left:0}.loop .back{display:none}}
+@media(prefers-reduced-motion:reduce){.mega,.hasmega .stg,.loop .rail i{transition:none!important}.mi::after,.stg>i::after,.loop .rail i{animation:none!important}}
+
+footer{position:relative;border-top:0;padding:0 0 40px}
+/* scan-line top edge: the same short stack of fading violet lines as the card tops */
+footer .fline{display:block;height:18px;margin-bottom:calc(clamp(64px,7vw,104px) - 17px);background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 72%,transparent 100%),linear-gradient(90deg,rgba(0,0,0,.72) 0,rgba(0,0,0,.72) 52%,transparent 96%),linear-gradient(90deg,rgba(0,0,0,.5) 0,rgba(0,0,0,.5) 36%,transparent 86%),linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 24%,transparent 72%);
+  mask-image:linear-gradient(90deg,#000 0,#000 72%,transparent 100%),linear-gradient(90deg,rgba(0,0,0,.72) 0,rgba(0,0,0,.72) 52%,transparent 96%),linear-gradient(90deg,rgba(0,0,0,.5) 0,rgba(0,0,0,.5) 36%,transparent 86%),linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 24%,transparent 72%);
+  -webkit-mask-size:100% 2px,100% 1px,100% 1px,100% 1px;mask-size:100% 2px,100% 1px,100% 1px,100% 1px;
+  -webkit-mask-position:0 0,0 6px,0 11px,0 16px;mask-position:0 0,0 6px,0 11px,0 16px;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+@media(prefers-reduced-motion:reduce){footer .fline,.fstat i{animation:none!important}}
+/* the footer shares the divider above it with nobody: its own edge is the scan lines */
+footer{border-image:none}
+.fgrid{display:grid;grid-template-columns:minmax(240px,1.5fr) repeat(4,minmax(0,1fr));gap:48px 32px}
+.ftag{font-size:clamp(19.5px,1.62vw,23.8px);line-height:1.15;letter-spacing:-.02em;font-weight:500;color:var(--ink)}
+.ftag span{color:var(--grey)}
+.flogo{position:relative;height:clamp(30px,2.6vw,38px);aspect-ratio:4.5982;margin-bottom:28px;-webkit-mask:url(depot-logo-horizontal-on-dark.svg) center/100% 100% no-repeat;mask:url(depot-logo-horizontal-on-dark.svg) center/100% 100% no-repeat}
+.flogow{width:max-content;filter:drop-shadow(-1.5px 0 0 rgba(255,70,110,.6)) drop-shadow(1.5px 0 0 rgba(90,214,245,.6))}
+@media(prefers-reduced-motion:reduce){.flogo i,.whyturn .wm::before{animation:none}}
+/* flat in whichever purple the Rest swatch is set to; only the grain on top of it shifts, and slowly */
+.flogo i{position:absolute;inset:0;background-color:#6f8bff;background-image:var(--grain),var(--streak),linear-gradient(90deg,var(--violet),var(--blue));background-size:180px 180px,320px 320px,100% 100%;animation:vstatic .5s steps(1,end) infinite;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+@media(prefers-reduced-motion:reduce){.flogo i::after{animation:none}}
+.ftag{margin:0}
+.fmark{position:relative;margin-top:clamp(64px,7vw,112px);aspect-ratio:385/112;-webkit-mask:var(--wm) center/100% 100% no-repeat;mask:var(--wm) center/100% 100% no-repeat}
+.fmark i{position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+@media(prefers-reduced-motion:reduce){.fmark i{animation:none}}
+footer .fh{color:var(--ink);margin-bottom:20px}
+footer nav{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
+footer nav ul{list-style:none;display:grid;gap:13px;margin:0}
+footer nav li a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);transition:color .2s}
+footer nav li a em{font-style:normal;color:var(--blue);-webkit-text-stroke:.4px var(--blue)}
+footer a:hover{color:var(--ink)}
+/* links answer quietly: one violet scan line draws in under the one beneath the pointer */
+footer nav li a{position:relative}
+footer nav li a::before{content:"";position:absolute;left:0;right:-10px;bottom:-7px;height:5px;pointer-events:none;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%);
+  -webkit-mask-size:100% 1px;mask-size:100% 1px;-webkit-mask-position:0 0;mask-position:0 0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  opacity:0;transform:scaleX(.2);transform-origin:0 50%;transition:opacity .2s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;transform:none;animation:vstatic .5s steps(1,end) infinite}
+@media(prefers-reduced-motion:reduce){footer nav li a::before{transition:none;animation:none!important}}
+/* one live line in the base bar */
+.fstat{margin-left:auto;display:inline-flex;align-items:center;gap:10px;color:var(--grey)}
+.fstat i{width:8px;height:8px;background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.fbase .ftheme{margin-left:0}
+@media(max-width:980px){.fstat{margin-left:0}}
+.fbase{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:clamp(28px,3vw,44px);padding-top:24px;border-top:1px solid var(--line);color:var(--grey)}
+.fbase ul{display:flex;gap:24px;list-style:none;flex-wrap:wrap}
+.ftheme{margin-left:auto;display:flex;border:1px solid var(--line)}
+.ftheme button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--grey);background:none;border:0;padding:8px 14px;cursor:pointer}
+.ftheme button+button{border-left:1px solid var(--line)}
+.ftheme button.on{color:var(--ink);background:#141416}
+@media(max-width:980px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.ftag{grid-column:1/-1}.ftheme{margin-left:0}}
+
+.end{text-align:center;padding-bottom:clamp(72px,9vw,130px)}
+.end .cta{justify-content:center}   /* the closing call to action sits on the centre line */
+.end h2{font-size:clamp(40px,6vw,84px);line-height:.92;letter-spacing:-.03em;margin-bottom:40px}
+.thead{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.thead h2{font-family:var(--mono);font-weight:400;font-size:13px;letter-spacing:.14em;text-transform:uppercase;line-height:1;color:var(--grey)}
+@keyframes vstatic{0%{background-position:0 0,0 0}20%{background-position:-47px 23px,61px -14px}40%{background-position:31px -58px,-92px 37px}60%{background-position:-73px 11px,18px 83px}80%{background-position:56px 69px,-41px -66px}}
+/* ---------- Depot CI page ---------- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vs{background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.edge{position:relative}
+.edge::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:18px;pointer-events:none;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 72%,transparent 100%),linear-gradient(90deg,rgba(0,0,0,.72) 0,rgba(0,0,0,.72) 52%,transparent 96%),linear-gradient(90deg,rgba(0,0,0,.5) 0,rgba(0,0,0,.5) 36%,transparent 86%);
+  mask-image:linear-gradient(90deg,#000 0,#000 72%,transparent 100%),linear-gradient(90deg,rgba(0,0,0,.72) 0,rgba(0,0,0,.72) 52%,transparent 96%),linear-gradient(90deg,rgba(0,0,0,.5) 0,rgba(0,0,0,.5) 36%,transparent 86%);
+  -webkit-mask-size:100% 2px,100% 1px,100% 1px;mask-size:100% 2px,100% 1px,100% 1px;-webkit-mask-position:0 0,0 6px,0 11px;mask-position:0 0,0 6px,0 11px;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+@media(prefers-reduced-motion:reduce){.vs,.edge::before{animation:none}}
+
+/* Hero */
+.cihero{border-top:0;padding:clamp(56px,7vw,104px) 0 clamp(72px,9vw,130px)}
+.cihero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px clamp(40px,5vw,88px);align-items:center}
+.where{display:flex;align-items:center;gap:0;margin-bottom:44px;font-size:11px}
+.where span{display:flex;align-items:center;gap:8px;padding-right:14px;color:#3c3c42}
+.where span::before{content:"";width:7px;height:7px;border:1px solid #3c3c42}
+.where span+span{padding-left:14px;border-left:1px solid var(--line)}
+.where span.on{color:var(--ink)}
+.where span.on::before{border-color:var(--blue);background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.cihero h1 .grey{display:block}
+.cihero h1 .nw{white-space:nowrap}
+/* Product name: a plain mono eyebrow, the same as every section's label, only brighter */
+.pname{margin-bottom:26px;font-size:12px;color:var(--ink)}
+.cihero .cta{margin-top:0}
+.cihero p.body{font-size:clamp(18px,1.5vw,22px);margin:32px 0 36px;max-width:30em}   /* same as the home hero */   /* the home hero's rhythm: a tight heading, then 32-36px to what follows */
+/* hero visual: the Script cube from the home page, turning its layers */
+.cicube{position:relative;align-self:stretch;min-height:440px}
+.cicube .advstage{position:absolute;inset:-90px -70px -90px -170px}   /* a big stage, spilling past the column, so the cheetah runs large */
+.cicube canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media(max-width:960px){.cihero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.fine{margin-top:16px;font-size:11px}
+@media(max-width:980px){.cihero .wrap{grid-template-columns:1fr}}
+
+/* Fast by design: the same workflow on two engines, side by side */
+.cmp .head2{margin-bottom:clamp(40px,5vw,64px)}
+.cmp .head2 .mono{margin-bottom:22px}
+.cmp .head2 .body{margin-top:24px;max-width:38em}
+.cmp .head2 .link{display:inline-block;margin-top:28px}
+.cmp .head2{text-align:center}   /* centred, like Why and Pricing */
+.cmp .head2 .body{margin-left:auto;margin-right:auto;max-width:34em;text-wrap:balance}
+.cmp .head2 h2 .grey{display:block}   /* two stacked lines, like the other centred headers */
+.cmpbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:11px}
+.cmpbar button{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);transition:color .2s}
+.cmpbar button:hover{color:var(--ink)}
+.lanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px;align-items:stretch}
+.lane{border:1px solid var(--line);background:#0a0a0c;padding:30px 28px 26px}
+.lane.dp{border-color:#2c2c31;background:#0c0c0f}
+.lane .lh{display:flex;align-items:center;gap:12px;margin-bottom:22px;font-size:22px;font-weight:500;letter-spacing:-.015em}
+.lane .lh svg,.lane .lh img{width:20px;height:20px;flex:none}
+.lane.gh .lh{color:var(--body)}
+.badge{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);opacity:0;transform:translateY(3px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.badge::before{content:"";width:7px;height:7px;background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.lane.fin .badge{opacity:1;transform:none}
+.step{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 0 14px;font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+.step .ck{width:14px;height:10px;opacity:0;transition:opacity .2s}
+.step .ck path{fill:none;stroke:var(--body);stroke-width:1.5}
+.lane.dp .step .ck path{stroke:var(--blue)}
+.step .t{font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.step .bar{grid-column:2/-1;position:relative;height:4px;background:#17171a;overflow:hidden}
+.step .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:#4a4a52}
+.lane.dp .step .bar i{background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.step.go{color:var(--body)}
+.step.done{color:var(--ink)}
+.step.done .ck{opacity:1}
+.step .t,.lane .tot b{text-transform:none}
+.lane .tot{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;margin-top:14px;padding-top:16px;border-top:1px dashed #232327;font-family:var(--mono);font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+.lane .tot b{grid-column:3;font-weight:400;font-variant-numeric:tabular-nums;color:var(--body)}
+.lane .tot span{grid-column:2}
+.lane.dp.fin .tot b{color:var(--ink)}
+.cmpnote{margin-top:16px;font-size:10px;color:#3c3c42}
+@media(max-width:860px){.lanes{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.lane.dp .step .bar i,.badge::before{animation:none}}
+
+/* Section heads */
+.sh2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 64px;align-items:end;margin-bottom:clamp(44px,5vw,72px)}
+.sh2 .mono{grid-column:1/-1}
+.sh2 h2 .grey{display:block}
+.sh2 .body{justify-self:end;text-wrap:pretty}
+@media(max-width:860px){.sh2{grid-template-columns:1fr}.sh2 .body{justify-self:start}}
+
+/* Engine diagram */
+.eng .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px clamp(40px,5vw,96px);align-items:start}
+.eng .txt{position:sticky;top:120px}
+.eng .txt .mono{margin-bottom:24px}
+.eng .txt .body{margin:28px 0 32px}
+.dia{display:grid;gap:0}
+.ins{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ins span{display:flex;align-items:center;justify-content:center;height:46px;border:1px solid #2c2c31;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--body);background:#0b0b0d}
+.wires{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;height:44px}
+.wires i,.down i{position:relative;justify-self:center;width:1px;height:100%;background:#2c2c31;overflow:hidden}
+.wires i::after,.down i::after{content:"";position:absolute;left:0;width:1px;height:14px;top:-14px;background:var(--violet);box-shadow:0 0 6px var(--violet);animation:drip 2.4s cubic-bezier(.5,0,.5,1) infinite;animation-delay:var(--d,0s)}
+@keyframes drip{0%{top:-14px}60%,100%{top:100%}}
+.box{border:1px solid #2c2c31;background:#0b0b0d;padding:30px 24px 24px}
+.box .bh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}
+.box .bh b{font-weight:500;font-size:22px;letter-spacing:-.015em}
+.box .bh .mono{font-size:11px}
+.caps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.caps span{display:flex;align-items:center;gap:10px;padding:15px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:var(--body);transition:color .2s,background .2s}
+.caps span::before{content:"";flex:none;width:6px;height:6px;background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;opacity:.55;transition:opacity .2s}
+.caps span:hover{color:var(--ink);background:#111114}
+.caps span:hover::before{opacity:1}
+.down{display:grid;grid-template-columns:1fr 1fr;height:44px}
+.layers{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.layers div{padding:18px 18px 4px 0}
+.layers div+div{padding-left:18px;border-left:1px solid var(--line)}
+.layers small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
+.layers p{font-size:14px;line-height:1.45;color:var(--grey)}
+.box.sw{background:repeating-linear-gradient(180deg,transparent 0 5px,rgba(160,51,255,.025) 5px 6px),#0b0b0d}
+@media(max-width:980px){.eng .wrap{grid-template-columns:1fr}.eng .txt{position:static}}
+@media(max-width:620px){.caps{grid-template-columns:1fr 1fr}.ins{grid-template-columns:1fr 1fr}.wires{display:none}}
+@media(prefers-reduced-motion:reduce){.wires i::after,.down i::after{animation:none;display:none}}
+
+/* Features */
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.feat{position:relative;padding:34px 32px 38px 0;border-bottom:1px solid var(--line)}
+.feat:not(:nth-child(3n+1)){padding-left:32px;border-left:1px solid var(--line)}
+.feat p.n{font-size:11px;margin-bottom:44px;max-width:none;color:var(--grey);transition:color .25s}
+.feat h3{font-size:clamp(22px,1.9vw,28px);line-height:1.05;letter-spacing:-.02em;margin-bottom:14px}
+.feat p{font-size:16px;line-height:1.45;color:var(--grey);max-width:24em;transition:color .25s}
+.feat::after{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;opacity:0;transform:scaleX(.15);transform-origin:0 50%;transition:opacity .25s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.feat:hover::after{opacity:1;transform:none;animation:vstatic .5s steps(1,end) infinite}
+.feat:hover p{color:var(--body)}
+.feat:hover p.n{color:var(--ink)}
+@media(max-width:900px){.feats{grid-template-columns:1fr 1fr}.feat,.feat:not(:nth-child(3n+1)){padding:28px 24px 32px 0;border-left:0}.feat:nth-child(2n){padding-left:24px;border-left:1px solid var(--line)}}
+@media(max-width:600px){.feats{grid-template-columns:1fr}.feat:nth-child(2n){padding-left:0;border-left:0}}
+
+/* CLI */
+.cli{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:0;border:1px solid #2c2c31}
+.cmds{list-style:none;border-right:1px solid #2c2c31}
+.cmds li+li{border-top:1px solid var(--line)}
+.cmds button{position:relative;display:block;width:100%;text-align:left;padding:18px 22px 18px 24px;transition:background .2s}
+.cmds code{display:block;font-family:var(--mono);font-size:14px;color:var(--body);margin-bottom:5px;transition:color .2s}
+.cmds span{display:block;font-size:14px;line-height:1.4;color:var(--grey)}
+.cmds button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;opacity:0;transition:opacity .2s}
+.cmds button:hover code{color:var(--ink)}
+.cmds button[aria-selected=true]{background:#0e0e11}
+.cmds button[aria-selected=true] code{color:var(--ink)}
+.cmds button[aria-selected=true]::before{opacity:1;animation:vstatic .5s steps(1,end) infinite}
+.term{display:flex;flex-direction:column;background:#060607;min-height:100%}
+.term header{display:flex;justify-content:space-between;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line);font-size:11px}
+.term header i{display:inline-flex;gap:6px}
+.term header i b{width:8px;height:8px;border:1px solid #2c2c31}
+.term pre{flex:1;margin:0;padding:22px 22px 26px;font-family:var(--mono);font-size:13px;line-height:1.75;color:var(--body);white-space:pre-wrap;word-break:break-word}
+.term pre .p{color:var(--grey)}
+.term pre .c{color:var(--ink)}
+.term pre .ok{color:#8fe3b5}
+.term pre .bad{color:#ff8a8a}
+.term pre .v{color:#c79bff}
+.term pre .cur{display:inline-block;width:8px;height:15px;vertical-align:-3px;background:var(--ink);animation:blink 1.1s steps(1,end) infinite}
+@keyframes blink{50%{opacity:0}}
+.term pre .ln{display:block;opacity:0;animation:lnin .01s forwards;animation-delay:calc(var(--k)*90ms)}
+@keyframes lnin{to{opacity:1}}
+.term footer{display:flex;gap:24px;padding:14px 22px;border-top:1px solid var(--line)}
+.clirefs{display:flex;gap:28px;margin-top:28px}
+@media(max-width:900px){.cli{grid-template-columns:1fr}.cmds{border-right:0;border-bottom:1px solid #2c2c31}}
+@media(prefers-reduced-motion:reduce){.term pre .ln{animation:none;opacity:1}.term pre .cur{animation:none}}
+
+/* Debuggable */
+.dbg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}   /* one joined row, like Why and Pricing */
+.dbg div{display:flex;flex-direction:column;align-items:center;padding:38px 32px 40px}
+.dbg div+div{border-left:1px solid var(--line)}
+@media(max-width:860px){.dbg{grid-template-columns:1fr}.dbg div+div{border-left:0;border-top:1px solid var(--line)}}
+.dbg b{display:block;font-weight:500;font-size:20px;letter-spacing:-.01em;margin-bottom:10px}
+.dbg p{font-size:16px;color:var(--grey);line-height:1.45;max-width:24em}
+.dbg code{font-family:var(--mono);font-size:12px;color:var(--body);display:inline-block;margin-top:22px;padding:7px 12px;border:1px solid #232327;background:#0c0c0f;letter-spacing:.02em}
+@media(max-width:860px){.dbg{grid-template-columns:1fr;gap:28px}}
+
+/* Pricing */
+.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.price div{padding:30px 24px 0 0}
+.price div+div{padding-left:24px;border-left:1px solid var(--line)}
+.price b{display:block;font-weight:500;font-size:clamp(44px,5.6vw,84px);letter-spacing:-.035em;line-height:1;margin-bottom:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.price div:first-child b{color:var(--ink)}
+.price div+div b{color:var(--grey)}
+.price .mono{font-size:11px}
+.price+.link{display:inline-block;margin-top:44px}
+/* pricing is set centred: header, the three figures and the link on one axis */
+#why .sh2,#why .feat,#debug .sh2,.dbg div{text-align:center}
+#why .sh2,#debug .sh2{display:flex;flex-direction:column;align-items:center;gap:0}
+#why .sh2 h2,#debug .sh2 h2{margin-top:22px}
+#why .sh2 .body,#debug .sh2 .body{justify-self:auto;margin-top:26px;max-width:30em}
+#why .feat,#why .feat:not(:nth-child(3n+1)){padding:38px 32px 42px}
+#why .feat p{margin-left:auto;margin-right:auto}
+@media(max-width:860px){#why .feat,#why .feat:not(:nth-child(3n+1)){padding:32px 20px 36px}}
+#pricing .price div{padding:34px 24px 0}
+#pricing .price+.link{margin-top:48px}
+@media(max-width:700px){#pricing .price{grid-template-columns:1fr}#pricing .price div+div{border-left:0;border-top:1px solid var(--line);padding-bottom:30px}}
+@media(max-width:860px){.price{grid-template-columns:1fr}.price div+div{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:28px}}
+
+/* Resources */
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rc{display:flex;flex-direction:column;min-height:250px;padding:34px 26px 24px;border:1px solid var(--line);background:#0a0a0c;transition:border-color .25s,background .25s}
+.rc::before{opacity:0;transition:opacity .25s}
+.rc:hover{border-color:#2c2c31;background:#0d0d10}
+.rc:hover::before{opacity:1}
+.rc .mono{font-size:11px}
+.rc b{display:block;font-weight:500;font-size:26px;letter-spacing:-.02em;margin:40px 0 10px}
+.rc p{font-size:15px;color:var(--grey);line-height:1.45;margin-bottom:28px}
+.rc .link{align-self:flex-start;margin-top:auto}
+
+@media(max-width:860px){.res{grid-template-columns:1fr}}
+
+.pick{position:fixed;right:16px;bottom:16px;z-index:50;display:grid;gap:0;padding:2px 12px;width:356px;box-sizing:border-box;overflow-x:hidden;max-height:calc(100vh - 32px);overflow:auto;background:#111;border:1px solid #2c2c31;border-radius:8px}
+.pick details+details{border-top:1px solid #232327}
+.pick .pickbar{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;margin:0 -12px;padding:7px 8px 7px 12px;background:#111;border-bottom:1px solid #232327;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);cursor:grab;user-select:none;touch-action:none}   /* drag the panel by this bar */
+.pick.drag .pickbar{cursor:grabbing}
+.pick .pickbar span::before{content:"";display:inline-block;width:8px;height:5px;margin-right:9px;vertical-align:1px;background:repeating-linear-gradient(#55555c 0 1px,transparent 1px 2px)}   /* grip */
+.pick .pickbar .pickmin{width:22px;height:22px;padding:0;border:0;border-radius:4px;background:none;cursor:pointer;display:grid;place-items:center}
+.pick .pickbar .pickmin:hover{background:#1c1c20}
+.pick .pickbar .pickmin i{width:9px;height:1px;background:var(--grey)}
+.pick.min{width:auto;padding:0 12px;overflow:hidden}
+.pick.min details{display:none}
+.pick.min .pickbar{margin:0 -12px;border-bottom:0;cursor:pointer;gap:14px}
+.pick.min .pickbar .pickmin i{height:9px;width:9px;background:none;border:1px solid var(--grey);border-radius:1px}   /* minimised: a small bar in the corner; click it to open */
+.pick{interpolate-size:allow-keywords}
+.pick .dots{display:flex;gap:5px;margin-left:auto;transition:opacity .24s ease,transform .32s cubic-bezier(.3,.7,.2,1)}
+.pick .dots u{width:12px;height:12px;border-radius:50%;text-decoration:none}
+.pick summary .dots+i{margin-left:0!important}
+.pick details[open] .dots{opacity:0;transform:translateY(6px) scale(.8)}
+.pick details::details-content{height:0;opacity:0;overflow:hidden;transition:height .32s cubic-bezier(.3,.7,.2,1),opacity .24s ease,content-visibility .32s allow-discrete}
+.pick details[open]::details-content{height:auto;opacity:1}
+@media(prefers-reduced-motion:reduce){.pick details::details-content{transition:none}}
+.pick summary{display:flex;align-items:center;gap:10px;padding:10px 0;cursor:pointer;list-style:none;user-select:none}
+.pick summary::-webkit-details-marker{display:none}
+.pick summary b{font-weight:400;color:var(--ink);margin-left:auto}
+.pick summary i{width:6px;height:6px;border-right:1px solid var(--grey);border-bottom:1px solid var(--grey);transform:rotate(45deg);margin:-3px 2px 0 0;transition:transform .2s}
+.pick summary b+i{margin-left:0}.pick summary i:first-of-type:not(b+i){margin-left:auto}
+.pick details[open] summary i{transform:rotate(-135deg);margin-top:3px}
+.pick details>div{margin-bottom:8px}.pick details>div:last-child{margin-bottom:12px}
+.pick .herorow{flex-wrap:wrap}
+.pick .picklab{margin:9px 0 7px;font-size:9px;letter-spacing:.16em;color:var(--grey)}
+.pick .row{display:flex;gap:8px;align-items:center}
+.pick .row span{min-width:118px}
+.pick button{width:26px;height:26px;border-radius:50%;border:2px solid transparent}
+.pick button[aria-pressed=true]{border-color:var(--ink)}
+.pick .herorow{display:flex;gap:8px;align-items:center}.pick .herorow span{min-width:118px}
+.pick .herorow button{width:auto;height:26px;padding:0 12px;border-radius:13px;border:1px solid #2c2c31;background:none;color:var(--grey);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.pick .herorow button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.pname.chip{display:inline-block;padding:9px 14px;border:1px solid #2c2c31;background:#0c0c0f;letter-spacing:.16em;line-height:1.5;overflow:hidden}   /* the Chip variant of the product name */
+
+/* Every text link uses the violet scan-line underline: short at rest, extends left to right on hover */
+.link{border-bottom:0!important;padding-bottom:10px}
+.link::after{bottom:0;height:1px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%);
+  animation:none;transform-origin:0 50%;transform:scaleX(.32)!important;transition:transform .55s cubic-bezier(.45,.05,.2,1)}
+.link:hover::after,.link:focus-visible::after,.rc:hover .link::after{transform:scaleX(1)!important}
+
+/* The line runs 10% past the word, so on hover its faded tail clears the right edge; the rest length stays the same */
+.link::after,.link.csl::after{right:-10%!important;transform:scaleX(.29)!important}
+.link:hover::after,.link:focus-visible::after,.rc:hover .link::after,.link.csl:hover::after,.link.csl:focus-visible::after{transform:scaleX(1)!important}
+
+/* Bottleneck cards: no eyebrows; colour comes from the violet scan line on each card's top edge, short at rest and running across on hover */
+#why .feat::after{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 45%,transparent 100%)}
+#why .feat:hover::after{transform:none}
+#why .feat h3{margin-top:6px}
+
+#why .ficon{display:block;width:168px;height:112px;margin:0 auto 10px}
+#why .feat h3{margin-top:0}
+
+/* No separator above the CLI section; with no line the gap between sections is 200px */
+#cli{border-top:0!important;padding-top:50px!important}
+#engine{border-top:0!important;padding-top:50px!important}
+#loop{border-top:0!important;padding-top:50px!important}
+#pricing{border-top:0!important;padding-top:50px!important}
+.end{border-top:0!important;padding-top:50px!important}
+
+/* Agent loop: the steps on the left light up in turn as the agent's session plays out on the right */
+#loop .sh2 h2{max-width:none} #loop .sh2 h2 .grey{white-space:nowrap}
+#loop .sh2 code{font-family:var(--mono);font-size:.9em;color:var(--ink)}
+.loopbox{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);border:1px solid #2c2c31}
+.lsteps{list-style:none;margin:0;padding:0;border-right:1px solid #2c2c31}
+.lsteps li+li{border-top:1px solid var(--line)}
+.lsteps{display:flex;flex-direction:column} .lsteps li{flex:1;display:flex} .lsteps button{flex:1}   /* the six steps share the full height, so no gap under Commit */
+.lsteps button{position:relative;display:block;width:100%;text-align:left;padding:16px 22px 16px 24px;transition:background .25s}
+.lsteps b{display:block;font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-bottom:5px;transition:color .25s}
+.lsteps span{display:block;font-size:14px;line-height:1.4;color:var(--grey);transition:color .25s}
+.lsteps button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;opacity:0;transition:opacity .25s}
+.lsteps button.on{background:#0e0e11}
+.lsteps button.on b{color:var(--ink)} .lsteps button.on span{color:var(--body)}
+.lsteps button.on::before{opacity:1;animation:vstatic .5s steps(1,end) infinite}
+.lsteps button.done b{color:var(--body)}
+.lsteps button[data-s="2"].on b{color:#ff8a8a} .lsteps button[data-s="4"].on b{color:#8fe3b5}
+.lterm .ln{display:block}
+.lterm .ln.old{opacity:.45}
+@media(max-width:900px){.loopbox{grid-template-columns:1fr}.lsteps{border-right:0;border-bottom:1px solid #2c2c31}}
+
+/* Pricing: split header like the other sections, then a live meter that bills a 10-minute run by the second */
+.meter{border:1px solid #2c2c31;padding:26px 28px 24px;margin-bottom:0}
+.mhead,.mfoot{display:flex;justify-content:space-between;font-size:11px;color:var(--grey)}
+.mhead b{font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums}
+.mbar{position:relative;display:flex;height:14px;margin:18px 0 14px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px)}
+.mrun{flex:0 0 72%;transform-origin:0 50%;transform:scaleX(0);background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.midle{flex:1;opacity:0;transition:opacity .6s;background:repeating-linear-gradient(90deg,#2c2c31 0 1px,transparent 1px 6px)}
+.midlel{opacity:0;transition:opacity .6s}
+.meter.done .midle,.meter.done .midlel{opacity:1}
+#pricing .price{border-top:0;border:1px solid #2c2c31;border-top:0}
+#pricing .price div{padding:30px 28px 32px}
+#pricing .price div+div{padding-left:28px}
+#pricing .price+.link{margin-top:40px}
+
+/* Resource cards: interesting at rest. Dim scan-line top edge always on, a real command in a mini terminal line; hover brightens both */
+.rc::before{opacity:.38!important;transition:opacity .25s}
+.rc:hover::before{opacity:1!important}
+.rc b{margin-top:22px!important}
+.rcmd{display:flex;align-items:center;gap:10px;margin-top:28px;padding:12px 14px;border:1px solid var(--line);background:#060607;font-family:'Favorit Mono',ui-monospace,monospace;font-size:12.5px;color:#c9c9d1;white-space:nowrap;overflow:hidden;transition:border-color .25s,color .25s}
+.rcmd i{font-style:normal;color:var(--violet)}
+.rcmd em{font-style:normal;margin-left:auto;color:#8fe3b5;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.rcmd::after{content:"";width:7px;height:14px;background:var(--violet);opacity:0;margin-left:2px}
+.rcmd:has(em)::after{display:none}
+.rc:hover .rcmd{border-color:#2c2c31;color:#fff}
+.rc:hover .rcmd::after{animation:rcblink 1s steps(1,end) infinite}
+@keyframes rcblink{0%{opacity:1}50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.rc:hover .rcmd::after{animation:none;opacity:1}}
+
+/* Accents use the animated static (site rule): the Strand fibre texture that replaced it here has been removed */
+
+/* Footer logo, as on the home page: shaking purple-blue static, tunes in with a colour split; hover opens scan lines */
+.flogo i::before{content:"";position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;opacity:0;transition:opacity .35s ease}
+.flogo.tune i::before{opacity:1;transition:none}
+
+/* Loop steps: readable at rest (Kyle: the left column was hard to read). Inactive steps use body grey, not the dim grey;
+   the active step still stands out with white text, its violet bar and darker row */
+.lsteps b{color:var(--body)}
+.lsteps span{font-size:15px;line-height:1.45;color:var(--body);opacity:.8}
+.lsteps button.on b{color:var(--ink)}
+.lsteps button.on span{color:var(--ink);opacity:1}
+.lsteps button.done b{color:var(--body)}
+.lsteps button:hover span{opacity:1}
+
+/* Engine copy split into a lead and three short points (Kyle: the paragraph felt dense) */
+.engpts{list-style:none;margin:30px 0 48px!important;padding:0;display:grid;gap:16px}
+.engpts li{position:relative;padding-left:22px;color:var(--body);line-height:1.4}
+.engpts li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;background-color:#00aaff;background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.engpts b{font-weight:400;color:var(--ink)}
+.eng .txt .body:has(+.engpts){margin-bottom:0!important}
+.eng .txt .engpts+.link{display:inline-block}   /* the list's bottom margin sets the gap above the link */
+@media(prefers-reduced-motion:reduce){.engpts li::before{animation:none}}
+
+/* Pricing comparison: Depot's per-second bar above GitHub's minute-rounded bar, on one 12-minute scale */
+.meter.cmp .mrow{margin-top:22px}
+.meter.cmp .mlab{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+.meter.cmp .mlab b{font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums}
+.meter.cmp .gh .mlab b{color:var(--body)}
+.meter.cmp .mbar{margin:10px 0 0}
+.meter.cmp .mrun{flex:0 0 100%}
+.meter.cmp .mgh{flex:0 0 100%;transform-origin:0 50%;transform:scaleX(0);transition:transform .18s ease-out;background:#3a3a41}
+.meter.cmp .gh .mbar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/12 - 1px),#0a0a0a calc(100%/12 - 1px) calc(100%/12));pointer-events:none}   /* minute ticks, so the jumps read as whole minutes */
+.meter.cmp .mfoot{margin-top:18px}
+
+/* stopwatch beside the run clock */
+.meter .mtime{display:inline-flex;align-items:center;gap:8px}
+.meter .mtimer{color:var(--grey);flex:none;transform:translateY(-.5px)}
+
+/* Status in the CLI cards reads heavier as a small tinted chip (the mono face has only one weight, so no faux bold) */
+.rcmd em{padding:4px 8px 3px;border:1px solid rgba(143,227,181,.32);background:rgba(143,227,181,.1);color:#a6f0c6;line-height:1}
+
+/* ===== Depot Code page ===== */
+/* Commit: push traffic instead of a boxed diff. Agents' pushes stream in on lanes; Git servers are added as load rises */
+.ptraffic{position:relative;margin-top:clamp(28px,3vw,44px)}
+.ptraffic .pt-top,.ptraffic .pt-stats{display:flex;gap:28px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+.ptraffic .pt-top{justify-content:space-between}
+.ptraffic .pt-top b{color:var(--ink);font-weight:400}
+.ptraffic .pt-cv{display:block;width:100%;height:clamp(220px,21vw,280px);margin:14px 0 16px}
+.ptraffic .pt-stats{flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+.ptraffic .pt-stats b{display:inline-block;margin-left:10px;color:var(--ink);font-weight:400;min-width:3.2em}
+.ptraffic .pt-mir{margin-left:auto}
+.ptraffic .pt-mir{margin-left:0}
+.ptraffic .pt-stats{border-top:0;padding-top:0}
+.ptraffic .pt-stats{justify-content:flex-end}
+.ptraffic .pt-cv{margin-bottom:6px!important}
+/* the mirror status sits under the rack, so the link line meets it */
+.ptraffic .pt-mir{margin-left:0;display:inline-flex;align-items:center;gap:10px}
+.ptraffic .pt-mir b{margin-left:0;min-width:0}
+.ptraffic .pt-mir i{width:6px;height:6px;border-radius:50%;background:var(--dim);transition:background .3s ease,box-shadow .3s ease}
+.ptraffic .pt-mir.on i{background:var(--violet);box-shadow:0 0 8px rgba(160,51,255,.6)}
+.ptraffic .pt-ms{opacity:0;transition:opacity .35s ease}
+.ptraffic .pt-ms:not(:empty){margin-left:4px}
+.ptraffic .pt-mir.on .pt-ms{opacity:1}
+/* hero visual: live push traffic into Depot Code */
+.cihero .ptraffic{margin-top:0;align-self:center}
+.cihero .ptraffic .pt-cv{height:clamp(280px,27vw,380px)}
+.pname em{font-style:normal;margin-left:10px;padding:3px 7px 2px;border:1px solid #2c2c31;color:var(--grey);font-size:10px;letter-spacing:.14em}
+
+#ways{border-top:0!important;padding-top:50px!important}   /* no divider: 150px + 50px = 200px, the site pattern */
+/* section subtitles on the right: lines are balanced, then the box shrinks to its longest line, so that line ends on the panel's right edge */
+.sh2 .body{text-wrap:balance}
+/* tighter gap between a section's header and the box under it (was 44-72px) */
+.sh2{margin-bottom:clamp(32px,3.4vw,48px)}
+#arch,#onpush,#faq,#resources{border-top:0!important;padding-top:50px!important}   /* no dividers: 150px + 50px = 200px, the site pattern */
+/* repository paths: tabs on the left, a terminal on the right (same parts as the CI page's CLI section) */
+#ways .cmds{display:flex;flex-direction:column}#ways .cmds li{flex:1;display:flex}#ways .cmds button{flex:1}   /* the three rows share the full height, so there's no empty space under the last one */
+#ways .term pre .cm{color:var(--grey)}
+#ways .term pre .url{color:#c79bff}
+
+/* architecture: three ways in, stateless workers, durable storage below */
+#arch .ins,#arch .wires{grid-template-columns:repeat(3,1fr)}
+#arch .box .bh .mono{color:var(--grey)}
+#arch h2 .grey{display:block}   /* two lines: Storage stays. / Servers scale. */
+
+/* Depot CI on push: the workflow file beside the copy */
+#onpush .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px clamp(40px,5vw,96px);align-items:center}
+#onpush .term{border:1px solid #2c2c31;min-height:0}
+#onpush .term pre{line-height:1.8}
+#onpush .term pre .k{color:var(--grey)}
+#onpush .term pre .s{color:#c79bff}
+#onpush .txt .body{margin:28px 0 0}
+#onpush .txt .note{margin:22px 0 32px;font-size:14px;line-height:1.5;color:var(--grey);max-width:30em}
+#onpush .txt .note code,#onpush .engpts code{font-family:var(--mono);font-size:.8em;letter-spacing:0;color:var(--grey)}
+#onpush h2 .grey{display:block}   /* two lines: Push code. / CI starts. */
+#onpush .wrap{align-items:stretch}
+#onpush .txt{align-self:center}
+#onpush .term pre{flex:none}
+#onpush .txt .note{margin:22px 0 28px}
+/* the small print: a mono caption with a hollow marker, so it reads as a footnote rather than body copy */
+#onpush .oplinks{margin-top:40px}
+#onpush .txt .note{display:flex;align-items:center;gap:12px;margin:26px 0 30px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;line-height:1.5;color:var(--grey);max-width:none}
+#onpush .ninfo{position:relative;flex:none;display:inline-flex;margin-left:10px;vertical-align:-1px;color:var(--grey);cursor:help;outline-offset:3px;transition:color .2s}
+#onpush .ninfo svg{display:block}
+#onpush .ninfo svg{opacity:0}
+#onpush .ninfo::before{content:"";position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Ccircle%20cx%3D%228%22%20cy%3D%228%22%20r%3D%226.6%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.3%22/%3E%3Cpath%20d%3D%22M8%207.2V11.4%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%228%22%20cy%3D%224.9%22%20r%3D%22.9%22%20fill%3D%22%23000%22/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Ccircle%20cx%3D%228%22%20cy%3D%228%22%20r%3D%226.6%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.3%22/%3E%3Cpath%20d%3D%22M8%207.2V11.4%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%228%22%20cy%3D%224.9%22%20r%3D%22.9%22%20fill%3D%22%23000%22/%3E%3C/svg%3E") center/100% 100% no-repeat;transition:filter .2s}   /* the info mark in the animated violet static, like every accent */
+#onpush .ninfo:hover::before,#onpush .ninfo:focus-visible::before{filter:brightness(1.35)}
+
+#onpush .ninfo:hover,#onpush .ninfo:focus-visible{color:var(--ink)}
+#onpush .ninfo .tip{position:absolute;left:-12px;bottom:calc(100% + 12px);width:300px;padding:14px 16px;border:1px solid #2c2c31;background:#0e0e11;font-family:var(--display);font-size:13px;line-height:1.5;letter-spacing:0;text-transform:none;color:var(--body);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .2s,transform .2s,visibility 0s .2s;pointer-events:none;z-index:5}
+#onpush .ninfo .tip::after{content:"";position:absolute;left:15px;top:100%;width:8px;height:8px;background:#0e0e11;border-right:1px solid #2c2c31;border-bottom:1px solid #2c2c31;transform:translateY(-4px) rotate(45deg)}
+#onpush .ninfo:hover .tip,#onpush .ninfo:focus-visible .tip{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+#onpush .oplinks{display:flex;gap:28px;flex-wrap:wrap}
+/* the run: a push types in, then the workflow's three steps tick off */
+#onpush .oprun{margin-top:auto;border-top:1px solid var(--line);padding:20px 22px 24px;font-size:12.5px}
+#onpush .opcmd{margin:0 0 18px;min-height:1.6em;color:var(--body);font-size:13px}
+#onpush .opcmd .p{color:var(--grey)}
+#onpush .opcmd .c{color:var(--ink)}
+#onpush .opcmd .cur{display:inline-block;width:8px;height:15px;vertical-align:-3px;background:var(--ink);animation:blink 1.1s steps(1,end) infinite}
+#onpush .ophead{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:var(--grey);opacity:0;transition:opacity .3s}
+#onpush .opst{font-weight:400;color:var(--grey)}
+#onpush .opst.ok{color:#8fe3b5}
+#onpush .opsteps{list-style:none;margin:0;padding:0;opacity:0;transition:opacity .3s}
+#onpush .oprun.go .ophead,#onpush .oprun.go .opsteps{opacity:1}
+#onpush .opsteps li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);color:var(--grey);transition:color .2s}
+#onpush .opsteps li i{flex:none;width:6px;height:6px;background:#2c2c31}
+#onpush .opsteps li b{margin-left:auto;font-weight:400;color:var(--grey)}
+#onpush .opsteps li.run{color:var(--ink)}
+#onpush .opsteps li.run i{background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+#onpush .opsteps li.done{color:var(--body)}
+#onpush .opsteps li.done i{background:#8fe3b5}
+#onpush .opsteps li.done b{color:#8fe3b5}
+/* the run reads as part of the same terminal: plain mono like the file above, lowercase commands; only the run header is a label */
+#onpush .oprun{letter-spacing:0;text-transform:none}
+#onpush .opcmd,#onpush .opsteps li{font-size:13px;letter-spacing:0;text-transform:none}
+#onpush .ophead{letter-spacing:.12em;text-transform:uppercase}
+#onpush .opsteps li:last-child{border-bottom:0;padding-bottom:0}
+@media (max-width:900px){#onpush .txt{align-self:auto}}
+#onpush .engpts{margin:30px 0 0!important}
+@media (max-width:900px){#onpush .wrap{grid-template-columns:1fr}#onpush .term{order:2}}
+
+/* FAQ: a plain accordion; the open question gets the animated static bar on its left edge */
+#faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px clamp(40px,5vw,96px);align-items:start}
+#faq .fh2 .mono{margin-bottom:22px;font-size:12px}
+#faq .qa{border-top:1px solid var(--line)}
+#faq details{position:relative;border-bottom:1px solid var(--line)}
+#faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 4px 24px 22px;cursor:pointer;font-size:clamp(18px,1.5vw,21px);letter-spacing:-.01em;color:var(--body);transition:color .2s}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary i{position:relative;flex:none;width:12px;height:12px}
+#faq summary i::before,#faq summary i::after{content:"";position:absolute;left:0;top:5.5px;width:12px;height:1px;background:var(--grey);transition:transform .25s ease,background .2s}
+#faq summary i::after{transform:rotate(90deg)}
+#faq details[open] summary i::after{transform:rotate(0)}
+#faq summary:hover,#faq details[open] summary{color:var(--ink)}
+#faq summary:hover i::before,#faq summary:hover i::after{background:var(--ink)}
+#faq details::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;opacity:0;transition:opacity .2s}
+#faq details[open]::before{opacity:1;animation:vstatic .5s steps(1,end) infinite}
+#faq .qa p{padding:0 48px 28px 22px;font-size:16px;line-height:1.55;color:var(--grey);max-width:40em}
+#faq .qa p code{font-family:var(--mono);font-size:.9em;color:var(--body)}
+@media (max-width:900px){#faq .wrap{grid-template-columns:1fr}}
+/* FAQ, refined: numbered questions, answers that slide open, the static bar drawing down the open item, and a quiet help block under the heading.
+   The left column sits on the vertical centre of the list. */
+:root{interpolate-size:allow-keywords}
+#faq .wrap{align-items:start}   /* the heading block sits at the top, level with the list, and doesn't move as answers open */
+#faq .fmore{margin-top:32px}
+#faq .fmore b{display:block;font-weight:400;font-size:18px;letter-spacing:-.01em;color:var(--ink);margin-bottom:8px}
+#faq .fmore p{font-size:15px;line-height:1.5;color:var(--grey);margin:0 0 22px}
+#faq .fml{display:flex;gap:28px;flex-wrap:wrap}
+/* a light travels down the list: a faint wash of violet static slides to the question under the cursor (or keyboard focus), and fades when the cursor leaves; the open question keeps only its static bar */
+#faq .qa{position:relative}
+#faq .qglow{position:absolute;left:0;right:0;top:0;height:0;pointer-events:none;opacity:0;z-index:0;transition:transform .45s cubic-bezier(.2,.7,.2,1),height .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
+#faq .qglow.now{transition:opacity .3s ease}
+#faq .qglow::before{content:"";position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;opacity:.13;-webkit-mask:linear-gradient(90deg,#000 0,rgba(0,0,0,.4) 35%,rgba(0,0,0,.06) 80%,transparent 100%);mask:linear-gradient(90deg,#000 0,rgba(0,0,0,.4) 35%,rgba(0,0,0,.06) 80%,transparent 100%)}
+#faq .qglow::after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+#faq summary{position:relative;z-index:1}
+#faq summary:focus{outline:none}
+#faq summary:focus-visible{outline:none}   /* keyboard focus is shown by the travelling light instead of a box */
+@media (prefers-reduced-motion:reduce){#faq .qglow{transition:opacity .2s}}
+
+#faq summary{justify-content:flex-start;gap:0}
+#faq summary .qn{flex:none;width:52px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--grey);transition:color .2s}
+#faq summary .qt{flex:1}
+#faq summary i{margin-left:24px}
+#faq details[open] .qn{background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:vstatic .5s steps(1,end) infinite}
+#faq details::details-content{block-size:0;overflow:hidden;transition:block-size .4s cubic-bezier(.2,.7,.2,1),content-visibility .4s allow-discrete}
+#faq details[open]::details-content{block-size:auto}
+#faq .ans p{padding:0 48px 28px 74px;margin:0;opacity:0;transform:translateY(-4px);transition:opacity .3s ease,transform .4s cubic-bezier(.2,.7,.2,1)}
+#faq details[open] .ans p{opacity:1;transform:none;transition-delay:.08s}
+#faq details::before{opacity:1!important;transform:scaleY(0);transform-origin:top;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+#faq details[open]::before{transform:none}
+@media (max-width:900px){#faq .wrap{align-items:start}#faq .ans p{padding-left:22px}#faq summary .qn{width:40px}}
+@media (prefers-reduced-motion:reduce){#faq details::details-content,#faq .ans p,#faq details::before{transition:none}}
+
+.end .endnote{margin:24px 0 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);text-align:center}
+/* text links dim slightly on hover while the scan-line underline draws in */
+.link{transition:color .3s ease}
+.link:hover,.link:focus-visible,.rc:hover .link{color:rgba(237,237,240,.75)}
+
+/* text column sits at the top and stays in view while the panel scrolls, like the architecture section */
+#onpush .txt{align-self:start;position:sticky;top:120px}
+@media (max-width:900px){#onpush .txt{position:static}}
+
+/* command tabs: the FAQ's travelling light rests on the selected tab and slides to the hovered one */
+.cmds.lit button[aria-selected=true]{background:transparent}
+.cmds.lit button::before{display:none}
+.cmds{position:relative}
+.cmds li{position:relative;z-index:1}
+.cmds li.cglow{border:0!important;box-shadow:none}   /* the light is a list item: keep the row hairline off it, or the line travels with it */
+.cmds .cglow{position:absolute;left:0;right:0;top:0;height:0;pointer-events:none;opacity:0;z-index:0;list-style:none;transition:transform .45s cubic-bezier(.2,.7,.2,1),height .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
+.cmds .cglow.now{transition:opacity .3s ease}
+.cmds .cglow::before{content:"";position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;opacity:.13;-webkit-mask:linear-gradient(90deg,#000 0,rgba(0,0,0,.4) 35%,rgba(0,0,0,.06) 80%,transparent 100%);mask:linear-gradient(90deg,#000 0,rgba(0,0,0,.4) 35%,rgba(0,0,0,.06) 80%,transparent 100%)}
+.cmds .cglow::after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.cmds button:not([aria-selected=true]):hover{background:transparent}
+.cmds button:focus-visible{outline:none}
+@media (prefers-reduced-motion:reduce){.cmds .cglow{transition:opacity .2s}}
+/* slider titles use the standard sans font; literal CLI commands stay mono */
+.cmds code{font-family:inherit;font-size:17px;font-weight:500;letter-spacing:-.005em}
+.cmds code.cl{font-weight:400}
+.cmds code.cl{font-family:var(--mono);font-size:15px;letter-spacing:normal}
+/* hero text pinned to the top, so the label and h1 start at the same spot on every product page */
+.cihero .wrap>:first-child{align-self:start;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="notice mono"><a href="#">Depot Review Agents are now available &nbsp;→</a></div>
+
+<nav>
+  <div class="wrap">
+    <a href="./" aria-label="Depot home"><img src="depot-logo-horizontal-on-dark.svg" alt="Depot"></a>
+    <ul>
+      <li class="hasmega">
+        <button class="megabtn" type="button" aria-expanded="false" aria-controls="mega-products">Products<svg class="chev" viewBox="0 0 8 5" aria-hidden="true"><path d="M.6.6 4 4 7.4.6"/></svg></button>
+        <div class="mega" id="mega-products">
+          <div class="wrap">
+            <div class="loop">
+              <span class="rail" aria-hidden="true"><i></i></span>
+              <div class="stg" style="--i:0"><i aria-hidden="true"></i><p class="mono sh">Write</p>
+                <a class="mi" href="#"><b>Sandboxes</b><span>Isolated machines for agents and engineers, from the Sandbox SDK.</span></a>
+                <a class="mi" href="#"><b>Managed Agents</b><span>Run Claude Code, OpenAI, Devin and Amp sessions in Depot sandboxes.</span></a>
+              </div>
+              <div class="stg lit" style="--i:1"><i aria-hidden="true"></i><p class="mono sh">Commit</p>
+                <a class="mi" href="code.html" aria-current="page"><b>Depot Code <em>Beta</em></b><span>Git-backed source control built for agent throughput.</span></a>
+              </div>
+              <div class="stg" style="--i:2"><i aria-hidden="true"></i><p class="mono sh">Review</p>
+                <a class="mi" href="#"><b>Review Agents <em class="new">New</em></b><span>Review every change against rules you write.</span></a>
+              </div>
+              <div class="stg" style="--i:3"><i aria-hidden="true"></i><p class="mono sh">CI</p>
+                <a class="mi" href="ci.html"><b>Depot CI</b><span>Programmable CI engine. Bring your GitHub Actions workflows, run them 10× faster.</span></a>
+                <a class="mi" href="container-builds.html"><b>Container Builds</b><span>Remote container builds, for CI and local development.</span></a>
+                <a class="mi" href="cache.html"><b>Depot Cache</b><span>Remote caching for Bazel, Go, Gradle, Turborepo, Sccache and Pants.</span></a>
+                <a class="mi" href="actions.html"><b>GitHub Actions Runners</b><span>Fully managed runners for GitHub Actions.</span></a>
+              </div>
+              <div class="stg" style="--i:4"><i aria-hidden="true"></i><p class="mono sh">Deploy</p>
+                <a class="mi" href="#"><b>Depot Registry</b><span>Store, cache and distribute container images and OCI artifacts.</span></a>
+                <a class="mi" href="packages.html"><b>Depot Packages</b><span>Publish private packages and cache upstream dependencies.</span></a>
+              </div>
+              <span class="back mono" aria-hidden="true">↺ &nbsp;Use one stage, or run the whole loop</span>
+            </div>
+            <div class="mbase"><span><b>Every stage runs on Switchyard,</b> one compute layer for agents and engineers.</span><a class="link" href="#">See pricing</a></div>
+          </div>
+        </div>
+      </li>
+      <li><a href="#">Resources</a></li>
+      <li><a href="#cases">Customers</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Docs</a></li>
+      <li><a href="#">Pricing</a></li>
+    </ul>
+    <div class="right">
+      <a href="#">Log in</a>
+      <a class="btn btn-ghost" href="#">Get started</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- 1. Hero -->
+<section class="cihero">
+  <div class="wrap">
+    <div>
+      <p class="pname mono">Depot Code<em>Beta</em></p>
+      <h1><span class="nw">Source control.</span> <span class="grey nw">Built for throughput.</span></h1>
+      <p class="body" style="max-width:720px">Git hosting for teams and agents shipping more code. Same Git, on a diskless server that runs right next to Depot CI.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#">Get started</a>
+      </div>
+      <p class="mono fine">Public beta — Free while in beta</p>
+    </div>
+    <div class="ptraffic" role="img" aria-label="Pushes from many agents streaming into Depot Code, with Git servers added as load rises and no push queue, sample data">
+      <div class="pt-top mono"><span>Depot Code / acme/api</span><span>Change 4f2a91 · <b>Committed</b></span></div>
+      <canvas class="pt-cv" aria-hidden="true"></canvas>
+      <div class="pt-stats mono"><span class="pt-mir"><i></i>Mirror · github.com/acme/api<b class="pt-ms"></b></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Same Git, different infrastructure -->
+<section id="why">
+  <div class="wrap">
+    <div class="sh2">
+      <h2>Same Git. <span class="grey">Different infrastructure.</span></h2>
+      <p class="body">Agents push harder than Git servers were built for. So we rebuilt the server.</p>
+    </div>
+    <div class="feats">
+      <article class="feat"><canvas class="ficon" data-icon="git" aria-hidden="true"></canvas><h3>Nothing new to learn</h3><p>Clone, push and fetch with the commands you already know. Your editor and tools don't change.</p></article>
+      <article class="feat"><canvas class="ficon" data-icon="store" aria-hidden="true"></canvas><h3>Diskless storage</h3><p>Packfiles live in blob storage and refs in a transactional store, so no repo is tied to a machine.</p></article>
+      <article class="feat"><canvas class="ficon" data-icon="scale" aria-hidden="true"></canvas><h3>Stateless workers</h3><p>Git workers scale out with load, independently of how much code you store.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Your way in -->
+<section id="ways">
+  <div class="wrap">
+    <div class="sh2">
+      <h2>Keep GitHub. <span class="grey">Or don't.</span></h2>
+      <p class="body">Mirror a GitHub repo to try it, or host on Depot outright. Either way, it's the same Git.</p>
+    </div>
+    <div class="cli">
+      <ul class="cmds" role="tablist" aria-label="Ways to use Depot Code">
+        <li><button role="tab" aria-selected="true" data-k="mirror"><code>Mirror GitHub</code><span>Keep GitHub as the source of truth. Depot serves clones and fetches, and forwards your pushes to GitHub.</span></button></li>
+        <li><button role="tab" aria-selected="false" data-k="host"><code>Host on Depot</code><span>Create a standalone repository and push to it as your daily driver.</span></button></li>
+        <li><button role="tab" aria-selected="false" data-k="clone"><code>Any Git client</code><span>No new client or plugin. Sign in over HTTPS with a Depot access token.</span></button></li>
+      </ul>
+      <div class="term" role="tabpanel">
+        <header class="mono"><span>~/acme/api</span><i aria-hidden="true"><b></b><b></b><b></b></i></header>
+        <pre aria-live="polite"></pre>
+        <footer><a class="link" href="#">Quickstart</a><a class="link" href="#">Code API</a></footer>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Architecture -->
+<section class="eng" id="arch">
+  <div class="wrap">
+    <div class="txt">
+      <h2>Storage stays. <span class="grey">Servers scale.</span></h2>
+      <p class="body">Most Git servers keep each repo on a local disk. Depot splits the work from the storage, so each can grow on its own.</p>
+      <ul class="engpts"><li><b>No repo pinned</b> to a machine</li><li><b>No provisioning</b> for peak load</li><li><b>No consensus</b> across replicas</li></ul>
+      <a class="link" href="#">Read the architecture story</a>
+    </div>
+    <div class="dia" role="img" aria-label="Engineers, agents and Depot CI all talk to stateless Git workers, which read and write durable storage: blob storage for packfiles and indexes, and a transactional store for refs and metadata">
+      <div class="ins"><span>Engineers</span><span>Agents</span><span>Depot CI</span></div>
+      <div class="wires" aria-hidden="true"><i style="--d:0s"></i><i style="--d:.8s"></i><i style="--d:1.6s"></i></div>
+      <div class="box edge">
+        <div class="bh"><b>Stateless Git workers</b><span class="mono">Scales out with load</span></div>
+        <div class="caps"><span>Clone</span><span>Fetch</span><span>Push</span></div>
+      </div>
+      <div class="down" aria-hidden="true"><i style="--d:.3s"></i><i style="--d:1.5s"></i></div>
+      <div class="box sw">
+        <div class="bh"><b>Durable storage</b><span class="mono">Scales on its own</span></div>
+        <div class="layers">
+          <div><small>Blob storage</small><p>Git packfiles and their indexes, stored as objects.</p></div>
+          <div><small>Transactional store</small><p>Refs and metadata, so workers stay stateless.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Depot CI on push -->
+<section id="onpush">
+  <div class="wrap">
+    <div class="term">
+      <header class="mono"><span>.depot/workflows/ci.yml</span><i aria-hidden="true"><b></b><b></b><b></b></i></header>
+      <pre><span class="k">name:</span> CI
+<span class="k">on:</span> push
+
+<span class="k">jobs:</span>
+  <span class="k">test:</span>
+    <span class="k">runs-on:</span> <span class="s">depot-ubuntu-latest</span>
+    <span class="k">steps:</span>
+      - <span class="k">uses:</span> <span class="s">actions/checkout@v4</span>
+      - <span class="k">run:</span> npm ci
+      - <span class="k">run:</span> npm test</pre>
+      <div class="oprun mono" aria-label="A push to Depot Code starting this workflow, sample timings">
+        <p class="opcmd"><span class="p">$ </span><span class="c"></span><span class="cur"></span></p>
+        <div class="ophead"><span>CI · test · on push · 4f2a91</span><b class="opst"></b></div>
+        <ul class="opsteps">
+          <li><i></i><span>actions/checkout@v4</span><b></b></li>
+          <li><i></i><span>npm ci</span><b></b></li>
+          <li><i></i><span>npm test</span><b></b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="txt">
+      <h2>Push code. <span class="grey">CI starts.</span></h2>
+      <p class="body">Keep source control and CI on the same infrastructure. Depot CI clones from Depot Code, with no round-trip to GitHub.</p>
+      <ul class="engpts"><li><b>Push triggers</b> for mirrors and standalone repos</li><li><b>GitHub Actions syntax</b> in your workflow files<span class="ninfo" tabindex="0" aria-describedby="optip"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 7.2V11.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="4.9" r=".85" fill="currentColor"/></svg><span class="tip" role="tooltip" id="optip">Depot CI reads GitHub Actions syntax, but workflows that depend on GitHub-specific features may need small changes. The compatibility reference lists them.</span></span></li><li><b>No push needed</b> to test, straight from the terminal</li></ul>
+      <div class="oplinks"><a class="link" href="ci.html">Explore Depot CI</a><a class="link" href="#">See compatibility</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="fh2"><p class="mono">The details</p><h2>Good to know.</h2>
+      <div class="fmore"><div class="fml"><a class="link" href="#">Read the docs</a><a class="link" href="#">Join Discord</a></div></div></div>
+    <div class="qa"><span class="qglow" aria-hidden="true"></span>
+      <details name="faq" open><summary><span class="qn">01</span><span class="qt">Is Depot Code available today?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Yes. Depot Code is in public beta and free while in beta. It's changing quickly, with a code review UI and full API coverage on the way.</p></div></details>
+      <details name="faq"><summary><span class="qn">02</span><span class="qt">Do I have to move off GitHub?</span><i aria-hidden="true"></i></summary><div class="ans"><p>No. Mirror a GitHub repository and GitHub stays the source of truth: Depot serves clones and fetches, and pushes through Depot are forwarded to GitHub. Or host a standalone repository on Depot.</p></div></details>
+      <details name="faq"><summary><span class="qn">03</span><span class="qt">Do I need a different Git client?</span><i aria-hidden="true"></i></summary><div class="ans"><p>No. It's Git under the hood. Clone, push and fetch with regular <code>git</code> commands over HTTPS, using <code>x-token</code> as the username and a Depot access token as the password.</p></div></details>
+      <details name="faq"><summary><span class="qn">04</span><span class="qt">Can I create repositories programmatically?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Yes. Create and delete repositories with the Depot Code API, or from the dashboard under Code.</p></div></details>
+      <details name="faq"><summary><span class="qn">05</span><span class="qt">Which CI events are supported?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Pushes start every workflow with an <code>on: push</code> trigger, one set of runs per new commit. <code>workflow_dispatch</code> works from the dashboard or with <code>depot ci dispatch</code> once it's turned on for your organization, and <code>depot ci run</code> runs a workflow without pushing.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Resources -->
+<section id="resources">
+  <div class="wrap">
+    <div class="thead"><h2>Learn more about Depot Code</h2></div>
+    <div class="res">
+      <a class="rc edge" href="#"><p class="mono">Quickstart</p><code class="rcmd"><i>$</i> git push -u depot main</code><b>Make your first push</b><p>Create a repository, authenticate and add your remote.</p><span class="link">Read the docs</span></a>
+      <a class="rc edge" href="#"><p class="mono">Depot CI</p><code class="rcmd"><i>$</i> depot ci run --forge depot</code><b>Run CI on your code</b><p>Trigger workflows from Depot Code, or run them before you push.</p><span class="link">Read the docs</span></a>
+      <a class="rc edge" href="#"><p class="mono">The story</p><code class="rcmd"><i>$</i> git fetch depot<em>done</em></code><b>Why we built Git hosting</b><p>The source control bottleneck, and the infrastructure underneath it.</p><span class="link">Read the story</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <h2>Start building<br><span class="grey">in minutes.</span></h2>
+    <div class="cta">
+      <a class="btn btn-primary" href="#">Get started for free</a>
+      <a class="btn btn-ghost" href="#">Read the docs</a>
+    </div>
+    <p class="endnote mono">Free while in beta</p>
+  </div>
+</section>
+
+</main>
+<script>
+/* FAQ light: follows the hovered or focused question, skips the open one, fades when the cursor leaves */
+(function(){ const qa=document.querySelector('#faq .qa'), g=qa&&qa.querySelector('.qglow'); if(!g) return;
+  const sums=[...qa.querySelectorAll('summary')];
+  const to=(el)=>{ if(!el||el.parentElement.open){ g.style.opacity=0; return }   /* never on the open question: it has its own bar */
+    const r=el.getBoundingClientRect(), q=qa.getBoundingClientRect(), jump=g.style.opacity!=='1';
+    g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-q.top)+'px)'; g.style.height=r.height+'px';
+    if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
+  const home=()=>to(null);
+  let hov=null;
+  sums.forEach(s=>{ s.addEventListener('mouseenter',()=>{ hov=s; to(s) }); s.addEventListener('focus',()=>to(s)) });
+  qa.addEventListener('mouseleave',()=>{ hov=null; home() });
+  /* while an answer opens or closes, keep the light on its row */
+  qa.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{ const t0=performance.now();
+    (function f(){ to(hov); if(performance.now()-t0<500) requestAnimationFrame(f) })() }));
+  addEventListener('resize',()=>to(hov));
+  addEventListener('load',home); home() })();
+</script>
+
+
+<footer>
+  <div class="wrap">
+    <i class="fline" aria-hidden="true"></i>
+    <div class="fgrid">
+      <div class="fbrand"><div class="flogow"><div class="flogo" role="img" aria-label="Depot"><i></i></div></div><p class="ftag">Software delivery<br><span>built for machine scale.</span></p></div>
+      <nav aria-label="Products"><p class="mono fh">Products</p><ul><li><a href="#">Depot Registry</a></li><li><a href="packages.html">Depot Packages</a></li><li><a href="code.html">Depot Code</a></li><li><a href="#">Managed Agents</a></li><li><a href="#">Sandboxes</a></li><li><a href="#">Pricing</a></li><li><a href="#">Customers</a></li><li><a href="#">Security</a></li><li><a href="#">Dockerfile Explorer</a></li></ul></nav>
+      <nav aria-label="Support"><p class="mono fh">Support</p><ul><li><a href="#">Documentation</a></li><li><a href="#">Help</a></li><li><a href="#">Discord <em>[105 online]</em></a></li><li><a href="#">System status</a></li></ul></nav>
+      <nav aria-label="Company"><p class="mono fh">Company</p><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li><li><a href="#">Newsletter</a></li><li><a href="#">Events</a></li><li><a href="#">Changelog</a></li><li><a href="#">Merch</a></li><li><a href="#">Brand assets</a></li></ul></nav>
+      <nav aria-label="Social media"><p class="mono fh">Social media</p><ul><li><a href="#">Discord</a></li><li><a href="#">GitHub</a></li><li><a href="#">X</a></li><li><a href="#">YouTube</a></li><li><a href="#">LinkedIn</a></li></ul></nav>
+    </div>
+    <div class="fbase mono">
+      <span>© 2026 Depot Technologies Inc.</span>
+      <ul><li><a href="#">Terms of Service</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Cookies</a></li></ul>
+      <a class="fstat" href="#"><i aria-hidden="true"></i>All systems operational</a>
+      <div class="ftheme" role="group" aria-label="Theme"><button type="button" class="on">Dark</button><button type="button">Light</button><button type="button">System</button></div>
+    </div>
+  </div>
+</footer>
+
+<div class="pick" aria-label="Design options (temporary)">
+  <div class="pickbar mono"><span>Options</span><button type="button" class="pickmin" aria-label="Minimise options" aria-expanded="true"><i></i></button></div>
+  <details name="pick"><summary class="mono">Color<span class="dots" aria-hidden="true"><u style="background:var(--btn)"></u><u style="background:var(--violet)"></u></span><i></i></summary>
+    <div class="row" data-k="cta"><span class="mono"></span></div>
+    <div class="row" data-k="rest"><span class="mono"></span></div>
+  </details>
+</div>
+
+<script>
+// Products menu: opens on hover (with a short grace period on the way out), on click, and from the keyboard; Escape closes it
+(function(){
+  document.querySelectorAll('.hasmega').forEach(li=>{
+    const btn=li.querySelector('.megabtn'); let t=0;
+    const set=o=>{ clearTimeout(t); li.classList.toggle('mopen',o); btn.setAttribute('aria-expanded',o) };
+    const fine=matchMedia('(hover:hover)');
+    li.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse'&&fine.matches) set(true) });
+    li.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') t=setTimeout(()=>set(false),140) });
+    /* the menu's backdrop spans the whole width, so leaving the content itself (the loop and the line under it) counts as leaving the menu */
+    const mega=li.querySelector('.mega'), inner=mega&&mega.querySelector('.wrap');
+    if(mega&&inner) mega.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse'||!li.classList.contains('mopen')) return;
+      const kids=[...inner.children].map(k=>k.getBoundingClientRect()).filter(r=>r.width); if(!kids.length) return;
+      const L=Math.min(...kids.map(r=>r.left))-24, R=Math.max(...kids.map(r=>r.right))+24, B=Math.max(...kids.map(r=>r.bottom))+24;
+      const out=e.clientX<L||e.clientX>R||e.clientY>B;
+      if(out){ if(!ot) ot=setTimeout(()=>{ ot=0; set(false) },140) } else { clearTimeout(ot); ot=0 } }); let ot=0;
+    btn.addEventListener('click',()=>set(!li.classList.contains('mopen')));
+    li.addEventListener('focusout',e=>{ if(!li.contains(e.relatedTarget)) set(false) });
+    addEventListener('keydown',e=>{ if(e.key==='Escape'&&li.classList.contains('mopen')){ set(false); btn.focus() } });
+  });
+})();
+</script>
+<script>
+/* Hero variant: the galloping cheetah or the cube, both drawn in Script. */
+(function(){ const btns=[...document.querySelectorAll('.pick button[data-ho]')], el=document.querySelector('#advantages'); if(!btns.length||!el) return;
+  function set(v){ el.dataset.obj=v; btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.ho===v)); try{localStorage.setItem('pick-ci-hero',v)}catch(e){} }
+  btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.ho)));
+  let saved=null; try{saved=localStorage.getItem('pick-ci-hero')}catch(e){} set(saved==='cube'?'cube':'cheetah') })();
+/* Product name variant: a plain eyebrow, the scan-line chip, or nothing above the headline. */
+(function(){ const btns=[...document.querySelectorAll('.pick button[data-pn]')], el=document.querySelector('.pname'); if(!btns.length||!el) return;
+  function set(v){ el.classList.toggle('chip',v==='chip'); el.classList.toggle('edge',v==='chip'); el.hidden=v==='none'; btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.pn===v)); try{localStorage.setItem('pick-pname',v)}catch(e){} }
+  btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.pn)));
+  let saved=null; try{saved=localStorage.getItem('pick-pname')}catch(e){} set(['chip','none'].includes(saved)?saved:'eyebrow') })();
+/* Options panel: drag it by its top bar; the button tucks it into the bottom-right corner, and clicking the bar there opens it again where it was. */
+(function(){ const el=document.querySelector('.pick'), bar=el&&el.querySelector('.pickbar'), btn=bar&&bar.querySelector('.pickmin'); if(!bar) return;
+  let pos=null, min=false; try{ pos=JSON.parse(localStorage.getItem('pick-pos')||'null'); min=localStorage.getItem('pick-min')==='1' }catch(e){}
+  const save=()=>{ try{ localStorage.setItem('pick-pos',JSON.stringify(pos)); localStorage.setItem('pick-min',min?'1':'0') }catch(e){} };
+  const clamp=()=>{ if(!pos) return; const r=el.getBoundingClientRect(); pos.x=Math.max(8,Math.min(innerWidth-r.width-8,pos.x)); pos.y=Math.max(8,Math.min(innerHeight-40,pos.y)) };
+  const place=()=>{ el.classList.toggle('min',min); btn.setAttribute('aria-expanded',!min); btn.setAttribute('aria-label',min?'Open options':'Minimise options');
+    if(min||!pos){ el.style.left=el.style.top=''; el.style.right=el.style.bottom='' } else { clamp(); el.style.right=el.style.bottom='auto'; el.style.left=pos.x+'px'; el.style.top=pos.y+'px' } };
+  let d=null, moved=false;
+  bar.addEventListener('pointerdown',e=>{ if(min||e.button!==0||e.target.closest('.pickmin')) return; const r=el.getBoundingClientRect(); d={dx:e.clientX-r.left,dy:e.clientY-r.top}; moved=false; bar.setPointerCapture(e.pointerId); el.classList.add('drag') });
+  bar.addEventListener('pointermove',e=>{ if(!d) return; moved=true; pos={x:e.clientX-d.dx,y:e.clientY-d.dy}; place() });
+  const end=()=>{ if(!d) return; d=null; el.classList.remove('drag'); if(moved) save() };
+  bar.addEventListener('pointerup',end); bar.addEventListener('pointercancel',end);
+  btn.addEventListener('click',e=>{ e.stopPropagation(); min=!min; place(); save() });
+  bar.addEventListener('click',e=>{ if(min&&!e.target.closest('.pickmin')){ min=false; place(); save() } });
+  addEventListener('resize',place); place() })();
+/* Each closed group shows its current choice beside its name. */
+(function(){ const groups=[...document.querySelectorAll('.pick details')];
+  const sync=()=>groups.forEach(d=>{ const out=d.querySelector('summary b'), on=d.querySelector('.herorow button[aria-pressed=true]'); if(out) out.textContent=on?on.textContent:'' });
+  document.querySelector('.pick').addEventListener('click',()=>setTimeout(sync,0)); addEventListener('load',sync); setTimeout(sync,0) })();
+</script>
+<script>
+(function(){
+  const root=document.documentElement;
+  const lum=c=>{const v=[1,3,5].map(i=>{const x=parseInt(c.substr(i,2),16)/255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*v[0]+.7152*v[1]+.0722*v[2]};   // button text is whichever of near-black or white contrasts more with the purple (they tie at a luminance of about .187)
+  /* five per row, each measured. CTA: text on the button is 5.7:1 or better (dark text on the three light ones, white on the two deep ones).
+     Rest: the accent against the black page. Both rows end with the two colours in use now, #6e3ff2 and #a033ff, so either can be tried in either role;
+     those two are the weaker ones: white text on #a033ff is 4.8:1, and #6e3ff2 against the black page is 3.5:1. */
+  const rows={cta:{name:'CTA',key:'pick3-cta',def:'#6e3ff2',opts:['#b9aeff','#a89bff','#9a88ff','#6e3ff2','#a033ff','#00aaff'],apply(c){const dark=lum(c)>.187; root.style.setProperty('--btn',c);root.style.setProperty('--on-violet',dark?'#0b0b10':'#fff');root.style.setProperty('--btn-hover',dark?'color-mix(in srgb,'+c+' 80%,#fff)':'color-mix(in srgb,'+c+' 58%,#080808)')}},   /* hover goes lighter under dark text and darker under white text, so contrast only ever rises */
+              rest:{name:'Rest',def:'#a033ff',opts:['#b07cff','#a56bff','#9a5cff','#6e3ff2','#a033ff','#00aaff'],apply(c){root.style.setProperty('--violet',c)}}};
+  document.querySelectorAll('.pick .row').forEach(row=>{ const k=row.dataset.k, r=rows[k], label=row.querySelector('span');
+    function set(c){ r.apply(c); label.textContent=r.name+' '+c; row.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c)); try{localStorage.setItem(r.key||'pick-'+k,c)}catch(e){} }
+    const opts=r.opts; opts.forEach(c=>{const b=document.createElement('button');b.dataset.c=c;b.style.background=c;b.title=c;b.setAttribute('aria-label',r.name+' colour '+c);b.onclick=()=>set(c);row.appendChild(b)});
+    let saved=null; try{saved=localStorage.getItem(r.key||'pick-'+k)}catch(e){} set(opts.includes(saved)?saved:r.def); });
+})();
+</script>
+<script>
+/* Bottleneck cards: each gets a small scan-line icon (same method as the home page security deck):
+   the shape is rasterised into horizontal lines, bright edges, a violet face and a dim side face swept below */
+(function(){
+  const cvs=[...document.querySelectorAll('#why .ficon')]; if(!cvs.length) return;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const PATHS={
+    jobs:['M4 7 L12 3 L20 7 V17 L12 21 L4 17 Z','M4 7 L12 11 L20 7 M12 11 V21'],
+    billing:['M12 21.5 A8 8 0 1 0 12 5.5 A8 8 0 1 0 12 21.5 Z','M12 9.5 V13.5 L14.8 15.5 M9.5 2.5 H14.5 M12 2.5 V5.5'],
+    debug:['M3 4.5 H21 V19.5 H3 Z','M6.5 9 L9.5 12 L6.5 15 M11.5 15 H16.5'],
+    images:['M12 3 L21 8 L12 13 L3 8 Z','M3 12 L12 17 L21 12 M3 16 L12 21 L21 16'],
+    parallel:['M2.5 10 H7.5 V14 H2.5 Z M16.5 3 H21.5 V7 H16.5 Z M16.5 10 H21.5 V14 H16.5 Z M16.5 17 H21.5 V21 H16.5 Z','M7.5 12 H16.5 M12 5 V19 M12 5 H16.5 M12 19 H16.5'],
+    agents:['','M8 6 L2.5 12 L8 18 M16 6 L21.5 12 L16 18 M13.5 4 L10.5 20'],
+    git:['M3 4.5 H21 V19.5 H3 Z','M6.5 9 L9.5 12 L6.5 15 M11.5 15 H16.5'],
+    store:['M7 18 H17.5 A4 4 0 0 0 18 10 A6 6 0 0 0 6.5 9 A4.5 4.5 0 0 0 7 18 Z',''],
+    scale:['M2.5 10 H7.5 V14 H2.5 Z M16.5 3 H21.5 V7 H16.5 Z M16.5 10 H21.5 V14 H16.5 Z M16.5 17 H21.5 V21 H16.5 Z','M7.5 12 H16.5 M12 5 V19 M12 5 H16.5 M12 19 H16.5']};
+  const PITCH=3, SAMPLE=2, EXTRUDE=14, EDGE=4;
+  function build(icon,w,h){
+    const rows=Math.floor(h/PITCH), cols=Math.ceil(w/SAMPLE), c=document.createElement('canvas'); c.width=w|0; c.height=h|0;
+    const x=c.getContext('2d',{willReadFrequently:true}), sc=Math.min(h*.86,w*.7)*.92/24, def=PATHS[icon], body=def[0]?new Path2D(def[0]):null, extra=new Path2D(def[1]);
+    const place=(dx,dy)=>{x.setTransform(1,0,0,1,0,0);x.translate(w*.54+dx,h*.44+dy);x.transform(1,0,-.32,.78,0,0);x.scale(sc,sc);x.translate(-12,-12)};
+    x.lineCap=x.lineJoin='round'; x.strokeStyle=x.fillStyle='#fff';
+    const cells=new Uint8Array(cols*rows);
+    const read=level=>{const d=x.getImageData(0,0,c.width,c.height).data;
+      for(let r=0;r<rows;r++){const y=Math.min(c.height-1,r*PITCH+2);for(let q=0;q<cols;q++){const px=Math.min(c.width-1,q*SAMPLE);if(d[(y*c.width+px)*4+3]>110)cells[r*cols+q]=level}}
+      x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height)};
+    const solid=()=>{ if(body){x.fill(body);x.lineWidth=2.6;x.stroke(body)} x.lineWidth=body?2.6:3.4; x.stroke(extra) };
+    for(let d=1;d<=EXTRUDE;d++){place(d*.35,d);solid()} read(1);
+    place(0,0);solid();read(2);
+    place(0,0);x.lineWidth=EDGE/sc;if(body)x.stroke(body);x.stroke(extra);read(3);
+    const lines=[];let top=rows,bottom=0;
+    for(let r=0;r<rows;r++){const runs=[];let start=0,level=0;
+      for(let q=0;q<=cols;q++){const nx=q<cols?cells[r*cols+q]:0;if(nx===level)continue;if(level){runs.push([start*SAMPLE,(q-start)*SAMPLE,level]);top=Math.min(top,r);bottom=Math.max(bottom,r)}start=q;level=nx}
+      lines.push(runs)}
+    return {lines,top,bottom};
+  }
+  let V=[160,51,255]; const m=/^#([0-9a-f]{6})$/i.exec(getComputedStyle(document.documentElement).getPropertyValue('--violet').trim()); if(m){const n=parseInt(m[1],16);V=[n>>16,(n>>8)&255,n&255]}
+  const F=cvs.map((cv,i)=>({cv,icon:cv.dataset.icon,ph:i*1.3,w:0}));
+  function paint(f,now){
+    const dpr=Math.min(2,devicePixelRatio||1), w=f.cv.clientWidth, h=f.cv.clientHeight; if(!w||!h) return;
+    if(w!==f.w){f.w=w;f.h=h;f.cv.width=Math.round(w*dpr);f.cv.height=Math.round(h*dpr);f.ctx=f.cv.getContext('2d');f.ctx.setTransform(dpr,0,0,dpr,0,0);f.mask=build(f.icon,w,h)}
+    const {ctx,mask}=f, [R,G,B]=V; ctx.clearRect(0,0,w,h);
+    const float=still?2:(Math.sin(now/1500+f.ph)+1)*2, hot=f.cv.parentElement.matches(':hover')?1:0;
+    for(let r=mask.top;r<=mask.bottom;r++){ const runs=mask.lines[r]; if(!runs.length) continue;
+      const jolt=!still&&Math.random()<.02, sh=jolt?(Math.random()-.5)*8:0, y=r*PITCH+2-float;
+      for(const [rx,rw,lv] of runs){
+        ctx.fillStyle=lv===3?'rgba('+(R+(255-R)*.42|0)+','+(G+(255-G)*.42|0)+','+(B+(255-B)*.42|0)+','+(.8+.15*hot)+')':lv===2?'rgba('+R+','+G+','+B+','+(.5+.15*hot)+')':'rgba('+(R*.5|0)+','+(G*.5|0)+','+(B*.5|0)+',.5)';
+        const hh=lv===3?2:1; ctx.fillRect(rx+sh,y-(hh-1)/2,rw,hh) } } }
+  let on=false;
+  function tick(now){ F.forEach(f=>paint(f,now)); if(on&&!still) requestAnimationFrame(tick) }
+  new IntersectionObserver(es=>{ const v=es.some(e=>e.isIntersecting); if(v&&!on){on=true;requestAnimationFrame(tick)} else if(!v) on=false }).observe(document.querySelector('#why .feats'));
+  requestAnimationFrame(t=>F.forEach(f=>paint(f,t)));
+})();
+</script>
+<script>
+/* Strand accents: every line gets its own phase and pace, so the strands never move in step */
+(function(){
+  const sel=['.stg>i', '.mi[aria-current] b', '.mi', 'footer .fline', '.fmark i', 'footer nav li a', '.fstat i', '.vs', '.edge', '.where span.on', '.badge', '.lane.dp .step .bar i', '.caps span', '.feat', '.link', '.mrun', '.loop .rail i', '.cmds button', '.lsteps button'];
+  const tag=()=>sel.forEach(q=>{ try{ document.querySelectorAll(q).forEach(e=>{ if(e.style.getPropertyValue('--sd')) return; e.style.setProperty('--sd',(Math.random()*30).toFixed(2)); e.style.setProperty('--sk',(.75+Math.random()*.7).toFixed(2)) }) }catch(_){} });
+  tag(); addEventListener('load',tag); new MutationObserver(tag).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<script>
+window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHeight; if(!w||!h){ done&&done(); return }
+  /* Scan-line entrance (Kyle preferred the footer hover to the old line build): the logo draws in as the same 3px scan lines the hover opens into,
+     rows sliding in from the left top to bottom, brightest and thickest around a focus that sweeps down; then the lines close up into the solid logo */
+  const dpr=Math.min(2,devicePixelRatio||1), cv=document.createElement('canvas'); cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+  Object.assign(cv.style,{position:'absolute',inset:'0',width:'100%',height:'100%',pointerEvents:'none'}); host.appendChild(cv);
+  const x=cv.getContext('2d'); x.scale(dpr,dpr);
+  let bg=getComputedStyle(document.body).backgroundColor; if(!bg||bg==='rgba(0, 0, 0, 0)') bg='#0a0a0a';
+  const P=3, n=Math.ceil(h/P), t0=performance.now(), D=1500, cl=v=>Math.max(0,Math.min(1,v)), eo=v=>1-Math.pow(1-v,3), sm=v=>v*v*(3-2*v);
+  (function f(now){ const T=(now-t0)/D; x.fillStyle=bg; x.fillRect(0,0,w,h);
+    const d=cl(T/.55), fy=sm(cl(T/.8))*h, a=1-sm(cl((T-.55)/.45));   // draw-in, focus sweep, then the lines close
+    x.fillStyle='#f2f2f5';
+    for(let y=0,i=0;y<h;y+=P,i++){ const k=Math.max(0,1-Math.abs(y-fy)/(h*.95)), th=P-a*(P-Math.max(1,Math.round(P*Math.pow(k,1.15)))), o=1-a*(1-(.06+.94*Math.pow(k,1.45))), ww=w*eo(cl(d*1.7-.7*i/n));
+      if(ww<=0) continue; x.globalAlpha=o; x.fillRect(0,y,ww,th) }
+    x.globalAlpha=1;
+    if(T<1) requestAnimationFrame(f); else { cv.remove(); done&&done() } })(t0) };
+
+(()=>{ const fw=document.querySelector('.flogow'), fl=fw&&fw.querySelector('.flogo'); if(!fl||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  fl.style.opacity='0';
+  function tune(){ const SX=document.body.classList.contains('hero-exp'); if(SX&&window.logoTravel){ fl.style.opacity=''; return logoTravel(fl) } const t0=performance.now(), D=SX?900:450; fl.classList.add('tune');   /* under Strands it glides in: no flicker, no jitter */
+    (function f(now){ const t=Math.min(1,(now-t0)/D), lock=t>=1, fl_=SX?1:t<.5?(Math.random()<.35+.6*t?1:.15):1, sp=1.5+6*(1-t*t);
+      fl.style.opacity=lock?'':(SX?(t*t*(3-2*t)):fl_*Math.min(1,t*3)).toFixed(2); fw.style.filter=lock?'':SX?'drop-shadow(-'+sp.toFixed(2)+'px 0 0 rgba(160,51,255,.55)) drop-shadow('+sp.toFixed(2)+'px 0 0 rgba(0,170,255,.5))':'drop-shadow(-'+sp.toFixed(2)+'px 0 0 rgba(255,70,110,.6)) drop-shadow('+sp.toFixed(2)+'px 0 0 rgba(90,214,245,.6))';
+      fl.style.transform=lock||SX?'':'translate3d('+(((Math.floor(now/50)*7919)%9)-4)*(1-t)+'px,0,0)';
+      if(lock){ fl.classList.remove('tune') } else requestAnimationFrame(f) })(t0) }
+  new IntersectionObserver((es,io)=>{ if(es[0].isIntersecting){ io.disconnect(); setTimeout(tune,150) } },{rootMargin:'0px 0px -10% 0px'}).observe(fw);
+})();
+</script>
+<script>
+/* Footer logo hover, as on the home page: the logo opens into scan lines, thickest near the cursor */
+(()=>{const m=document.querySelector('.flogo'); if(!m) return; const el=m.firstElementChild, P=3, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let t=0,f=0,raf=0,h=0,d=1,a=0,ta=0;   // a: how far the scan lines have opened (0 at rest = solid logo, 1 while hovered)
+  const cl=v=>Math.min(1,Math.max(0,v)), ease=v=>1-Math.pow(1-v,3);
+  const draw=()=>{h=Math.round(m.clientHeight); if(!h) return; let r=''; const fy=f*h, n=Math.ceil(h/P);
+    for(let y=0,i=0;y<h;y+=P,i++){const k=Math.max(0,1-Math.abs(y-fy)/(h*.95)), th=P-a*(P-Math.max(1,Math.round(P*Math.pow(k,1.15)))), o=(1-a*(1-(.06+.94*Math.pow(k,1.45)))).toFixed(3), w=Math.round(1000*ease(cl(d*1.7-.7*i/n)));
+      if(w) r+="<rect y='"+y+"' width='"+w+"' height='"+th+"' fill-opacity='"+o+"'/>"}
+    const u='url("data:image/svg+xml,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='"+h+"' preserveAspectRatio='none' viewBox='0 0 1000 "+h+"'>"+r+"</svg>")+'")';
+    el.style.webkitMaskImage=u; el.style.maskImage=u};
+  const tick=()=>{f+=(t-f)*.14; a+=(ta-a)*.14; draw(); raf=Math.abs(t-f)>.003||Math.abs(ta-a)>.003?requestAnimationFrame(tick):0};
+  const go=v=>{t=v; if(!raf) raf=requestAnimationFrame(tick)};
+  m.addEventListener('pointermove',e=>{const b=m.getBoundingClientRect(); ta=1; go(cl((e.clientY-b.top)/b.height))});
+  m.addEventListener('pointerleave',()=>{ta=0; go(t)});
+  addEventListener('resize',draw); draw();
+})();
+</script>
+
+<script>
+/* Commit panel: push traffic. Lanes come in from agents on the left and are balanced across the Git servers on the right.
+   Load rises and falls; servers are added and removed to match, so the queue stays at zero. 4f2a91 is the one bright lane. */
+(function(){
+  const box=document.querySelector('.ptraffic'), cv=box&&box.querySelector('.pt-cv'); if(!cv) return;
+  const ctx=cv.getContext('2d'), still=matchMedia('(prefers-reduced-motion: reduce)').matches, rateEl=box.querySelector('.pt-rate'), nodeEl=box.querySelector('.pt-nodes'), mir=box.querySelector('.pt-mir'), ms=box.querySelector('.pt-ms');
+  let mt=[]; const mirror=()=>{ if(!mir) return; mt.forEach(clearTimeout); ms.textContent='· syncing 4f2a91…'; mir.classList.add('on');
+    mt=[setTimeout(()=>{ ms.textContent='· 4f2a91 mirrored' },900), setTimeout(()=>mir.classList.remove('on'),3400)] };
+  let W=0,H=0,DPR=1,vis=false,last=0,T0=0;
+  let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647, cl=v=>Math.max(0,Math.min(1,v)), sm=v=>v*v*(3-2*v);
+  const NL=16, MAXN=8, HERO=6;
+  /* noise: one tile eats tiny holes out of the streaks so they read as grain, another lays faint violet static over the lanes */
+  const tile=(n,f)=>{ const c=document.createElement('canvas'); c.width=c.height=n; const g=c.getContext('2d'), im=g.createImageData(n,n); for(let i=0;i<n*n;i++){ const v=f(); im.data[i*4]=v[0]; im.data[i*4+1]=v[1]; im.data[i*4+2]=v[2]; im.data[i*4+3]=v[3] } g.putImageData(im,0,0); return c };
+  const ERODE=tile(160,()=>[0,0,0,Math.random()<.42?255:Math.random()*90]);
+  const STATIC=tile(160,()=>{ const r=Math.random(); return r<.02?[200,160,255,150]:r<.028?[120,200,255,120]:r<.09?[150,100,230,40]:[0,0,0,0] });
+  let gx=0, gy=0, gt=0;
+  const lanes=[...Array(NL)].map((_,i)=>({y0:(i+.5)/NL+(rnd()-.5)*.02, sky:i!==HERO&&(rnd(),[1,4,9,11,14].includes(i)),   /* five blue lanes spread through the bundle */ a:.32+.32*rnd()+(rnd()<.2?.3:0), ty:.5, cy:.5, n:0}));
+  const nodes=[...Array(MAXN)].map(()=>({a:0,lit:0}));
+  let packets=[], nOn=3, nCur=3;
+  const size=()=>{ const r=cv.getBoundingClientRect(); DPR=Math.min(2,devicePixelRatio||1); W=r.width; H=r.height; cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR) };
+  const TOP=26, BOT=30;   /* room for the column labels above and the mirror link below */
+  const NW=()=>Math.min(108,W*.13), NX=()=>W-NW();   /* the rack sits inside the panel, flush with its right edge */
+  const RG=()=>Math.min(24,(H-TOP-BOT)/Math.max(1,nCur)), MID=()=>TOP+(H-TOP-BOT)/2;
+  const nodeY=k=>MID()+(k-(nCur-1)/2)*RG();
+  /* lanes funnel in over the first 60%, then run straight into their server like tracks */
+  const SP=.6, bez=(L,t)=>{ const y0=TOP+L.y0*(H-TOP-BOT), y3=L.cy, xm=NX()*SP;
+    if(t>=SP) return [xm+(NX()-xm)*(t-SP)/(1-SP), y3];
+    const u0=t/SP, u=1-u0, x1=xm*.45, x2=xm*.6; return [3*u*u*u0*x1+3*u*u0*u0*x2+u0*u0*u0*xm, u*u*u*y0+3*u*u*u0*y0+3*u*u0*u0*y3+u0*u0*u0*y3] };
+  const load=t=>.5+.5*Math.sin(t*.42-1.2)*.8+.1*Math.sin(t*1.3);   // a slow rise and fall in traffic
+  function frame(now){ if(!vis&&!still){ last=0; return } requestAnimationFrame(frame);
+    if(!T0) T0=now; const t=still?14:(now-T0)/1000, dt=last?Math.min(.05,(now-last)/1000):0; last=now;
+    const L=cl(load(t)); nOn=Math.max(3,Math.min(MAXN,Math.round(3+L*5.4))); nCur+=(nOn-nCur)*Math.min(1,dt*2.2); if(still) nCur=nOn;
+    nodes.forEach((n,k)=>{ n.a+=((k<nOn?1:0)-n.a)*Math.min(1,dt*3); if(still) n.a=k<nOn?1:0; n.lit*=Math.pow(.004,dt) });
+    lanes.forEach((ln,i)=>{ ln.n=Math.min(nOn-1,Math.floor(i/NL*nOn));   /* lanes fan into the servers in order, so they never cross */ ln.ty=nodeY(ln.n); ln.cy=ln.cy===.5?ln.ty:ln.cy+(ln.ty-ln.cy)*Math.min(1,dt*2.4); if(still) ln.cy=ln.ty });
+    // spawn pushes in proportion to load
+    if(!still){ const rate=20+L*50; let k=rate*dt; while(k>0){ if(rnd()<k){ let li=Math.floor(rnd()*NL); if(li===HERO) li=(li+1)%NL; packets.push({l:li,p:0,v:.26+.18*rnd(),len:.06+.07*rnd()}) } k-=1 } }
+    if(!still&&!packets.some(q=>q.l===HERO)&&rnd()<dt*.5) packets.push({l:HERO,p:0,v:.22,len:.16});
+    ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H); ctx.lineCap='butt';
+    // lanes
+    lanes.forEach((ln,i)=>{ const hero=i===HERO; ctx.strokeStyle=hero?'rgba(160,51,255,.38)':ln.sky?'rgba(0,170,255,.09)':'rgba(160,51,255,.10)'; ctx.lineWidth=hero?1.6:1; ctx.beginPath(); for(let q=0;q<=40;q++){ const p=bez(ln,q/40); q?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]) } ctx.stroke() });
+    // pushes travelling along the lanes
+    packets=packets.filter(q=>{ q.p+=q.v*dt; if(q.p>=1){ nodes[lanes[q.l].n].lit=Math.min(1,nodes[lanes[q.l].n].lit+.5); if(q.l===HERO) mirror(); return false } return true });
+    if(still) for(let i=0;i<26;i++) packets.push({l:i%NL,p:rnd()*.95,v:0,len:.06+.07*rnd()});
+    packets.forEach(q=>{ const ln=lanes[q.l], hero=q.l===HERO, p0=Math.max(0,q.p-q.len), steps=6, fade=sm(cl(q.p/.12));
+      const col=hero?'214,176,255':ln.sky?'110,205,255':'184,150,240', al=hero?.95*fade:.8*ln.a*fade;
+      /* as on Deploy: a thin line, brightest at the head with a small white tip, fading to nothing at the tail, with only a faint glow */
+      const seg=(u0,u1)=>{ ctx.beginPath(); for(let s2=0;s2<=steps;s2++){ const p=bez(ln,u0+(u1-u0)*s2/steps); s2?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]) } };
+      ctx.lineCap='round'; seg(p0,q.p); ctx.lineWidth=hero?6:5; ctx.strokeStyle='rgba('+col+','+(al*.08).toFixed(3)+')'; ctx.stroke();
+      const n=10; for(let i=0;i<n;i++){ const a=p0+(q.p-p0)*i/n, z=p0+(q.p-p0)*(i+1)/n, f=Math.pow((i+1)/n,1.6);
+        seg(a,z); ctx.lineWidth=hero?2.2:1.7; ctx.strokeStyle='rgba('+col+','+(al*f).toFixed(3)+')'; ctx.stroke() }
+      const h=bez(ln,q.p); ctx.fillStyle='rgba(255,255,255,'+(al*.9).toFixed(3)+')'; ctx.fillRect(h[0]-1,h[1]-1,2,2); ctx.lineCap='butt' });   /* broken into small chunks, so each streak has grain of its own */
+    if(still) packets=[];
+    if(!still&&now-gt>90){ gt=now; gx=Math.random()*160|0; gy=Math.random()*160|0 }   // the grain shifts ~11 times a second, like the static elsewhere
+    ctx.save(); ctx.globalCompositeOperation='destination-out'; ctx.globalAlpha=.55; ctx.translate(-gx,-gy); ctx.fillStyle=ctx.createPattern(ERODE,'repeat'); ctx.fillRect(gx,gy,NX()+gx,H+gy); ctx.restore();
+    // static on its own layer, feathered on every side so it has no edge, then laid over the lanes
+    const sw=Math.ceil(NX()), sh=Math.ceil(H); if(!frame.sc){ frame.sc=document.createElement('canvas') } const sc=frame.sc; if(sc.width!==sw||sc.height!==sh){ sc.width=sw; sc.height=sh }
+    const sg=sc.getContext('2d'); sg.globalCompositeOperation='source-over'; sg.clearRect(0,0,sw,sh); sg.save(); sg.translate(-gy,-gx); sg.fillStyle=sg.createPattern(STATIC,'repeat'); sg.fillRect(gy,gx,sw+gy,sh+gx); sg.restore();
+    sg.globalCompositeOperation='destination-in'; let g1=sg.createLinearGradient(0,0,0,sh); g1.addColorStop(0,'rgba(0,0,0,0)'); g1.addColorStop(.3,'#000'); g1.addColorStop(.7,'#000'); g1.addColorStop(1,'rgba(0,0,0,0)'); sg.fillStyle=g1; sg.fillRect(0,0,sw,sh);
+    let g2=sg.createLinearGradient(0,0,sw,0); g2.addColorStop(0,'rgba(0,0,0,.15)'); g2.addColorStop(.3,'#000'); g2.addColorStop(.75,'#000'); g2.addColorStop(1,'rgba(0,0,0,0)'); sg.fillStyle=g2; sg.fillRect(0,0,sw,sh);
+    ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=.4; ctx.drawImage(sc,0,0,sw*DPR,sh*DPR); ctx.restore(); ctx.setTransform(DPR,0,0,DPR,0,0);
+    // the Git servers: one rack whose rows are added and removed as load changes
+    const nx=NX(), nw=NW(), rg=RG(), rt=Math.round(nodeY(0)-rg/2)+.5, rb=Math.round(nodeY(nCur-1)+rg/2)+.5;
+    ctx.fillStyle='rgba(16,16,20,1)'; ctx.fillRect(nx,rt,nw,rb-rt); ctx.strokeStyle='rgba(44,44,49,1)'; ctx.lineWidth=1; ctx.strokeRect(nx+.5,rt,nw-1,rb-rt);
+    ctx.save(); ctx.beginPath(); ctx.rect(nx,rt,nw,rb-rt); ctx.clip();   // rows leaving the rack never show outside it
+    ctx.font='9px ui-monospace,SFMono-Regular,Menlo,monospace';
+    nodes.forEach((n,k)=>{ if(n.a<.01) return; const y=nodeY(k), a=n.a; ctx.globalAlpha=a;
+      if(k) { ctx.strokeStyle='rgba(34,34,39,1)'; ctx.beginPath(); ctx.moveTo(nx+1,Math.round(y-rg/2)+.5); ctx.lineTo(nx+nw-1,Math.round(y-rg/2)+.5); ctx.stroke() }
+      ctx.fillStyle='rgba(160,51,255,'+(.25+.75*cl(n.lit)).toFixed(3)+')'; ctx.fillRect(nx+1,y-rg/2+3,2,rg-6);   /* a thin tick that blinks as pushes land */
+      ctx.fillStyle='rgba(107,107,115,1)'; ctx.fillText('git-0'+(k+1),nx+12,y+3); ctx.globalAlpha=1 });
+    ctx.restore();
+    // column labels: where the pushes come from, and where they land
+    ctx.font='10px ui-monospace,SFMono-Regular,Menlo,monospace'; if('letterSpacing' in ctx) ctx.letterSpacing='1.4px'; ctx.fillStyle='rgba(85,85,92,1)';
+    ctx.textAlign='left'; ctx.fillText('AGENTS',0,10); ctx.textAlign='right'; ctx.fillText('GIT SERVERS',W,10); ctx.textAlign='left'; if('letterSpacing' in ctx) ctx.letterSpacing='0px';
+    // the mirror hangs off the rack: a short line down to the mirror status
+    const on=mir&&mir.classList.contains('on'), lx=Math.round(W-14)+.5; ctx.strokeStyle=on?'rgba(160,51,255,.85)':'rgba(44,44,49,1)'; ctx.setLineDash([2,3]); ctx.beginPath(); ctx.moveTo(lx,rb); ctx.lineTo(lx,H); ctx.stroke(); ctx.setLineDash([]);
+  }
+  size(); addEventListener('resize',()=>{ size(); if(still) requestAnimationFrame(frame) });
+  if(still){ if(mir){ ms.textContent='· 4f2a91 mirrored'; mir.classList.add('on') } vis=true; requestAnimationFrame(frame); return }
+  new IntersectionObserver(es=>{ const v=es[0].isIntersecting; if(v&&!vis){ vis=true; requestAnimationFrame(frame) } vis=v }).observe(cv);
+})();
+</script>
+<script>
+/* Your way in: each tab types its Git session into the terminal. Sample output, real commands from the Depot Code quickstart */
+(function(){
+  const sec=document.querySelector('#ways'); if(!sec) return;
+  const pre=sec.querySelector('pre'), btns=[...sec.querySelectorAll('.cmds button')], still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const U='https://x-token@&lt;org-id&gt;.code.depot.dev/acme/api', H='https://&lt;org-id&gt;.code.depot.dev/acme/api';
+  const S={
+    mirror:[['cm','# create the mirror in the Depot dashboard, then add it beside origin'],['c','git remote add depot '+'<span class="url">'+U+'</span>'],['c','git fetch depot'],['o',"Password for 'https://x-token@&lt;org-id&gt;.code.depot.dev':"],['o','From '+H],['o',' * [new branch]      main       -&gt; depot/main'],['c','git push depot main'],['o','To '+H],['o','   9a41d7c..4f2a91e  main -&gt; main'],['cm','# Depot forwards the push to github.com/acme/api']],
+    host:[['cm','# create a standalone repo in the Depot dashboard, then push to it'],['c','git remote add depot '+'<span class="url">'+U+'</span>'],['c','git push -u depot main'],['o',"Password for 'https://x-token@&lt;org-id&gt;.code.depot.dev':"],['o','Enumerating objects: 128, done.'],['o','Writing objects: 100% (128/128), 41.20 KiB, done.'],['o','To '+H],['o',' * [new branch]      main -&gt; main'],['ok',"branch 'main' set up to track 'depot/main'."],['cm','# this push also starts any on: push workflows in Depot CI']],
+    clone:[['cm','# any Git client: x-token as the user, a Depot access token as the password'],['c','git clone '+'<span class="url">'+U+'</span>'],['o',"Cloning into 'api'..."],['o',"Password for 'https://x-token@&lt;org-id&gt;.code.depot.dev':"],['o','Receiving objects: 100% (4812/4812), 9.31 MiB, done.'],['ok','Resolving deltas: 100% (2209/2209), done.'],['cm',"# a Git credential helper saves the token, so it won't ask again"]]};
+  let tm=[];
+  const lines=k=>S[k].map(([t,x])=>t==='c'?'<span class="p">$ </span><span class="c">'+x+'</span>':t==='cm'?'<span class="cm">'+x+'</span>':t==='ok'?'<span class="ok">'+x+'</span>':x);
+  /* the terminal is held at the height of its longest session, so the box never grows while a session types out */
+  function lock(){ const keep=pre.innerHTML; pre.style.minHeight=''; let m=0;
+    Object.keys(S).forEach(k=>{ pre.innerHTML=lines(k).join('\n')+'\n<span class="p">$ </span><span class="cur"></span>'; m=Math.max(m,pre.offsetHeight) });
+    pre.innerHTML=keep; pre.style.minHeight=m+'px' }
+  lock(); addEventListener('resize',lock); if(document.fonts) document.fonts.ready.then(lock);
+  function show(k){ tm.forEach(clearTimeout); tm=[]; btns.forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
+    const L=lines(k);
+    if(still){ pre.innerHTML=L.join('\n'); return }
+    pre.innerHTML=''; let i=0;
+    const next=()=>{ if(i>=L.length){ pre.innerHTML=L.join('\n')+'\n<span class="p">$ </span><span class="cur"></span>'; return }
+      pre.innerHTML=L.slice(0,i+1).join('\n')+'<span class="cur"></span>'; const t=S[k][i][0]; i++; tm.push(setTimeout(next,t==='c'?520:t==='cm'?380:150)) };
+    next() }
+  btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)));
+  let started=false; new IntersectionObserver(es=>{ if(es[0].isIntersecting&&!started){ started=true; show('mirror') } },{threshold:.3}).observe(sec);
+})();
+</script>
+<script>
+/* Right-hand subtitles: shrink each one to its longest wrapped line, so it ends exactly on the right edge of the box below (no forced line breaks) */
+(function(){
+  const ps=[...document.querySelectorAll('.sh2 .body')].filter(p=>getComputedStyle(p).justifySelf==='end'); if(!ps.length) return;
+  const fit=()=>ps.forEach(p=>{ p.style.width=''; const r=document.createRange(); r.selectNodeContents(p); const L=p.getBoundingClientRect().left;
+    const w=Math.max(...[...r.getClientRects()].map(x=>x.right-L)); if(w>0) p.style.width=Math.ceil(w+1)+'px' });
+  fit(); addEventListener('resize',fit); if(document.fonts) document.fonts.ready.then(fit);
+})();
+</script>
+<script>
+/* Push code, CI starts: a push types in, the run appears, and its three steps tick off in turn. Sample timings; replays while in view */
+(function(){
+  const run=document.querySelector('#onpush .oprun'); if(!run) return;
+  const c=run.querySelector('.opcmd .c'), cur=run.querySelector('.opcmd .cur'), st=run.querySelector('.opst'), L=[...run.querySelectorAll('.opsteps li')];
+  const CMD='git push depot main', T=['1.8s','9.4s','21.6s'], D=[900,1300,1700], still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let tm=[], vis=false, playing=false;
+  const at=(ms,f)=>tm.push(setTimeout(f,ms));
+  function done(){ c.textContent=CMD; run.classList.add('go'); L.forEach((li,i)=>{ li.className='done'; li.querySelector('b').textContent=T[i] }); st.textContent='Passed · 34s'; st.className='opst ok' }
+  function reset(){ tm.forEach(clearTimeout); tm=[]; c.textContent=''; cur.style.display=''; run.classList.remove('go'); L.forEach(li=>{ li.className=''; li.querySelector('b').textContent='' }); st.textContent=''; st.className='opst' }
+  function play(){ playing=true; reset(); let t=500;
+    for(let i=1;i<=CMD.length;i++){ at(t,()=>{ c.textContent=CMD.slice(0,i) }); t+=55 }
+    t+=450; at(t,()=>{ cur.style.display='none'; run.classList.add('go'); st.textContent='Running' });
+    t+=500; L.forEach((li,i)=>{ at(t,()=>{ li.className='run' }); t+=D[i]; at(t,()=>{ li.className='done'; li.querySelector('b').textContent=T[i] }); t+=150 });
+    at(t,()=>{ st.textContent='Passed · 34s'; st.className='opst ok' });
+    t+=3600; at(t,()=>{ playing=false; if(vis) play() }) }
+  if(still){ done(); cur.style.display='none'; return }
+  new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!playing) play() },{threshold:.4}).observe(run);
+})();
+</script>
+<script>
+/* Page-wide momentum scrolling: each wheel movement sets a target and the page eases towards it */
+(()=>{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(pointer: coarse)').matches) return;
+  const root=document.documentElement; root.style.scrollBehavior='auto';
+  let cur=scrollY, tgt=scrollY, raf=0, mine=false;
+  const max=()=>root.scrollHeight-innerHeight;
+  const inner=el=>{ for(;el instanceof Element&&el!==document.body;el=el.parentElement){ const o=getComputedStyle(el).overflowY; if((o==='auto'||o==='scroll')&&el.scrollHeight>el.clientHeight+1) return true } return false };
+  function step(){
+    cur+=(tgt-cur)*.1;
+    if(Math.abs(tgt-cur)<.4){ cur=tgt; raf=0 } else raf=requestAnimationFrame(step);
+    mine=true; scrollTo(0,cur);
+  }
+  addEventListener('wheel',e=>{
+    if(e.ctrlKey||e.metaKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||inner(e.target)) return;
+    e.preventDefault();
+    const d=e.deltaMode===1?e.deltaY*32:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY;
+    tgt=Math.max(0,Math.min(max(),tgt+d)); if(!raf) raf=requestAnimationFrame(step);
+  },{passive:false});
+  // Keys, the scrollbar and in-page links still scroll natively; pick up from wherever they leave the page
+  addEventListener('scroll',()=>{ if(mine){ mine=false; return } if(!raf){ cur=tgt=scrollY } },{passive:true});
+  addEventListener('click',e=>{ const l=e.target.closest&&e.target.closest('a[href^="#"]'); if(!l||l.getAttribute('href').length<2) return; const to=document.querySelector(l.getAttribute('href')); if(!to) return;
+    e.preventDefault(); let y=0; for(let n=to;n;n=n.offsetParent) y+=n.offsetTop; tgt=Math.max(0,Math.min(max(),y-(parseFloat(getComputedStyle(to).scrollMarginTop)||0))); if(!raf) raf=requestAnimationFrame(step) });
+  addEventListener('resize',()=>{ tgt=Math.min(tgt,max()) });
+})();
+</script>
+<script>
+/* command tabs light: follows the hovered or focused tab, skips the selected one, fades when the cursor leaves */
+(function(){ document.querySelectorAll('.cmds').forEach(ul=>{
+  const g=document.createElement('li'); g.className='cglow'; g.setAttribute('aria-hidden','true'); g.setAttribute('role','presentation'); ul.appendChild(g);
+  const bs=[...ul.querySelectorAll('button')]; let hov=null;
+  const sel=()=>bs.find(x=>x.getAttribute('aria-selected')==='true');
+  const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
+    const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
+    const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
+    if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
+  bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
+  ul.addEventListener('mouseleave',()=>{ hov=null; to(null) });
+  ul.classList.add('lit'); to(null); addEventListener('load',()=>to(hov)); addEventListener('resize',()=>to(hov)) }) })();
+</script>
+<style>
+/* command tabs rotate on their own: the violet bar on the selected tab fills as its terminal plays, then the next tab starts */
+.cmds>li{position:relative}
+.cmds .sbar{position:absolute;left:0;top:0;width:2px;height:100%;z-index:2;pointer-events:none;transform:scaleY(0);transform-origin:top;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.cmds .cglow.onsel::after{opacity:0}   /* on the selected tab the filling bar replaces the light's own bar */
+@media (prefers-reduced-motion:reduce){.cmds .sbar{animation:none}}
+</style>
+<script>
+/* Command tabs rotate on their own, so every tab's terminal gets played: the bar fills while the terminal types, then for a short read,
+   then the next tab starts. Hovering the slider pauses it; a click stops the rotation and draws the bar in. Only runs while on screen */
+(function(){ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cli').forEach(cli=>{ const ul=cli.querySelector('.cmds'), pre=cli.querySelector('pre'); if(!ul||!pre) return;
+    const bs=[...ul.querySelectorAll('button')]; if(bs.length<2) return;
+    bs.forEach(b=>{ const i=document.createElement('i'); i.className='sbar'; i.setAttribute('aria-hidden','true'); b.parentElement.appendChild(i) });
+    const bar=b=>b.parentElement.querySelector('.sbar'), sel=()=>Math.max(0,bs.findIndex(b=>b.getAttribute('aria-selected')==='true'));
+    const READ=3200; let auto=!still, vis=false, hover=false, last=performance.now(), t=0, tDone=0, pDone=0, cur=sel(), prev=0, raf=0;
+    new MutationObserver(()=>{ last=performance.now() }).observe(pre,{childList:true,subtree:true,characterData:true});
+    const zero=()=>bs.forEach(b=>{ const s=bar(b); s.style.transition='none'; s.style.transform='scaleY(0)' });
+    const reset=()=>{ cur=sel(); t=0; tDone=0; pDone=0; zero() };
+    bs.forEach(b=>b.addEventListener('click',e=>{ if(!e.isTrusted) return; auto=false; requestAnimationFrame(()=>{ zero(); const s=bar(b); s.offsetHeight; s.style.transition=still?'none':'transform .55s cubic-bezier(.2,.7,.2,1)'; s.style.transform='scaleY(1)'; cur=sel() }) }));
+    cli.addEventListener('mouseenter',()=>hover=true); cli.addEventListener('mouseleave',()=>hover=false);
+    const g=()=>ul.querySelector('.cglow');
+    const step=now=>{ raf=0; const dt=Math.min(64,now-(prev||now)); prev=now;
+      const gl=g(); if(gl){ const li=bs[sel()].parentElement, m=/translateY\(([-\d.]+)px\)/.exec(gl.style.transform||''); gl.classList.toggle('onsel',!!m&&Math.abs(parseFloat(m[1])-li.offsetTop)<4) }
+      if(auto){ if(sel()!==cur) reset();
+        if(!hover) t+=dt;
+        let p;
+        if(!tDone){ p=.72*(1-Math.exp(-t/5000)); if(t>1200&&now-last>900){ tDone=t; pDone=p } }
+        else { p=pDone+(1-pDone)*Math.min(1,(t-tDone)/READ); if(p>=1){ bs[(cur+1)%bs.length].click(); reset(); p=0 } }
+        const s=bar(bs[cur]); s.style.transition='none'; s.style.transform='scaleY('+p+')' }
+      if(vis) raf=requestAnimationFrame(step) };
+    new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!raf){ prev=0; raf=requestAnimationFrame(step) } },{threshold:.3}).observe(cli);
+  });
+})();
+</script>
+</body>
+</html>
