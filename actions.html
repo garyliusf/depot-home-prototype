@@ -264,7 +264,7 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 @media(prefers-reduced-motion:reduce){.lane.dp .step .bar i,.badge::before{animation:none}}
 
 /* Section heads */
-.sh2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 64px;align-items:end;margin-bottom:clamp(44px,5vw,72px)}
+.sh2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 64px;align-items:last baseline;margin-bottom:clamp(44px,5vw,72px)}
 .sh2 .mono{grid-column:1/-1}
 .sh2 h2 .grey{display:block}
 .sh2 .body{justify-self:end;text-wrap:pretty}
@@ -815,6 +815,17 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 .cmds code.cl{font-family:var(--mono);font-size:15px;letter-spacing:normal}
 /* hero text pinned to the top, so the label and h1 start at the same spot on every product page */
 .cihero .wrap>:first-child{align-self:start;margin-top:18px}
+
+/* Type scale for small blocks (all product pages): label 11px mono caps .14em; title 17px medium; description 15px/1.5. Feature cards keep their larger tier (28px / 16px); mockup UI text inside panels is left as is */
+.cmds button span,section ul[role=tablist] li>button>p{font-size:15px;line-height:1.5}
+.lsteps b{font-family:var(--display);font-weight:500;font-size:17px;letter-spacing:-.005em;text-transform:none;margin-bottom:6px}
+.lsteps span{font-size:15px;line-height:1.5}
+.layers>div>p,.box.edge .caps span{font-size:15px}
+.dia .ins span,#bench .blist em.mono{letter-spacing:.14em}
+#bench .blist button b{font-size:17px;font-weight:500;letter-spacing:-.005em}
+.pname em,.tlx{font-size:11px}
+section ul li>button>p{font-size:15px;line-height:1.5}
+a.tl i.tlx{font-size:11px}
 </style>
 </head>
 <body>
@@ -925,9 +936,9 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
       <div class="term" role="tabpanel">
         <header class="mono"><span>.github/workflows/ci.yml</span><i aria-hidden="true"><b></b><b></b><b></b></i></header>
         <pre aria-live="polite"></pre>
-        <footer><a class="link" href="#">Quickstart</a><a class="link" href="#">Runner types</a></footer>
       </div>
     </div>
+    <p class="aftl"><a class="link" href="#">Quickstart</a><a class="link" href="#">Runner types</a></p>
   </div>
 </section>
 
@@ -949,7 +960,7 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
       <div><b>$0.042</b><p class="mono">Those six jobs on Depot</p></div>
       <div><b>0</b><p class="mono">Cache limits</p></div>
     </div>
-    <a class="link" href="#">View full pricing</a>
+    <p class="aftl"><a class="link" href="#">View full pricing</a></p>
   </div>
 </section>
 
@@ -1329,6 +1340,8 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 .cmds .sbar{position:absolute;left:0;top:0;width:2px;height:100%;z-index:2;pointer-events:none;transform:scaleY(0);transform-origin:top;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
 .cmds .cglow.onsel::after{opacity:0}   /* on the selected tab the filling bar replaces the light's own bar */
 @media (prefers-reduced-motion:reduce){.cmds .sbar{animation:none}}
+/* links under a panel sit together on the right */
+.aftl{display:flex;justify-content:flex-end;gap:32px;flex-wrap:wrap;margin:28px 0 0}
 /* 3x3 features: six cards spread across nine cells; three cells hold a number instead, on a diagonal */
 #why .f9 .fcell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow:hidden}
 #why .f9 .fcell::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(160,51,255,.16) 0 1px,transparent 1px 6px);-webkit-mask-image:radial-gradient(70% 60% at 50% 50%,#000,transparent);mask-image:radial-gradient(70% 60% at 50% 50%,#000,transparent);opacity:.55;transition:opacity .4s}
@@ -1366,11 +1379,12 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
     const bs=[...ul.querySelectorAll('button')]; if(bs.length<2) return;
     bs.forEach(b=>{ const i=document.createElement('i'); i.className='sbar'; i.setAttribute('aria-hidden','true'); b.parentElement.appendChild(i) });
     const bar=b=>b.parentElement.querySelector('.sbar'), sel=()=>Math.max(0,bs.findIndex(b=>b.getAttribute('aria-selected')==='true'));
-    const READ=3200; let auto=!still, vis=false, hover=false, last=performance.now(), t=0, tDone=0, pDone=0, cur=sel(), prev=0, raf=0;
+    const READ=3200, fixed=ul.hasAttribute('data-noauto'); let auto=!still&&!fixed, vis=false, hover=false, last=performance.now(), t=0, tDone=0, pDone=0, cur=sel(), prev=0, raf=0;
     new MutationObserver(()=>{ last=performance.now() }).observe(pre,{childList:true,subtree:true,characterData:true});
     const zero=()=>bs.forEach(b=>{ const s=bar(b); s.style.transition='none'; s.style.transform='scaleY(0)' });
     const reset=()=>{ cur=sel(); t=0; tDone=0; pDone=0; zero() };
     bs.forEach(b=>b.addEventListener('click',e=>{ if(!e.isTrusted) return; auto=false; requestAnimationFrame(()=>{ zero(); const s=bar(b); s.offsetHeight; s.style.transition=still?'none':'transform .55s cubic-bezier(.2,.7,.2,1)'; s.style.transform='scaleY(1)'; cur=sel() }) }));
+    /* fixed lists show no timer bar: the travelling light marks the selected tab */   /* data-noauto: this slider never rotates by itself; the selected tab simply shows its full bar */
     cli.addEventListener('mouseenter',()=>hover=true); cli.addEventListener('mouseleave',()=>hover=false);
     const g=()=>ul.querySelector('.cglow');
     const step=now=>{ raf=0; const dt=Math.min(64,now-(prev||now)); prev=now;

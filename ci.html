@@ -264,7 +264,7 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 @media(prefers-reduced-motion:reduce){.lane.dp .step .bar i,.badge::before{animation:none}}
 
 /* Section heads */
-.sh2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 64px;align-items:end;margin-bottom:clamp(44px,5vw,72px)}
+.sh2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 64px;align-items:last baseline;margin-bottom:clamp(44px,5vw,72px)}
 .sh2 .mono{grid-column:1/-1}
 .sh2 h2 .grey{display:block}
 .sh2 .body{justify-self:end;text-wrap:pretty}
@@ -570,6 +570,17 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 .cmds code.cl{font-family:var(--mono);font-size:15px;letter-spacing:normal}
 /* hero text pinned to the top, so the label and h1 start at the same spot on every product page */
 .cihero .wrap>:first-child{align-self:start;margin-top:18px}
+
+/* Type scale for small blocks (all product pages): label 11px mono caps .14em; title 17px medium; description 15px/1.5. Feature cards keep their larger tier (28px / 16px); mockup UI text inside panels is left as is */
+.cmds button span,section ul[role=tablist] li>button>p{font-size:15px;line-height:1.5}
+.lsteps b{font-family:var(--display);font-weight:500;font-size:17px;letter-spacing:-.005em;text-transform:none;margin-bottom:6px}
+.lsteps span{font-size:15px;line-height:1.5}
+.layers>div>p,.box.edge .caps span{font-size:15px}
+.dia .ins span,#bench .blist em.mono{letter-spacing:.14em}
+#bench .blist button b{font-size:17px;font-weight:500;letter-spacing:-.005em}
+.pname em,.tlx{font-size:11px}
+section ul li>button>p{font-size:15px;line-height:1.5}
+a.tl i.tlx{font-size:11px}
 </style>
 </head>
 <body>
@@ -755,9 +766,9 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
       <div class="term" role="tabpanel">
         <header class="mono"><span>~/acme/api</span><i aria-hidden="true"><b></b><b></b><b></b></i></header>
         <pre aria-live="polite"></pre>
-        <footer><a class="link" href="#">CLI reference</a><a class="link" href="#">API reference</a></footer>
       </div>
     </div>
+    <p class="aftl"><a class="link" href="#">CLI reference</a><a class="link" href="#">API reference</a></p>
   </div>
 </section>
 
@@ -782,7 +793,7 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
       <div><b>$0.042</b><p class="mono">Those six jobs on Depot CI</p></div>
       <div><b>$0</b><p class="mono">For idle time</p></div>
     </div>
-    <a class="link" href="#">View full pricing</a>
+    <p class="aftl"><a class="link" href="#">View full pricing</a></p>
   </div>
 </section>
 
@@ -1429,6 +1440,22 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 .cmds .sbar{position:absolute;left:0;top:0;width:2px;height:100%;z-index:2;pointer-events:none;transform:scaleY(0);transform-origin:top;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
 .cmds .cglow.onsel::after{opacity:0}   /* on the selected tab the filling bar replaces the light's own bar */
 @media (prefers-reduced-motion:reduce){.cmds .sbar{animation:none}}
+/* links under a panel sit together on the right */
+.aftl{display:flex;justify-content:flex-end;gap:32px;flex-wrap:wrap;margin:28px 0 0}
+/* agent loop: the same travelling light as the command tabs; it rests on the running step and slides to the hovered one */
+.lsteps{position:relative}
+.lsteps li{position:relative;z-index:1}
+.lsteps li.cglow{border:0!important;box-shadow:none}   /* the light is a list item: keep the row hairline off it, or the line travels with it */
+.lsteps .cglow{position:absolute;left:0;right:0;top:0;height:0;pointer-events:none;opacity:0;z-index:0;list-style:none;transition:transform .45s cubic-bezier(.2,.7,.2,1),height .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
+.lsteps .cglow.now{transition:opacity .3s ease}
+.lsteps .cglow::before{content:"";position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;opacity:.13;-webkit-mask:linear-gradient(90deg,#000 0,rgba(0,0,0,.4) 35%,rgba(0,0,0,.06) 80%,transparent 100%);mask:linear-gradient(90deg,#000 0,rgba(0,0,0,.4) 35%,rgba(0,0,0,.06) 80%,transparent 100%)}
+.lsteps .cglow::after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.lsteps button:not(.on):hover{background:transparent}
+.lsteps button:focus-visible{outline:none}
+@media (prefers-reduced-motion:reduce){.lsteps .cglow{transition:opacity .2s}}
+.lsteps button.on{background:transparent}
+.lsteps button::before{display:none}
+.lsteps li{position:relative;z-index:1}
 </style>
 <script>
 /* Command tabs rotate on their own, so every tab's terminal gets played: the bar fills while the terminal types, then for a short read,
@@ -1457,6 +1484,20 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
     new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!raf){ prev=0; raf=requestAnimationFrame(step) } },{threshold:.3}).observe(cli);
   });
 })();
+</script>
+<script>
+(function(){ const ul=document.querySelector('#loop .lsteps'); if(!ul) return;
+  const g=document.createElement('li'); g.className='cglow'; g.setAttribute('aria-hidden','true'); g.setAttribute('role','presentation'); ul.appendChild(g);
+  const bs=[...ul.querySelectorAll('button')]; let hov=null;
+  const to=(b)=>{ b=b||bs.find(x=>x.classList.contains('on')); if(!b){ g.style.opacity=0; return }
+    const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
+    const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;
+    g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
+    if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
+  bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)) });
+  ul.addEventListener('mouseleave',()=>{ hov=null; to(null) });
+  const mo=new MutationObserver(()=>{ if(!hov) to(null) }); bs.forEach(b=>mo.observe(b,{attributes:true,attributeFilter:['class']}));   /* watch only the step buttons, not the light itself */
+  new ResizeObserver(()=>to(hov)).observe(ul); addEventListener('load',()=>to(hov)) })();
 </script>
 </body>
 </html>

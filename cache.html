@@ -264,7 +264,7 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 @media(prefers-reduced-motion:reduce){.lane.dp .step .bar i,.badge::before{animation:none}}
 
 /* Section heads */
-.sh2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 64px;align-items:end;margin-bottom:clamp(44px,5vw,72px)}
+.sh2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 64px;align-items:last baseline;margin-bottom:clamp(44px,5vw,72px)}
 .sh2 .mono{grid-column:1/-1}
 .sh2 h2 .grey{display:block}
 .sh2 .body{justify-self:end;text-wrap:pretty}
@@ -609,7 +609,7 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 #why .tl{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:34px;height:150px;padding:24px 22px 20px;border-right:1px solid #222227;border-bottom:1px solid #222227;color:var(--body);transition:background .25s}
 #why .tlg{display:flex;align-items:center;height:28px;color:var(--ink)}#why .tlg svg{height:28px;width:auto;max-width:44px;display:block}#why .tlg.wide svg{height:44px;max-width:none;margin-left:-4px}
 #why .tl b{font-weight:400;font-family:var(--mono);font-size:13px;letter-spacing:.02em;text-transform:none;color:var(--grey);transition:color .25s}   /* small mono caption under each logo, in the tool's own capitalisation */
-#why .tlx{position:absolute;right:22px;bottom:22px;font-style:normal;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);opacity:0;transform:translateX(-4px);transition:opacity .25s,transform .25s}
+#why .tlx{position:absolute;right:22px;bottom:22px;font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);opacity:0;transform:translateX(-4px);transition:opacity .25s,transform .25s}
 #why .tl::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1);background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
 #why .tl:hover,#why .tl:focus-visible{background:rgba(255,255,255,.02);outline:none}
 #why .tl:hover b,#why .tl:focus-visible b{color:var(--ink)}
@@ -657,7 +657,7 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 #steps .slist button{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;gap:0;text-align:left;padding:26px 30px;background:none;border:0;cursor:pointer;color:var(--grey)}
 #steps .slist .sn{margin-bottom:10px;font-size:11px;letter-spacing:.12em;color:var(--grey)}
 #steps .slist b{font-weight:500;font-size:17px;letter-spacing:-.005em;color:var(--body);transition:color .25s}   /* sans titles: easier to read than mono */
-#steps .slist p{margin:5px 0 0;font-size:14px;line-height:1.4;color:var(--grey);transition:color .25s}   /* always shown, as in the standard tabs: switching only changes colour, nothing moves */
+#steps .slist p{margin:5px 0 0;font-size:15px;line-height:1.5;color:var(--grey);transition:color .25s}   /* always shown, as in the standard tabs: switching only changes colour, nothing moves */
 #steps .slist button[aria-selected=true] b{color:var(--ink)}
 #steps .slist button[aria-selected=true] .sn{background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:vstatic .5s steps(1,end) infinite}
 @media (prefers-reduced-motion:reduce){#steps .slist .sn,#steps .sbar,#steps .slist li.cglow::before,#steps .envs li.ok b::before{animation:none}}
@@ -823,6 +823,17 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 .cmds code.cl{font-family:var(--mono);font-size:15px;letter-spacing:normal}
 /* hero text pinned to the top, so the label and h1 start at the same spot on every product page */
 .cihero .wrap>:first-child{align-self:start;margin-top:18px}
+
+/* Type scale for small blocks (all product pages): label 11px mono caps .14em; title 17px medium; description 15px/1.5. Feature cards keep their larger tier (28px / 16px); mockup UI text inside panels is left as is */
+.cmds button span,section ul[role=tablist] li>button>p{font-size:15px;line-height:1.5}
+.lsteps b{font-family:var(--display);font-weight:500;font-size:17px;letter-spacing:-.005em;text-transform:none;margin-bottom:6px}
+.lsteps span{font-size:15px;line-height:1.5}
+.layers>div>p,.box.edge .caps span{font-size:15px}
+.dia .ins span,#bench .blist em.mono{letter-spacing:.14em}
+#bench .blist button b{font-size:17px;font-weight:500;letter-spacing:-.005em}
+.pname em,.tlx{font-size:11px}
+section ul li>button>p{font-size:15px;line-height:1.5}
+a.tl i.tlx{font-size:11px}
 </style>
 </head>
 <body>
@@ -884,7 +895,7 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
     <div>
       <p class="pname mono">Depot Cache</p>
       <h1><span class="nw">Build it once.</span> <span class="grey nw">Never again.</span></h1>
-      <p class="body" style="max-width:720px">Remote caching for Bazel, Go, Gradle, Turborepo, Nx, sccache, Pants, moonrepo and Maven, on your laptop or in any CI.</p>
+      <p class="body" style="max-width:29em;text-wrap:pretty">Remote caching for Bazel, Go, Gradle, Turborepo, Nx, sccache, Pants, moonrepo and Maven, on your laptop or in any CI.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#">Get started</a>
         <a class="btn btn-ghost" href="#">Read the docs</a>
@@ -994,9 +1005,9 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
       <div class="term" role="tabpanel">
         <header class="mono"><span>.bazelrc</span><i aria-hidden="true"><b></b><b></b><b></b></i></header>
         <pre aria-live="polite"></pre>
-        <footer><a class="link" href="#">Quickstart</a><a class="link" href="#">Integration guide</a></footer>
       </div>
     </div>
+    <p class="aftl"><a class="link" href="#">Quickstart</a><a class="link" href="#">Integration guide</a></p>
   </div>
 </section>
 
@@ -1363,6 +1374,8 @@ const F={bazel:'.bazelrc',turbo:'~/acme/web',nx:'~/acme/web',go:'~/acme/api',gra
 .cmds .sbar{position:absolute;left:0;top:0;width:2px;height:100%;z-index:2;pointer-events:none;transform:scaleY(0);transform-origin:top;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
 .cmds .cglow.onsel::after{opacity:0}   /* on the selected tab the filling bar replaces the light's own bar */
 @media (prefers-reduced-motion:reduce){.cmds .sbar{animation:none}}
+/* links under a panel sit together on the right */
+.aftl{display:flex;justify-content:flex-end;gap:32px;flex-wrap:wrap;margin:28px 0 0}
 </style>
 <script>
 /* Command tabs rotate on their own, so every tab's terminal gets played: the bar fills while the terminal types, then for a short read,
@@ -1372,11 +1385,12 @@ const F={bazel:'.bazelrc',turbo:'~/acme/web',nx:'~/acme/web',go:'~/acme/api',gra
     const bs=[...ul.querySelectorAll('button')]; if(bs.length<2) return;
     bs.forEach(b=>{ const i=document.createElement('i'); i.className='sbar'; i.setAttribute('aria-hidden','true'); b.parentElement.appendChild(i) });
     const bar=b=>b.parentElement.querySelector('.sbar'), sel=()=>Math.max(0,bs.findIndex(b=>b.getAttribute('aria-selected')==='true'));
-    const READ=3200; let auto=!still, vis=false, hover=false, last=performance.now(), t=0, tDone=0, pDone=0, cur=sel(), prev=0, raf=0;
+    const READ=3200, fixed=ul.hasAttribute('data-noauto'); let auto=!still&&!fixed, vis=false, hover=false, last=performance.now(), t=0, tDone=0, pDone=0, cur=sel(), prev=0, raf=0;
     new MutationObserver(()=>{ last=performance.now() }).observe(pre,{childList:true,subtree:true,characterData:true});
     const zero=()=>bs.forEach(b=>{ const s=bar(b); s.style.transition='none'; s.style.transform='scaleY(0)' });
     const reset=()=>{ cur=sel(); t=0; tDone=0; pDone=0; zero() };
     bs.forEach(b=>b.addEventListener('click',e=>{ if(!e.isTrusted) return; auto=false; requestAnimationFrame(()=>{ zero(); const s=bar(b); s.offsetHeight; s.style.transition=still?'none':'transform .55s cubic-bezier(.2,.7,.2,1)'; s.style.transform='scaleY(1)'; cur=sel() }) }));
+    /* fixed lists show no timer bar: the travelling light marks the selected tab */   /* data-noauto: this slider never rotates by itself; the selected tab simply shows its full bar */
     cli.addEventListener('mouseenter',()=>hover=true); cli.addEventListener('mouseleave',()=>hover=false);
     const g=()=>ul.querySelector('.cglow');
     const step=now=>{ raf=0; const dt=Math.min(64,now-(prev||now)); prev=now;

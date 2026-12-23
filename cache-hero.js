@@ -1,14 +1,19 @@
 /* Cache page hero object, kept in its own file so the hero can be worked on apart from the rest of cache.html (which Home 1's build generates).
    cache.html only holds <div id="cachehero" class="cicube portal"> and the <script src> that loads this.
    The renderer below is the CI page's Script renderer (the cheetah's), printing the home page's cube. */
-(function(){ const st=document.createElement('style'); st.textContent=`#cachehero .pstage{position:absolute;inset:-90px -70px -90px -120px}
+(function(){ const st=document.createElement('style'); st.textContent=`#cachehero .pstage{position:absolute;inset:-170px -70px -90px -120px;pointer-events:none}
 #cachehero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#cachehero .chcap{position:absolute;left:0;right:0;bottom:-6px;display:flex;justify-content:center;gap:14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin:0}
+#cachehero .chcap{position:absolute;left:0;right:0;top:0;display:flex;justify-content:flex-end;gap:14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin:0}
 #cachehero .chcap b{font-weight:400;color:var(--body);transition:color .3s}
+.chcap .spin{display:none;position:relative;align-self:center;width:10px;height:10px;margin-right:-6px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14);animation:chspin .8s linear infinite}
+.chcap .spin::after{content:'';position:absolute;inset:0;border-radius:50%;background-color:var(--violet,#a033ff);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 1.6px),#000 calc(100% - 1.5px)),conic-gradient(#000 0 30%,transparent 30%);-webkit-mask-composite:source-in;mask:radial-gradient(farthest-side,transparent calc(100% - 1.6px),#000 calc(100% - 1.5px)),conic-gradient(#000 0 30%,transparent 30%);mask-composite:intersect}   /* the arc carries the site's moving static, like the rails and scanners */
+.chcap.busy .spin{display:block}
+@keyframes chspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.chcap .spin,.chcap .spin::after{animation:none}}
 #cachehero .chcap b.hit{color:var(--ink)}
 `; document.head.appendChild(st);
   const box=document.querySelector('#cachehero'); if(!box) return;
-  box.dataset.zoom='1.55'; box.dataset.cx='.52'; box.dataset.cy='.47';
+  box.dataset.zoom='1.55'; box.dataset.cx='.52'; box.dataset.cy='.5306'; box.dataset.dy='25'   /* 25 px lower, at Gary's request */;
   box.insertAdjacentHTML('beforeend','<ul class="advlist" hidden><li><button type="button" class="advi" tabindex="-1">Cube</button></li></ul><i class="advfill" hidden></i>') })();
 (function(){
   const sec=document.querySelector('#cachehero'); if(!sec) return;
@@ -189,42 +194,61 @@
 
   /* Build it once, never again. Run 1: the cube is printed slowly, layer by layer, from the bottom up, under a bright print head,
      with the rest of it a faint ghost. Run 2: the same cube, straight from the cache, appears whole at once. A caption says which run. */
-  const PCYC=11.5, P_BUILD=5, P_HOLD1=6.3, P_OUT1=6.9, P_HIT=7.2, P_HOLD2=10.7;   // a 5 s print, between the first 6 s and the 3.8 s that felt rushed
+  const PCYC=8.8, P_BUILD=3.2, P_HOLD1=5.5, P_OUT1=6.1, P_HIT=5.8, P_HOLD2=8.0, P_CHG=1.0,   /* print 20% faster (4 s -> 3.2 s); everything after it moves up by the same 0.8 s */ P_CS=P_BUILD-.4;   // the charge-up starts 0.4 s before the last row prints   // a 5 s print, between the first 6 s and the 3.8 s that felt rushed
   // a smooth pyramid with a sharp tip, seen a little off-centre: a lit left face and a shadowed right face.
   // The layers come from the printing itself, not from steps, which Script turned into a layered cake.
-  const PA=[0,-54], PL=[-74,22], PF=[0,54], PR=[74,22];   // seen from its front corner and from above: the corner is the lowest point, and the base edges climb steeply enough that each row of text only steps in a little   // a flat base: Script ends every row on a letter, so a shallow slanted base turns into big steps; the front corner shows through the shading split instead
-  const HEX=[PL,PF,PR,PA], Y0=54, Y1=-54, NL=30, NLY=14;   // NLY: how many layers the print visibly pauses on
+  const PA=[0,-54], PL=[-72.9,16.4], PF=[-12.9,53.5], PR=[72.9,27.6];   /* turned 10° to the left: the front corner slides left, the lit face narrows and the shadowed face widens */   // seen from its front corner and from above: the corner is the lowest point, and the base edges climb steeply enough that each row of text only steps in a little   // a flat base: Script ends every row on a letter, so a shallow slanted base turns into big steps; the front corner shows through the shading split instead
+  const HEX=[PL,PF,PR,PA], Y0=54, Y1=-54, NL=30, NLY=20;   // NLY: how many layers the print visibly pauses on
   const hexPath=x=>{ x.beginPath(); HEX.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])); x.closePath() };
   let capRun=null, capState=null, capPhase='';
-  const PRINT=(x,P,T,CUBE)=>{ const u=T%PCYC, ga=x.globalAlpha;
-    let phase, prog=1, a=1;
-    if(u<P_BUILD){ phase='build'; const q=u/P_BUILD; const E=.06, lin=q<E?q*q/(2*E*(1-E)):q>1-E?1-(1-q)*(1-q)/(2*E*(1-E)):(q-E/2)/(1-E), LY=lin*NLY, f=LY%1;
-      prog=(Math.floor(LY)+f-.62*Math.sin(2*Math.PI*f)/(2*Math.PI))/NLY }   // a steady climb that eases a little into each layer and out again, like a printer laying one layer and moving up: never stopping, never rushing
+  const EXT=y=>{ let lo=1e9, hi=-1e9; for(let i=0;i<HEX.length;i++){ const [ax,ay]=HEX[i], [bx,by]=HEX[(i+1)%HEX.length]; if((y-ay)*(y-by)>0||ay===by) continue; const xx=ax+(bx-ax)*(y-ay)/(by-ay); lo=Math.min(lo,xx); hi=Math.max(hi,xx) } return lo<hi?[lo,hi]:[0,0] };
+  const PG={U:1,oy:0,rs:9,cx:0,sc:1}, BEAM={I:0,e:0}, BEAMC={c:document.createElement('canvas')}; BEAMC.x=BEAMC.c.getContext('2d');
+  // the beam: when the last row prints, a shaft of smooth light shoots from the tip into the sky, with fine static in its glow, like a light over the scan lines
+  const drawBeam=c=>{ if(!BEAM.I) return; const sx=Math.round(BEAM.tx!=null?BEAM.tx:(PG.cx+PG.U*PA[0])/PG.sc), sy=(PG.oy+PG.U*PA[1])/PG.sc+5, top=sy-BEAM.e*sy, H=sy-top, I=BEAM.I; if(H<2) return;
+    // the site's laser, stood upright: a violet line with grain and static, a soft violet glow, and three fainter lines beside it, fading as it climbs
+    c.save(); c.globalCompositeOperation='lighter';
+    const fadeAt=y=>Math.pow(Math.min(1,Math.max(0,(y/sy-.42)/.4)),1.3);   // gone well before the top of the stage, so the nav never cuts it off   // fades to nothing at the top of the stage, so it never ends on a hard edge
+    { const bw=24, bh=Math.ceil(sy), bc=BEAMC.c, bx=BEAMC.x; if(bc.width!==bw||bc.height!==bh){ bc.width=bw; bc.height=bh }   // its glow, made off screen so it fades smoothly upward with no bands
+      bx.globalCompositeOperation='source-over'; bx.clearRect(0,0,bw,bh); let g=bx.createLinearGradient(0,0,bw,0); g.addColorStop(0,'rgba(160,51,255,0)'); g.addColorStop(.5,'rgba(160,51,255,.34)'); g.addColorStop(1,'rgba(160,51,255,0)'); bx.fillStyle=g; bx.fillRect(0,top,bw,sy-top);
+      bx.globalCompositeOperation='destination-in'; g=bx.createLinearGradient(0,0,0,bh); g.addColorStop(.42,'rgba(0,0,0,0)'); g.addColorStop(.85,'rgba(0,0,0,1)'); bx.fillStyle=g; bx.fillRect(0,0,bw,bh);
+      c.globalAlpha=I; c.drawImage(bc,sx-bw/2,0) }
+    const LINES=[[-5,1,.35],[0,2,1],[6,1,.35]];   // centred on the tip: the main line with one faint echo on each side   // [offset, width, strength]: the main line and its fainter echoes
+    for(const [ox,wd,st] of LINES) for(let y=Math.floor(top);y<sy;y++){ const f=fadeAt(y)*st*I*Math.min(1,(sy-y)/10), n=Math.random(); if(n<.03) continue;   /* and it rises out of the tip's glow, not from a hard start */   // grain: every two pixels a new brightness, a few dropped out
+      const v=.55+.45*n; c.globalAlpha=Math.min(1,f*(n>.93?1.6:1)); const m=(v-.55)/.45; c.fillStyle='rgb('+Math.round(160+54*m)+','+Math.round(51+125*m)+',255)';   /* the site's violet, #a033ff, lifting to lilac on the brightest grains */ c.fillRect(sx-1+ox,y,wd,1) }
+    c.globalAlpha=1; const fy=sy-6, r=c.createRadialGradient(sx,fy,0,sx,fy,26); r.addColorStop(0,'rgba(225,205,255,'+(.6*I)+')'); r.addColorStop(.35,'rgba(170,90,255,'+(.28*I)+')'); r.addColorStop(1,'rgba(160,51,255,0)'); c.fillStyle=r; c.beginPath(); c.arc(sx,fy,26,0,Math.PI*2); c.fill();   // a small flare where it leaves the tip
+    c.restore() };   // set by draw each frame: units per pixel and where the rows of text fall, so each printed layer is exactly one row of text
+  const layers=()=>{ const h=PG.rs/PG.U, out=[]; for(let r=Math.floor((Y1*PG.U+PG.oy)/PG.rs)-1;r<=Math.ceil((Y0*PG.U+PG.oy)/PG.rs)+1;r++){ const y=(r*PG.rs-PG.oy)/PG.U; const [l,rr]=EXT(Math.max(Y1+.01,Math.min(Y0-.01,y))); if(y<Y1-h*.5||y>Y0+h*.5||rr-l<.5) continue; out.push([y-h/2,y+h/2,l-2,rr+2]) } return out.reverse() };   // bottom row first: [top, bottom, left, right]
+  let PSTART=null; const PRINT=(x,P,T,CUBE)=>{ if(PSTART===null||T<PSTART) PSTART=T; const u=still?P_HOLD2-.01:Math.min(T-PSTART,P_HOLD2-.01), ga=x.globalAlpha;   // plays once, from when the hero is first drawn, then holds on the finished pyramid with its beam lit
+    let phase, a=1, lf=0, li=0; const LY=layers(), NL2=LY.length, CUM=[0]; LY.forEach((q,i)=>CUM.push(CUM[i]+(q[3]-q[2])*.5+45));   /* each row's time is mostly fixed, a little longer for wider rows, so the climb keeps an even pace instead of rushing at the narrow top */
+    if(u<P_BUILD){ phase='build'; const sd=u/P_BUILD*CUM[NL2]; while(li<NL2-1&&CUM[li+1]<=sd) li++; lf=Math.min(1,(sd-CUM[li])/(CUM[li+1]-CUM[li])) }   // one row of text per pass: the nozzle lays each row in a single sweep, back and forth, at one steady speed
     else if(u<P_HIT){ phase='built' }                                                                      // the finished pyramid stays: it never vanishes after printing
     else if(u<P_HOLD2){ phase='hit' }                                                                      // run 2: served from cache, shown by a quick flash across the whole pyramid at once
     else { phase='hit'; a=Math.max(0,1-(u-P_HOLD2)/(PCYC-P_HOLD2)) }
     if(phase!==capPhase){ capPhase=phase; setCap(phase) }
     if(a<=0) return;
-    const yb=Y0-(Y0-Y1)*prog;
-    if(phase==='build'){
-      x.save(); P.flat(); x.globalAlpha=ga*.16*a; CUBE(x,P,0); x.restore();                                  // the ghost of what is still to print
-      x.save(); P.flat(); x.beginPath(); x.rect(-120,yb,240,200); x.clip(); x.globalAlpha=ga*a; CUBE(x,P,0); x.restore();   // what is printed so far
-      x.save(); P.flat(); hexPath(x); x.clip(); x.globalAlpha=ga*a; x.strokeStyle=cGrey(255); x.lineWidth=2.2;          // the print head: a bright line across the build front
-      x.beginPath(); x.moveTo(-60,yb); x.lineTo(60,yb); x.stroke();
-      const hx=-46+93*(.5+.5*Math.sin(T*9)); x.fillStyle=cGrey(255); x.fillRect(hx-3,yb-6,6,6); x.restore() }   // and its nozzle, running back and forth
+    if(phase==='build'&&NL2){
+      const [yt,ybb,ll,lr]=LY[li], dir=li%2, hx=dir?lr-(lr-ll)*lf:ll+(lr-ll)*lf;   // the row being laid, and where the nozzle is on it
+      const done=(xx)=>{ if(dir) xx.rect(hx,yt,120-hx,ybb-yt); else xx.rect(-120,yt,hx+120,ybb-yt) };
+      x.save(); P.flat(); x.beginPath(); x.rect(-120,ybb,240,200); done(x); x.clip(); x.globalAlpha=ga*a; CUBE(x,P,0); x.restore();   // what is printed so far: the rows below, and this row up to the nozzle; nothing shows ahead of it
+      x.save(); P.flat(); x.beginPath(); x.moveTo(PA[0],PA[1]); x.lineTo(PL[0],PL[1]); x.lineTo(PF[0],PF[1]); x.closePath(); x.clip(); x.beginPath(); done(x); x.clip();   // on the lit face only, the freshly laid stretch glows hot just behind the nozzle
+      { const g=x.createLinearGradient(hx,0,hx+(dir?40:-40),0); g.addColorStop(0,'rgba(255,255,255,.5)'); g.addColorStop(1,'rgba(255,255,255,0)'); x.globalAlpha=ga*a; x.fillStyle=g; x.fillRect(-120,yt,240,ybb-yt) } x.restore();
+      x.save(); P.flat(); hexPath(x); x.clip(); x.globalAlpha=ga*a; x.fillStyle=cGrey(255); x.fillRect(hx-2,yt,4,ybb-yt); x.restore() }   // the nozzle: one bright point on that row
     else { x.save(); P.flat(); x.globalAlpha=ga*a; CUBE(x,P,0);
-      if(phase==='hit'){ const fl=Math.max(0,1-(u-P_HIT)/.7); if(fl>0){ hexPath(x); x.globalAlpha=ga*a*.55*fl*fl; x.fillStyle=cGrey(255); x.fill() } }   // the flash: all of it at once, fading in 0.7 s
       x.restore() }
+    { const c=(u-P_CS)/P_CHG; if(c>=0&&c<1.3){ x.save(); P.flat(); const e=Math.min(1,c), ef=.75*e+.25*e*e*(3-2*e), yf=Y0+6-(Y0-Y1+10)*ef, fade=c<1?1:1-(c-1)/.3;   // the charge-up: one even wave of light climbs from base to tip at a steady pace, then fires the beam
+      hexPath(x); x.clip(); x.globalAlpha=ga*a*fade; const T2=24, g=x.createLinearGradient(0,yf-3,0,yf+T2); g.addColorStop(0,'rgba(255,255,255,0)'); g.addColorStop(3/(T2+3),'rgba(255,255,255,.7)'); g.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=g; x.fillRect(-120,yf-3,240,T2+3); x.restore() } }   // a bright front with a soft tail of fixed length, so every row lights and settles the same way   // the flash: all of it at once, fading in 0.7 s
+    BEAM.I=0; if(u>=P_CS+P_CHG*.92){ const k=Math.min(1,Math.max(0,u-P_CS-P_CHG)/.6), pulse=phase==='hit'?Math.max(0,1-(u-P_HIT)/.8):0; BEAM.e=1-Math.pow(1-k,3); BEAM.I=a*(.8+.2*Math.max(1-k,pulse)) }   // the beam is drawn as real light over the text, not as text: see drawBeam
     x.globalAlpha=ga };
-  function setCap(phase){ if(!capRun) return;
+  let capBox=null;
+  function setCap(phase){ if(!capRun) return; capBox.classList.toggle('busy',phase==='build');   // the spinner turns only while it builds
     if(phase==='build'){ capRun.textContent='Run 1'; capState.textContent='Building, layer by layer'; capState.className='' }
     else if(phase==='built'){ capRun.textContent='Run 1'; capState.textContent='Built · cached'; capState.className='' }
     else if(phase==='hit'){ capRun.textContent='Run 2'; capState.textContent='From cache · instant'; capState.className='hit' } }
-  { const c=document.createElement('p'); c.className='chcap mono'; c.innerHTML='<span></span><b></b>'; sec.appendChild(c); capRun=c.firstChild; capState=c.lastChild; setCap('build') }
+  { const c=document.createElement('p'); c.className='chcap mono'; c.innerHTML='<span></span><i class="spin" aria-hidden="true"></i><b></b>'; sec.appendChild(c); capBox=c; capRun=c.firstChild; capState=c.lastChild; setCap('build') }
   { const PYR=(x,P)=>{ P.flat();
       const F=(pts,g)=>{ x.fillStyle=g; x.beginPath(); pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])); x.closePath(); x.fill() };
       F([PA,PL,PF],cLin(x,0,-54,0,54,236,214));     // the left face, in the light: a flat face under one light is nearly even, so only a faint falloff toward the ground
-      F([PA,PF,PR],cLin(x,0,-54,0,54,104,90));      // the right face, in shadow, just as even
+      F([PA,PF,PR],cLin(x,0,-54,0,54,128,112));     // the right face, in shadow, just as even, but bright enough to read as half of the same pyramid
       // fade each face into the dark along its base edge, so the row ends there (where Script steps) melt away instead of showing as a staircase
       const fadeEdge=(face,p,q)=>{ const dx=q[0]-p[0], dy=q[1]-p[1], L=Math.hypot(dx,dy); let nx=-dy/L, ny=dx/L; if(ny>0){ nx=-nx; ny=-ny }   // the normal pointing up, into the face
         const mx=(p[0]+q[0])/2, my=(p[1]+q[1])/2, W=7, g=x.createLinearGradient(mx,my,mx+nx*W,my+ny*W);
@@ -242,7 +266,11 @@
     const sc=w>1280?1280/w:1, rw=Math.max(2,Math.round(w*sc)), rh=Math.max(2,Math.round(h*sc));
     if(rw!==RW||rh!==RH){ RW=rw; RH=rh; lc.width=off.width=RW; lc.height=off.height=RH; img=octx.createImageData(RW,RH); hotI=null; qb=new Int16Array(RW*RH) }
     const T=still?3.1:now/1000, mr=still||prev===step?1:Math.min(1,(now-t0)/mDur()), m=cEase(mr), tr=document.documentElement.dataset.morph||'wipe', tb=tr==='fade'?Math.sin(Math.PI*m):0;
-    const Z=+(sec.dataset.zoom||1), U=Math.min(RH*.92,RW*.36)/100*.9*Z, cx=RW*(+(sec.dataset.cx||.5)), cy=RH*(+(sec.dataset.cy||.5));   /* the CI hero shows the cube larger, set a little left and up */
+    const Z=+(sec.dataset.zoom||1), U=Math.min(RH*.92,RW*.36)/100*.9*Z, cx=RW*(+(sec.dataset.cx||.5)), cy=RH*(+(sec.dataset.cy||.5))+(+(sec.dataset.dy||0))*sc;
+    { const cp=sec.querySelector('.chcap'), cv=sec.querySelector('canvas'); if(cp&&cv){ const cr=cv.getBoundingClientRect(), br=sec.getBoundingClientRect(), S=([px,py])=>[(cx+U*px)/sc+cr.left-br.left,(cy+U*2+U*py)/sc+cr.top-br.top], [fx,fy]=S(PF), [rx,ry]=S(PR), h=cp.offsetHeight, k=cp.children;
+      if(k.length){ const w=k[k.length-1].getBoundingClientRect().right-k[0].getBoundingClientRect().left; cp._w=Math.max(cp._w||0,w) }   // sized for the longest caption, so it never jumps between runs
+      const xl=br.width-(cp._w||0), GAP=80, room=xl-GAP-fx, yMin=room<=0?fy+14:fy-room*(fy-ry)/(rx-fx), yt=Math.max(fy-h,yMin);   // keep 80 px clear of the right face edge: the faint row ends run past it
+      cp.style.transform='translateY('+yt.toFixed(1)+'px)' } }   /* tucked under the right face: the caption's bottom sits level with the pyramid's bottom corner, right-aligned in the empty space below the sloping edge */ PG.U=U; PG.oy=cy+U*2; PG.rs=9*sc; PG.cx=cx; PG.sc=sc;   /* the CI hero shows the cube larger, set a little left and up */
     const mkP=s=>({plane(d,k){k=(k||1)*s;lx.setTransform(1,0,0,1,0,0);lx.translate(cx,cy+d*U*k);lx.transform(1,0,SL,SQ,0,0);lx.scale(U*k,U*k)}, flat(){lx.setTransform(U*s,0,0,U*s,cx,cy+U*2*s)}}), P=mkP(1);
     lx.setTransform(1,0,0,1,0,0); lx.globalAlpha=1; lx.globalCompositeOperation='source-over'; lx.fillStyle='#000'; lx.fillRect(0,0,RW,RH);
     const grab=()=>lx.getImageData(0,0,RW,RH).data, blank=()=>{ lx.setTransform(1,0,0,1,0,0); lx.globalAlpha=1; lx.globalCompositeOperation='source-over'; lx.fillStyle='#000'; lx.fillRect(0,0,RW,RH) }; let L;
@@ -280,15 +308,15 @@
       const NB=16, B=Array.from({length:NB},()=>[]), al=B.map((_,i)=>.16+.84*Math.pow(i/(NB-1),1.2)),   /* sixteen even steps of brightness, so the light changes smoothly */ ip=0, fp=0, cyc=(T/7)%1, wy=gr?(cyc*cyc*(3-2*cyc))*(w+h+600)-300:-1e4;   /* the text stays put; a broad, soft light drifts diagonally across the form, easing in and out, every seven seconds */
       const isMk=k=>L[k]>150&&L[k+2]>=30&&L[k+2]<=80, BARS=[];   /* per text column: the centre of each bar of the Depot mark, and whether it is the short bar */
       for(let c=0;c*CW<w;c++){ const px=Math.min(RW-1,(c*CW*sc)|0), runs=[]; let t=-1, sh=0; for(let y=0;y<=RH;y++){ const k=(y*RW+px)*4, on=y<RH&&isMk(k); if(on){ if(t<0){t=y;sh=0} if(L[k+2]<55) sh++ } else if(t>=0){ runs.push([(t+y-1)/2/sc, sh>(y-t)/2]); t=-1 } } BARS.push(runs) }
-      for(let r=0;r*RS<h+RS*2;r++){ const y0=r*RS, ln=TXT.length, st=r*53+ip; let lastLift=0, lastB=0; const cells=[];
-        for(let c=0;c*CW<w;c++){ const x=c*CW-fp; if(x<0) continue; const px=Math.min(RW-1,(x*sc)|0), py=Math.min(RH-1,(y0*sc)|0), l0=L[(py*RW+px)*4]/255; let vy=py, vm=l0*255; if(l0<.07){ let up=0, dn=0; for(let d=-7;d<=7;d++){ const q=Math.min(RH-1,Math.max(0,py+d)), v=L[(q*RW+px)*4]; if(d<0) up=Math.max(up,v); if(d>0) dn=Math.max(dn,v); if(v>vm){vm=v;vy=q} } if(Math.min(up,dn)<18) vm=0 }   /* a row that lands on a thin seam between faces borrows the face just beside it, so no row goes missing and the gaps stay even */
-          const ix=st+c, ch=TXT[ix%ln], ok=vm>=18, seam=l0<.07, l=seam?vm/255*.12:l0,   /* a row on a gap between faces is kept but very faint, so the gaps read as even dark lines; upright gaps stay empty columns */ o=vy*RW*4, ls=(L[o+Math.max(0,px-3)*4]+L[o+px*4]*2+L[o+Math.min(RW-1,px+3)*4])/1020, gl=.17*Math.exp(-Math.pow((x*.8+y0-wy)/170,2))*(.55+.45*l);
+      const RX={}; for(let r=0;r*RS<h+RS*2;r++){ const y0=r*RS, ln=TXT.length, st=r*53+ip; let lastLift=0, lastB=0; const cells=[];
+        for(let c=0;c*CW<w;c++){ const x=c*CW-fp; if(x<0) continue; const px=Math.min(RW-1,(x*sc)|0), py=Math.min(RH-1,(y0*sc)|0); let l0=L[(py*RW+px)*4]/255, edge=false; const ea=L[(py*RW+Math.max(0,px-2))*4], eb=L[(py*RW+Math.min(RW-1,px+2))*4]; if(l0>=.07&&Math.min(ea,eb)<18&&l0*255<Math.max(ea,eb)*.9){ l0=Math.max(ea,eb)/255; edge=true }   /* a letter on the soft outer edge takes the light and lift of its face, so no dim letter hangs off the outline */ let vy=py, vm=l0*255; if(l0<.07){ let up=0, dn=0; for(let d=-7;d<=7;d++){ const q=Math.min(RH-1,Math.max(0,py+d)), v=L[(q*RW+px)*4]; if(d<0) up=Math.max(up,v); if(d>0) dn=Math.max(dn,v); if(v>vm){vm=v;vy=q} } if(Math.min(up,dn)<18) vm=0 }   /* a row that lands on a thin seam between faces borrows the face just beside it, so no row goes missing and the gaps stay even */
+          const ix=st+c, ch=TXT[ix%ln], ok=vm>=18, seam=l0<.07, l=seam?vm/255*.12:l0,   /* a row on a gap between faces is kept but very faint, so the gaps read as even dark lines; upright gaps stay empty columns */ o=vy*RW*4, ls=edge?l0:(L[o+Math.max(0,px-3)*4]+L[o+px*4]*2+L[o+Math.min(RW-1,px+3)*4])/1020, gl=0;   /* no drifting light on this hero: it brightened the shadowed face as it passed, so each face now keeps one steady shade */
           const mk=ok&&BARS[c]&&BARS[c].some(([yc,sh])=>{ const q=yc/RS; return sh?(r===Math.floor(q-.5)||r===Math.floor(q-.5)+1):Math.abs(r-Math.round(q))<=1 }), inMk=ok&&isMk((py*RW+px)*4);   /* long bars: three bright lines, the short bar: two; inside the mark letters keep the line of the text beside them */
           cells.push({x,ch,ix,ok,seam,v:Math.min(1,l*.92+gl),f:l,lift:ls*RS*.6,mk,inMk}) }
-        const runs=[]; for(let i=0;i<cells.length;){ if(!cells[i].ok){ i++; continue } let j=i; while(j<cells.length&&cells[j].ok) j++; for(let k=i;k<j;k++) cells[k].run=j-i; runs.push([i,j]); i=j }   /* how wide the object is where each letter sits */
+        const runs=[]; for(let i=0;i<cells.length;){ if(!cells[i].ok){ i++; continue } let j=i; while(j<cells.length&&cells[j].ok) j++; for(let k=i;k<j;k++) cells[k].run=j-i; if(j-i>2){ for(const [e,n] of [[i,i+1],[j-1,j-2]]){ cells[e].lift=cells[n].lift; cells[e].v=Math.max(cells[e].v,cells[n].v) } }   /* the first and last letter of a row sit on the same line as their neighbours */ runs.push([i,j]); i=j }   /* how wide the object is where each letter sits */
         // Words, not letters, for the light: no letter is ever dropped, and each stretch of a word on one face takes one brightness
         for(let i=0;i<cells.length;){ if(cells[i].ch===' '){ i++; continue } let j=i; while(j<cells.length&&cells[j].ch!==' ') j++; let wd=cells.slice(i,j); i=j;
-          const inn=wd.reduce((n,q)=>n+(q.ok?1:0),0); if(!inn) continue; wd=wd.filter(q=>q.ok);   /* the outline stays exact: only letters on the object are set, so the shape stays clean */
+          const inn=wd.reduce((n,q)=>n+(q.ok?1:0),0); if(!inn) continue; wd=wd.filter(q=>q.ok); for(const q of wd){ const a=RX[y0]; if(a){ a[0]=Math.min(a[0],q.x); a[1]=Math.max(a[1],q.x) } else RX[y0]=[q.x,q.x] }   /* the outline stays exact: only letters on the object are set, so the shape stays clean */
           if((((wd[0].ix*2654435761+r*40503)>>>0)%1000)/1000<tb*.3) continue;   /* while one object changes into the next, whole words drop out, never single letters */
           /* letters on a gap between faces keep their own faint light, so every gap shows */
           // one brightness per stretch of a word; a word only splits where it crosses a real edge between faces, so faces stay crisp but the light stops flickering letter by letter
@@ -300,6 +328,8 @@
       const ramp=t=>{ const st=[[0,[124,66,226]],[.45,[168,96,255]],[.75,[214,176,255]],[1,INK]];   /* violet in the shadows, lilac in the mid tones, white on the brightest letters */ let k=0; while(k<st.length-2&&t>st[k+1][0]) k++; const [t0,c0]=st[k], [t1,c1]=st[k+1], u=Math.max(0,Math.min(1,(t-t0)/(t1-t0))); return c0.map((v,j)=>Math.round(v+(c1[j]-v)*u)) };
       for(let i=0;i<NB;i++){ const q=B[i]; if(!q.length) continue; const base='rgba('+ramp(i/(NB-1)).join(',')+','+al[i]+')', sky='rgba('+SKY.join(',')+','+Math.min(1,al[i]*1.15)+')';
         for(let u=0;u<q.length;u+=3){ ctx.fillStyle=(i>=5&&fk(q[u+1],q[u+2])<.07)?sky:base; ctx.fillText(q[u],q[u+1],q[u+2]) } }
+      { const ks=Object.keys(RX).map(Number).sort((a,b)=>a-b).slice(0,2); BEAM.tx=ks.length?ks.reduce((m,k)=>m+(RX[k][0]+RX[k][1]+CW)/2,0)/ks.length:null }   // the tip as it is actually drawn: the middle of the top two rows of letters
+      drawBeam(ctx);
       return }
     for(let y=0;y<RH;y++){ const o=y*RW;
       for(let x=0;x<RW;x++){ const l=L[(o+x)*4]/255, lit=l>.24?1:0;

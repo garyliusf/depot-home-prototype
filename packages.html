@@ -264,7 +264,7 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 @media(prefers-reduced-motion:reduce){.lane.dp .step .bar i,.badge::before{animation:none}}
 
 /* Section heads */
-.sh2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 64px;align-items:end;margin-bottom:clamp(44px,5vw,72px)}
+.sh2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 64px;align-items:last baseline;margin-bottom:clamp(44px,5vw,72px)}
 .sh2 .mono{grid-column:1/-1}
 .sh2 h2 .grey{display:block}
 .sh2 .body{justify-self:end;text-wrap:pretty}
@@ -653,7 +653,9 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 #repos .vr-list li:last-child{border-bottom:0}
 #repos .vr-list li span{display:flex;align-items:baseline;gap:0 8px;white-space:nowrap}#repos .vr-list i{font-style:normal;color:#5d5d66}
 #repos .vfeat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin-top:72px}
-#repos .vfeat div{position:relative;padding-top:22px;border-top:1px solid #2c2c31}
+#repos .vfeat div{position:relative}   /* no tab-like hairline: a grey type label, as in the diagrams, names each repository type */
+.vfeat div::before{display:none!important}
+.vfeat .vk{display:block;margin:0 0 12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
 #repos .vfeat b{display:block;font-weight:500;font-size:17px;letter-spacing:-.005em;color:var(--ink);margin-bottom:8px}
 #repos .vfeat p{margin:0;font-size:15px;line-height:1.5;color:var(--grey)}
 @media (max-width:900px){#repos .vrep{grid-template-columns:1fr;gap:40px}#repos .ln,#repos .lnx,#repos .ljoin{display:none}#repos .vfeat{grid-template-columns:1fr;gap:32px;margin-top:56px}}
@@ -679,7 +681,9 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 #policy .pc.ck[data-st=served] .pc-s,#policy .pc.ck[data-st=private] .pc-s{color:#8fe3b5}#policy .pc.ck[data-st=served] .pc-s::before,#policy .pc.ck[data-st=private] .pc-s::before{background:#8fe3b5}
 #policy .pc.ck[data-st=held] .pc-s{color:#ffbe5a}#policy .pc.ck[data-st=held] .pc-s::before{background:#ffbe5a}
 #policy .pc.ck[data-st=blocked] .pc-s{color:#ff8a8a}#policy .pc.ck[data-st=blocked] .pc-s::before{background:#ff8a8a}
-#policy .pchk.focus .pc:not(.in){opacity:.32}
+#policy .pchk.focus .pc:not(.in){opacity:.38}   /* clearly behind the rows the policy decides */
+#policy .pchk.focus .pc:not(.in) .pc-s{color:#6b6b73!important}
+#policy .pchk.focus .pc:not(.in) .pc-s::before{background:#4a4a52!important}   /* and their status loses its colour, so only the decided rows keep green, amber or red */
 #policy .slist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;position:relative}
 #policy .slist li{flex:1;display:flex;border-bottom:1px solid #2c2c31;position:relative;z-index:1}#policy .slist li:last-child{border-bottom:0}
 #policy .slist button{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;text-align:left;padding:24px 30px;background:none;border:0;cursor:pointer;color:var(--grey)}
@@ -694,7 +698,7 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 @media (max-width:900px){#policy .stp{grid-template-columns:1fr}#policy .spanel{border-right:0;border-bottom:1px solid #2c2c31}}
 
 /* trusted publishing: the exchange as five steps, a light walks along them */
-#publish .pflow{border:1px solid #2c2c31;margin-bottom:24px;position:relative}
+#publish .pflow{border:1px solid #2c2c31;border-top:0;margin-top:0;position:relative}   /* joined to the bottom of the tabs box, so it reads as what the selected tab does */
 #publish .pflow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 #publish .pflow li{position:relative;padding:22px 22px 24px;border-left:1px solid #222227;transition:opacity .4s}
 #publish .pflow li:first-child{border-left:0}
@@ -703,11 +707,72 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 #publish .pflow b{display:block;font-weight:400;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);transition:color .3s}
 #publish .pflow li.on b{color:var(--ink)}
 #publish .pflow span{display:block;margin-top:8px;font-size:12px;color:var(--grey);text-transform:none;letter-spacing:.01em}
-#publish .pflow.direct li.x{opacity:.12}
-#publish .pf-note{position:absolute;left:20%;right:20%;top:50%;transform:translateY(-50%);margin:0;text-align:center;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--body);opacity:0;pointer-events:none;transition:opacity .3s}   /* sits over the three steps Depot CI skips */
-#publish .pflow.direct .pf-note{opacity:1}
+/* Depot CI: the three exchange steps give way to one step, the token Depot CI hands the job */
+/* the workflow files: only the lines that replace a stored secret stand out */
+#publish .term pre{color:#7a7a82}
+#publish .term pre .hl{color:var(--ink);background:rgba(255,255,255,.07);box-shadow:-6px 0 0 rgba(255,255,255,.07),6px 0 0 rgba(255,255,255,.07)}
+#publish .pflow.direct~.x,#publish .cli:has(.pflow.direct) .term pre .hl{background:rgba(160,51,255,.16);box-shadow:-6px 0 0 rgba(160,51,255,.16),6px 0 0 rgba(160,51,255,.16)}
+#publish .sh2 .subl{justify-self:end;max-width:100%}
+#publish .sh2 .subl .body{justify-self:auto}
+#publish .sh2 .subl .link{display:inline-block;margin-top:20px}
+#publish .term footer{padding-top:18px;padding-bottom:18px}
+/* violet is Depot's: on GitHub Actions and GitLab the light is white static, only Depot CI lights violet; the others use the page grey */
+#publish .pflow:not(.direct) li::before{background-color:#6b6b73;filter:grayscale(1)}
+#publish .pflow li.alt{display:none;grid-column:2 / 5}
+#publish .pflow .od,#publish .pflow.direct .ox{display:none}
+#publish .pflow.direct .od{display:block}   /* on Depot CI the job asks for nothing, it just runs */
+#publish .pflow.direct li.x{display:none}
+#publish .pflow.direct li.alt{display:block;animation:pfin .4s ease both}
+@keyframes pfin{from{opacity:0}to{opacity:1}}
+
 #publish .cmds{display:flex;flex-direction:column}#publish .cmds li{flex:1;display:flex}
-@media (max-width:900px){#publish .pflow ol{grid-template-columns:1fr}#publish .pflow li{border-left:0;border-top:1px solid #222227}#publish .pflow li:first-child{border-top:0}#publish .pf-note{position:static;padding:0 22px 16px}}
+/* the steps live inside the selected tab: a short vertical list under its description, the light walking down */
+#publish .pflow{border:0;margin:-4px 22px 22px 24px}
+#publish .pflow ol{grid-template-columns:1fr}
+#publish .pflow li{padding:7px 0 7px 16px;border:0;display:flex;gap:14px;align-items:baseline}
+#publish .pflow li.alt{grid-column:auto}
+#publish .pflow.direct li.alt{display:flex}
+#publish .pflow li::before{left:0;right:auto;top:0;bottom:0;width:2px;height:auto;transform:scaleY(0);transform-origin:top}
+#publish .pflow li.on::before{transform:scaleY(1)}
+#publish .pflow li::after{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:#2c2c31;z-index:-1}
+#publish .pflow b{flex:none;width:150px}
+#publish .pflow span{margin-top:0}
+/* calmer: the steps are one line of names, lit one after another; no descriptions, no track */
+#publish .pflow{margin:0}   /* sits in the file's footer bar */
+#publish .pflow ol{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 0}
+#publish .pflow li,#publish .pflow.direct li.alt{display:flex;flex:none;padding:0;gap:0;align-items:center;border:0}
+#publish .pflow.direct li.x,#publish .pflow li.alt{display:none}
+#publish .pflow.direct li.alt{display:flex}
+#publish .pflow li span{display:none!important}
+#publish .pflow li::before{display:none}
+#publish .pflow b{width:auto;font-size:11px;letter-spacing:.08em;color:#55555d;transition:color .3s}
+#publish .pflow li.on b{color:var(--ink)}
+#publish .pflow.direct li.on b{color:#c6a8ff}
+/* one static line along the footer's top edge grows to the lit step: grey for GitHub and GitLab, violet for Depot CI */
+#publish .term footer{position:relative}
+#publish .pfline{position:absolute;left:0;top:-1px;height:2px;width:0;background-color:#8a8a92;background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;filter:grayscale(1);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+#publish .pfline.d{background-color:var(--violet);filter:none}
+#publish .pfline.now{transition:none}
+@media (prefers-reduced-motion:reduce){#publish .pfline{animation:none;transition:none}}
+/* steps span the full footer as equal cells split by hairlines; the line fills each cell as it lights */
+#publish .term footer:has(.pflow){padding:0}
+#publish .pflow{width:100%}
+#publish .pflow ol{display:grid!important;width:100%;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-flow:row;gap:0}
+#publish .pflow.direct ol{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#publish .pflow li,#publish .pflow.direct li.alt{padding:18px 16px 18px 20px;justify-content:flex-start;grid-column:auto!important;min-width:0}
+#publish .pflow ol>li+li{border-left:0!important}
+/* segmented line: each step owns a short stretch of the top edge, split by small gaps, and fills with static as it lights */
+#publish .term footer:has(.pflow){border-top-color:transparent}
+#publish .pfline{display:none}
+#publish .pflow ol>li{position:relative}
+#publish .pflow ol>li::before{content:''!important;display:block!important;position:absolute;left:0;right:10px;top:-1px;bottom:auto;height:1px;width:auto;background:#2c2c31;transform:none;animation:none;filter:none}
+#publish .pflow ol>li:last-child::before{right:0}
+#publish .pflow ol>li::after{content:''!important;display:block!important;position:absolute;left:0;right:10px;top:-1px;bottom:auto;width:auto;z-index:1;height:2px;background-color:#8a8a92;background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;filter:grayscale(1);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+#publish .pflow ol>li:last-child::after{right:0}
+#publish .pflow ol>li.on::after{transform:scaleX(1)}
+#publish .pflow.direct ol>li::after{background-color:var(--violet);filter:none}
+@media (max-width:700px){#publish .pflow ol>li::before,#publish .pflow ol>li::after{right:0}#publish .pflow ol,#publish .pflow.direct ol{grid-template-columns:1fr!important}#publish .pflow ol>li+li{border-left:0!important;border-top:1px solid #222227}}
+@media (max-width:560px){#publish .pflow li{display:block}#publish .pflow span{margin-top:4px}}
 
 /* migration: three stages, each with its own picture; the active one fills its bar, then hands over */
 #migrate .mig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #2c2c31}
@@ -717,7 +782,7 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 #migrate .mg-k{margin:0 0 10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);transition:color .3s}
 #migrate .mg-d{margin:0;min-height:4.4em;font-size:15px;line-height:1.45;color:var(--grey);transition:color .3s}
 #migrate .mg.on{background:#0b0b0d}#migrate .mg.on .mg-k{color:var(--ink)}#migrate .mg.on .mg-d{color:var(--body)}
-#migrate .mgd{margin-top:28px;display:flex;flex-direction:column;align-items:center;opacity:.45;transition:opacity .4s}
+#migrate .mgd{margin-top:28px;display:flex;flex-direction:column;align-items:center;opacity:.7;transition:opacity .4s}
 #migrate .mg.on .mgd{opacity:1}
 #migrate .mc{display:flex;gap:6px}
 #migrate .mc span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--body);border:1px solid #2c2c31;padding:5px 8px}
@@ -729,6 +794,17 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 #migrate .mb-v{border-color:#6b4aa0}
 #migrate .mb-old{border-style:dashed}
 #migrate .mrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}#migrate .mrow .mb{min-width:0;flex:1}
+/* migrate diagrams: one box size, the Virtual endpoint visibly fans out to its sources, all three diagrams start on the same line */
+#migrate .mg-d{min-height:2.9em}
+#migrate .mb,#migrate .mrow .mb{flex:none;width:112px;min-width:0;padding:9px 4px}
+#migrate .mb b{white-space:nowrap}
+#migrate .mb em{white-space:nowrap;position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);margin:0}   /* the note sits under its box, so every box stays one size */
+#migrate .mrow{padding-bottom:22px}
+#migrate .mrow{position:relative;width:max-content;padding-top:12px;flex-wrap:nowrap}
+#migrate .mbar{margin:0}   /* the timer bar sits on the cell's top edge, like every other section */
+#migrate .mrow::before{content:"";position:absolute;top:0;left:56px;right:56px;height:1px;background:#3a3a41}
+#migrate .mrow .mb{position:relative}
+#migrate .mrow .mb::before{content:"";position:absolute;top:-13px;left:50%;width:1px;height:12px;background:#3a3a41}
 @media (max-width:900px){#migrate .mig{grid-template-columns:1fr}#migrate .mg{border-left:0;border-top:1px solid #2c2c31}#migrate .mg:first-child{border-top:0}#migrate .mg-d{min-height:0}}
 
 /* pricing: three figures, units in the lilac static */
@@ -886,6 +962,17 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 .cmds code.cl{font-family:var(--mono);font-size:15px;letter-spacing:normal}
 /* hero text pinned to the top, so the label and h1 start at the same spot on every product page */
 .cihero .wrap>:first-child{align-self:start;margin-top:18px}
+
+/* Type scale for small blocks (all product pages): label 11px mono caps .14em; title 17px medium; description 15px/1.5. Feature cards keep their larger tier (28px / 16px); mockup UI text inside panels is left as is */
+.cmds button span,section ul[role=tablist] li>button>p{font-size:15px;line-height:1.5}
+.lsteps b{font-family:var(--display);font-weight:500;font-size:17px;letter-spacing:-.005em;text-transform:none;margin-bottom:6px}
+.lsteps span{font-size:15px;line-height:1.5}
+.layers>div>p,.box.edge .caps span{font-size:15px}
+.dia .ins span,#bench .blist em.mono{letter-spacing:.14em}
+#bench .blist button b{font-size:17px;font-weight:500;letter-spacing:-.005em}
+.pname em,.tlx{font-size:11px}
+section ul li>button>p{font-size:15px;line-height:1.5}
+a.tl i.tlx{font-size:11px}
 </style>
 </head>
 <body>
@@ -954,11 +1041,7 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
       </div>
       <p class="mono fine">No credit card required · 7-day free trial</p>
     </div>
-    <div class="preq" role="img" aria-label="Example package requests from thirteen package formats, each served by Depot Packages from a private repository or a cache of the public registry.">
-      <div class="pq-top mono"><span>packages.depot.dev/&lt;org-id&gt;</span><span class="pq-live">Requests</span></div>
-      <div class="pq-win"><div class="pq-rows mono"></div></div>
-      <div class="pq-foot mono"><span><b>13</b> formats</span><span>One endpoint per ecosystem</span></div>
-    </div>
+    <div id="pkghero" class="cicube portal" aria-hidden="true"><div class="pstage"><canvas></canvas></div></div>
   </div>
 </section>
 
@@ -986,9 +1069,9 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
       </div>
     </div>
     <div class="vfeat">
-      <div><b>Private repositories</b><p>Publish internal libraries with the package managers you already use. Access follows your organization roles, with overwrites off by default.</p></div>
-      <div><b>Built-in package caches</b><p>Cache npm, PyPI, Maven Central, crates.io, Debian and more without creating a repository. Cached files keep builds running when an upstream goes down.</p></div>
-      <div><b>Virtual repositories</b><p>Combine private and cached sources behind one URL per ecosystem, right alongside Depot CI and your container builds.</p></div>
+      <div><span class="vk mono">Publish</span><b>Private repositories</b><p>Publish internal libraries with the package managers you already use. Access follows your organization roles, with overwrites off by default.</p></div>
+      <div><span class="vk mono">Install faster</span><b>Built-in package caches</b><p>Cache npm, PyPI, Maven Central, crates.io, Debian and more without creating a repository. Cached files keep builds running when an upstream goes down.</p></div>
+      <div><span class="vk mono">One URL</span><b>Virtual repositories</b><p>Combine private and cached sources behind one URL per ecosystem, so every team installs from the same place, right alongside Depot CI and your container builds.</p></div>
     </div>
   </div>
 </section>
@@ -1002,17 +1085,17 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
     </div>
     <div class="cli">
       <ul class="cmds" role="tablist" aria-label="Package ecosystems">
-        <li><button role="tab" aria-selected="true" data-k="npm"><code>npm</code><span>Configure npm, pnpm, Yarn or Bun with one Depot CLI command.</span></button></li>
-        <li><button role="tab" aria-selected="false" data-k="python"><code>Python</code><span>Use uv, pip or Poetry with the built-in PyPI cache, or one index for private and public.</span></button></li>
-        <li><button role="tab" aria-selected="false" data-k="cargo"><code>Cargo</code><span>Route crates.io through the built-in cache, and host private crates beside it.</span></button></li>
-        <li><button role="tab" aria-selected="false" data-k="apt"><code>Debian</code><span>Install with apt through built-in caches. RPM and Alpine work too.</span></button></li>
+        <li><button role="tab" aria-selected="true" data-k="npm"><code>npm</code><span>Configure npm, pnpm, Yarn Classic or Bun with one Depot CLI command.</span></button></li>
+        <li><button role="tab" aria-selected="false" data-k="python"><code>Python</code><span>Point uv, pip or Poetry at one index for your private packages and PyPI.</span></button></li>
+        <li><button role="tab" aria-selected="false" data-k="cargo"><code>Cargo</code><span>Route crates.io through the built-in cache, or add a private registry for your own crates.</span></button></li>
+        <li><button role="tab" aria-selected="false" data-k="apt"><code>Debian</code><span>Install with apt through built-in Debian and Ubuntu caches. RPM and Alpine work too.</span></button></li>
       </ul>
       <div class="term" role="tabpanel">
         <header class="mono"><span>~/acme/web</span><i aria-hidden="true"><b></b><b></b><b></b></i></header>
         <pre aria-live="polite"></pre>
-        <footer><a class="link" href="https://depot.dev/docs/packages/authentication">Set up local development</a></footer>
       </div>
     </div>
+    <p class="aftl"><a class="link" href="https://depot.dev/docs/packages/authentication">Set up local development</a></p>
   </div>
 </section>
 
@@ -1028,13 +1111,13 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
         <div class="sp on">
           <header class="mono"><span>npm install · team</span><span>Policy check</span></header>
           <div class="pchk mono">
-          <div class="pc" data-f="" data-st="served"><span class="pc-n">react <i>19.2.0</i></span><span class="pc-r">No matching rules</span><b class="pc-s">Served</b></div>
-          <div class="pc" data-f="1 3" data-st="held"><span class="pc-n">vite <i>8.4.0</i></span><span class="pc-r">Published 2 days ago · minimum age 7 days</span><b class="pc-s">Held</b></div>
-          <div class="pc" data-f="0" data-st="blocked"><span class="pc-n">flatmap-stream <i>0.1.1</i></span><span class="pc-r">Malicious package</span><b class="pc-s">Blocked</b></div>
+          <div class="pc" data-f="1 3" data-st="served"><span class="pc-n">typescript <i>7.1.2</i></span><span class="pc-r">Published 4 days ago · exempt from minimum age</span><b class="pc-s">Served</b></div>
+          <div class="pc" data-f="1" data-st="held"><span class="pc-n">vite <i>8.4.5</i></span><span class="pc-r">Published 1 day ago · minimum release age 7d</span><b class="pc-s">Held</b></div>
+          <div class="pc" data-f="0 3" data-st="blocked"><span class="pc-n">flatmap-stream <i>0.1.1</i></span><span class="pc-r">Malicious package</span><b class="pc-s">Blocked</b></div>
           <div class="pc" data-f="0" data-st="blocked"><span class="pc-n">minimist <i>1.2.5</i></span><span class="pc-r">Critical severity · fixed in 1.2.6</span><b class="pc-s">Blocked</b></div>
-          <div class="pc" data-f="2" data-st="private"><span class="pc-n">@acme/ui <i>2.4.0</i></span><span class="pc-r">npmjs versions excluded · from internal</span><b class="pc-s">Served</b></div>
+          <div class="pc" data-f="2" data-st="private"><span class="pc-n">acme-tokens <i>1.8.0</i></span><span class="pc-r">npmjs versions excluded · from internal</span><b class="pc-s">Served</b></div>
           </div>
-          <footer class="mono pstat"><span>OSV.dev sync <b>Hourly</b></span><span>Rule scopes <b>3</b></span><span>Confusion protection <b>On</b></span></footer>
+          <footer class="mono pstat"><span>OSV.dev sync <b>Hourly</b></span><span>Minimum age <b>7d</b></span><span>Confusion protection <b>On</b></span></footer>
         </div>
       </div>
       <ul class="slist" role="tablist" aria-label="Dependency policies">
@@ -1055,28 +1138,30 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
       <h2>No stored secrets. <span class="grey">Publish from CI.</span></h2>
       <p class="body">Trusted publishing swaps your CI job’s identity for short-lived publish credentials, scoped to the workflows and packages you choose.</p>
     </div>
-    <div class="pflow" aria-label="How trusted publishing works">
-      <ol class="mono">
-        <li><b>CI job</b><span>Requests an ID token</span></li>
+    <div class="cli">
+      <ul class="cmds" role="tablist" aria-label="CI providers" data-noauto>
+        <li><button role="tab" aria-selected="true" data-k="gha"><code>GitHub Actions</code><span>Scope publishing to your release workflow. npm swaps the job’s identity for short-lived credentials.</span></button></li>
+        <li><button role="tab" aria-selected="false" data-k="gitlab"><code>GitLab CI/CD</code><span>Restrict releases to protected branches. uv publishes with the job’s ID token, no stored secret.</span></button></li>
+        <li><button role="tab" aria-selected="false" data-k="depot"><code>Depot CI</code><span>Use your existing Depot CI token. Trusted jobs get DEPOT_TOKEN, with no extra secret to manage.</span></button></li>
+      </ul>
+      <div class="term" role="tabpanel">
+        <header class="mono"><span>.github/workflows/release.yml</span><i aria-hidden="true"><b></b><b></b><b></b></i></header>
+        <pre aria-live="polite"></pre>
+        <footer>
+          <div class="pflow" aria-label="How trusted publishing works">
+        <ol class="mono">
+        <li><b>CI job</b><span class="ox">Requests an ID token</span><span class="od">Runs your release workflow</span></li>
+        <li class="alt"><b>DEPOT_TOKEN</b><span>Supplied to the job by Depot CI, so no token exchange is needed</span></li>
         <li class="x"><b>ID token</b><span>Signed by your CI provider</span></li>
         <li class="x"><b>Trust policy</b><span>Checks workflow and package rules</span></li>
         <li class="x"><b>Short-lived token</b><span>Expires after 15 minutes</span></li>
         <li><b>Publish</b><span>Uploads to your private repository</span></li>
       </ol>
-      <p class="pf-note mono">Depot CI uses its supplied token instead of this exchange</p>
     </div>
-    <div class="cli">
-      <ul class="cmds" role="tablist" aria-label="CI providers">
-        <li><button role="tab" aria-selected="true" data-k="depot"><code>Depot CI</code><span>Use your existing Depot CI token. Trusted jobs get DEPOT_TOKEN, with no extra secret to manage.</span></button></li>
-        <li><button role="tab" aria-selected="false" data-k="gha"><code>GitHub Actions</code><span>Scope publishing to your release workflow. npm swaps the job’s identity for short-lived credentials.</span></button></li>
-        <li><button role="tab" aria-selected="false" data-k="gitlab"><code>GitLab CI/CD</code><span>Restrict releases to protected branches. uv publishes with the job’s ID token, no stored secret.</span></button></li>
-      </ul>
-      <div class="term" role="tabpanel">
-        <header class="mono"><span>.depot/workflows/release.yml</span><i aria-hidden="true"><b></b><b></b><b></b></i></header>
-        <pre aria-live="polite"></pre>
-        <footer><a class="link" href="#">Set up trusted publishing</a></footer>
+        </footer>
       </div>
     </div>
+    <p class="aftl"><a class="link" href="#">Set up trusted publishing</a></p>
   </div>
 </section>
 
@@ -1085,19 +1170,24 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
   <div class="wrap">
     <div class="sh2">
       <h2>Migrate at your pace. <span class="grey">No cutover.</span></h2>
-      <p class="body">Move off self-hosted or legacy registries without a company-wide cutover, and with no servers to run.</p>
+      <p class="body">Move off self-hosted or legacy registries without a company-wide cutover or any servers to run.</p>
     </div>
-    <div class="mig">
-      <div class="mg on" data-m="0"><i class="mbar"></i><p class="mono mg-k">Today</p><p class="mg-d">Teams install and publish against your current registry.</p>
-        <div class="mgd mono"><div class="mc"><span>npm</span><span>pnpm</span><span>Yarn</span></div><i class="mv"></i><div class="mb"><b>current registry</b><span>Existing</span></div></div></div>
-      <div class="mg" data-m="1"><i class="mbar"></i><p class="mono mg-k">Bridge</p><p class="mg-d">Add your current registry as a Cache upstream beside a new Private repository, then point clients at one Virtual endpoint.</p>
-        <div class="mgd mono"><div class="mc"><span>npm</span><span>pnpm</span><span>Yarn</span></div><i class="mv"></i><div class="mb mb-v"><b>team</b><span>Virtual</span></div><i class="mv"></i>
-          <div class="mrow"><div class="mb"><b>internal</b><span>Private</span></div><div class="mb mb-old"><b>legacy</b><span>Cache</span><em>upstream credentials in Depot</em></div><div class="mb"><b>npmjs</b><span>Cache</span></div></div></div></div>
-      <div class="mg" data-m="2"><i class="mbar"></i><p class="mono mg-k">Done</p><p class="mg-d">Publish new versions to Depot and remove the old upstream when you’re ready. Client URLs stay the same.</p>
-        <div class="mgd mono"><div class="mc"><span>npm</span><span>pnpm</span><span>Yarn</span></div><i class="mv"></i><div class="mb mb-v"><b>team</b><span>Virtual</span></div><i class="mv"></i>
-          <div class="mrow"><div class="mb"><b>internal</b><span>Private</span></div><div class="mb"><b>npmjs</b><span>Cache</span></div></div></div></div>
+    <div class="mshift">
+      <div class="mcanvas">
+        <canvas aria-hidden="true"></canvas>
+        <div class="mlbl mono ml-c"><b>npm · pnpm · Yarn · Bun</b><span>your clients</span></div>
+        <div class="mlbl mono ml-d"><b>packages.depot.dev/&lt;org-id&gt;/npm/team</b><span>Depot · Virtual endpoint</span></div>
+        <div class="mlbl mono ml-p"><b>Depot</b><span>Private + npm cache</span></div>
+        <div class="mlbl mono ml-r"><b>your registry</b><span class="mrs">Self-hosted</span></div>
+        <div class="mmeter mono"><span>Served from Depot storage</span><b><i class="mpct">0</i>%</b></div>
+      </div>
+      <ol class="mphases" role="tablist" aria-label="Migration steps">
+        <li><button type="button" role="tab" aria-selected="true" data-p="0"><span class="mt2">Today</span><span class="md">Clients install and publish against the registry you run today.</span></button></li>
+        <li><button type="button" role="tab" aria-selected="false" data-p="1"><span class="mt2">Bridge</span><span class="md">Point installs at one Depot endpoint. New packages publish to a Private repository, and your registry stays behind it as a Cache upstream.</span></button></li>
+        <li><button type="button" role="tab" aria-selected="false" data-p="2"><span class="mt2">Done</span><span class="md">Once everything you still install lives in Depot, remove the old upstream. The install URL never changes.</span></button></li>
+      </ol>
     </div>
-    <p class="aftl"><a class="link" href="#">Connect a custom upstream</a></p>
+    <p class="aftl"><a class="link" href="https://depot.dev/docs/packages/repositories#add-a-custom-upstream">Connect a custom upstream</a></p>
   </div>
 </section>
 
@@ -1437,6 +1527,91 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 .cmds .sbar{position:absolute;left:0;top:0;width:2px;height:100%;z-index:2;pointer-events:none;transform:scaleY(0);transform-origin:top;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
 .cmds .cglow.onsel::after{opacity:0}   /* on the selected tab the filling bar replaces the light's own bar */
 @media (prefers-reduced-motion:reduce){.cmds .sbar{animation:none}}
+/* links under a panel sit together on the right */
+.aftl{display:flex;justify-content:flex-end;gap:32px;flex-wrap:wrap;margin:28px 0 0}
+
+/* Migrate: traffic shift. Install streaks move from your own registry to Depot as the steps play */
+#migrate .mshift{border:1px solid #2c2c31}
+#migrate .mcanvas{position:relative;height:400px;border-bottom:1px solid #2c2c31;overflow:hidden}
+#migrate .mcanvas canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#migrate .mlbl{position:absolute;font-size:11px;line-height:1.5;pointer-events:none;transition:opacity .6s ease}
+#migrate .mlbl b{display:block;font-weight:400;font-size:13px;color:var(--ink);white-space:nowrap}
+#migrate .mlbl span{display:block;margin-top:3px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);white-space:nowrap}
+#migrate .ml-c{left:28px;top:50%;transform:translateY(-50%)}
+#migrate .ml-d{left:47%;top:calc(30% - 62px);transform:translateX(-50%);text-align:center}
+#migrate .ml-p{right:28px;top:30%;transform:translateY(-50%);text-align:right}
+#migrate .ml-r{right:28px;top:72%;transform:translateY(-50%);text-align:right}
+#migrate .ml-r b{transition:color .5s}
+#migrate .ml-r.gone b{color:#55555d;text-decoration:line-through;text-decoration-color:#55555d}
+#migrate .ml-d,#migrate .ml-p{opacity:0}
+#migrate .mshift.on-d .ml-d,#migrate .mshift.on-d .ml-p{opacity:1}
+#migrate .mmeter{position:absolute;left:28px;bottom:22px;display:flex;align-items:baseline;gap:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+#migrate .mmeter b{font-weight:400;font-size:20px;letter-spacing:0;color:var(--ink)}
+#migrate .mphases{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
+#migrate .mphases li+li{border-left:1px solid #2c2c31}
+#migrate .mphases button{position:relative;display:block;width:100%;height:100%;padding:24px 28px 28px;background:none;border:0;text-align:left;cursor:pointer;font:inherit}
+#migrate .mphases button::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+#migrate .mphases button[aria-selected=true]::before{transform:none;animation:vstatic .5s steps(1,end) infinite}
+#migrate .mphases li:first-child button::before{background-color:#8a8a92;filter:grayscale(1)}
+#migrate .mk{display:block;margin:0 0 10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#55555d;transition:color .3s}
+#migrate .md{display:block;font-size:15px;line-height:1.5;color:#55555d;transition:color .3s;text-wrap:pretty}
+#migrate .mphases button[aria-selected=true] .mk{color:var(--ink)}
+#migrate .mphases button[aria-selected=true] .md{color:var(--body)}
+#migrate .mphases button:hover .md{color:var(--body)}
+@media (max-width:820px){#migrate .mcanvas{height:340px}#migrate .ml-d{display:none}#migrate .mphases{grid-template-columns:1fr}#migrate .mphases li+li{border-left:0;border-top:1px solid #2c2c31}}
+@media (prefers-reduced-motion:reduce){#migrate .mphases button::before{transition:none;animation:none}}
+#migrate .mlbl b{text-transform:none;letter-spacing:0}
+#migrate .mmeter i{font-style:normal}
+#migrate .mphases button{display:flex;flex-direction:column;justify-content:flex-start}
+#migrate .mphases button:focus{outline:none}
+#migrate .mphases button:focus-visible{outline:1px solid var(--violet);outline-offset:-1px}
+
+/* Repositories, Publishing and Migrate headers: heading and subtitle stacked and centred on the page. Other sections keep the standard heading-left, subtitle-right row */
+#repos .sh2,#migrate .sh2,#publish .sh2{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
+#repos .sh2 h2,#migrate .sh2 h2,#publish .sh2 h2{margin-left:auto;margin-right:auto}
+#repos .sh2 .body,#migrate .sh2 .body,#publish .sh2 .body{justify-self:auto;margin:24px auto 0;max-width:40em;text-wrap:balance}
+
+/* Publishing: providers as a horizontal tab row on top, like the case studies; the steps strip sits right under it, above the file */
+#publish .cli{grid-template-columns:1fr}
+#publish .cmds{display:grid!important;grid-template-columns:repeat(3,1fr);flex-direction:row;border-bottom:1px solid #2c2c31}
+#publish .cmds>li{display:block!important;flex:none}
+#publish .cmds .cglow,#publish .cmds .sbar{display:none!important}
+#publish .cmds>li+li{border-left:1px solid #2c2c31}
+#publish .cmds button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:96px;padding:0 16px;background:none!important;text-align:center}
+#publish .cmds button::before{display:none!important}
+#publish .cmds button span{display:none}
+#publish .cmds button code{font-size:17px;color:var(--grey);transition:color .2s}
+#publish .cmds button:hover code,#publish .cmds button[aria-selected=true] code{color:var(--ink)}
+#publish .cmds button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+#publish .cmds button[aria-selected=true]::after{transform:none;animation:vstatic .5s steps(1,end) infinite}
+#publish .cmds li:not(:has([data-k=depot])) button::after{background-color:#8a8a92;filter:grayscale(1)}
+#publish .term{border-top:0}
+#publish .term footer{order:-1;border-top:0!important;border-bottom:1px solid #2c2c31}
+#publish .term>header{order:0}
+#publish .term pre{order:1}
+@media (max-width:720px){#publish .cmds button{height:64px}#publish .cmds button code{font-size:14px}}
+/* the step segments run along the strip's bottom edge, so they don't double up with the tab underline above */
+#publish .pflow ol>li::before,#publish .pflow ol>li::after{top:auto!important;bottom:-1px!important}
+#publish .term footer{border-bottom-color:transparent!important}
+/* hierarchy: provider tabs lead; the steps strip is a quieter progress row; the file name is quietest */
+#publish .cmds button code{font-size:17px}
+#publish .pflow li,#publish .pflow.direct li.alt{padding:12px 16px 12px 20px!important}
+#publish .pflow b{font-size:10px!important;letter-spacing:.12em;color:#4a4a52!important}
+#publish .pflow li.on b{color:#9a9aa2!important}
+#publish .pflow li.now b{color:var(--ink)!important}
+#publish .pflow.direct li.on b{color:#a99ac9!important}
+#publish .pflow.direct li.now b{color:#d9c8ff!important}
+#publish .pflow ol>li::before{background:#1c1c20!important;filter:none!important;animation:none!important;height:1px!important}
+#publish .pflow ol>li::after{height:1px!important;opacity:.7}
+#publish .term footer{background:#08080a}
+
+/* type scale for small blocks: label 11px mono uppercase .14em; title 17px medium; description 15px/1.5 */
+.cmds button span,#policy ul[role=tablist] button p{font-size:15px!important;line-height:1.5!important}
+#pricing .pstats p.mono{letter-spacing:.14em}
+#migrate .mt2{display:block;margin:0 0 8px;font-size:17px;font-weight:500;letter-spacing:-.005em;color:#55555d;transition:color .3s}
+#migrate .mphases button[aria-selected=true] .mt2{color:var(--ink)}
+#migrate .mphases button:hover .mt2{color:var(--body)}
+#migrate .mmeter,#migrate .mlbl span{letter-spacing:.14em}
 </style>
 <script>
 /* Command tabs rotate on their own, so every tab's terminal gets played: the bar fills while the terminal types, then for a short read,
@@ -1446,11 +1621,12 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
     const bs=[...ul.querySelectorAll('button')]; if(bs.length<2) return;
     bs.forEach(b=>{ const i=document.createElement('i'); i.className='sbar'; i.setAttribute('aria-hidden','true'); b.parentElement.appendChild(i) });
     const bar=b=>b.parentElement.querySelector('.sbar'), sel=()=>Math.max(0,bs.findIndex(b=>b.getAttribute('aria-selected')==='true'));
-    const READ=3200; let auto=!still, vis=false, hover=false, last=performance.now(), t=0, tDone=0, pDone=0, cur=sel(), prev=0, raf=0;
+    const READ=3200, fixed=ul.hasAttribute('data-noauto'); let auto=!still&&!fixed, vis=false, hover=false, last=performance.now(), t=0, tDone=0, pDone=0, cur=sel(), prev=0, raf=0;
     new MutationObserver(()=>{ last=performance.now() }).observe(pre,{childList:true,subtree:true,characterData:true});
     const zero=()=>bs.forEach(b=>{ const s=bar(b); s.style.transition='none'; s.style.transform='scaleY(0)' });
     const reset=()=>{ cur=sel(); t=0; tDone=0; pDone=0; zero() };
     bs.forEach(b=>b.addEventListener('click',e=>{ if(!e.isTrusted) return; auto=false; requestAnimationFrame(()=>{ zero(); const s=bar(b); s.offsetHeight; s.style.transition=still?'none':'transform .55s cubic-bezier(.2,.7,.2,1)'; s.style.transform='scaleY(1)'; cur=sel() }) }));
+    /* fixed lists show no timer bar: the travelling light marks the selected tab */   /* data-noauto: this slider never rotates by itself; the selected tab simply shows its full bar */
     cli.addEventListener('mouseenter',()=>hover=true); cli.addEventListener('mouseleave',()=>hover=false);
     const g=()=>ul.querySelector('.cglow');
     const step=now=>{ raf=0; const dt=Math.min(64,now-(prev||now)); prev=now;
@@ -1514,7 +1690,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const lightPath=(k,t0)=>{ const p=P[k]; at(t0,()=>src[k].classList.add('on')); at(t0+120,()=>p.h.classList.add('on')); at(t0+360,()=>p.v.classList.add('on')); at(t0+600,()=>{ J.classList.add('on'); H2.classList.add('on') }) };   /* the package travels from its source into the endpoint */
   function clearPaths(){ [H2,J,P.internal.h,P.internal.v,P.npmjs.h,P.npmjs.v].forEach(e=>e.classList.remove('on','bad')); Object.values(src).forEach(c=>c.classList.remove('on','bad')); X.classList.remove('on') }
   function reset(){ li.forEach(r=>r.classList.remove('on','done','ex')); clearPaths(); glow(null); st.textContent='npm install'; st.classList.remove('fin') }
-  function finish(){ li.forEach(r=>{ r.classList.remove('on'); r.classList.add('done') }); li[3].classList.add('ex'); clearPaths(); glow(null); st.textContent='4 installed · 1 excluded'; st.classList.add('fin') }
+  function finish(){ li.forEach(r=>{ r.classList.remove('on'); r.classList.add('done') }); li[3].classList.add('ex'); clearPaths(); glow(null); st.textContent='4 installed · npmjs acme-tokens excluded'; st.classList.add('fin') }
   function run(){ running=true; reset(); let t=500;
     li.forEach((r,i)=>{ const k=r.dataset.s, conf=i===3;
       at(t,()=>{ li.forEach(x=>x.classList.remove('on')); clearPaths(); r.classList.add('on'); glow(r); st.textContent='Resolving '+r.querySelector('span').firstChild.textContent.trim() });
@@ -1531,7 +1707,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 /* Terminal tabs (package managers, and the release workflows): each tab types its session. Commands and config from the Depot Packages docs; output is sample */
 function pkgTerm(id,S,F,first,onShow){ const sec=document.getElementById(id); if(!sec) return;
   const pre=sec.querySelector('.term pre'), hd=sec.querySelector('.term header span'), btns=[...sec.querySelectorAll('.cmds button')], still=matchMedia('(prefers-reduced-motion: reduce)').matches; let tm=[];
-  const lines=k=>S[k].map(([t,x])=>t==='c'?'<span class="p">$ </span><span class="c">'+x+'</span>':t==='cm'?'<span class="cm">'+x+'</span>':t==='ok'?'<span class="ok">'+x+'</span>':x);
+  const lines=k=>S[k].map(([t,x])=>t==='c'?'<span class="p">$ </span><span class="c">'+x+'</span>':t==='cm'?'<span class="cm">'+x+'</span>':t==='ok'?'<span class="ok">'+x+'</span>':t==='hl'?x.replace(/^( *)(.*)$/,'$1<span class="hl">$2</span>'):x);
   /* held at the height of the longest session, so the box never grows while one types out */
   function lock(){ const keep=pre.innerHTML; pre.style.minHeight=''; let m=0; Object.keys(S).forEach(k=>{ pre.innerHTML=lines(k).join('\n'); m=Math.max(m,pre.offsetHeight) }); pre.innerHTML=keep; pre.style.minHeight=m+'px' }
   lock(); addEventListener('resize',lock); if(document.fonts) document.fonts.ready.then(lock);
@@ -1546,28 +1722,35 @@ function pkgTerm(id,S,F,first,onShow){ const sec=document.getElementById(id); if
   hd.textContent=F[first] }
 (function(){ const O='<span class="url">&lt;org-id&gt;</span>', P='https://packages.depot.dev/'+O;
   pkgTerm('ways',{
-    npm:[['cm','# log in once, then point npm at the built-in npmjs cache'],['c','depot login'],['c','depot packages configure npm --org '+O+' --repository npmjs'],['c','npm install lodash'],['o','added 1 package in 640ms'],['ok','found 0 vulnerabilities'],['cm','# pnpm, Yarn or Bun: swap npm for your client']],
+    npm:[['cm','# log in once, then point npm at your team repository'],['c','depot login'],['c','depot packages configure npm --org '+O+' --repository team'],['c','npm install lodash'],['o','added 1 package in 640ms'],['ok','found 0 vulnerabilities'],['cm','# pnpm, Yarn Classic or Bun: swap npm for your client']],
     python:[['cm','# pyproject.toml'],['y','[[tool.uv.index]]'],['y','name = "depot"'],['y','url = "'+P+'/pypi/team/simple/"'],['y','default = true'],['c','export UV_INDEX_DEPOT_USERNAME=__token__'],['c','export UV_INDEX_DEPOT_PASSWORD="$DEPOT_TOKEN"'],['c','uv sync'],['o','Resolved 24 packages in 312ms'],['ok','Installed 24 packages in 41ms']],
-    cargo:[['cm','# Cargo 1.79+: adds a registry named depot to ~/.cargo/config.toml'],['c','depot packages configure cargo --org '+O+' --repository crates-io'],['c','export CARGO_REGISTRIES_DEPOT_TOKEN="$DEPOT_TOKEN"'],['c','cargo add serde --registry depot'],['o','    Updating `depot` index'],['o','      Adding serde v1.0.217 to dependencies'],['c','cargo build'],['ok','    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.12s']],
+    cargo:[['cm','# Cargo 1.79+: routes crates.io through Depot'],['c','depot packages configure cargo --org '+O+' --repository crates-io'],['c','cargo add serde'],['o','    Updating `depot` index'],['o','      Adding serde v1.0.230 to dependencies'],['c','cargo build'],['ok','    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.12s']],
     apt:[['cm','# writes the apt source and credentials for you'],['c','depot packages configure apt --org '+O+' --repository debian --suite bookworm'],['c','sudo apt-get update'],['o','Get:1 '+P+'/debian/debian bookworm InRelease [151 kB]'],['c','sudo apt-get install -y curl'],['ok','Setting up curl (7.88.1-10+deb12u8) ...']]
-  },{npm:'~/acme/web',python:'~/acme/api',cargo:'~/acme/engine',apt:'~'},'npm');
+  },{npm:'~/acme/web',python:'~/acme/api',cargo:'~/acme/engine',apt:'~/acme/infra'},'npm');
   const flow=document.querySelector('#publish .pflow');
+  if(flow){ const ft=flow.closest('footer'), ln=document.createElement('i'); ln.className='pfline'; ln.setAttribute('aria-hidden','true'); ft.appendChild(ln);
+    let lastN=-1; const draw=()=>{ const on=[...flow.querySelectorAll('li.on')], f=ft.getBoundingClientRect(); ln.classList.toggle('d',flow.classList.contains('direct'));
+      if(on.length<lastN) { ln.classList.add('now'); ln.style.width='0px'; ln.offsetWidth; ln.classList.remove('now') }
+      lastN=on.length; const last=on[on.length-1]; ln.style.width=last?(last.getBoundingClientRect().right-f.left)+'px':'0px' };
+    new MutationObserver(draw).observe(flow,{subtree:true,attributes:true,attributeFilter:['class']}); addEventListener('resize',draw) }
   pkgTerm('publish',{
-    depot:[['cm','# .depot/workflows/release.yml'],['y','on:'],['y','  push:'],['y',"    tags: ['v*']"],['y','jobs:'],['y','  publish:'],['y','    runs-on: depot-ubuntu-latest'],['y','    steps:'],['y','      - uses: actions/checkout@v5'],['y','      - run: |'],['y',"          echo '//packages.depot.dev/"+O+"/npm/internal/:_authToken=${DEPOT_TOKEN}' &gt;&gt; ~/.npmrc"],['y','      - run: npm publish'],['cm','# package.json: publishConfig.registry = '+P+'/npm/internal/']],
-    gha:[['cm','# .github/workflows/release.yml'],['y','on:'],['y','  push:'],['y',"    tags: ['v*']"],['y','jobs:'],['y','  publish:'],['y','    runs-on: ubuntu-latest'],['y','    permissions:'],['y','      contents: read'],['y','      id-token: write'],['y','    steps:'],['y','      - uses: actions/checkout@v5'],['y','      - uses: actions/setup-node@v5'],['y','        with:'],['y','          node-version: 24'],['y','      - run: npm publish'],['cm','# npm 11.5.1+ exchanges the job’s ID token for you']],
-    gitlab:[['cm','# .gitlab-ci.yml'],['y','publish:'],['y','  id_tokens:'],['y','    PACKAGES_DEPOT_DEV_ID_TOKEN:'],['y','      aud: packages.depot.dev'],['y','  rules:'],['y','    - if: $CI_COMMIT_REF_PROTECTED == "true"'],['y','  script:'],['y','    - uv build'],['y','    - uv publish --trusted-publishing always'],['y','        --publish-url '+P+'/pypi/internal/legacy/'],['cm','# uv 0.8.18+ on GitLab CI/CD']]
-  },{depot:'.depot/workflows/release.yml',gha:'.github/workflows/release.yml',gitlab:'.gitlab-ci.yml'},'depot',k=>flow&&flow.classList.toggle('direct',k==='depot'));
+    depot:[['cm','# .depot/workflows/release.yml'],['y','jobs:'],['y','  publish:'],['y','    runs-on: depot-ubuntu-latest'],['y','    steps:'],['y','      - run: |'],['hl','          echo "//packages.depot.dev/'+O+'/npm/internal/:_authToken=${DEPOT_TOKEN}" &gt;&gt; ~/.npmrc'],['y','      - run: npm publish'],['cm','# no secret to store: Depot CI supplies DEPOT_TOKEN']],
+    gha:[['cm','# .github/workflows/release.yml'],['y','jobs:'],['y','  publish:'],['y','    runs-on: ubuntu-latest'],['y','    permissions:'],['hl','      id-token: write'],['y','    steps:'],['cm','      # checkout, setup-node (Node 24)'],['y','      - run: npm publish'],['cm','# npm 11.5.1+ exchanges the job’s ID token for you']],
+    gitlab:[['cm','# .gitlab-ci.yml'],['y','publish:'],['hl','  id_tokens:'],['hl','    PACKAGES_DEPOT_DEV_ID_TOKEN:'],['hl','      aud: packages.depot.dev'],['y','  rules:'],['y','    - if: $CI_COMMIT_REF_PROTECTED == "true"'],['y','  script:'],['y','    - uv build'],['y','    - uv publish --trusted-publishing always'],['y','        --publish-url '+P+'/pypi/internal/legacy/'],['cm','# uv 0.8.18+ on GitLab CI/CD']]
+  },{depot:'.depot/workflows/release.yml',gha:'.github/workflows/release.yml',gitlab:'.gitlab-ci.yml'},'gha',k=>{ if(!flow) return; flow.classList.toggle('direct',k==='depot'); flow.dispatchEvent(new Event('pf:reset')) });
 })();
 
 /* Trusted publishing flow: a light walks the five steps. On Depot CI the job goes straight to Publish */
 (function(){ const flow=document.querySelector('#publish .pflow'); if(!flow) return;
-  const li=[...flow.querySelectorAll('li')], still=matchMedia('(prefers-reduced-motion: reduce)').matches; let k=-1, vis=false, tmr=0;
-  if(still){ li.forEach(x=>x.classList.add('on')); return }
-  function step(){ const path=flow.classList.contains('direct')?[0,4]:[0,1,2,3,4]; const at=path.indexOf(k);
-    if(at===-1||at===path.length-1){ li.forEach(x=>x.classList.remove('on')); k=path[0] } else k=path[at+1];
-    li[k].classList.add('on'); return k===path[path.length-1] }
-  const loop=()=>{ tmr=0; if(!vis) return; const end=step(); tmr=setTimeout(loop,end?2400:900) };
+  const li=[...flow.querySelectorAll('li')], still=matchMedia('(prefers-reduced-motion: reduce)').matches; let k=null, vis=false, tmr=0;
+  if(still){ li.forEach(x=>x.classList.add('on')); flow.classList.add('by'); return }
+  function step(){ const path=flow.classList.contains('direct')?[0,1,5]:[0,2,3,4,5]; const at=path.indexOf(k);
+    if(at===path.length-1){ li.forEach(x=>x.classList.remove('on','now')); flow.classList.remove('by'); k=null; return 'gap' }   /* after the last step, everything clears and rests empty for a beat */
+    k=at===-1?path[0]:path[at+1];
+    li.forEach(x=>x.classList.remove('now')); li[k].classList.add('on','now'); return k===path[path.length-1] }   /* index 1 is the Depot CI token step, shown only on that tab */
+  const loop=()=>{ tmr=0; if(!vis) return; const end=step(); tmr=setTimeout(loop,end==='gap'?900:end?2400:900) };
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!tmr) tmr=setTimeout(loop,400) },{threshold:.4}).observe(flow);
+  flow.addEventListener('pf:reset',()=>{ clearTimeout(tmr); tmr=0; k=null; li.forEach(x=>x.classList.remove('on','now')); flow.classList.remove('by'); if(vis) tmr=setTimeout(loop,300) });   /* switching tabs starts the flow again from CI job */
 })();
 
 /* Dependency policies: the packages are checked one by one, then each policy takes a turn (its bar fills) and the check
@@ -1581,8 +1764,7 @@ function pkgTerm(id,S,F,first,onShow){ const sec=document.getElementById(id); if
   function check(){ checked=true; rows.forEach((r,i)=>{ const s=r.querySelector('.pc-s'); if(still){ r.classList.add('ck'); return } s.textContent='Checking';
     setTimeout(()=>{ r.classList.add('ck'); s.textContent=s.dataset.l },350+i*420) }) }
   function focus(k){ rows.forEach(r=>r.classList.toggle('in',r.dataset.f.split(' ').includes(String(k)))); box.classList.toggle('focus',checked);
-    if(k===3){ vr.textContent='Exempt from minimum age'; vite.dataset.st='served'; vs.textContent='Served' } else { vr.textContent=V0[0]; vite.dataset.st='held'; vs.textContent=V0[1] }
-    vs.dataset.l=vs.textContent }
+    /* react is the standing exempt example, so no row changes its outcome between tabs */ }
   function show(k){ cur=k; btns.forEach((b,i)=>{ b.setAttribute('aria-selected',i===k?'true':'false'); b.querySelector('.sbar').style.transform='scaleY(0)'; b.querySelector('.sbar').style.transition='' }); focus(k); t0=0; light(hov) }
   const tick=now=>{ raf=0; if(!t0) t0=now; const q=Math.min(1,(now-t0)/DUR); btns[cur].querySelector('.sbar').style.transform='scaleY('+(auto?q:1)+')';
     if(auto&&q>=1) show((cur+1)%btns.length); if(seen) raf=requestAnimationFrame(tick) };
@@ -1597,15 +1779,50 @@ function pkgTerm(id,S,F,first,onShow){ const sec=document.getElementById(id); if
   new IntersectionObserver(es=>{ seen=es[0].isIntersecting; if(seen){ if(!checked){ check(); setTimeout(()=>focus(cur),still?0:350+rows.length*420+300) } if(!still&&!raf) raf=requestAnimationFrame(tick) } },{threshold:.35}).observe(sec.querySelector('.stp'));
 })();
 
-/* Migration: the three stages take turns (each bar fills); hovering or clicking a stage picks it and stops the rotation */
+
+</script>
+<script src="packages-hero.js"></script>
+<script>
+/* Migrate traffic shift: install streaks flow from your clients. Today every install goes to your own registry. Bridge: all installs switch to the Depot endpoint in one move, and Depot at first forwards most of them to your registry (Cache upstream); that share shrinks as packages move into Depot. At Done the old route is empty and your registry is removed. Clicking a step jumps there */
 (function(){ const sec=document.getElementById('migrate'); if(!sec) return;
-  const st=[...sec.querySelectorAll('.mg')], still=matchMedia('(prefers-reduced-motion: reduce)').matches, DUR=4200;
-  let cur=0, auto=!still, raf=0, t0=0, seen=false;
-  function show(k){ cur=k; st.forEach((m,i)=>{ m.classList.toggle('on',i===k); m.querySelector('.mbar').style.transform='scaleX('+(i===k&&!auto?1:0)+')' }); t0=0 }
-  const tick=now=>{ raf=0; if(!t0) t0=now; const q=Math.min(1,(now-t0)/DUR); if(auto){ st[cur].querySelector('.mbar').style.transform='scaleX('+q+')'; if(q>=1) show((cur+1)%st.length) } if(seen) raf=requestAnimationFrame(tick) };
-  st.forEach((m,i)=>{ const pick=()=>{ auto=false; show(i) }; m.addEventListener('mouseenter',pick); m.addEventListener('click',pick) });
-  show(0); if(still) st.forEach(m=>m.querySelector('.mbar').style.transform='scaleX(0)');
-  new IntersectionObserver(es=>{ seen=es[0].isIntersecting; if(seen&&!still&&!raf) raf=requestAnimationFrame(tick) },{threshold:.35}).observe(sec.querySelector('.mig'));
+  const wrap=sec.querySelector('.mshift'), box=sec.querySelector('.mcanvas'), cv=box.querySelector('canvas'), ctx=cv.getContext('2d');
+  const pct=sec.querySelector('.mpct'), lr=sec.querySelector('.ml-r'), rs=sec.querySelector('.mrs'), bs=[...sec.querySelectorAll('.mphases button')];
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches, T=15, START=[0,3.2,11];
+  let W=0,H=0,DPR=1,paths={},t=0,last=0,vis=false,raf=0,streaks=[],acc=0,phase=-1;
+  const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x), cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+  function bez(p0,p1,p2,p3,n){ const o=[]; for(let i=0;i<=n;i++){ const u=i/n,v=1-u; o.push([v*v*v*p0[0]+3*v*v*u*p1[0]+3*v*u*u*p2[0]+u*u*u*p3[0], v*v*v*p0[1]+3*v*v*u*p1[1]+3*v*u*u*p2[1]+u*u*u*p3[1]]) } return o }
+  function poly(pts){ const L=[0]; for(let i=1;i<pts.length;i++) L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])); return {pts,L,len:L[L.length-1]} }
+  function at(p,s){ if(s<=0) return p.pts[0]; if(s>=p.len) return p.pts[p.pts.length-1]; let i=1; while(p.L[i]<s) i++; const f=(s-p.L[i-1])/(p.L[i]-p.L[i-1]||1), a=p.pts[i-1], b=p.pts[i]; return [a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f] }
+  function size(){ const r=box.getBoundingClientRect(); W=r.width; H=r.height; DPR=Math.min(2,devicePixelRatio||1); cv.width=W*DPR; cv.height=H*DPR;
+    const narrow=W<820, cx=narrow?40:250, cy=H*.5, dx=W*.47, py=H*.30, ry=H*.72, ex=W-(narrow?40:170);
+    const toD=bez([cx,cy],[W*.3,cy],[W*.36,py],[dx,py],40), dP=bez([dx,py],[W*.62,py],[W*.75,py],[ex,py],30), dR=bez([dx,py],[W*.63,py],[W*.68,ry],[ex,ry],40);
+    paths={direct:poly(bez([cx,cy],[W*.42,cy],[W*.55,ry],[ex,ry],60)), viaP:poly(toD.concat(dP.slice(1))), viaR:poly(toD.concat(dR.slice(1))), toD:poly(toD), dP:poly(dP), dR:poly(dR)};
+    paths.nodes={c:[cx,cy],d:[dx,py],p:[ex,py],r:[ex,ry]} }
+  function state(t){ const share=ease((t-3)/.9), legacy=.85*(1-ease((t-4)/7)), gone=ease((t-11)/1.2), fade=t>14.2?ease((t-14.2)/.8):0;
+    return {share,legacy,gone,fade,ph:t<START[1]?0:t<START[2]?1:2} }
+  function lane(p,a,col){ if(a<.01) return; ctx.strokeStyle='rgba('+col+','+a+')'; ctx.lineWidth=1; ctx.beginPath(); p.pts.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])); ctx.stroke() }
+  function spawn(S){ const r=Math.random(); let route='direct'; if(r<S.share) route=Math.random()<S.legacy?'viaR':'viaP';
+    streaks.push({route,s:0,v:330+Math.random()*160,tail:60+Math.random()*80,off:(Math.random()-.5)*10}) }
+  function draw(S){ ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H); const k=1-S.fade, VI='160,51,255', GR='138,138,146';
+    lane(paths.direct,(.07+.1*(1-S.share))*(1-S.gone)*k,GR); lane(paths.toD,.16*S.share*k,VI); lane(paths.dP,.16*S.share*k,VI); lane(paths.dR,.16*S.share*Math.min(1,S.legacy/.6+.15)*(1-S.gone)*k,VI);
+    streaks.forEach(st=>{ const p=paths[st.route], col=st.route==='direct'?GR:VI, n=Math.ceil(st.tail/5);
+      for(let i=0;i<n;i++){ const s1=st.s-i*5, s0=s1-3.4; if(s1<0||s0>p.len) continue; const a=at(p,cl(s0,0,p.len)), b=at(p,cl(s1,0,p.len)), f=1-i/n;
+        ctx.strokeStyle=i===0?'rgba(255,255,255,'+(.95*k)+')':'rgba('+col+','+(f*f*.9*k)+')'; ctx.lineWidth=i===0?2.2:1.8*f+.5; ctx.lineCap='butt';
+        ctx.beginPath(); ctx.moveTo(a[0],a[1]+st.off*(1-Math.min(1,s1/60))*0); ctx.lineTo(b[0],b[1]); ctx.stroke() } });
+    const N=paths.nodes; const sq=(q,c,a)=>{ if(a<.01) return; ctx.fillStyle='rgba('+c+','+a+')'; ctx.fillRect(q[0]-3,q[1]-3,6,6) };
+    sq(N.c,'237,237,240',k); sq(N.d,VI,S.share*k); sq(N.p,VI,S.share*k); sq(N.r,GR,(1-S.gone*.85)*k) }
+  function ui(S){ pct.textContent=Math.round(S.share*(1-S.legacy)*100); wrap.classList.toggle('on-d',S.share>.02);
+    const g=S.gone>.5; lr.classList.toggle('gone',g); rs.textContent=g?'Removed':S.share>.02?'Cache upstream':'Self-hosted'; lr.style.opacity=g?.55:1;
+    if(S.ph!==phase){ phase=S.ph; bs.forEach((b,i)=>b.setAttribute('aria-selected',i===phase?'true':'false')) } }
+  function frame(now){ raf=0; const dt=Math.min(.05,(now-(last||now))/1000); last=now; t+=dt; if(t>=T){ t=0; streaks=[] }
+    const S=state(t); acc+=dt*(S.fade?0:15); while(acc>1){ acc--; spawn(S) }
+    streaks.forEach(st=>st.s+=st.v*dt); streaks=streaks.filter(st=>st.s-st.tail<paths[st.route].len);
+    draw(S); ui(S); if(vis) raf=requestAnimationFrame(frame) }
+  bs.forEach((b,i)=>b.addEventListener('click',()=>{ t=START[i]; streaks=[]; acc=0; if(still){ const S=state(t+.01); draw(S); ui(S) } }));
+  addEventListener('resize',()=>{ size(); if(still){ const S=state(t); draw(S); ui(S) } });
+  size();
+  if(still){ t=6; const S=state(t); draw(S); ui(S); return }
+  new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!raf){ last=0; raf=requestAnimationFrame(frame) } },{threshold:.2}).observe(box);
 })();
 </script>
 </body>

@@ -264,7 +264,7 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 @media(prefers-reduced-motion:reduce){.lane.dp .step .bar i,.badge::before{animation:none}}
 
 /* Section heads */
-.sh2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 64px;align-items:end;margin-bottom:clamp(44px,5vw,72px)}
+.sh2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 64px;align-items:last baseline;margin-bottom:clamp(44px,5vw,72px)}
 .sh2 .mono{grid-column:1/-1}
 .sh2 h2 .grey{display:block}
 .sh2 .body{justify-self:end;text-wrap:pretty}
@@ -762,6 +762,17 @@ h1 svg.x{width:.5em;height:.5em;margin:0 .04em 0 .06em;vertical-align:0;stroke-w
 .cmds code.cl{font-family:var(--mono);font-size:15px;letter-spacing:normal}
 /* hero text pinned to the top, so the label and h1 start at the same spot on every product page */
 .cihero .wrap>:first-child{align-self:start;margin-top:18px}
+
+/* Type scale for small blocks (all product pages): label 11px mono caps .14em; title 17px medium; description 15px/1.5. Feature cards keep their larger tier (28px / 16px); mockup UI text inside panels is left as is */
+.cmds button span,section ul[role=tablist] li>button>p{font-size:15px;line-height:1.5}
+.lsteps b{font-family:var(--display);font-weight:500;font-size:17px;letter-spacing:-.005em;text-transform:none;margin-bottom:6px}
+.lsteps span{font-size:15px;line-height:1.5}
+.layers>div>p,.box.edge .caps span{font-size:15px}
+.dia .ins span,#bench .blist em.mono{letter-spacing:.14em}
+#bench .blist button b{font-size:17px;font-weight:500;letter-spacing:-.005em}
+.pname em,.tlx{font-size:11px}
+section ul li>button>p{font-size:15px;line-height:1.5}
+a.tl i.tlx{font-size:11px}
 </style>
 </head>
 <body>
@@ -869,9 +880,9 @@ h1 svg.x{width:.5em;height:.5em;margin:0 .04em 0 .06em;vertical-align:0;stroke-w
       <div class="term" role="tabpanel">
         <header class="mono"><span>~/acme/api</span><i aria-hidden="true"><b></b><b></b><b></b></i></header>
         <pre aria-live="polite"></pre>
-        <footer><a class="link" href="#">CLI reference</a><a class="link" href="#">View the integrations</a></footer>
       </div>
     </div>
+    <p class="aftl"><a class="link" href="#">CLI reference</a><a class="link" href="#">View the integrations</a></p>
   </div>
 </section>
 
@@ -1718,6 +1729,8 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 .cmds .sbar{position:absolute;left:0;top:0;width:2px;height:100%;z-index:2;pointer-events:none;transform:scaleY(0);transform-origin:top;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
 .cmds .cglow.onsel::after{opacity:0}   /* on the selected tab the filling bar replaces the light's own bar */
 @media (prefers-reduced-motion:reduce){.cmds .sbar{animation:none}}
+/* links under a panel sit together on the right */
+.aftl{display:flex;justify-content:flex-end;gap:32px;flex-wrap:wrap;margin:28px 0 0}
 </style>
 <script>
 /* Command tabs rotate on their own, so every tab's terminal gets played: the bar fills while the terminal types, then for a short read,

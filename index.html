@@ -578,7 +578,7 @@ p.rep.strike.struck span:last-child{background-size:100% 2px;color:var(--grey);-
 .controls div{padding:28px 24px 32px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .controls h3{font-size:20px;letter-spacing:-.01em;margin:14px 0 8px}
 .controls p{font-size:16px;color:var(--body)}
-.after{margin-top:32px;display:flex;gap:32px;flex-wrap:wrap}
+.after{margin-top:28px;display:flex;justify-content:flex-end;gap:32px;flex-wrap:wrap}
 @media(max-width:860px){.controls{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.controls{grid-template-columns:1fr}}
 
@@ -3255,7 +3255,7 @@ document.querySelectorAll('.advi').forEach(b=>{ const t=document.createElement('
     if(arrived) tex(Lin,VIc,.34); LF.forEach((L,i)=>{ const j=st[i]; if(j.q>0) tex(L,j.c?SKc:VIc,j.done?.22:.34) });
     b.fillStyle=arrived?'rgba('+VIc+',1)':'rgba(107,107,115,.8)'; b.fillRect(hx-1.5,my-15,3,30);
     if(!still) pk(Lin,ez(cl(tr/IN))*1.35,.35,VI,VIc);   /* the push arrives */
-    if(!still&&!all) st.forEach((j,i)=>{ if(!j.run) return; for(let m=Math.floor(tr/1.1)-1;m<=Math.floor(tr/1.1);m++) pk(LF[i],(tr-m*1.1-i*.2)/.8,.35,VI,VIc) });   /* work keeps flowing to every running job */
+    /* no repeated streaks on the fan-out wires: each job is handed its work once, then runs on its own bar */
     if(!still) LF.forEach((L,i)=>pk(L,ez(cl((tr-IN)/.5))*1.4,.4,st[i].c?SK:VI,st[i].c?SKc:VIc));   /* and fans out to every job at once */
     st.forEach((j,i)=>{ if(j.q<=0) return; const y=yJ[i], len=span*JOBS[i][1]/END, x1=fx+len*j.q, c=j.c?SK:VI, cc=j.c?SKc:VIc;
       // the track drawn so far: a dim static band, brightening toward the head while it runs
