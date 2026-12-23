@@ -1370,6 +1370,25 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 /* benchmark list: the light rests on the selected repo, so the old grey block and bar give way to it */
 #bench .blist.lit button[aria-selected="true"]{background:none}
 @media (min-width:821px){#bench .blist.lit button::before{display:none}}
+
+/* Benchmarks: centred header, projects as a horizontal tab row above the race */
+#bench .sh2{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
+#bench .sh2 h2{margin-left:auto;margin-right:auto}
+#bench .sh2 .body{justify-self:auto;margin:24px auto 0;max-width:40em;text-wrap:balance}
+#bench .bench{grid-template-columns:1fr;min-height:0}
+#bench .blist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex-direction:row;border-right:0;border-bottom:1px solid #2c2c31}
+#bench .blist li{border-bottom:0;border-right:1px solid #2c2c31}
+#bench .blist li:nth-child(3){border-right:0}
+#bench .blist li.cglow{display:none}
+#bench .blist button{align-items:center;text-align:center;padding:26px 20px;min-height:104px}
+#bench .blist button b{font-size:17px}
+#bench .blist button::before{display:block!important;left:0;right:0;top:auto;bottom:-1px;width:auto;height:4px;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+#bench .blist button[aria-selected="true"]::before{transform:scaleX(1)}
+#bench .blist button[aria-selected="true"],#bench .blist.lit button[aria-selected="true"]{background:none}
+#bench .blist button:hover{background:rgba(255,255,255,.02)}
+#bench .bview{padding:26px 32px 58px}
+#bench .bplot{min-height:280px}
+@media (max-width:700px){#bench .blist button{padding:18px 10px;min-height:0}#bench .blist button b{font-size:15px}}
 </style>
 <script>
 /* Command tabs rotate on their own, so every tab's terminal gets played: the bar fills while the terminal types, then for a short read,
