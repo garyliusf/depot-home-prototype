@@ -1182,7 +1182,7 @@ a.tl i.tlx{font-size:11px}
         <div class="mmeter mono"><span>Served from Depot storage</span><b><i class="mpct">0</i>%</b></div>
       </div>
       <ol class="mphases" role="tablist" aria-label="Migration steps">
-        <li><button type="button" role="tab" aria-selected="true" data-p="0"><span class="mt2">Today</span><span class="md">Clients install and publish against the registry you run today.</span></button></li>
+        <li><button type="button" role="tab" aria-selected="true" data-p="0"><span class="mt2">Today</span><span class="md">Clients install and publish against the registry you run today. You keep its servers, storage and credentials running yourself.</span></button></li>
         <li><button type="button" role="tab" aria-selected="false" data-p="1"><span class="mt2">Bridge</span><span class="md">Point installs at one Depot endpoint. New packages publish to a Private repository, and your registry stays behind it as a Cache upstream.</span></button></li>
         <li><button type="button" role="tab" aria-selected="false" data-p="2"><span class="mt2">Done</span><span class="md">Once everything you still install lives in Depot, remove the old upstream. The install URL never changes.</span></button></li>
       </ol>
@@ -1195,12 +1195,12 @@ a.tl i.tlx{font-size:11px}
 <section id="pricing">
   <div class="wrap">
     <div class="sh2">
-      <h2>Included in every <span class="grey">Depot plan.</span></h2>
-      <p class="body">Every plan includes private repositories, package caches, dependency policies and trusted publishing. Package storage shares your plan’s storage allowance.</p>
+      <h2><span class="nw">In every plan.</span> <span class="grey nw">No add-on to buy.</span></h2>
+      <p class="body">Package storage shares your plan’s storage allowance with container build cache, Depot Cache and Depot Registry.</p>
     </div>
     <div class="pstats">
-      <div><p class="mono">Supported package formats</p><b class="pn">13<span class="u">formats</span></b><p>Use your existing package managers for private packages and public dependencies.</p></div>
-      <div><p class="mono">Additional storage</p><b class="pn">$0.20<span class="u">/ GB / month</span></b><p>Only beyond your plan’s storage allowance, which packages share with your caches and registry.</p></div>
+      <div><p class="mono">Package formats</p><b class="pn">13<span class="u">formats</span></b><p>Use your existing package managers for private packages and public dependencies.</p></div>
+      <div><p class="mono">Additional storage</p><b class="pn">$0.20<span class="u">/ GB / month</span></b><p>Beyond the storage your plan includes: 25 GB on Developer, 250 GB on Startup.</p></div>
       <div><p class="mono">Cache retention</p><b class="pn">30<span class="u">days</span></b><p>The default. Set a retention window per cache repository, or turn eviction off.</p></div>
     </div>
     <p class="aftl"><a class="link" href="#">Compare plans</a></p>
@@ -1565,6 +1565,12 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 #migrate .mphases button{display:flex;flex-direction:column;justify-content:flex-start}
 #migrate .mphases button:focus{outline:none}
 #migrate .mphases button:focus-visible{outline:1px solid var(--violet);outline-offset:-1px}
+/* end labels sit right beside their node: the name on the node's line, the type underneath */
+@media (min-width:821px){
+#migrate .ml-p,#migrate .ml-r{right:auto;left:calc(100% - 222px);transform:translateY(-10px);text-align:left}
+#migrate .ml-c{left:auto;right:calc(100% - 234px);transform:translateY(-10px);text-align:right}
+}
+#migrate .mphases li:nth-child(2) button::before{background-color:var(--blue,#00aaff)}   /* Bridge: blue static with violet flecks */
 
 /* Repositories, Publishing and Migrate headers: heading and subtitle stacked and centred on the page. Other sections keep the standard heading-left, subtitle-right row */
 #repos .sh2,#migrate .sh2,#publish .sh2{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
@@ -1586,13 +1592,12 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 #publish .cmds button[aria-selected=true]::after{transform:none;animation:vstatic .5s steps(1,end) infinite}
 #publish .cmds li:not(:has([data-k=depot])) button::after{background-color:#8a8a92;filter:grayscale(1)}
 #publish .term{border-top:0}
-#publish .term footer{order:-1;border-top:0!important;border-bottom:1px solid #2c2c31}
+#publish .term footer{border-top:1px solid #2c2c31!important;border-bottom:0}   /* the steps strip sits at the bottom of the terminal, under the code */
 #publish .term>header{order:0}
 #publish .term pre{order:1}
 @media (max-width:720px){#publish .cmds button{height:64px}#publish .cmds button code{font-size:14px}}
 /* the step segments run along the strip's bottom edge, so they don't double up with the tab underline above */
-#publish .pflow ol>li::before,#publish .pflow ol>li::after{top:auto!important;bottom:-1px!important}
-#publish .term footer{border-bottom-color:transparent!important}
+#publish .pflow ol>li::before,#publish .pflow ol>li::after{top:-1px!important;bottom:auto!important}   /* segments ride the strip's top edge */
 /* hierarchy: provider tabs lead; the steps strip is a quieter progress row; the file name is quietest */
 #publish .cmds button code{font-size:17px}
 #publish .pflow li,#publish .pflow.direct li.alt{padding:12px 16px 12px 20px!important}
@@ -1604,6 +1609,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 #publish .pflow ol>li::before{background:#1c1c20!important;filter:none!important;animation:none!important;height:1px!important}
 #publish .pflow ol>li::after{height:1px!important;opacity:.7}
 #publish .term footer{background:#08080a}
+#publish .term footer{order:2;margin-top:auto}
 
 /* type scale for small blocks: label 11px mono uppercase .14em; title 17px medium; description 15px/1.5 */
 .cmds button span,#policy ul[role=tablist] button p{font-size:15px!important;line-height:1.5!important}
@@ -1794,21 +1800,36 @@ function pkgTerm(id,S,F,first,onShow){ const sec=document.getElementById(id); if
   function poly(pts){ const L=[0]; for(let i=1;i<pts.length;i++) L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])); return {pts,L,len:L[L.length-1]} }
   function at(p,s){ if(s<=0) return p.pts[0]; if(s>=p.len) return p.pts[p.pts.length-1]; let i=1; while(p.L[i]<s) i++; const f=(s-p.L[i-1])/(p.L[i]-p.L[i-1]||1), a=p.pts[i-1], b=p.pts[i]; return [a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f] }
   function size(){ const r=box.getBoundingClientRect(); W=r.width; H=r.height; DPR=Math.min(2,devicePixelRatio||1); cv.width=W*DPR; cv.height=H*DPR;
-    const narrow=W<820, cx=narrow?40:250, cy=H*.5, dx=W*.47, py=H*.30, ry=H*.72, ex=W-(narrow?40:170);
+    const narrow=W<820, cx=narrow?40:250, cy=H*.5, dx=W*.47, py=H*.30, ry=H*.72, ex=W-(narrow?40:240);
     const toD=bez([cx,cy],[W*.3,cy],[W*.36,py],[dx,py],40), dP=bez([dx,py],[W*.62,py],[W*.75,py],[ex,py],30), dR=bez([dx,py],[W*.63,py],[W*.68,ry],[ex,ry],40);
     paths={direct:poly(bez([cx,cy],[W*.42,cy],[W*.55,ry],[ex,ry],60)), viaP:poly(toD.concat(dP.slice(1))), viaR:poly(toD.concat(dR.slice(1))), toD:poly(toD), dP:poly(dP), dR:poly(dR)};
     paths.nodes={c:[cx,cy],d:[dx,py],p:[ex,py],r:[ex,ry]} }
   function state(t){ const share=ease((t-3)/.9), legacy=.85*(1-ease((t-4)/7)), gone=ease((t-11)/1.2), fade=t>14.2?ease((t-14.2)/.8):0;
     return {share,legacy,gone,fade,ph:t<START[1]?0:t<START[2]?1:2} }
+  const off={}; function layer(key){ let o=off[key]; if(!o){ o=off[key]=document.createElement('canvas'); o.c=o.getContext('2d') } if(o.width!==cv.width||o.height!==cv.height){ o.width=cv.width; o.height=cv.height } o.c.setTransform(DPR,0,0,DPR,0,0); o.c.clearRect(0,0,W,H); return o }
+  const tex=[]; { const cs=getComputedStyle(document.documentElement); ['--streak','--grain'].forEach(v=>{ const s=cs.getPropertyValue(v), i=s.indexOf('url('); if(i<0) return; let u=s.slice(i+4,s.lastIndexOf(')')).trim(); if(/^["']/.test(u)) u=u.slice(1,-1); const im=new Image(); im.src=u; tex.push(im) }) }
+  let pat={}, patT=-1;
+  /* like the CSS vstatic animation: the textures jump to a new offset every 100ms */
+  function pattern(base){ const step=Math.floor(performance.now()/100); if(patT!==step){ patT=step; pat={} } if(pat[base]) return pat[base];
+    const pc=document.createElement('canvas'); pc.width=pc.height=360; const g=pc.getContext('2d'); g.fillStyle=base; g.fillRect(0,0,360,360);
+    const [st,gr]=tex, sx=Math.random()*320|0, sy=Math.random()*320|0, gx=Math.random()*180|0, gy=Math.random()*180|0;
+    if(st&&st.complete) for(let x=-320;x<360;x+=320) for(let y=-320;y<360;y+=320) g.drawImage(st,x+sx,y+sy,320,320);
+    if(gr&&gr.complete) for(let x=-180;x<360;x+=180) for(let y=-180;y<360;y+=180) g.drawImage(gr,x+gx,y+gy,180,180);
+    return pat[base]=ctx.createPattern(pc,'repeat') }
   function lane(p,a,col){ if(a<.01) return; ctx.strokeStyle='rgba('+col+','+a+')'; ctx.lineWidth=1; ctx.beginPath(); p.pts.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])); ctx.stroke() }
   function spawn(S){ const r=Math.random(); let route='direct'; if(r<S.share) route=Math.random()<S.legacy?'viaR':'viaP';
     streaks.push({route,s:0,v:330+Math.random()*160,tail:60+Math.random()*80,off:(Math.random()-.5)*10}) }
   function draw(S){ ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H); const k=1-S.fade, VI='160,51,255', GR='138,138,146';
     lane(paths.direct,(.07+.1*(1-S.share))*(1-S.gone)*k,GR); lane(paths.toD,.16*S.share*k,VI); lane(paths.dP,.16*S.share*k,VI); lane(paths.dR,.16*S.share*Math.min(1,S.legacy/.6+.15)*(1-S.gone)*k,VI);
-    streaks.forEach(st=>{ const p=paths[st.route], col=st.route==='direct'?GR:VI, n=Math.ceil(st.tail/5);
+    /* tails are drawn as shapes on their own layer, then filled with the site's animated static (the same grain + streak textures as the CSS accents) */
+    const lv=layer('v'), lg=layer('g'), heads=[];
+    streaks.forEach(st=>{ const p=paths[st.route], L=st.route==='direct'?lg.c:lv.c, n=Math.ceil(st.tail/5);
       for(let i=0;i<n;i++){ const s1=st.s-i*5, s0=s1-3.4; if(s1<0||s0>p.len) continue; const a=at(p,cl(s0,0,p.len)), b=at(p,cl(s1,0,p.len)), f=1-i/n;
-        ctx.strokeStyle=i===0?'rgba(255,255,255,'+(.95*k)+')':'rgba('+col+','+(f*f*.9*k)+')'; ctx.lineWidth=i===0?2.2:1.8*f+.5; ctx.lineCap='butt';
-        ctx.beginPath(); ctx.moveTo(a[0],a[1]+st.off*(1-Math.min(1,s1/60))*0); ctx.lineTo(b[0],b[1]); ctx.stroke() } });
+        if(i===0){ heads.push([a,b]); continue }
+        L.strokeStyle='rgba(255,255,255,'+(f*f*.95*k)+')'; L.lineWidth=2.4*f+.7; L.lineCap='butt'; L.beginPath(); L.moveTo(a[0],a[1]); L.lineTo(b[0],b[1]); L.stroke() } });
+    [[lv,'#a033ff'],[lg,'#8a8a92']].forEach(([o,c])=>{ o.c.globalCompositeOperation='source-in'; o.c.fillStyle=pattern(c); o.c.fillRect(0,0,W,H); o.c.globalCompositeOperation='source-over';
+      ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(o,0,0); ctx.restore() });
+    ctx.strokeStyle='rgba(255,255,255,'+(.95*k)+')'; ctx.lineWidth=2.4; ctx.lineCap='butt'; heads.forEach(([a,b])=>{ ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke() });
     const N=paths.nodes; const sq=(q,c,a)=>{ if(a<.01) return; ctx.fillStyle='rgba('+c+','+a+')'; ctx.fillRect(q[0]-3,q[1]-3,6,6) };
     sq(N.c,'237,237,240',k); sq(N.d,VI,S.share*k); sq(N.p,VI,S.share*k); sq(N.r,GR,(1-S.gone*.85)*k) }
   function ui(S){ pct.textContent=Math.round(S.share*(1-S.legacy)*100); wrap.classList.toggle('on-d',S.share>.02);

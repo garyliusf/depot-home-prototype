@@ -12,7 +12,7 @@
   const BLUE=getComputedStyle(document.documentElement).getPropertyValue('--blue').trim()||'#00aaff';   // each format's dot is the site's blue
   const INK=[234,236,240], MONO=getComputedStyle(document.documentElement).getPropertyValue('--mono').trim()||'ui-monospace,SFMono-Regular,Menlo,monospace';
   const CW=3.5, RS=9, F=5.6, NB=16, TILT=-.26, ORBIT=70;   // Script grid as on the other heroes; the ring leans down to the left; one lap of the ring takes 70 s
-  const ramp=t=>{ const s=[[0,[124,66,226]],[.45,[168,96,255]],[.75,[214,176,255]],[1,INK]]; let k=0; while(k<s.length-2&&t>s[k+1][0]) k++; const [t0,c0]=s[k],[t1,c1]=s[k+1], u=Math.max(0,Math.min(1,(t-t0)/(t1-t0))); return c0.map((v,j)=>Math.round(v+(c1[j]-v)*u)) };
+  const ramp=t=>{ const s=[[0,[124,66,226]],[.45,[158,92,240]],[.75,[190,160,232]],[1,[206,204,216]]]; let k=0; while(k<s.length-2&&t>s[k+1][0]) k++; const [t0,c0]=s[k],[t1,c1]=s[k+1], u=Math.max(0,Math.min(1,(t-t0)/(t1-t0))); return c0.map((v,j)=>Math.round(v+(c1[j]-v)*u)) };
   const COL=Array.from({length:NB},(_,i)=>'rgba('+ramp(i/(NB-1)).join(',')+','+(.16+.84*Math.pow(i/(NB-1),1.2)).toFixed(3)+')');
   const ease=t=>t<=0?0:t>=1?1:1-Math.pow(1-t,3);
   const g=document.createElement('canvas'), gx=g.getContext('2d',{willReadFrequently:true});   // the planet in greys, at screen size
@@ -73,15 +73,32 @@
   // one spark runs once round the ring and lights each format as it passes; the ring then turns slowly
   const S0=1, SD=2.6, spin=T=>still?0:T*Math.PI*2/ORBIT, sweep=T=>{ const u=Math.max(0,Math.min(1,(T-S0)/SD)); return u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2 };
   function spark(T,front){ const p=sweep(T); if(still||T<S0||T>S0+SD+.5) return; const {cx,cy,R}=geo, fade=T>S0+SD?1-(T-S0-SD)/.5:Math.min(1,(T-S0)/.2);
-    for(let k=14;k>=0;k--){ const q=p-k*.006; if(q<0) continue; const th=q*Math.PI*2+spin(T)+.35, [x,y,z]=onRing(th,1); if((z>0)!==front) continue; if(!front&&Math.hypot(x-cx,y-cy)<R*1.02) continue;
-      const a=fade*(1-k/15); ctx.save(); ctx.globalAlpha=a; if(!k){ ctx.shadowColor='rgba(160,51,255,1)'; ctx.shadowBlur=18 } ctx.fillStyle=k?'rgba(214,176,255,.8)':'#fff'; ctx.beginPath(); ctx.arc(x,y,k?2.2*(1-k/15)+.4:2.6,0,Math.PI*2); ctx.fill(); ctx.restore() } }
+    /* a tapered streak, not a string of beads: a thin line that is widest and brightest at the head and fades along a long tail,
+       a soft violet glow under it, and one small white tip. Its length follows its speed, so it stretches mid-run and draws in at the ends */
+    const sp=Math.sin(Math.min(1,Math.max(0,(T-S0)/SD))*Math.PI), TL=.035+.09*sp, N=40, pts=[];
+    for(let k=0;k<=N;k++){ const q=p-TL*k/N; if(q<0) break; const th=q*Math.PI*2+spin(T)+.35, [x,y,z]=onRing(th,1); pts.push([x,y,z,k/N]) }
+    if(pts.length<2) return;
+    const hide=(x,y,z)=>(z>0)!==front||(!front&&Math.hypot(x-cx,y-cy)<R*1.02);
+    ctx.save(); ctx.lineCap='round';
+    for(let pass=0;pass<2;pass++){   // pass 0: the soft glow underneath; pass 1: the bright core
+      for(let k=1;k<pts.length;k++){ const [x0,y0,z0,u0]=pts[k-1], [x1,y1,z1]=pts[k]; if(hide(x0,y0,z0)||hide(x1,y1,z1)) continue;
+        const t=1-u0, e=t*t;   // eased: falls away quickly behind the head
+        ctx.globalAlpha=fade*(pass?.95*e:.28*e);
+        ctx.strokeStyle=pass?`rgb(${Math.round(196+59*e)},${Math.round(160+95*e)},255)`:'rgb(160,51,255)';
+        ctx.lineWidth=pass?.5+1.6*e:3+5*e;
+        ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x1,y1); ctx.stroke() } }
+    const [hx,hy,hz]=pts[0];
+    if(!hide(hx,hy,hz)){ const g=ctx.createRadialGradient(hx,hy,0,hx,hy,9); g.addColorStop(0,'rgba(200,150,255,.55)'); g.addColorStop(1,'rgba(160,51,255,0)');
+      ctx.globalAlpha=fade; ctx.fillStyle=g; ctx.beginPath(); ctx.arc(hx,hy,9,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(hx,hy,1.6,0,Math.PI*2); ctx.fill() }
+    ctx.restore() }
   function labels(T,front){ const {cx,cy,R}=geo; ctx.font='500 10.5px '+MONO; ctx.textAlign='center'; ctx.textBaseline='middle';
     FORMATS.forEach((f,i)=>{ const p0=i/FORMATS.length, arrive=still?1:Math.max(0,Math.min(1,(sweep(T)-p0)/.05)); if(arrive<=0) return;   // each label lights where it sits, as the spark passes it
       const th=p0*Math.PI*2+spin(T)+.35, [x,y,z]=onRing(th,1); if((z>0)!==front) return;
       const a=arrive*.95, txt=f.toUpperCase();   // full brightness all the way round: no fading
       ctx.save(); if(!front){ ctx.beginPath(); ctx.rect(0,0,W,H); ctx.arc(cx,cy,R,0,Math.PI*2,true); ctx.clip('evenodd') }   /* round the back, the planet's edge simply covers the label, as it covers the ring */ ctx.globalAlpha=a; ctx.letterSpacing='1.1px'; ctx.shadowColor='#000'; ctx.shadowBlur=7;   /* a soft dark halo instead of a box, so a label never cuts a hard block out of the planet */
-      ctx.fillStyle='rgb('+INK+')'; ctx.fillText(txt,x,y); ctx.fillText(txt,x,y); ctx.shadowBlur=0;
-      const bx=Math.round(x-ctx.measureText(txt).width/2-11), by=Math.round(y-3); ctx.fillStyle=BLUE; ctx.fillRect(bx,by,6,6);   /* a small blue square with the moving static, like the site's bullet points */ ctx.save(); ctx.translate(-gOx,-gOy); ctx.fillStyle=GPAT||(GPAT=ctx.createPattern(grain,'repeat')); ctx.fillRect(bx+gOx,by+gOy,6,6); ctx.restore(); ctx.restore() }) }
+      ctx.fillStyle='rgb(150,150,158)'; ctx.fillText(txt,x,y);   /* the site's grey, drawn once: the labels sit back behind the headline */ ctx.shadowBlur=0;
+      const bx=Math.round(x-ctx.measureText(txt).width/2-11), by=Math.round(y-3); ctx.globalAlpha=1; ctx.beginPath(); ctx.arc(bx+3,by+3,3,0,Math.PI*2); ctx.fillStyle=BLUE; ctx.fill();   /* a small blue dot, at full strength, with the moving static */ ctx.save(); ctx.clip(); ctx.translate(-gOx,-gOy); ctx.fillStyle=GPAT||(GPAT=ctx.createPattern(grain,'repeat')); ctx.fillRect(bx+gOx,by+gOy,6,6); ctx.restore(); ctx.restore() }) }
 
   function frame(now){ if(!seen||document.hidden||!size()){ if(!still) requestAnimationFrame(frame); return }
     if(t0===null) t0=now; const T=still?99:(now-t0)/1000, a=still?1:ease(T/1.2), aq=Math.round(a*40)/40;
