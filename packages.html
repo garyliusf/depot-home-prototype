@@ -1099,6 +1099,23 @@ a.tl i.tlx{font-size:11px}
   </div>
 </section>
 
+<section id="outage">
+  <div class="wrap">
+    <div class="sh2">
+      <h2><span class="nw">npm goes down.</span> <span class="grey nw">Your builds don’t.</span></h2>
+      <p class="body">Everything Depot has cached keeps installing while an upstream registry is unavailable. Only packages you’ve never installed still need it.</p>
+    </div>
+    <div class="otg">
+      <div class="otracks">
+        <div class="otr up"><span class="mono otl">registry.npmjs.org</span><div class="obar"><i class="ofill"></i><i class="ogap"></i></div><b class="mono ost">Operational</b></div>
+        <div class="otr dp"><span class="mono otl">Depot · npm cache</span><div class="obar"><i class="ofill"></i></div><b class="mono ost">Serving</b></div>
+      </div>
+      <div class="olog mono"><ul></ul></div>
+      <footer class="mono ofoot"><span>npm install · team</span><span>During the outage: <b class="ocount">0</b> served from cache · <b class="omiss">0</b> waiting on npmjs</span></footer>
+    </div>
+  </div>
+</section>
+
 <!-- 4. Dependency policies -->
 <section id="policy">
   <div class="wrap">
@@ -1184,7 +1201,7 @@ a.tl i.tlx{font-size:11px}
       <ol class="mphases" role="tablist" aria-label="Migration steps">
         <li><button type="button" role="tab" aria-selected="true" data-p="0"><span class="mt2">Today</span><span class="md">Clients install and publish against the registry you run today. You keep its servers, storage and credentials running yourself.</span></button></li>
         <li><button type="button" role="tab" aria-selected="false" data-p="1"><span class="mt2">Bridge</span><span class="md">Point installs at one Depot endpoint. New packages publish to a Private repository, and your registry stays behind it as a Cache upstream.</span></button></li>
-        <li><button type="button" role="tab" aria-selected="false" data-p="2"><span class="mt2">Done</span><span class="md">Once everything you still install lives in Depot, remove the old upstream. The install URL never changes.</span></button></li>
+        <li><button type="button" role="tab" aria-selected="false" data-p="2"><span class="mt2">Retire</span><span class="md">Once everything you still install lives in Depot, remove the old upstream. The install URL never changes.</span></button></li>
       </ol>
     </div>
     <p class="aftl"><a class="link" href="https://depot.dev/docs/packages/repositories#add-a-custom-upstream">Connect a custom upstream</a></p>
@@ -1530,6 +1547,44 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 /* links under a panel sit together on the right */
 .aftl{display:flex;justify-content:flex-end;gap:32px;flex-wrap:wrap;margin:28px 0 0}
 
+/* Upstream outage proof: two status tracks over time, then a live install log */
+#outage .sh2{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
+#outage .sh2 h2{margin-left:auto;margin-right:auto}
+#outage .sh2 .body{justify-self:auto;margin:24px auto 0;max-width:40em;text-wrap:balance}
+#outage .otg{border:1px solid #2c2c31}
+#outage .otracks{display:grid;gap:20px;padding:30px 28px 28px;border-bottom:1px solid #2c2c31}
+#outage .otr{display:grid;grid-template-columns:190px minmax(0,1fr) 128px;align-items:center;gap:24px}
+#outage .otl{font-size:12px;color:var(--body);white-space:nowrap}
+#outage .obar{position:relative;height:8px;background:#131316}
+#outage .ofill,#outage .ogap{position:absolute;top:0;bottom:0;left:0;width:0;background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+#outage .up .ofill{background-color:#8a8a92;filter:grayscale(1)}
+#outage .dp .ofill{background-color:var(--violet)}
+#outage .ogap{left:35%;background-color:#ffbe5a;opacity:.9}
+#outage .ost{justify-self:end;display:inline-flex;align-items:center;gap:8px;font-weight:400;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--body);white-space:nowrap;transition:color .3s}
+#outage .ost::before{content:"";width:7px;height:7px;background:#8fe3b5;transition:background .3s}
+#outage .ost.down{color:#ffbe5a}
+#outage .ost.down::before{background:#ffbe5a}
+#outage .dp .ost::before{background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+#outage .olog{position:relative;height:252px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+#outage .olog ul{list-style:none;margin:0;padding:8px 28px}
+#outage .olog li{display:flex;justify-content:space-between;align-items:center;gap:16px;height:40px;border-bottom:1px solid #18181c;font-size:12px;color:var(--body);animation:oin .45s cubic-bezier(.2,.7,.2,1)}
+#outage .olog li .on{color:var(--grey)}
+#outage .olog li .ov{color:#6b6b73;margin-left:8px}
+#outage .ores{display:inline-flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);white-space:nowrap}
+#outage .ores::before{content:"";width:7px;height:7px;background:#3a3a42}
+#outage .ores.hit{color:var(--body)}
+#outage .ores.hit::before{background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+#outage .ores.miss{color:#ffbe5a}
+#outage .ores.miss::before{background:#ffbe5a}
+@keyframes oin{from{opacity:0;transform:translateY(-14px)}}
+#outage .ofoot{display:flex;justify-content:space-between;gap:20px;padding:15px 28px;border-top:1px solid #2c2c31;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+#outage .ofoot b{font-weight:400;color:var(--ink)}
+@media (max-width:760px){#outage .otr{grid-template-columns:1fr;gap:10px}#outage .ost{justify-self:start}#outage .ofoot{flex-direction:column;gap:6px}#outage .olog ul{padding:8px 18px}}
+@media (prefers-reduced-motion:reduce){#outage .olog li{animation:none}#outage .ofill,#outage .ogap,#outage .ores.hit::before,#outage .dp .ost::before{animation:none}}
+#outage .otl,#outage .olog li>span:first-child{text-transform:none;letter-spacing:0}
+/* the outage reads as a broken stretch of the npmjs bar: amber dashes, no grain */
+#outage .ogap{background-image:repeating-linear-gradient(90deg,#ffbe5a 0 6px,transparent 6px 11px)!important;background-color:transparent!important;background-size:auto!important;animation:none!important;opacity:1}
+
 /* Migrate: traffic shift. Install streaks move from your own registry to Depot as the steps play */
 #migrate .mshift{border:1px solid #2c2c31}
 #migrate .mcanvas{position:relative;height:400px;border-bottom:1px solid #2c2c31;overflow:hidden}
@@ -1844,6 +1899,46 @@ function pkgTerm(id,S,F,first,onShow){ const sec=document.getElementById(id); if
   size();
   if(still){ t=6; const S=state(t); draw(S); ui(S); return }
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!raf){ last=0; raf=requestAnimationFrame(frame) } },{threshold:.2}).observe(box);
+})();
+</script>
+<script>
+/* Upstream outage: a 14s timeline. Both bars fill with time; from 35% to 75% npmjs is down (amber gap). Installs keep landing in the log:
+   cached packages come from Depot the whole time; a package Depot has never cached has to wait for npmjs while it is down. */
+(function(){ const sec=document.getElementById('outage'); if(!sec) return;
+  const up=sec.querySelector('.up'), dp=sec.querySelector('.dp'), upF=up.querySelector('.ofill'), gap=up.querySelector('.ogap'), dpF=dp.querySelector('.ofill'),
+        upS=up.querySelector('.ost'), ul=sec.querySelector('.olog ul'), cnt=sec.querySelector('.ocount'), mis=sec.querySelector('.omiss');
+  let waiting=[];
+  const PK=[['react','19.2.0'],['lodash','4.17.21'],['zod','4.1.12'],['express','5.1.0'],['vite','7.1.9'],['next','15.5.4'],['axios','1.12.2'],['chalk','5.6.2'],['date-fns','4.1.0'],['@acme/ui','2.4.0'],['uuid','13.0.0'],['pino','9.13.1'],['dayjs','1.11.18']];
+  const D=14000, HOLD=2200, A=.35, B=.75, STEP=620;
+  let t0=0, lastRow=-1, hits=0, miss=0, vis=false, raf=0, k=0;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function add(pk,cls,txt){ const li=document.createElement('li'); li.innerHTML='<span><span class="on">+ </span>'+pk[0]+'<span class="ov">'+pk[1]+'</span></span><span class="ores '+cls+'">'+txt+'</span>';
+    ul.prepend(li); while(ul.children.length>7) ul.lastElementChild.remove(); return li }
+  /* once npmjs is back, the packages that were waiting are fetched and cached */
+  function recover(){ waiting.forEach(([li,pk])=>{ const r=li.querySelector('.ores'); if(r){ r.className='ores'; r.textContent='npmjs → cached · 260ms' } seen.push(pk) }); waiting=[] }
+  /* each package is fetched from npmjs the first time and cached; after that it's a cache hit. While npmjs is down,
+     cached packages still install and a package Depot has never seen waits until npmjs is back */
+  let seen=[], next=0, n=0;
+  function row(p){ n++; const down=p>=A&&p<B; const fresh=(p<A&&next<6)||(n%5===0&&next<PK.length);
+    if(fresh){ const pk=PK[next++];
+      if(pk[0][0]==='@'){ seen.push(pk); add(pk,'hit','Private repo · 6ms') }
+      else if(down){ waiting.push([add(pk,'miss','Not cached · waiting on npmjs'),pk]); miss++ }
+      else { seen.push(pk); add(pk,'','npmjs → cached · '+(190+next*37%120)+'ms') } }
+    else { const pk=seen[(n*7)%seen.length]; add(pk,'hit',pk[0][0]==='@'?'Private repo · 6ms':'Cache hit · '+(6+n%9)+'ms'); if(down) hits++ }
+    cnt.textContent=hits; mis.textContent=miss }
+  /* the grey bar is drawn in two parts: before the outage, and after it */
+  const upF2=upF.cloneNode(); upF2.style.width='0'; up.querySelector('.obar').appendChild(upF2);
+  function paint2(p){ upF.style.clipPath='none'; upF.style.width=(Math.min(p,A)*100)+'%'; gap.style.width=p>A?((Math.min(p,B)-A)*100)+'%':'0';
+    upF2.style.left=(B*100)+'%'; upF2.style.width=p>B?((p-B)*100)+'%':'0'; dpF.style.width=(p*100)+'%';
+    const down=p>=A&&p<B; upS.textContent=down?'Down':'Operational'; upS.classList.toggle('down',down) }
+  function reset(){ ul.innerHTML=''; hits=0; miss=0; k=0; waiting=[]; seen=[]; next=0; n=0; lastRow=-1; cnt.textContent='0'; mis.textContent='0' }
+  function frame(now){ raf=0; if(!t0) t0=now; let e=now-t0;
+    if(e>D+HOLD){ t0=now; e=0; reset() }
+    const p=Math.min(1,e/D); paint2(p); if(p>=B&&waiting.length) recover();
+    const r=Math.floor(e/STEP); if(e<D&&r!==lastRow){ lastRow=r; row(p) }
+    if(vis) raf=requestAnimationFrame(frame) }
+  if(still){ for(let i=0;i<6;i++) row(.2); for(let i=0;i<5;i++) row(.5); paint2(.6); return }
+  new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!raf){ t0=0; reset(); raf=requestAnimationFrame(frame) } },{threshold:.3}).observe(sec.querySelector('.otg'));
 })();
 </script>
 </body>
