@@ -1636,6 +1636,19 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 }
 #migrate .mphases li:nth-child(2) button::before{background-color:var(--blue,#00aaff)}   /* Bridge: blue static with violet flecks */
 
+/* step cards: the travelling light. A wash falls from the top edge with a static line on it; it slides to the hovered
+   step and settles on the current one, in that step's colour (grey Today, blue Bridge, violet Retire) */
+#migrate .mphases{position:relative}
+#migrate .mphases .mglow{position:absolute;left:0;top:0;height:100%;width:0;pointer-events:none;opacity:0;list-style:none;border:0!important;transition:transform .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease;--c:var(--violet)}
+#migrate .mphases .mglow.now{transition:opacity .3s ease}
+#migrate .mphases .mglow::before{content:"";position:absolute;inset:0;background-color:var(--c);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;opacity:.13;-webkit-mask:linear-gradient(180deg,#000 0,rgba(0,0,0,.4) 25%,rgba(0,0,0,.06) 60%,transparent 100%);mask:linear-gradient(180deg,#000 0,rgba(0,0,0,.4) 25%,rgba(0,0,0,.06) 60%,transparent 100%)}
+#migrate .mphases .mglow::after{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background-color:var(--c);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+#migrate .mphases .mglow.c0{--c:#8a8a92}#migrate .mphases .mglow.c0::before,#migrate .mphases .mglow.c0::after{filter:grayscale(1)}
+#migrate .mphases .mglow.c1{--c:var(--blue,#00aaff)}
+#migrate .mphases.lit button::before{display:none}
+#migrate .mphases button{z-index:1}
+@media (prefers-reduced-motion:reduce){#migrate .mphases .mglow::before,#migrate .mphases .mglow::after{animation:none}}
+
 /* Repositories, Publishing and Migrate headers: heading and subtitle stacked and centred on the page. Other sections keep the standard heading-left, subtitle-right row */
 #repos .sh2,#migrate .sh2,#publish .sh2{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
 #repos .sh2 h2,#migrate .sh2 h2,#publish .sh2 h2{margin-left:auto;margin-right:auto}
@@ -1645,7 +1658,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 #publish .cli{grid-template-columns:1fr}
 #publish .cmds{display:grid!important;grid-template-columns:repeat(3,1fr);flex-direction:row;border-bottom:1px solid #2c2c31}
 #publish .cmds>li{display:block!important;flex:none}
-#publish .cmds .cglow,#publish .cmds .sbar{display:none!important}
+#publish .cmds .sbar{display:none!important}
 #publish .cmds>li+li{border-left:1px solid #2c2c31}
 #publish .cmds button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:96px;padding:0 16px;background:none!important;text-align:center}
 #publish .cmds button::before{display:none!important}
@@ -1674,6 +1687,16 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 #publish .pflow ol>li::after{height:1px!important;opacity:.7}
 #publish .term footer{background:#08080a}
 #publish .term footer{order:2;margin-top:auto}
+
+/* publish tabs: the travelling light, sideways. A violet wash rises from the bottom edge with a static line under it;
+   it slides to the hovered tab and settles on the selected one (grey on GitHub and GitLab, violet on Depot CI) */
+#publish .cmds{position:relative}
+#publish .cmds .cglow{display:block!important;right:auto;width:0;transition:transform .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
+#publish .cmds .cglow::before{-webkit-mask:linear-gradient(0deg,#000 0,rgba(0,0,0,.4) 35%,rgba(0,0,0,.06) 80%,transparent 100%)!important;mask:linear-gradient(0deg,#000 0,rgba(0,0,0,.4) 35%,rgba(0,0,0,.06) 80%,transparent 100%)!important}
+#publish .cmds .cglow::after{content:"";position:absolute;left:0;right:0;top:auto;bottom:-1px;width:auto;height:4px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+#publish .cmds .cglow.gr::before,#publish .cmds .cglow.gr::after{background-color:#8a8a92;filter:grayscale(1)}
+#publish .cmds.lit button::after{display:none}
+#publish .cmds button{z-index:1}
 
 /* type scale for small blocks: label 11px mono uppercase .14em; title 17px medium; description 15px/1.5 */
 .cmds button span,#policy ul[role=tablist] button p{font-size:15px!important;line-height:1.5!important}
@@ -1718,6 +1741,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 })();
 </script>
 <script src="code-hero.js"></script>
+<script src="subnav.js?v=2" defer></script>
 <script>
 /* Hero: a request log. Sample requests across the thirteen formats; a new one arrives every second or so.
    Cached = fetched from the upstream once, now stored in Depot; Cache hit = already stored; Private = your own package */
@@ -1863,7 +1887,7 @@ function pkgTerm(id,S,F,first,onShow){ const sec=document.getElementById(id); if
 (function(){ const sec=document.getElementById('migrate'); if(!sec) return;
   const wrap=sec.querySelector('.mshift'), box=sec.querySelector('.mcanvas'), cv=box.querySelector('canvas'), ctx=cv.getContext('2d');
   const pct=sec.querySelector('.mpct'), lr=sec.querySelector('.ml-r'), rs=sec.querySelector('.mrs'), bs=[...sec.querySelectorAll('.mphases button')];
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches, T=15, START=[0,3.2,11];
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches, T=15, START=[0,3.2,11], JUMP=[0,4,11];   /* a click lands just after its step has settled: at Bridge every install already goes through Depot */
   let W=0,H=0,DPR=1,paths={},t=0,last=0,vis=false,raf=0,streaks=[],acc=0,phase=-1;
   const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x), cl=(x,a,b)=>Math.max(a,Math.min(b,x));
   function bez(p0,p1,p2,p3,n){ const o=[]; for(let i=0;i<=n;i++){ const u=i/n,v=1-u; o.push([v*v*v*p0[0]+3*v*v*u*p1[0]+3*v*u*u*p2[0]+u*u*u*p3[0], v*v*v*p0[1]+3*v*v*u*p1[1]+3*v*u*u*p2[1]+u*u*u*p3[1]]) } return o }
@@ -1886,20 +1910,35 @@ function pkgTerm(id,S,F,first,onShow){ const sec=document.getElementById(id); if
     if(st&&st.complete) for(let x=-320;x<360;x+=320) for(let y=-320;y<360;y+=320) g.drawImage(st,x+sx,y+sy,320,320);
     if(gr&&gr.complete) for(let x=-180;x<360;x+=180) for(let y=-180;y<360;y+=180) g.drawImage(gr,x+gx,y+gy,180,180);
     return pat[base]=ctx.createPattern(pc,'repeat') }
-  function lane(p,a,col){ if(a<.01) return; ctx.strokeStyle='rgba('+col+','+a+')'; ctx.lineWidth=1; ctx.beginPath(); p.pts.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])); ctx.stroke() }
+  /* lanes in the site's standard style: soft bands of animated static (3px resting, 3.5px lit) with a gentle bloom */
+  function trace(L,p,w,upto){ if(upto!=null&&upto<=0) return; L.lineWidth=w; L.lineCap='butt'; L.lineJoin='round'; L.strokeStyle='#fff'; L.beginPath(); let n=0;
+    for(let i=0;i<p.pts.length;i++){ if(upto!=null&&p.L[i]>upto) break; const q=p.pts[i]; i?L.lineTo(q[0],q[1]):L.moveTo(q[0],q[1]); n++ }
+    if(upto!=null&&n<p.pts.length){ const q=at(p,upto); L.lineTo(q[0],q[1]) } L.stroke() }
+  function put(o,base,alpha,blur){ if(alpha<.005) return; o.c.globalCompositeOperation='source-in'; o.c.fillStyle=pattern(base); o.c.fillRect(0,0,W,H); o.c.globalCompositeOperation='source-over';
+    ctx.save(); ctx.setTransform(1,0,0,1,0,0); if(blur){ ctx.filter='blur('+Math.round(blur*DPR)+'px)'; ctx.globalCompositeOperation='lighter' } ctx.globalAlpha=alpha; ctx.drawImage(o,0,0); ctx.restore() }
   function spawn(S){ const r=Math.random(); let route='direct'; if(r<S.share) route=Math.random()<S.legacy?'viaR':'viaP';
     streaks.push({route,s:0,v:330+Math.random()*160,tail:60+Math.random()*80,off:(Math.random()-.5)*10}) }
   function draw(S){ ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H); const k=1-S.fade, VI='160,51,255', GR='138,138,146';
-    lane(paths.direct,(.07+.1*(1-S.share))*(1-S.gone)*k,GR); lane(paths.toD,.16*S.share*k,VI); lane(paths.dP,.16*S.share*k,VI); lane(paths.dR,.16*S.share*Math.min(1,S.legacy/.6+.15)*(1-S.gone)*k,VI);
+    const kr=Math.min(1,S.legacy/.6+.15)*(1-S.gone);
+    /* resting tracks: the old route grey, Depot's routes violet */
+    /* Depot's routes don't exist in Today: they draw in from your clients as the switch happens (first to the endpoint, then on to both ends) */
+    const g1=paths.toD.len*Math.min(1,S.share*2), g2=Math.max(0,S.share*2-1), uP=paths.dP.len*g2, uR=paths.dR.len*g2;
+    const tg=layer('tg'), tv=layer('tv'), tr=layer('tr'); trace(tg.c,paths.direct,3); trace(tv.c,paths.toD,3,g1); trace(tv.c,paths.dP,3,uP); trace(tr.c,paths.dR,3,uR);
+    put(tg,'#8a8a92',.16*(1-S.gone)*k); put(tv,'#a033ff',.22*k); put(tr,'#00aaff',.2*(1-S.gone)*k);   /* the bridge back to your registry is Depot blue, matching the Bridge step */
+    /* lit routes: whichever way installs are going right now */
+    const rg=layer('rg'), rv=layer('rv'), rr=layer('rr'); trace(rg.c,paths.direct,3.5); trace(rv.c,paths.toD,3.5,g1); trace(rv.c,paths.dP,3.5,uP); trace(rr.c,paths.dR,3.5,uR);
+    const ag=(1-S.share)*(1-S.gone)*k, av=S.share*k, ar=S.share*kr*k;
+    put(rg,'#b4b4bc',.75*ag); put(rg,'#8a8a92',.35*ag,7); put(rv,'#a033ff',.95*av); put(rv,'#a033ff',.55*av,7); put(rr,'#00aaff',.9*ar); put(rr,'#00aaff',.5*ar,7);
     /* tails are drawn as shapes on their own layer, then filled with the site's animated static (the same grain + streak textures as the CSS accents) */
-    const lv=layer('v'), lg=layer('g'), heads=[];
-    streaks.forEach(st=>{ const p=paths[st.route], L=st.route==='direct'?lg.c:lv.c, n=Math.ceil(st.tail/5);
+    const lv=layer('v'), lg=layer('g'), lb=layer('b'), heads=[];
+    streaks.forEach(st=>{ const p=paths[st.route], L0=st.route==='direct'?lg.c:lv.c, split=paths.toD.len, n=Math.ceil(st.tail/5);
       for(let i=0;i<n;i++){ const s1=st.s-i*5, s0=s1-3.4; if(s1<0||s0>p.len) continue; const a=at(p,cl(s0,0,p.len)), b=at(p,cl(s1,0,p.len)), f=1-i/n;
         if(i===0){ heads.push([a,b]); continue }
-        L.strokeStyle='rgba(255,255,255,'+(f*f*.95*k)+')'; L.lineWidth=2.4*f+.7; L.lineCap='butt'; L.beginPath(); L.moveTo(a[0],a[1]); L.lineTo(b[0],b[1]); L.stroke() } });
-    [[lv,'#a033ff'],[lg,'#8a8a92']].forEach(([o,c])=>{ o.c.globalCompositeOperation='source-in'; o.c.fillStyle=pattern(c); o.c.fillRect(0,0,W,H); o.c.globalCompositeOperation='source-over';
+        const L=st.route==='viaR'&&s0>split?lb.c:L0;   /* a bridged install turns blue only after it leaves the shared violet stretch */
+        L.strokeStyle='rgba(255,255,255,'+(f*f*.95*k)+')'; L.lineWidth=2*f+.5; L.lineCap='butt'; L.beginPath(); L.moveTo(a[0],a[1]); L.lineTo(b[0],b[1]); L.stroke() } });
+    [[lv,'#a033ff'],[lg,'#8a8a92'],[lb,'#00aaff']].forEach(([o,c])=>{ o.c.globalCompositeOperation='source-in'; o.c.fillStyle=pattern(c); o.c.fillRect(0,0,W,H); o.c.globalCompositeOperation='source-over';
       ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(o,0,0); ctx.restore() });
-    ctx.strokeStyle='rgba(255,255,255,'+(.95*k)+')'; ctx.lineWidth=2.4; ctx.lineCap='butt'; heads.forEach(([a,b])=>{ ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke() });
+    ctx.strokeStyle='rgba(255,255,255,'+(.95*k)+')'; ctx.lineWidth=2; ctx.lineCap='butt'; heads.forEach(([a,b])=>{ ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke() });
     const N=paths.nodes; const sq=(q,c,a)=>{ if(a<.01) return; ctx.fillStyle='rgba('+c+','+a+')'; ctx.fillRect(q[0]-3,q[1]-3,6,6) };
     sq(N.c,'237,237,240',k); sq(N.d,VI,S.share*k); sq(N.p,VI,S.share*k); sq(N.r,GR,(1-S.gone*.85)*k) }
   function ui(S){ pct.textContent=Math.round(S.share*(1-S.legacy)*100); wrap.classList.toggle('on-d',S.share>.02);
@@ -1909,12 +1948,28 @@ function pkgTerm(id,S,F,first,onShow){ const sec=document.getElementById(id); if
     const S=state(t); acc+=dt*(S.fade?0:15); while(acc>1){ acc--; spawn(S) }
     streaks.forEach(st=>st.s+=st.v*dt); streaks=streaks.filter(st=>st.s-st.tail<paths[st.route].len);
     draw(S); ui(S); if(vis) raf=requestAnimationFrame(frame) }
-  bs.forEach((b,i)=>b.addEventListener('click',()=>{ t=START[i]; streaks=[]; acc=0; if(still){ const S=state(t+.01); draw(S); ui(S) } }));
+  bs.forEach((b,i)=>b.addEventListener('click',()=>{ t=JUMP[i]; streaks=[]; acc=0; if(still){ const S=state(t+.01); draw(S); ui(S) } }));
   addEventListener('resize',()=>{ size(); if(still){ const S=state(t); draw(S); ui(S) } });
   size();
   if(still){ t=6; const S=state(t); draw(S); ui(S); return }
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!raf){ last=0; raf=requestAnimationFrame(frame) } },{threshold:.2}).observe(box);
 })();
+</script>
+<script>
+/* Migrate step cards: travelling light follows the hovered step and settles on the current one */
+(function(){ const ol=document.querySelector('#migrate .mphases'); if(!ol) return;
+  const g=document.createElement('li'); g.className='mglow'; g.setAttribute('aria-hidden','true'); g.setAttribute('role','presentation'); ol.appendChild(g);
+  const bs=[...ol.querySelectorAll('button')]; let hov=null;
+  const to=b=>{ b=b||bs.find(x=>x.getAttribute('aria-selected')==='true'); if(!b) return; const i=bs.indexOf(b), col=getComputedStyle(ol).gridTemplateColumns.split(' ').length>1;
+    const r=b.parentElement.getBoundingClientRect(), u=ol.getBoundingClientRect(), jump=g.style.opacity!=='1';
+    g.classList.toggle('now',jump); g.className=g.className.replace(/\bc\d\b/g,'').trim()+' c'+i;
+    if(col){ g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px' }
+    else { g.style.transform='translateY('+(r.top-u.top)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px' }
+    if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
+  bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)) });
+  ol.addEventListener('mouseleave',()=>{ hov=null; to(null) });
+  new MutationObserver(()=>{ if(!hov) to(null) }).observe(ol,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
+  ol.classList.add('lit'); to(null); addEventListener('load',()=>to(hov)); addEventListener('resize',()=>to(hov)) })();
 </script>
 <script>
 /* Upstream outage: a 14s timeline. Both bars fill with time; from 35% to 75% npmjs is down (amber gap). Installs keep landing in the log:
