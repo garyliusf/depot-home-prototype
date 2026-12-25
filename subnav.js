@@ -47,6 +47,7 @@ body.snshow.navhid .subnav{opacity:1;visibility:visible;transform:translateY(-69
 main section[id]{scroll-margin-top:46px}
 .subnav .sn-cta{align-self:center;margin-left:auto;flex:none;height:32px;min-width:0;padding:0 14px;font-size:11px}
 .subnav ul{min-width:0}
+.subnav a.sn-cta,.subnav a.sn-cta:hover{color:#fff;padding:0 14px}   /* the bar's grey link colour must not reach the button */
 @media (max-width:700px){.subnav .sn-name{display:none}.subnav .sn-cta{margin-left:8px;padding:0 10px}.subnav .wrap{gap:0}.subnav a{padding:0 12px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){body>nav,.subnav{transition:none}.subnav .sn-glow::before,.subnav .sn-glow::after,.subnav .sn-name i,.subnav.scan::after{animation:none}}`;
   const st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
@@ -56,7 +57,10 @@ main section[id]{scroll-margin-top:46px}
   nav.insertAdjacentElement('afterend',bar);
   /* Get started stays one click away while the main nav is hidden: a compact copy of the nav's own button, at the bar's right end */
   const navCta=nav.querySelector('.right .btn');
-  if(navCta){ const cta=navCta.cloneNode(true); cta.classList.add('sn-cta'); cta.removeAttribute('id'); bar.querySelector('.wrap').appendChild(cta) }
+  if(navCta){ const cta=navCta.cloneNode(true); cta.classList.add('sn-cta'); cta.removeAttribute('id');
+    cta.classList.remove('btn-ghost'); cta.classList.add('btn-primary');   /* solid violet, like the hero's primary button, so it stands out */
+    const hero=document.querySelector('main .btn-primary[href]'); if(hero) cta.href=hero.href;   /* same sign-up link as the page's own primary button */
+    bar.querySelector('.wrap').appendChild(cta) }
   const ul=bar.querySelector('ul'), glow=bar.querySelector('.sn-glow'), links=[...bar.querySelectorAll('a')];
   let active=links[0], hov=null;
 
