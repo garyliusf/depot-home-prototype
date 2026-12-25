@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-stage="text">
 <head>
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Depot GitHub Actions runners · Product page (prototype)</title>
@@ -829,7 +829,7 @@ a.tl i.tlx{font-size:11px}
 </style>
 </head>
 <body>
-<div class="notice mono"><a href="#">Depot Review Agents are now available &nbsp;→</a></div>
+<div class="notice mono"><a href="https://depot.dev/blog/now-available-review-agents">Depot Review Agents are now available &nbsp;→</a></div>
 
 <nav>
   <div class="wrap">
@@ -842,14 +842,14 @@ a.tl i.tlx{font-size:11px}
             <div class="loop">
               <span class="rail" aria-hidden="true"><i></i></span>
               <div class="stg" style="--i:0"><i aria-hidden="true"></i><p class="mono sh">Write</p>
-                <a class="mi" href="#"><b>Sandboxes</b><span>Isolated machines for agents and engineers, from the Sandbox SDK.</span></a>
+                <a class="mi" href="https://depot.dev/docs/sandboxes/overview"><b>Sandboxes</b><span>Isolated machines for agents and engineers, from the Sandbox SDK.</span></a>
                 <a class="mi" href="managed-agents.html"><b>Managed Agents</b><span>Run Claude Code, OpenAI, Devin and Amp sessions in Depot sandboxes.</span></a>
               </div>
               <div class="stg" style="--i:1"><i aria-hidden="true"></i><p class="mono sh">Commit</p>
                 <a class="mi" href="code.html"><b>Depot Code <em>Beta</em></b><span>Git-backed source control built for agent throughput.</span></a>
               </div>
               <div class="stg" style="--i:2"><i aria-hidden="true"></i><p class="mono sh">Review</p>
-                <a class="mi" href="#"><b>Review Agents <em class="new">New</em></b><span>Review every change against rules you write.</span></a>
+                <a class="mi" href="https://depot.dev/docs/review-agents/overview"><b>Review Agents <em class="new">New</em></b><span>Review every change against rules you write.</span></a>
               </div>
               <div class="stg lit" style="--i:3"><i aria-hidden="true"></i><p class="mono sh">CI</p>
                 <a class="mi" href="ci.html"><b>Depot CI</b><span>Programmable CI engine. Bring your GitHub Actions workflows, run them 10× faster.</span></a>
@@ -1052,7 +1052,7 @@ a.tl i.tlx{font-size:11px}
     <i class="fline" aria-hidden="true"></i>
     <div class="fgrid">
       <div class="fbrand"><div class="flogow"><div class="flogo" role="img" aria-label="Depot"><i></i></div></div><p class="ftag">Software delivery<br><span>built for machine scale.</span></p></div>
-      <nav aria-label="Products"><p class="mono fh">Products</p><ul><li><a href="registry.html">Depot Registry</a></li><li><a href="packages.html">Depot Packages</a></li><li><a href="code.html">Depot Code</a></li><li><a href="managed-agents.html">Managed Agents</a></li><li><a href="#">Sandboxes</a></li><li><a href="#">Pricing</a></li><li><a href="#">Customers</a></li><li><a href="#">Security</a></li><li><a href="#">Dockerfile Explorer</a></li></ul></nav>
+      <nav aria-label="Products"><p class="mono fh">Products</p><ul><li><a href="registry.html">Depot Registry</a></li><li><a href="packages.html">Depot Packages</a></li><li><a href="code.html">Depot Code</a></li><li><a href="managed-agents.html">Managed Agents</a></li><li><a href="https://depot.dev/docs/sandboxes/overview">Sandboxes</a></li><li><a href="#">Pricing</a></li><li><a href="#">Customers</a></li><li><a href="#">Security</a></li><li><a href="#">Dockerfile Explorer</a></li></ul></nav>
       <nav aria-label="Support"><p class="mono fh">Support</p><ul><li><a href="#">Documentation</a></li><li><a href="#">Help</a></li><li><a href="#">Discord <em>[105 online]</em></a></li><li><a href="#">System status</a></li></ul></nav>
       <nav aria-label="Company"><p class="mono fh">Company</p><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li><li><a href="#">Newsletter</a></li><li><a href="#">Events</a></li><li><a href="#">Changelog</a></li><li><a href="#">Merch</a></li><li><a href="#">Brand assets</a></li></ul></nav>
       <nav aria-label="Social media"><p class="mono fh">Social media</p><ul><li><a href="#">Discord</a></li><li><a href="#">GitHub</a></li><li><a href="#">X</a></li><li><a href="#">YouTube</a></li><li><a href="#">LinkedIn</a></li></ul></nav>
@@ -1401,6 +1401,14 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 #bench .bview{padding:26px 32px 58px}
 #bench .bplot{min-height:280px}
 @media (max-width:700px){#bench .blist button{padding:18px 10px;min-height:0}#bench .blist button b{font-size:15px}}
+/* horizontal tabs get the FAQ's travelling light: a soft violet wash rising from the bottom edge, with the static line along that edge.
+   It slides to the hovered tab and settles on the selected one, so the per-tab bars are no longer needed */
+#bench .blist li.cglow{display:block;left:0;right:auto;top:0;width:0;border:0;transition:transform .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
+#bench .blist li.cglow.now{transition:opacity .3s ease}
+#bench .blist li.cglow::before{-webkit-mask:linear-gradient(0deg,#000 0,rgba(0,0,0,.4) 35%,rgba(0,0,0,.06) 80%,transparent 100%);mask:linear-gradient(0deg,#000 0,rgba(0,0,0,.4) 35%,rgba(0,0,0,.06) 80%,transparent 100%)}
+#bench .blist li.cglow::after{left:0;right:0;top:auto;bottom:-1px;width:auto;height:2px}
+#bench .blist.lit button::before{display:none!important}
+#bench .blist.lit button:hover{background:none}
 </style>
 <script>
 /* Command tabs rotate on their own, so every tab's terminal gets played: a thin line along the tab's bottom edge fills while the terminal types, then for a short read,
@@ -1573,13 +1581,16 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
     new ResizeObserver(size).observe(c) }) })();
 </script>
 <script>
-/* benchmark list light: same as the FAQ, vertical layout only */
+/* benchmark list light: same as the FAQ, in both the vertical and the horizontal layout */
 (function(){ const ul=document.querySelector('#bench .blist'); if(!ul) return;
   const g=document.createElement('li'); g.className='cglow'; g.setAttribute('aria-hidden','true'); g.setAttribute('role','presentation'); ul.appendChild(g);
   const bs=[...ul.querySelectorAll('button')]; let hov=null;
   const sel=()=>bs.find(x=>x.getAttribute('aria-selected')==='true');
-  const to=(b)=>{ b=b||sel(); if(!b||getComputedStyle(ul).flexDirection!=='column'){ g.style.opacity=0; return }
+  const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
     const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
+    if(getComputedStyle(ul).flexDirection!=='column'){   /* horizontal tabs: the light slides sideways and rests on the bottom edge */
+      g.classList.toggle('now',jump); g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px';
+      if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1; return }
     const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };

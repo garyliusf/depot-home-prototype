@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-stage="text">
 <head>
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Depot Registry · Product page (prototype)</title>
@@ -976,7 +976,7 @@ a.tl i.tlx{font-size:11px}
 </style>
 </head>
 <body>
-<div class="notice mono"><a href="#">Depot Review Agents are now available &nbsp;→</a></div>
+<div class="notice mono"><a href="https://depot.dev/blog/now-available-review-agents">Depot Review Agents are now available &nbsp;→</a></div>
 
 <nav>
   <div class="wrap">
@@ -989,14 +989,14 @@ a.tl i.tlx{font-size:11px}
             <div class="loop">
               <span class="rail" aria-hidden="true"><i></i></span>
               <div class="stg" style="--i:0"><i aria-hidden="true"></i><p class="mono sh">Write</p>
-                <a class="mi" href="#"><b>Sandboxes</b><span>Isolated machines for agents and engineers, from the Sandbox SDK.</span></a>
+                <a class="mi" href="https://depot.dev/docs/sandboxes/overview"><b>Sandboxes</b><span>Isolated machines for agents and engineers, from the Sandbox SDK.</span></a>
                 <a class="mi" href="managed-agents.html"><b>Managed Agents</b><span>Run Claude Code, OpenAI, Devin and Amp sessions in Depot sandboxes.</span></a>
               </div>
               <div class="stg" style="--i:1"><i aria-hidden="true"></i><p class="mono sh">Commit</p>
                 <a class="mi" href="code.html"><b>Depot Code <em>Beta</em></b><span>Git-backed source control built for agent throughput.</span></a>
               </div>
               <div class="stg" style="--i:2"><i aria-hidden="true"></i><p class="mono sh">Review</p>
-                <a class="mi" href="#"><b>Review Agents <em class="new">New</em></b><span>Review every change against rules you write.</span></a>
+                <a class="mi" href="https://depot.dev/docs/review-agents/overview"><b>Review Agents <em class="new">New</em></b><span>Review every change against rules you write.</span></a>
               </div>
               <div class="stg" style="--i:3"><i aria-hidden="true"></i><p class="mono sh">CI</p>
                 <a class="mi" href="ci.html"><b>Depot CI</b><span>Programmable CI engine. Bring your GitHub Actions workflows, run them 10× faster.</span></a>
@@ -1200,7 +1200,7 @@ a.tl i.tlx{font-size:11px}
     <i class="fline" aria-hidden="true"></i>
     <div class="fgrid">
       <div class="fbrand"><div class="flogow"><div class="flogo" role="img" aria-label="Depot"><i></i></div></div><p class="ftag">Software delivery<br><span>built for machine scale.</span></p></div>
-      <nav aria-label="Products"><p class="mono fh">Products</p><ul><li><a href="registry.html">Depot Registry</a></li><li><a href="packages.html">Depot Packages</a></li><li><a href="code.html">Depot Code</a></li><li><a href="managed-agents.html">Managed Agents</a></li><li><a href="#">Sandboxes</a></li><li><a href="#">Pricing</a></li><li><a href="#">Customers</a></li><li><a href="#">Security</a></li><li><a href="#">Dockerfile Explorer</a></li></ul></nav>
+      <nav aria-label="Products"><p class="mono fh">Products</p><ul><li><a href="registry.html">Depot Registry</a></li><li><a href="packages.html">Depot Packages</a></li><li><a href="code.html">Depot Code</a></li><li><a href="managed-agents.html">Managed Agents</a></li><li><a href="https://depot.dev/docs/sandboxes/overview">Sandboxes</a></li><li><a href="#">Pricing</a></li><li><a href="#">Customers</a></li><li><a href="#">Security</a></li><li><a href="#">Dockerfile Explorer</a></li></ul></nav>
       <nav aria-label="Support"><p class="mono fh">Support</p><ul><li><a href="#">Documentation</a></li><li><a href="#">Help</a></li><li><a href="#">Discord <em>[105 online]</em></a></li><li><a href="#">System status</a></li></ul></nav>
       <nav aria-label="Company"><p class="mono fh">Company</p><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li><li><a href="#">Newsletter</a></li><li><a href="#">Events</a></li><li><a href="#">Changelog</a></li><li><a href="#">Merch</a></li><li><a href="#">Brand assets</a></li></ul></nav>
       <nav aria-label="Social media"><p class="mono fh">Social media</p><ul><li><a href="#">Discord</a></li><li><a href="#">GitHub</a></li><li><a href="#">X</a></li><li><a href="#">YouTube</a></li><li><a href="#">LinkedIn</a></li></ul></nav>
@@ -1777,7 +1777,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   function streak(p,s,tail,L,heads){ const n=Math.ceil(tail/5);
     for(let i=0;i<n;i++){ const s1=s-i*5, s0=s1-3.4; if(s1<0||s0>p.len) continue; const a=at(p,cl(s0,0,p.len)), b=at(p,cl(s1,0,p.len)), f=1-i/n;
       if(i===0){ heads.push([a,b]); continue }
-      L.strokeStyle='rgba(255,255,255,'+(f*f*.95)+')'; L.lineWidth=2.8*f+.7; L.lineCap='butt'; L.beginPath(); L.moveTo(a[0],a[1]); L.lineTo(b[0],b[1]); L.stroke() } }
+      L.strokeStyle='rgba(255,255,255,'+(f*f*.95)+')'; L.lineWidth=2*f+.5; L.lineCap='butt'; L.beginPath(); L.moveTo(a[0],a[1]); L.lineTo(b[0],b[1]); L.stroke() } }
   function state(t){ const pin_=ease(t/T_IN), pout_=ease((t-T_STORE)/T_OUT), fade=t>T_END?cl((t-T_END)/T_GAP,0,1):0;
     return {pin:pin_, stored:t>=T_IN, pout:t<T_STORE?0:pout_, landed:t>=T_STORE+T_OUT, fade} }
   /* tracks as in the home hero, only thinner: soft bands of the animated static with a gentle bloom */
@@ -1787,17 +1787,17 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   function put(o,base,alpha,blur){ if(alpha<.005) return; o.c.globalCompositeOperation='source-in'; o.c.fillStyle=pattern(base); o.c.fillRect(0,0,W,H); o.c.globalCompositeOperation='source-over';
     ctx.save(); ctx.setTransform(1,0,0,1,0,0); if(blur){ ctx.filter='blur('+Math.round(blur*DPR)+'px)'; ctx.globalCompositeOperation='lighter' } ctx.globalAlpha=alpha; ctx.drawImage(o,0,0); ctx.restore() }
   function draw(S){ ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H); const k=1-S.fade, P=pin[src];
-    const tg=layer('tg'), tv=layer('tv'); pin.forEach((p,i)=>{ if(i!==hov) trace(tg.c,p,4) }); pout.forEach(p=>trace(tv.c,p,4)); put(tg,'#8a8a92',.16); put(tv,'#a033ff',.22);
-    if(hov>=0&&hov!==src){ const th=layer('th'); trace(th.c,pin[hov],4); put(th,'#b4b4bc',.5) }   /* the hovered source's lane brightens */
+    const tg=layer('tg'), tv=layer('tv'); pin.forEach((p,i)=>{ if(i!==hov) trace(tg.c,p,3) }); pout.forEach(p=>trace(tv.c,p,3)); put(tg,'#8a8a92',.16); put(tv,'#a033ff',.22);
+    if(hov>=0&&hov!==src){ const th=layer('th'); trace(th.c,pin[hov],3); put(th,'#b4b4bc',.5) }   /* the hovered source's lane brightens */
     /* the image's route stays lit once it has passed: in from its source, out to all three */
-    const rg=layer('rg'), rv=layer('rv'); trace(rg.c,P,5,P.len*S.pin); if(S.pout>0) pout.forEach(p=>trace(rv.c,p,5,p.len*S.pout));
-    put(rg,'#b4b4bc',.75*k); put(rg,'#8a8a92',.35*k,9); put(rv,'#a033ff',.95*k); put(rv,'#a033ff',.55*k,10)   /* the beams leave in the mark's violet, so mark and beams read as one */;
+    const rg=layer('rg'), rv=layer('rv'); trace(rg.c,P,3.5,P.len*S.pin); if(S.pout>0) pout.forEach(p=>trace(rv.c,p,3.5,p.len*S.pout));
+    put(rg,'#b4b4bc',.75*k); put(rg,'#8a8a92',.35*k,7); put(rv,'#a033ff',.95*k); put(rv,'#a033ff',.55*k,7)   /* the beams leave in the mark's violet, so mark and beams read as one */;
     const lv=layer('v'), lg=layer('g'), heads=[];
     if(S.pin<1) streak(P,P.len*S.pin,120,lg.c,heads);
     if(S.pout>0&&S.pout<1) pout.forEach(p=>streak(p,p.len*S.pout,120,lv.c,heads));
     [[lv,'#a033ff'],[lg,'#8a8a92']].forEach(([o,c])=>{ o.c.globalCompositeOperation='source-in'; o.c.fillStyle=pattern(c); o.c.fillRect(0,0,W,H); o.c.globalCompositeOperation='source-over';
       ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(o,0,0); ctx.restore() });
-    ctx.strokeStyle='rgba(255,255,255,.95)'; ctx.lineWidth=2.8; ctx.lineCap='butt'; heads.forEach(([a,b])=>{ ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke() });
+    ctx.strokeStyle='rgba(255,255,255,.95)'; ctx.lineWidth=2; ctx.lineCap='butt'; heads.forEach(([a,b])=>{ ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke() });
     pin.forEach((p,i)=>{ const q=p.pts[0]; ctx.fillStyle='rgba(237,237,240,'+(i===src?.95:i===hov?.75:.35)+')'; ctx.fillRect(q[0]-3,q[1]-3,6,6) });
     ctx.save(); ctx.fillStyle=pattern('#00aaff'); ctx.globalAlpha=S.landed?.95*k+.4*(1-k):.4; pout.forEach(p=>{ const q=p.pts[p.pts.length-1]; ctx.fillRect(q[0]-3.5,q[1]-3.5,7,7) }); ctx.restore()   /* each environment's end point: Depot blue static with violet flecks */ }
   function setUI(S){ const st=(S.stored&&S.fade<.5?1:0)+(S.landed&&S.fade<.5?2:0)+src*4; if(st===ui) return; ui=st;

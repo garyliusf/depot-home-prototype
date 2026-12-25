@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-stage="text">
 <head>
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Depot Container Builds · Product page (prototype)</title>
@@ -776,7 +776,7 @@ a.tl i.tlx{font-size:11px}
 </style>
 </head>
 <body>
-<div class="notice mono"><a href="#">Depot Review Agents are now available &nbsp;→</a></div>
+<div class="notice mono"><a href="https://depot.dev/blog/now-available-review-agents">Depot Review Agents are now available &nbsp;→</a></div>
 
 <nav>
   <div class="wrap">
@@ -789,14 +789,14 @@ a.tl i.tlx{font-size:11px}
             <div class="loop">
               <span class="rail" aria-hidden="true"><i></i></span>
               <div class="stg" style="--i:0"><i aria-hidden="true"></i><p class="mono sh">Write</p>
-                <a class="mi" href="#"><b>Sandboxes</b><span>Isolated machines for agents and engineers, from the Sandbox SDK.</span></a>
+                <a class="mi" href="https://depot.dev/docs/sandboxes/overview"><b>Sandboxes</b><span>Isolated machines for agents and engineers, from the Sandbox SDK.</span></a>
                 <a class="mi" href="managed-agents.html"><b>Managed Agents</b><span>Run Claude Code, OpenAI, Devin and Amp sessions in Depot sandboxes.</span></a>
               </div>
               <div class="stg" style="--i:1"><i aria-hidden="true"></i><p class="mono sh">Commit</p>
                 <a class="mi" href="code.html"><b>Depot Code <em>Beta</em></b><span>Git-backed source control built for agent throughput.</span></a>
               </div>
               <div class="stg" style="--i:2"><i aria-hidden="true"></i><p class="mono sh">Review</p>
-                <a class="mi" href="#"><b>Review Agents <em class="new">New</em></b><span>Review every change against rules you write.</span></a>
+                <a class="mi" href="https://depot.dev/docs/review-agents/overview"><b>Review Agents <em class="new">New</em></b><span>Review every change against rules you write.</span></a>
               </div>
               <div class="stg lit" style="--i:3"><i aria-hidden="true"></i><p class="mono sh">CI</p>
                 <a class="mi" href="ci.html"><b>Depot CI</b><span>Programmable CI engine. Bring your GitHub Actions workflows, run them 10× faster.</span></a>
@@ -1013,7 +1013,7 @@ a.tl i.tlx{font-size:11px}
     <i class="fline" aria-hidden="true"></i>
     <div class="fgrid">
       <div class="fbrand"><div class="flogow"><div class="flogo" role="img" aria-label="Depot"><i></i></div></div><p class="ftag">Software delivery<br><span>built for machine scale.</span></p></div>
-      <nav aria-label="Products"><p class="mono fh">Products</p><ul><li><a href="registry.html">Depot Registry</a></li><li><a href="packages.html">Depot Packages</a></li><li><a href="code.html">Depot Code</a></li><li><a href="managed-agents.html">Managed Agents</a></li><li><a href="#">Sandboxes</a></li><li><a href="#">Pricing</a></li><li><a href="#">Customers</a></li><li><a href="#">Security</a></li><li><a href="#">Dockerfile Explorer</a></li></ul></nav>
+      <nav aria-label="Products"><p class="mono fh">Products</p><ul><li><a href="registry.html">Depot Registry</a></li><li><a href="packages.html">Depot Packages</a></li><li><a href="code.html">Depot Code</a></li><li><a href="managed-agents.html">Managed Agents</a></li><li><a href="https://depot.dev/docs/sandboxes/overview">Sandboxes</a></li><li><a href="#">Pricing</a></li><li><a href="#">Customers</a></li><li><a href="#">Security</a></li><li><a href="#">Dockerfile Explorer</a></li></ul></nav>
       <nav aria-label="Support"><p class="mono fh">Support</p><ul><li><a href="#">Documentation</a></li><li><a href="#">Help</a></li><li><a href="#">Discord <em>[105 online]</em></a></li><li><a href="#">System status</a></li></ul></nav>
       <nav aria-label="Company"><p class="mono fh">Company</p><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li><li><a href="#">Newsletter</a></li><li><a href="#">Events</a></li><li><a href="#">Changelog</a></li><li><a href="#">Merch</a></li><li><a href="#">Brand assets</a></li></ul></nav>
       <nav aria-label="Social media"><p class="mono fh">Social media</p><ul><li><a href="#">Discord</a></li><li><a href="#">GitHub</a></li><li><a href="#">X</a></li><li><a href="#">YouTube</a></li><li><a href="#">LinkedIn</a></li></ul></nav>
@@ -1617,7 +1617,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const RowN=Array.from({length:320},()=>Math.random()), STREAK=tex(320,320,(i,j)=>{ const r=RowN[j]*.6+Math.random()*.4; return r<.45?[0,Math.round((.45-r)*300)]:[255,Math.round(Math.max(0,r-.75)*260)] });
   const STEPS=[[0,0,0,0],[-47,23,61,-14],[31,-58,-92,37],[-73,11,18,83],[56,69,-41,-66]];
   let PG=null,PS=null;
-  let W=0,H=0,dpr=1,X0,X1,TOP,BOT,TRK=[],WL,MW,MH,MASK=null,DUST=[],COLS=[],SP=6,WSP=4,NL=0,HH=[],CC=[],CMID=0;
+  let W=0,H=0,dpr=1,X0,X1,TOP,BOT,TRK=[],WL,MW,MH,MASK=null,DUST=[],COLS=[],SP=6,WSP=4,NL=0,HH=[],CC=[],CMID=0,VIS=1e4;   // VIS: how much of the stage is on screen
   const PADL=70, PADR=50;   // the parting reaches 140px behind the tail (a wake) and 48px ahead of the nose
   // the whale, facing right, one unit long: back, fluke, belly, the long humpback fin, jaw
   const PTS=[[.5,0],[.485,-.06],[.43,-.11],[.31,-.138],[.14,-.145],[-.02,-.134],[-.1,-.12],[-.13,-.134],[-.17,-.116],[-.27,-.08],[-.36,-.04],[-.41,-.022],   /* fuller: a deeper body, a blunt round head, a shorter tail */
@@ -1629,41 +1629,49 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const trackOf=y=>{ const t=Math.min(1,Math.max(0,(y-TOP)/(BOT-TOP))); return TRK[Math.round(t*(TR-1))] };
   const warp=(px,py)=>{ const s=ss(X0,X1,px); return [X0+(px-X0)*(px>X0?1+.3*s:1), py+(trackOf(py)-py)*s] };   // the portal's lines: past the bend each is pulled to a track, and stretched
   const squeeze=(px,py)=>{ const s=ss(X0,X1,px); return [X0+(px-X0)*(px>X0?1+2.2*s:1), H*.5+(py-H*.5)*(1-.86*s)] };   // the whale: squeezed smoothly into the funnel and stretched long, so it stays one shape as it speeds up
-  function size(){ const r=cv.getBoundingClientRect(); dpr=Math.min(2,devicePixelRatio||1); W=r.width; H=r.height; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+  function size(){ const r=cv.getBoundingClientRect(); if(!r.width||!r.height) return; VIS=innerWidth-r.left-14; dpr=Math.min(2,devicePixelRatio||1); W=r.width; H=r.height; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
     X0=W*.47; X1=W*.69; /* a longer straight on the left, for the whale */ TOP=H*.16; BOT=H*.84; TRK=[-1,1].map(k=>H*.5+k*34);   // two tracks: linux/amd64 above, linux/arm64 below
     WL=Math.min(W*.46,380); MW=Math.ceil(WL*1.2); MH=Math.ceil(WL*.56);
     const m=document.createElement('canvas'); m.width=MW; m.height=MH; const c=m.getContext('2d'); c.translate(MW/2,MH/2); c.scale(WL,WL); c.fillStyle='#fff'; smooth(c,PTS); c.fill();
     MASK=c.getImageData(0,0,MW,MH).data;
     // the whale's body, column by column: where each mask column is inside the silhouette (the fin is a second run)
     COLS=[]; for(let mx=0;mx<MW;mx+=2){ const r=[]; let s0=-1; for(let my=0;my<MH;my++){ const inn=MASK[(my*MW+mx)*4+3]>120; if(inn&&s0<0) s0=my; if(!inn&&s0>=0){ r.push([s0,my]); s0=-1 } } if(s0>=0) r.push([s0,MH]); COLS.push(r) }
-    /* the parting: per column, the whale's centre and half-height plus a margin; held behind it as a wake and blurred, so the lines open smoothly */
-    { const n=COLS.length+PADL+PADR, hh=new Array(n).fill(0), cc=new Array(n).fill(MH/2);
-      COLS.forEach((r,j)=>{ if(!r.length) return; const a=r[0][0], b=r[r.length-1][1]; hh[j+PADL]=(b-a)/2+7; cc[j+PADL]=(a+b)/2 });
-      for(let j=n-2;j>=0;j--) if(hh[j+1]*.975>hh[j]){ hh[j]=hh[j+1]*.975; cc[j]=cc[j+1] }   // the wake: the opening closes slowly behind the tail
-      const blur=a=>{ for(let p=0;p<3;p++){ const b=a.slice(); for(let j=0;j<n;j++){ let s2=0,c=0; for(let k=-8;k<=8;k++){ const v=b[j+k]; if(v!==undefined){ s2+=v; c++ } } a[j]=s2/c } } };
-      blur(hh); blur(cc); HH=hh; CC=cc; CMID=cc[hh.indexOf(Math.max(...hh))] }
+    /* the parting, above and below the whale's middle line: how far its back and its belly reach in each column, plus a clear margin.
+       Widened before it is smoothed, so smoothing never cuts into the tail, the fin or the nose */
+    { const n=COLS.length+PADL+PADR; let best=0; CMID=MH/2; COLS.forEach(r=>{ if(r.length){ const a=r[0][0], b=r[0][1]; if(b-a>best){ best=b-a; CMID=(a+b)/2 } } });
+      const gap=Math.max(8,WL*.029), build=f=>{ let a=new Array(n).fill(0); COLS.forEach((r,j)=>{ if(r.length) a[j+PADL]=Math.max(gap,f(r)+gap) });
+        a=a.map((_,j)=>{ let m=0; for(let k=-10;k<=10;k++) m=Math.max(m,a[j+k]||0); return m });
+        for(let j=n-2;j>=0;j--) a[j]=Math.max(a[j],a[j+1]*.975);   // the wake: the opening closes slowly behind the tail
+        for(let p=0;p<3;p++){ const b=a.slice(); for(let j=0;j<n;j++){ let s2=0,c=0; for(let k=-7;k<=7;k++){ s2+=b[j+k]||0; c++ } a[j]=s2/c } } return a };
+      HH=build(r=>CMID-r[0][0]); CC=build(r=>r[r.length-1][1]-CMID) }
     WSP=Math.max(3.5,H/150); SP=Math.max(6,H/70); NL=Math.floor((BOT-TOP)/SP)+1;
     DUST=Array.from({length:Math.round(W*H/2600)},(_,i)=>[hash(i*3.1)*W,hash(i*7.7)*H,Math.pow(hash(i*1.9),2.2),hash(i*5.3)]) }   // stars: x, y, depth (most far and faint, a few near and bright), twinkle
   const inside=(mx,my)=>{ mx|=0; my|=0; return mx>=0&&my>=0&&mx<MW&&my<MH&&MASK[(my*MW+mx)*4+3]>120 };
   const pathLine=(y0,from,to)=>{ x.beginPath(); for(let px=from;px<=to;px+=6){ const [wx,wy]=warp(px,y0); px===from?x.moveTo(wx,wy):x.lineTo(wx,wy) } };
+  const HOLD=+(location.search.match(/hold=([\d.]+)/)||[])[1]||0;   // ?hold=3 freezes the hero for checking
   function frame(now){ if(!(W>0&&H>0)){ requestAnimationFrame(frame); return }   // not laid out yet: wait, rather than divide by a zero width
-    const t=still?1.5:now/1000; x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,W,H);
+    const t=still?1.5:HOLD||now/1000; x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,W,H);
     // dust: faint, still points that only twinkle, as in the reference; no starfield, no drift
     for(const [dx,dy,d,k] of DUST){ x.fillStyle=`rgba(200,200,215,${.04+.1*(.5+.5*Math.sin(t*(.6+k)+k*40))})`; x.fillRect(dx,dy,1,1) }
     /* one field of lines, and the whale is made of them: where a line crosses its body it lifts and brightens,
        like contour lines over a hill, so the whale is embossed into the same lines that run on into the bend */
     const cx=W*.27+6*Math.sin(t*.23), cy=H*.5+5*Math.sin(t*.41), BUL=Math.min(9,WSP*1.5), XE=X0+(W-X0)/1.3+6;
-    const wave=lx=>WL*.024*Math.sin(t*1.4-lx/WL*5)*Math.pow(Math.max(0,.5-lx/WL),1.6)*2;
+    // the swimming beat: it runs from the head back to the tail, grows on the way, and carries on into the wake behind
+    const beat=lx=>{ const q=lx/WL; return Math.sin(t*1.4+q*5)*(q>-.53?Math.pow(Math.max(0,.5-q),1.6)*2:2.1*Math.exp((q+.53)/.3)) }, wave=lx=>WL*.024*beat(lx);
     const MK=Math.round((TRK[0]-TOP)/SP), MB=Math.round((TRK[1]-TOP)/SP);   // two marked lines, one per platform: violet runs to linux/amd64, blue to linux/arm64
     const BK=Array.from({length:7},()=>[]), BKS=Array.from({length:7},()=>[]);
     const body=(px,y0)=>{ const mx=Math.round((px-cx+MW/2)/2); if(mx<0||mx>=COLS.length) return [-1,0];
       const ry=y0-cy+MH/2-wave(px-cx); for(const [p,q] of COLS[mx]) if(ry>p&&ry<q){ const k=Math.sin(Math.PI*(ry-p)/(q-p)); return [k*Math.min(1,(q-p)/(MH*.45)),.35+.65*k] } return [-1,0] };
-    // the field: every line parts around the whale, like water round a body, and closes again behind it
-    const part=(px,y0)=>{ const k=Math.round((px-cx+MW/2)/2)+PADL; if(k<0||k>=HH.length) return y0;
-      const h=HH[k], up=y0<cy-MH/2+CMID; let d=y0-(cy-MH/2+CC[k]); if(up!==(d<0)) d=0;   /* each line keeps to one side all the way along, so none jumps across the opening */
-      const R=1.15*h+4; return y0+(up?-1:1)*h*Math.exp(-(d/R)*(d/R)) };
+    /* the field: every line parts around the whale, like water round a body, and moves with it. The lines nearest the body
+       ride its drift and its tail beat one for one, further out they follow less and less; a slow swell runs along the flanks,
+       and the whole field has a faint current of its own that settles before the bend */
+    const C0=H*.5-MH/2+CMID, dy=cy-H*.5, rd=(a,u)=>{ const k=Math.floor(u); return k<0||k>=a.length-1?null:a[k]+(a[k+1]-a[k])*(u-k) };
+    const at=(px,y0)=>{ const up=y0<C0, lx=px-cx, s=ss(X0,X1,px), h0=rd(up?HH:CC,(lx+MW/2)/2+PADL)||0, d=y0-C0;   // each line keeps to one side for good
+      const h=h0*(1.04+.04*Math.sin(t*1.4+lx/WL*5+(up?0:Math.PI))), R=1.2*h+4, R2=1.3*h0+H*.1, near=Math.exp(-(d/R2)*(d/R2)), g=ss(-WL*.58-150,-WL*.58,lx)*(1-ss(WL*.53,WL*.53+120,lx));
+      const y=y0+(up?-1:1)*h*Math.exp(-(d/R)*(d/R))+(dy*g+wave(lx))*near+2.2*Math.sin(t*.8+px*.013+y0*.03)*(1-s)*(1-near);
+      return [X0+(px-X0)*(px>X0?1+.3*s:1), y+(TRK[up?0:1]-y)*s] };
     for(let i=0;i<NL;i++){ const y0=TOP+i*SP; x.beginPath();
-      for(let px=0;px<=XE;px+=3){ const [wx,wy]=warp(px,part(px,y0)); px?x.lineTo(wx,wy):x.moveTo(wx,wy) }
+      for(let px=0;px<=XE;px+=3){ const [wx,wy]=at(px,y0); px?x.lineTo(wx,wy):x.moveTo(wx,wy) }
       x.strokeStyle='rgba(140,90,230,.15)'; x.lineWidth=1; x.stroke() }   /* no marked lines: every line is the same faint violet */
     // the whale, in its own scan lines inside the opening, lifted and lit like a rounded body
     for(let y0=cy-MH/2+WSP*.5;y0<cy+MH/2;y0+=WSP){ const sky=hash(Math.round(y0-cy)*.37+3)>.84, lit=1-Math.min(1,Math.max(0,(y0-(cy-MH/2))/MH)); let L=null, Lg=0;
@@ -1680,8 +1688,8 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
     for(let i=0;i<NL;i+=3){ const y0=TOP+i*SP;
       const u=(t*(.06+hash(i*9)*.05)+hash(i*5))%1, px=GX+Math.pow(u,1.7)*(XE-GX), len=(24+hash(i)*40)*(1+2.2*ss(X0,X1,px)), sky=hash(i*13)>.6;
       if(px-len<GX) continue;
-      const [ax,ay]=warp(px-len,y0), [bx,by]=warp(px,y0), gr=x.createLinearGradient(ax,ay,bx,by), c=sky?'0,170,255':'190,150,255';
-      gr.addColorStop(0,`rgba(${c},0)`); gr.addColorStop(1,`rgba(${c},.7)`); x.strokeStyle=gr; x.lineWidth=1.4; pathLine(y0,px-len,px); x.stroke();
+      const [ax,ay]=at(px-len,y0), [bx,by]=at(px,y0), gr=x.createLinearGradient(ax,ay,bx,by), c=sky?'0,170,255':'190,150,255';
+      gr.addColorStop(0,`rgba(${c},0)`); gr.addColorStop(1,`rgba(${c},.7)`); x.strokeStyle=gr; x.lineWidth=1.4; x.beginPath(); for(let q=px-len;q<=px;q+=6){ const [wx,wy]=at(q,y0); q===px-len?x.moveTo(wx,wy):x.lineTo(wx,wy) } x.stroke();
       x.fillStyle='rgba(255,255,255,.85)'; x.fillRect(bx-1,by-.6,2,1.2) }
     // static: grain and streaks over everything drawn, stepping like vstatic
     if(!PG){ PG=x.createPattern(GRAIN,'repeat'); PS=x.createPattern(STREAK,'repeat') }
@@ -1694,7 +1702,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
     e.addColorStop(0,'rgba(0,0,0,1)'); e.addColorStop(.05,'rgba(0,0,0,0)'); e.addColorStop(.93,'rgba(0,0,0,0)'); e.addColorStop(1,'rgba(0,0,0,1)');
     x.fillStyle=e; x.fillRect(0,0,W,H); x.globalCompositeOperation='source-over';
     // labels, drawn last so they stay crisp: each track's platform, and the one image both make
-    const LX=Math.min(W*.74,X1+34);   /* the labels sit right where the tracks leave the bend, not out at the edge */ x.font=`10.5px ${MONO}`; x.textBaseline='alphabetic'; x.fillStyle='#6b6b73';
+    const LX=Math.min(W*.74,X1+34,VIS-110);   /* the labels sit right where the tracks leave the bend, not out at the edge */ x.font=`10.5px ${MONO}`; x.textBaseline='alphabetic'; x.fillStyle='#6b6b73';
     x.fillText('linux/amd64',LX,TRK[0]-9); x.fillText('linux/arm64',LX,TRK[1]+18);
     x.font=`12px ${MONO}`; x.fillStyle='#eaecf0'; x.fillText('acme/api:latest',LX,TRK[1]+44);
     if(!still) requestAnimationFrame(frame) }
