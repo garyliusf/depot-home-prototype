@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en" data-stage="text">
 <head>
+<meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Depot Packages · Product page (prototype)</title>
-<meta name="robots" content="noindex,nofollow">
 <meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
 <style>
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -990,7 +990,7 @@ a.tl i.tlx{font-size:11px}
               <span class="rail" aria-hidden="true"><i></i></span>
               <div class="stg" style="--i:0"><i aria-hidden="true"></i><p class="mono sh">Write</p>
                 <a class="mi" href="#"><b>Sandboxes</b><span>Isolated machines for agents and engineers, from the Sandbox SDK.</span></a>
-                <a class="mi" href="#"><b>Managed Agents</b><span>Run Claude Code, OpenAI, Devin and Amp sessions in Depot sandboxes.</span></a>
+                <a class="mi" href="managed-agents.html"><b>Managed Agents</b><span>Run Claude Code, OpenAI, Devin and Amp sessions in Depot sandboxes.</span></a>
               </div>
               <div class="stg" style="--i:1"><i aria-hidden="true"></i><p class="mono sh">Commit</p>
                 <a class="mi" href="code.html"><b>Depot Code <em>Beta</em></b><span>Git-backed source control built for agent throughput.</span></a>
@@ -1005,7 +1005,7 @@ a.tl i.tlx{font-size:11px}
                 <a class="mi" href="actions.html"><b>GitHub Actions Runners</b><span>Fully managed runners for GitHub Actions.</span></a>
               </div>
               <div class="stg lit" style="--i:4"><i aria-hidden="true"></i><p class="mono sh">Deploy</p>
-                <a class="mi" href="#"><b>Depot Registry</b><span>Store, cache and distribute container images and OCI artifacts.</span></a>
+                <a class="mi" href="registry.html"><b>Depot Registry</b><span>Store, cache and distribute container images and OCI artifacts.</span></a>
                 <a class="mi" href="packages.html" aria-current="page"><b>Depot Packages</b><span>Publish private packages and cache upstream dependencies.</span></a>
               </div>
               <span class="back mono" aria-hidden="true">↺ &nbsp;Use one stage, or run the whole loop</span>
@@ -1036,8 +1036,8 @@ a.tl i.tlx{font-size:11px}
       <h1><span class="nw">All your packages.</span> <span class="grey nw">One registry.</span></h1>
       <p class="body" style="max-width:720px">Publish private packages, cache public registries and control which dependencies reach your builds, all from one managed registry.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="#">Get started</a>
-        <a class="btn btn-ghost" href="#">Read the docs</a>
+        <a class="btn btn-primary" href="https://depot.dev/start" data-lk>Get started</a>
+        <a class="btn btn-ghost" href="https://depot.dev/docs/packages/overview" data-lk>Read the docs</a>
       </div>
       <p class="mono fine">No credit card required · 7-day free trial</p>
     </div>
@@ -1178,7 +1178,7 @@ a.tl i.tlx{font-size:11px}
         </footer>
       </div>
     </div>
-    <p class="aftl"><a class="link" href="#">Set up trusted publishing</a></p>
+    <p class="aftl"><a class="link" href="https://depot.dev/docs/packages/trusted-publishing" data-lk>Set up trusted publishing</a></p>
   </div>
 </section>
 
@@ -1220,7 +1220,7 @@ a.tl i.tlx{font-size:11px}
       <div><p class="mono">Additional storage</p><b class="pn">$0.20<span class="u">/ GB / month</span></b><p>Beyond the storage your plan includes: 25 GB on Developer, 250 GB on Startup.</p></div>
       <div><p class="mono">Cache retention</p><b class="pn">30<span class="u">days</span></b><p>The default. Set a retention window per cache repository, or turn eviction off.</p></div>
     </div>
-    <p class="aftl"><a class="link" href="#">Compare plans</a></p>
+    <p class="aftl"><a class="link" href="https://depot.dev/pricing" data-lk>Compare plans</a></p>
   </div>
 </section>
 
@@ -1228,7 +1228,7 @@ a.tl i.tlx{font-size:11px}
 <section id="faq">
   <div class="wrap">
     <div class="fh2"><p class="mono">The details</p><h2>Good to know.</h2>
-      <div class="fmore"><div class="fml"><a class="link" href="#">Read the docs</a><a class="link" href="#">Join Discord</a></div></div></div>
+      <div class="fmore"><div class="fml"><a class="link" href="https://depot.dev/docs/packages/overview" data-lk>Read the docs</a><a class="link" href="https://discord.gg/depot" data-lk>Join Discord</a></div></div></div>
     <div class="qa"><span class="qglow" aria-hidden="true"></span>
       <details name="faq" open><summary><span class="qn">01</span><span class="qt">What happens when an upstream registry goes down?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Files already cached in Depot stay available while the upstream is down. Files that haven’t been cached yet still need the upstream registry.</p></div></details>
       <details name="faq"><summary><span class="qn">02</span><span class="qt">How do I migrate from my current package registry?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Connect your current registry as a Cache upstream, then combine it with a Private repository behind one Virtual endpoint. Move publishing to Depot at your own pace, and keep the old upstream connected until the packages you need are in Depot.</p></div></details>
@@ -1244,9 +1244,9 @@ a.tl i.tlx{font-size:11px}
   <div class="wrap">
     <div class="thead"><h2>Learn more about Depot Packages</h2></div>
     <div class="res">
-      <a class="rc edge" href="#"><p class="mono">Blog</p><code class="rcmd"><i>#</i> private packages, public caches</code><b>Meet Depot Packages</b><p>Private packages and public caches in one managed registry.</p><span class="link">Read the story</span></a>
-      <a class="rc edge" href="#"><p class="mono">Quickstart</p><code class="rcmd"><i>$</i> depot packages configure npm</code><b>Publish a package</b><p>Create a repository, configure your client and publish.</p><span class="link">Read the docs</span></a>
-      <a class="rc edge" href="#"><p class="mono">Trusted publishing</p><code class="rcmd"><i>+</i> id-token: write</code><b>Publish from CI</b><p>Use short-lived credentials instead of a stored secret.</p><span class="link">Read the docs</span></a>
+      <a class="rc edge" href="https://depot.dev/blog/introducing-depot-packages" data-lk><p class="mono">Blog</p><code class="rcmd"><i>#</i> private packages, public caches</code><b>Meet Depot Packages</b><p>Private packages and public caches in one managed registry.</p><span class="link">Read the story</span></a>
+      <a class="rc edge" href="https://depot.dev/docs/packages/quickstart" data-lk><p class="mono">Quickstart</p><code class="rcmd"><i>$</i> depot packages configure npm</code><b>Publish a package</b><p>Create a repository, configure your client and publish.</p><span class="link">Read the docs</span></a>
+      <a class="rc edge" href="https://depot.dev/docs/packages/trusted-publishing" data-lk><p class="mono">Trusted publishing</p><code class="rcmd"><i>+</i> id-token: write</code><b>Publish from CI</b><p>Use short-lived credentials instead of a stored secret.</p><span class="link">Read the docs</span></a>
     </div>
   </div>
 </section>
@@ -1255,8 +1255,8 @@ a.tl i.tlx{font-size:11px}
   <div class="wrap">
     <h2>Start building<br><span class="grey">in minutes.</span></h2>
     <div class="cta">
-      <a class="btn btn-primary" href="#">Get started for free</a>
-      <a class="btn btn-ghost" href="#">Read the docs</a>
+      <a class="btn btn-primary" href="https://depot.dev/sign-up" data-lk>Get started for free</a>
+      <a class="btn btn-ghost" href="https://depot.dev/docs" data-lk>Read the docs</a>
     </div>
     <p class="endnote mono">No credit card required · 7-day free trial</p>
   </div>
@@ -1264,10 +1264,11 @@ a.tl i.tlx{font-size:11px}
 
 </main>
 <script>
-/* FAQ light: follows the hovered or focused question, skips the open one, fades when the cursor leaves */
+/* FAQ light: follows the hovered or focused question, and settles on the open one (full height, no grow) */
 (function(){ const qa=document.querySelector('#faq .qa'), g=qa&&qa.querySelector('.qglow'); if(!g) return;
   const sums=[...qa.querySelectorAll('summary')];
-  const to=(el)=>{ if(!el||el.parentElement.open){ g.style.opacity=0; return }   /* never on the open question: it has its own bar */
+  const to=(el)=>{ const o=qa.querySelector('details[open]'); if(!el) el=o; else if(el.parentElement.open) el=el.parentElement;   /* the light rests on the open question, like a selected tab */
+    if(!el){ g.style.opacity=0; return }
     const r=el.getBoundingClientRect(), q=qa.getBoundingClientRect(), jump=g.style.opacity!=='1';
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-q.top)+'px)'; g.style.height=r.height+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
@@ -1288,7 +1289,7 @@ a.tl i.tlx{font-size:11px}
     <i class="fline" aria-hidden="true"></i>
     <div class="fgrid">
       <div class="fbrand"><div class="flogow"><div class="flogo" role="img" aria-label="Depot"><i></i></div></div><p class="ftag">Software delivery<br><span>built for machine scale.</span></p></div>
-      <nav aria-label="Products"><p class="mono fh">Products</p><ul><li><a href="#">Depot Registry</a></li><li><a href="packages.html">Depot Packages</a></li><li><a href="code.html">Depot Code</a></li><li><a href="#">Managed Agents</a></li><li><a href="#">Sandboxes</a></li><li><a href="#">Pricing</a></li><li><a href="#">Customers</a></li><li><a href="#">Security</a></li><li><a href="#">Dockerfile Explorer</a></li></ul></nav>
+      <nav aria-label="Products"><p class="mono fh">Products</p><ul><li><a href="registry.html">Depot Registry</a></li><li><a href="packages.html">Depot Packages</a></li><li><a href="code.html">Depot Code</a></li><li><a href="managed-agents.html">Managed Agents</a></li><li><a href="#">Sandboxes</a></li><li><a href="#">Pricing</a></li><li><a href="#">Customers</a></li><li><a href="#">Security</a></li><li><a href="#">Dockerfile Explorer</a></li></ul></nav>
       <nav aria-label="Support"><p class="mono fh">Support</p><ul><li><a href="#">Documentation</a></li><li><a href="#">Help</a></li><li><a href="#">Discord <em>[105 online]</em></a></li><li><a href="#">System status</a></li></ul></nav>
       <nav aria-label="Company"><p class="mono fh">Company</p><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li><li><a href="#">Newsletter</a></li><li><a href="#">Events</a></li><li><a href="#">Changelog</a></li><li><a href="#">Merch</a></li><li><a href="#">Brand assets</a></li></ul></nav>
       <nav aria-label="Social media"><p class="mono fh">Social media</p><ul><li><a href="#">Discord</a></li><li><a href="#">GitHub</a></li><li><a href="#">X</a></li><li><a href="#">YouTube</a></li><li><a href="#">LinkedIn</a></li></ul></nav>
@@ -1541,11 +1542,19 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <style>
 /* command tabs rotate on their own: the violet bar on the selected tab fills as its terminal plays, then the next tab starts */
 .cmds>li{position:relative}
-.cmds .sbar{position:absolute;left:0;top:0;width:2px;height:100%;z-index:2;pointer-events:none;transform:scaleY(0);transform-origin:top;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
-.cmds .cglow.onsel::after{opacity:0}   /* on the selected tab the filling bar replaces the light's own bar */
+.cmds .sbar{position:absolute;left:0;right:0;top:auto;bottom:-1px;width:auto;height:2px;z-index:2;pointer-events:none;transform:scaleX(0);transform-origin:left;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+/* the selected tab keeps the light with its full bar; no progress bar, since tabs never advance on their own */
+.cmds .sbar{display:none}
 @media (prefers-reduced-motion:reduce){.cmds .sbar{animation:none}}
 /* links under a panel sit together on the right */
 .aftl{display:flex;justify-content:flex-end;gap:32px;flex-wrap:wrap;margin:28px 0 0}
+
+/* link underlines flicker with the animated static, as on the home page (memory: every accent line uses the animated static) */
+.link::after{animation:vstatic .5s steps(1,end) infinite}
+@media(prefers-reduced-motion:reduce){.link::after{animation:none!important}}
+
+/* the open question's bar is now the settled travelling light, so its own grow-down bar is off */
+#faq details::before,#faq details[open]::before{display:none!important}
 
 /* Upstream outage proof: two status tracks over time, then a live install log */
 #outage .sh2{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
@@ -1673,20 +1682,25 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 #migrate .mphases button[aria-selected=true] .mt2{color:var(--ink)}
 #migrate .mphases button:hover .mt2{color:var(--body)}
 #migrate .mmeter,#migrate .mlbl span{letter-spacing:.14em}
+
+/* policy tabs: the light carries its own full bar, like the other sliders; no auto-advance */
+#policy .sbar{display:none}
+#policy .slist li.cglow::after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+@media (prefers-reduced-motion:reduce){#policy .slist li.cglow::after{animation:none}}
 </style>
 <script>
-/* Command tabs rotate on their own, so every tab's terminal gets played: the bar fills while the terminal types, then for a short read,
-   then the next tab starts. Hovering the slider pauses it; a click stops the rotation and draws the bar in. Only runs while on screen */
+/* Command tabs rotate on their own, so every tab's terminal gets played: a thin line along the tab's bottom edge fills while the terminal types, then for a short read,
+   then the next tab starts. Hovering the slider pauses it; a click stops the rotation and the light settles on that tab. Only runs while on screen */
 (function(){ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.cli').forEach(cli=>{ const ul=cli.querySelector('.cmds'), pre=cli.querySelector('pre'); if(!ul||!pre) return;
     const bs=[...ul.querySelectorAll('button')]; if(bs.length<2) return;
     bs.forEach(b=>{ const i=document.createElement('i'); i.className='sbar'; i.setAttribute('aria-hidden','true'); b.parentElement.appendChild(i) });
     const bar=b=>b.parentElement.querySelector('.sbar'), sel=()=>Math.max(0,bs.findIndex(b=>b.getAttribute('aria-selected')==='true'));
-    const READ=3200, fixed=ul.hasAttribute('data-noauto'); let auto=!still&&!fixed, vis=false, hover=false, last=performance.now(), t=0, tDone=0, pDone=0, cur=sel(), prev=0, raf=0;
+    const READ=3200, fixed=ul.hasAttribute('data-noauto'); let auto=false,   /* no auto-advance on any slider: tabs change only when clicked */ vis=false, hover=false, last=performance.now(), t=0, tDone=0, pDone=0, cur=sel(), prev=0, raf=0;
     new MutationObserver(()=>{ last=performance.now() }).observe(pre,{childList:true,subtree:true,characterData:true});
-    const zero=()=>bs.forEach(b=>{ const s=bar(b); s.style.transition='none'; s.style.transform='scaleY(0)' });
+    const zero=()=>bs.forEach(b=>{ const s=bar(b); s.style.transition='none'; s.style.transform='scaleX(0)' });
     const reset=()=>{ cur=sel(); t=0; tDone=0; pDone=0; zero() };
-    bs.forEach(b=>b.addEventListener('click',e=>{ if(!e.isTrusted) return; auto=false; requestAnimationFrame(()=>{ zero(); const s=bar(b); s.offsetHeight; s.style.transition=still?'none':'transform .55s cubic-bezier(.2,.7,.2,1)'; s.style.transform='scaleY(1)'; cur=sel() }) }));
+    bs.forEach(b=>b.addEventListener('click',e=>{ if(!e.isTrusted) return; auto=false; requestAnimationFrame(()=>{ zero(); cur=sel() })   /* a click just settles the light on the row: no bar grows in */ }));
     /* fixed lists show no timer bar: the travelling light marks the selected tab */   /* data-noauto: this slider never rotates by itself; the selected tab simply shows its full bar */
     cli.addEventListener('mouseenter',()=>hover=true); cli.addEventListener('mouseleave',()=>hover=false);
     const g=()=>ul.querySelector('.cglow');
@@ -1697,12 +1711,13 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
         let p;
         if(!tDone){ p=.72*(1-Math.exp(-t/5000)); if(t>1200&&now-last>900){ tDone=t; pDone=p } }
         else { p=pDone+(1-pDone)*Math.min(1,(t-tDone)/READ); if(p>=1){ bs[(cur+1)%bs.length].click(); reset(); p=0 } }
-        const s=bar(bs[cur]); s.style.transition='none'; s.style.transform='scaleY('+p+')' }
+        const s=bar(bs[cur]); s.style.transition='none'; s.style.transform='scaleX('+p+')' }
       if(vis) raf=requestAnimationFrame(step) };
     new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!raf){ prev=0; raf=requestAnimationFrame(step) } },{threshold:.3}).observe(cli);
   });
 })();
 </script>
+<script src="code-hero.js"></script>
 <script>
 /* Hero: a request log. Sample requests across the thirteen formats; a new one arrives every second or so.
    Cached = fetched from the upstream once, now stored in Depot; Cache hit = already stored; Private = your own package */
@@ -1820,7 +1835,7 @@ function pkgTerm(id,S,F,first,onShow){ const sec=document.getElementById(id); if
   const btns=[...sec.querySelectorAll('.slist button')], ul=sec.querySelector('.slist'), box=sec.querySelector('.pchk'), rows=[...sec.querySelectorAll('.pc')];
   const vite=rows[1], vr=vite.querySelector('.pc-r'), vs=vite.querySelector('.pc-s'), V0=[vr.textContent,vs.textContent];
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches, DUR=6500;
-  let cur=0, auto=true, raf=0, t0=0, seen=false, checked=false, hov=null;
+  let cur=0, auto=false   /* no auto-advance: the policy tabs change only when clicked */, raf=0, t0=0, seen=false, checked=false, hov=null;
   rows.forEach(r=>r.querySelector('.pc-s').dataset.l=r.querySelector('.pc-s').textContent);
   function check(){ checked=true; rows.forEach((r,i)=>{ const s=r.querySelector('.pc-s'); if(still){ r.classList.add('ck'); return } s.textContent='Checking';
     setTimeout(()=>{ r.classList.add('ck'); s.textContent=s.dataset.l },350+i*420) }) }
@@ -1829,7 +1844,7 @@ function pkgTerm(id,S,F,first,onShow){ const sec=document.getElementById(id); if
   function show(k){ cur=k; btns.forEach((b,i)=>{ b.setAttribute('aria-selected',i===k?'true':'false'); b.querySelector('.sbar').style.transform='scaleY(0)'; b.querySelector('.sbar').style.transition='' }); focus(k); t0=0; light(hov) }
   const tick=now=>{ raf=0; if(!t0) t0=now; const q=Math.min(1,(now-t0)/DUR); btns[cur].querySelector('.sbar').style.transform='scaleY('+(auto?q:1)+')';
     if(auto&&q>=1) show((cur+1)%btns.length); if(seen) raf=requestAnimationFrame(tick) };
-  btns.forEach((b,i)=>b.addEventListener('click',()=>{ auto=false; show(i); const sb=btns[i].querySelector('.sbar'); sb.offsetHeight; sb.style.transition=matchMedia('(prefers-reduced-motion: reduce)').matches?'none':'transform .55s cubic-bezier(.2,.7,.2,1)'; sb.style.transform='scaleY(1)' }   /* a click draws the bar down from the top instead of snapping it on */));
+  btns.forEach((b,i)=>b.addEventListener('click',()=>{ auto=false; show(i); const sb=btns[i].querySelector('.sbar'); }   /* a click settles the light on the row; no bar grows in */));
   const g=document.createElement('li'); g.className='cglow'; g.setAttribute('aria-hidden','true'); g.setAttribute('role','presentation'); ul.appendChild(g);
   function light(b,snap){ b=b||btns[cur]; const li=b.parentElement, r=li.getBoundingClientRect(), u=ul.getBoundingClientRect(), bb=parseFloat(getComputedStyle(li).borderBottomWidth)||0, jump=snap||g.style.opacity!=='1';
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top)+'px)'; g.style.height=(r.height-bb)+'px'; if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 }

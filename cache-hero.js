@@ -194,7 +194,7 @@
 
   /* Build it once, never again. Run 1: the cube is printed slowly, layer by layer, from the bottom up, under a bright print head,
      with the rest of it a faint ghost. Run 2: the same cube, straight from the cache, appears whole at once. A caption says which run. */
-  const PCYC=8.8, P_BUILD=3.2, P_HOLD1=5.5, P_OUT1=6.1, P_HIT=5.8, P_HOLD2=8.0, P_CHG=1.0,   /* print 20% faster (4 s -> 3.2 s); everything after it moves up by the same 0.8 s */ P_CS=P_BUILD-.4;   // the charge-up starts 0.4 s before the last row prints   // a 5 s print, between the first 6 s and the 3.8 s that felt rushed
+  const PCYC=8.0, P_BUILD=2.4, P_HOLD1=4.7, P_OUT1=5.3, P_HIT=5.0, P_HOLD2=7.2, P_CHG=1.0,   /* print 25% faster again (3.2 s -> 2.4 s); everything after it moves up by the same 0.8 s */ P_CS=P_BUILD-.4;   // the charge-up starts 0.4 s before the last row prints   // a 5 s print, between the first 6 s and the 3.8 s that felt rushed
   // a smooth pyramid with a sharp tip, seen a little off-centre: a lit left face and a shadowed right face.
   // The layers come from the printing itself, not from steps, which Script turned into a layered cake.
   const PA=[0,-54], PL=[-72.9,16.4], PF=[-12.9,53.5], PR=[72.9,27.6];   /* turned 10° to the left: the front corner slides left, the lit face narrows and the shadowed face widens */   // seen from its front corner and from above: the corner is the lowest point, and the base edges climb steeply enough that each row of text only steps in a little   // a flat base: Script ends every row on a letter, so a shallow slanted base turns into big steps; the front corner shows through the shading split instead

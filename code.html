@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en" data-stage="text">
 <head>
+<meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Depot Code · Product page (prototype)</title>
-<meta name="robots" content="noindex,nofollow">
 <meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
 <style>
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -752,7 +752,7 @@ a.tl i.tlx{font-size:11px}
               <span class="rail" aria-hidden="true"><i></i></span>
               <div class="stg" style="--i:0"><i aria-hidden="true"></i><p class="mono sh">Write</p>
                 <a class="mi" href="#"><b>Sandboxes</b><span>Isolated machines for agents and engineers, from the Sandbox SDK.</span></a>
-                <a class="mi" href="#"><b>Managed Agents</b><span>Run Claude Code, OpenAI, Devin and Amp sessions in Depot sandboxes.</span></a>
+                <a class="mi" href="managed-agents.html"><b>Managed Agents</b><span>Run Claude Code, OpenAI, Devin and Amp sessions in Depot sandboxes.</span></a>
               </div>
               <div class="stg lit" style="--i:1"><i aria-hidden="true"></i><p class="mono sh">Commit</p>
                 <a class="mi" href="code.html" aria-current="page"><b>Depot Code <em>Beta</em></b><span>Git-backed source control built for agent throughput.</span></a>
@@ -767,7 +767,7 @@ a.tl i.tlx{font-size:11px}
                 <a class="mi" href="actions.html"><b>GitHub Actions Runners</b><span>Fully managed runners for GitHub Actions.</span></a>
               </div>
               <div class="stg" style="--i:4"><i aria-hidden="true"></i><p class="mono sh">Deploy</p>
-                <a class="mi" href="#"><b>Depot Registry</b><span>Store, cache and distribute container images and OCI artifacts.</span></a>
+                <a class="mi" href="registry.html"><b>Depot Registry</b><span>Store, cache and distribute container images and OCI artifacts.</span></a>
                 <a class="mi" href="packages.html"><b>Depot Packages</b><span>Publish private packages and cache upstream dependencies.</span></a>
               </div>
               <span class="back mono" aria-hidden="true">↺ &nbsp;Use one stage, or run the whole loop</span>
@@ -799,10 +799,11 @@ a.tl i.tlx{font-size:11px}
       <h1><span class="nw">Source control.</span> <span class="grey nw">Built for throughput.</span></h1>
       <p class="body" style="max-width:720px">Git hosting for teams and agents shipping more code. Same Git, on a diskless server that runs right next to Depot CI.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="#">Get started</a>
+        <a class="btn btn-primary" href="https://depot.dev/start" data-lk>Get started</a>
       </div>
       <p class="mono fine">Public beta — Free while in beta</p>
     </div>
+    <div id="codehero" class="cicube portal" aria-hidden="true"><div class="pstage"><canvas></canvas></div></div>
     <div class="ptraffic" role="img" aria-label="Pushes from many agents streaming into Depot Code, with Git servers added as load rises and no push queue, sample data">
       <div class="pt-top mono"><span>Depot Code / acme/api</span><span>Change 4f2a91 · <b>Committed</b></span></div>
       <canvas class="pt-cv" aria-hidden="true"></canvas>
@@ -845,7 +846,7 @@ a.tl i.tlx{font-size:11px}
 
       </div>
     </div>
-    <p class="aftl"><a class="link" href="#">Quickstart</a><a class="link" href="#">Code API</a></p>
+    <p class="aftl"><a class="link" href="https://depot.dev/docs/code/quickstart" data-lk>Quickstart</a><a class="link" href="https://depot.dev/docs/api/code-reference" data-lk>Code API</a></p>
   </div>
 </section>
 
@@ -856,7 +857,7 @@ a.tl i.tlx{font-size:11px}
       <h2>Storage stays. <span class="grey">Servers scale.</span></h2>
       <p class="body">Most Git servers keep each repo on a local disk. Depot splits the work from the storage, so each can grow on its own.</p>
       <ul class="engpts"><li><b>No repo pinned</b> to a machine</li><li><b>No provisioning</b> for peak load</li><li><b>No consensus</b> across replicas</li></ul>
-      <a class="link" href="#">Read the architecture story</a>
+      <a class="link" href="https://depot.dev/blog/now-available-depot-code-beta" data-lk>Read the architecture story</a>
     </div>
     <div class="dia" role="img" aria-label="Engineers, agents and Depot CI all talk to stateless Git workers, which read and write durable storage: blob storage for packfiles and indexes, and a transactional store for refs and metadata">
       <div class="ins"><span>Engineers</span><span>Agents</span><span>Depot CI</span></div>
@@ -906,7 +907,7 @@ a.tl i.tlx{font-size:11px}
       <h2>Push code. <span class="grey">CI starts.</span></h2>
       <p class="body">Keep source control and CI on the same infrastructure. Depot CI clones from Depot Code, with no round-trip to GitHub.</p>
       <ul class="engpts"><li><b>Push triggers</b> for mirrors and standalone repos</li><li><b>GitHub Actions syntax</b> in your workflow files<span class="ninfo" tabindex="0" aria-describedby="optip"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 7.2V11.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="4.9" r=".85" fill="currentColor"/></svg><span class="tip" role="tooltip" id="optip">Depot CI reads GitHub Actions syntax, but workflows that depend on GitHub-specific features may need small changes. The compatibility reference lists them.</span></span></li><li><b>No push needed</b> to test, straight from the terminal</li></ul>
-      <div class="oplinks"><a class="link" href="ci.html">Explore Depot CI</a><a class="link" href="#">See compatibility</a></div>
+      <div class="oplinks"><a class="link" href="ci.html">Explore Depot CI</a><a class="link" href="https://depot.dev/docs/ci/compatibility" data-lk>See compatibility</a></div>
     </div>
   </div>
 </section>
@@ -915,7 +916,7 @@ a.tl i.tlx{font-size:11px}
 <section id="faq">
   <div class="wrap">
     <div class="fh2"><p class="mono">The details</p><h2>Good to know.</h2>
-      <div class="fmore"><div class="fml"><a class="link" href="#">Read the docs</a><a class="link" href="#">Join Discord</a></div></div></div>
+      <div class="fmore"><div class="fml"><a class="link" href="https://depot.dev/docs/code/overview" data-lk>Read the docs</a><a class="link" href="https://discord.gg/depot" data-lk>Join Discord</a></div></div></div>
     <div class="qa"><span class="qglow" aria-hidden="true"></span>
       <details name="faq" open><summary><span class="qn">01</span><span class="qt">Is Depot Code available today?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Yes. Depot Code is in public beta and free while in beta. It's changing quickly, with a code review UI and full API coverage on the way.</p></div></details>
       <details name="faq"><summary><span class="qn">02</span><span class="qt">Do I have to move off GitHub?</span><i aria-hidden="true"></i></summary><div class="ans"><p>No. Mirror a GitHub repository and GitHub stays the source of truth: Depot serves clones and fetches, and pushes through Depot are forwarded to GitHub. Or host a standalone repository on Depot.</p></div></details>
@@ -931,9 +932,9 @@ a.tl i.tlx{font-size:11px}
   <div class="wrap">
     <div class="thead"><h2>Learn more about Depot Code</h2></div>
     <div class="res">
-      <a class="rc edge" href="#"><p class="mono">Quickstart</p><code class="rcmd"><i>$</i> git push -u depot main</code><b>Make your first push</b><p>Create a repository, authenticate and add your remote.</p><span class="link">Read the docs</span></a>
-      <a class="rc edge" href="#"><p class="mono">Depot CI</p><code class="rcmd"><i>$</i> depot ci run --forge depot</code><b>Run CI on your code</b><p>Trigger workflows from Depot Code, or run them before you push.</p><span class="link">Read the docs</span></a>
-      <a class="rc edge" href="#"><p class="mono">The story</p><code class="rcmd"><i>$</i> git fetch depot<em>done</em></code><b>Why we built Git hosting</b><p>The source control bottleneck, and the infrastructure underneath it.</p><span class="link">Read the story</span></a>
+      <a class="rc edge" href="https://depot.dev/docs/code/quickstart" data-lk><p class="mono">Quickstart</p><code class="rcmd"><i>$</i> git push -u depot main</code><b>Make your first push</b><p>Create a repository, authenticate and add your remote.</p><span class="link">Read the docs</span></a>
+      <a class="rc edge" href="ci.html" data-lk><p class="mono">Depot CI</p><code class="rcmd"><i>$</i> depot ci run --forge depot</code><b>Run CI on your code</b><p>Trigger workflows from Depot Code, or run them before you push.</p><span class="link">Read the docs</span></a>
+      <a class="rc edge" href="https://depot.dev/blog/now-available-depot-code-beta" data-lk><p class="mono">The story</p><code class="rcmd"><i>$</i> git fetch depot<em>done</em></code><b>Why we built Git hosting</b><p>The source control bottleneck, and the infrastructure underneath it.</p><span class="link">Read the story</span></a>
     </div>
   </div>
 </section>
@@ -942,8 +943,8 @@ a.tl i.tlx{font-size:11px}
   <div class="wrap">
     <h2>Start building<br><span class="grey">in minutes.</span></h2>
     <div class="cta">
-      <a class="btn btn-primary" href="#">Get started for free</a>
-      <a class="btn btn-ghost" href="#">Read the docs</a>
+      <a class="btn btn-primary" href="https://depot.dev/sign-up" data-lk>Get started for free</a>
+      <a class="btn btn-ghost" href="https://depot.dev/docs" data-lk>Read the docs</a>
     </div>
     <p class="endnote mono">Free while in beta</p>
   </div>
@@ -951,10 +952,11 @@ a.tl i.tlx{font-size:11px}
 
 </main>
 <script>
-/* FAQ light: follows the hovered or focused question, skips the open one, fades when the cursor leaves */
+/* FAQ light: follows the hovered or focused question, and settles on the open one (full height, no grow) */
 (function(){ const qa=document.querySelector('#faq .qa'), g=qa&&qa.querySelector('.qglow'); if(!g) return;
   const sums=[...qa.querySelectorAll('summary')];
-  const to=(el)=>{ if(!el||el.parentElement.open){ g.style.opacity=0; return }   /* never on the open question: it has its own bar */
+  const to=(el)=>{ const o=qa.querySelector('details[open]'); if(!el) el=o; else if(el.parentElement.open) el=el.parentElement;   /* the light rests on the open question, like a selected tab */
+    if(!el){ g.style.opacity=0; return }
     const r=el.getBoundingClientRect(), q=qa.getBoundingClientRect(), jump=g.style.opacity!=='1';
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-q.top)+'px)'; g.style.height=r.height+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
@@ -975,7 +977,7 @@ a.tl i.tlx{font-size:11px}
     <i class="fline" aria-hidden="true"></i>
     <div class="fgrid">
       <div class="fbrand"><div class="flogow"><div class="flogo" role="img" aria-label="Depot"><i></i></div></div><p class="ftag">Software delivery<br><span>built for machine scale.</span></p></div>
-      <nav aria-label="Products"><p class="mono fh">Products</p><ul><li><a href="#">Depot Registry</a></li><li><a href="packages.html">Depot Packages</a></li><li><a href="code.html">Depot Code</a></li><li><a href="#">Managed Agents</a></li><li><a href="#">Sandboxes</a></li><li><a href="#">Pricing</a></li><li><a href="#">Customers</a></li><li><a href="#">Security</a></li><li><a href="#">Dockerfile Explorer</a></li></ul></nav>
+      <nav aria-label="Products"><p class="mono fh">Products</p><ul><li><a href="registry.html">Depot Registry</a></li><li><a href="packages.html">Depot Packages</a></li><li><a href="code.html">Depot Code</a></li><li><a href="managed-agents.html">Managed Agents</a></li><li><a href="#">Sandboxes</a></li><li><a href="#">Pricing</a></li><li><a href="#">Customers</a></li><li><a href="#">Security</a></li><li><a href="#">Dockerfile Explorer</a></li></ul></nav>
       <nav aria-label="Support"><p class="mono fh">Support</p><ul><li><a href="#">Documentation</a></li><li><a href="#">Help</a></li><li><a href="#">Discord <em>[105 online]</em></a></li><li><a href="#">System status</a></li></ul></nav>
       <nav aria-label="Company"><p class="mono fh">Company</p><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li><li><a href="#">Newsletter</a></li><li><a href="#">Events</a></li><li><a href="#">Changelog</a></li><li><a href="#">Merch</a></li><li><a href="#">Brand assets</a></li></ul></nav>
       <nav aria-label="Social media"><p class="mono fh">Social media</p><ul><li><a href="#">Discord</a></li><li><a href="#">GitHub</a></li><li><a href="#">X</a></li><li><a href="#">YouTube</a></li><li><a href="#">LinkedIn</a></li></ul></nav>
@@ -1354,25 +1356,33 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <style>
 /* command tabs rotate on their own: the violet bar on the selected tab fills as its terminal plays, then the next tab starts */
 .cmds>li{position:relative}
-.cmds .sbar{position:absolute;left:0;top:0;width:2px;height:100%;z-index:2;pointer-events:none;transform:scaleY(0);transform-origin:top;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
-.cmds .cglow.onsel::after{opacity:0}   /* on the selected tab the filling bar replaces the light's own bar */
+.cmds .sbar{position:absolute;left:0;right:0;top:auto;bottom:-1px;width:auto;height:2px;z-index:2;pointer-events:none;transform:scaleX(0);transform-origin:left;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+/* the selected tab keeps the light with its full bar; no progress bar, since tabs never advance on their own */
+.cmds .sbar{display:none}
 @media (prefers-reduced-motion:reduce){.cmds .sbar{animation:none}}
 /* links under a panel sit together on the right */
 .aftl{display:flex;justify-content:flex-end;gap:32px;flex-wrap:wrap;margin:28px 0 0}
+
+/* link underlines flicker with the animated static, as on the home page (memory: every accent line uses the animated static) */
+.link::after{animation:vstatic .5s steps(1,end) infinite}
+@media(prefers-reduced-motion:reduce){.link::after{animation:none!important}}
+
+/* the open question's bar is now the settled travelling light, so its own grow-down bar is off */
+#faq details::before,#faq details[open]::before{display:none!important}
 </style>
 <script>
-/* Command tabs rotate on their own, so every tab's terminal gets played: the bar fills while the terminal types, then for a short read,
-   then the next tab starts. Hovering the slider pauses it; a click stops the rotation and draws the bar in. Only runs while on screen */
+/* Command tabs rotate on their own, so every tab's terminal gets played: a thin line along the tab's bottom edge fills while the terminal types, then for a short read,
+   then the next tab starts. Hovering the slider pauses it; a click stops the rotation and the light settles on that tab. Only runs while on screen */
 (function(){ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.cli').forEach(cli=>{ const ul=cli.querySelector('.cmds'), pre=cli.querySelector('pre'); if(!ul||!pre) return;
     const bs=[...ul.querySelectorAll('button')]; if(bs.length<2) return;
     bs.forEach(b=>{ const i=document.createElement('i'); i.className='sbar'; i.setAttribute('aria-hidden','true'); b.parentElement.appendChild(i) });
     const bar=b=>b.parentElement.querySelector('.sbar'), sel=()=>Math.max(0,bs.findIndex(b=>b.getAttribute('aria-selected')==='true'));
-    const READ=3200, fixed=ul.hasAttribute('data-noauto'); let auto=!still&&!fixed, vis=false, hover=false, last=performance.now(), t=0, tDone=0, pDone=0, cur=sel(), prev=0, raf=0;
+    const READ=3200, fixed=ul.hasAttribute('data-noauto'); let auto=false,   /* no auto-advance on any slider: tabs change only when clicked */ vis=false, hover=false, last=performance.now(), t=0, tDone=0, pDone=0, cur=sel(), prev=0, raf=0;
     new MutationObserver(()=>{ last=performance.now() }).observe(pre,{childList:true,subtree:true,characterData:true});
-    const zero=()=>bs.forEach(b=>{ const s=bar(b); s.style.transition='none'; s.style.transform='scaleY(0)' });
+    const zero=()=>bs.forEach(b=>{ const s=bar(b); s.style.transition='none'; s.style.transform='scaleX(0)' });
     const reset=()=>{ cur=sel(); t=0; tDone=0; pDone=0; zero() };
-    bs.forEach(b=>b.addEventListener('click',e=>{ if(!e.isTrusted) return; auto=false; requestAnimationFrame(()=>{ zero(); const s=bar(b); s.offsetHeight; s.style.transition=still?'none':'transform .55s cubic-bezier(.2,.7,.2,1)'; s.style.transform='scaleY(1)'; cur=sel() }) }));
+    bs.forEach(b=>b.addEventListener('click',e=>{ if(!e.isTrusted) return; auto=false; requestAnimationFrame(()=>{ zero(); cur=sel() })   /* a click just settles the light on the row: no bar grows in */ }));
     /* fixed lists show no timer bar: the travelling light marks the selected tab */   /* data-noauto: this slider never rotates by itself; the selected tab simply shows its full bar */
     cli.addEventListener('mouseenter',()=>hover=true); cli.addEventListener('mouseleave',()=>hover=false);
     const g=()=>ul.querySelector('.cglow');
@@ -1383,11 +1393,12 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
         let p;
         if(!tDone){ p=.72*(1-Math.exp(-t/5000)); if(t>1200&&now-last>900){ tDone=t; pDone=p } }
         else { p=pDone+(1-pDone)*Math.min(1,(t-tDone)/READ); if(p>=1){ bs[(cur+1)%bs.length].click(); reset(); p=0 } }
-        const s=bar(bs[cur]); s.style.transition='none'; s.style.transform='scaleY('+p+')' }
+        const s=bar(bs[cur]); s.style.transition='none'; s.style.transform='scaleX('+p+')' }
       if(vis) raf=requestAnimationFrame(step) };
     new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!raf){ prev=0; raf=requestAnimationFrame(step) } },{threshold:.3}).observe(cli);
   });
 })();
 </script>
+<script src="code-hero.js"></script>
 </body>
 </html>
