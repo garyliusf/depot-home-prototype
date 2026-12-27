@@ -1369,6 +1369,9 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 
 /* the open question's bar is now the settled travelling light, so its own grow-down bar is off */
 #faq details::before,#faq details[open]::before{display:none!important}
+/* phones: resource cards stay inside the screen and long commands wrap instead of being cut off */
+#resources .res>.rc{min-width:0}
+@media(max-width:600px){#resources .rcmd{white-space:normal;overflow-wrap:anywhere;line-height:1.5}#resources .rcmd>*{flex:none;white-space:nowrap}}
 </style>
 <script>
 /* Command tabs rotate on their own, so every tab's terminal gets played: a thin line along the tab's bottom edge fills while the terminal types, then for a short read,
@@ -1401,5 +1404,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 </script>
 <script src="code-hero.js"></script>
 <script src="subnav.js?v=4" defer></script>
+<script src="cta-waves.js"></script>
+<script src="cta-tool.js"></script>
 </body>
 </html>

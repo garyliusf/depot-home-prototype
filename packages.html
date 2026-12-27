@@ -1555,6 +1555,9 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 
 /* the open question's bar is now the settled travelling light, so its own grow-down bar is off */
 #faq details::before,#faq details[open]::before{display:none!important}
+/* phones: resource cards stay inside the screen and long commands wrap instead of being cut off */
+#resources .res>.rc{min-width:0}
+@media(max-width:600px){#resources .rcmd{white-space:normal;overflow-wrap:anywhere;line-height:1.5}#resources .rcmd>*{flex:none;white-space:nowrap}}
 
 /* Upstream outage proof: two status tracks over time, then a live install log */
 #outage .sh2{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
@@ -1710,6 +1713,12 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 #policy .sbar{display:none}
 #policy .slist li.cglow::after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
 @media (prefers-reduced-motion:reduce){#policy .slist li.cglow::after{animation:none}}
+/* phones: the Virtual repository panel fits the screen */
+@media(max-width:900px){#repos .vrep{grid-template-columns:minmax(0,1fr)}#repos .vr-v{min-width:0}}
+/* phones: "npmjs versions excluded" sits on its own line under acme-tokens, so "← internal" stays on screen; the line is reserved before it shows, so the row doesn't jump */
+@media(max-width:600px){#repos .vr-list li span{flex-wrap:wrap;white-space:normal;min-width:0}#repos .vr-list li span>*{white-space:nowrap}#repos .vr-list em{flex-basis:100%;margin:2px 0 0 21px}#repos .vr-list li{padding-top:10px;padding-bottom:10px}}
+/* phones: the panel footer always takes two lines (clients, then status), so it keeps one height whatever the status says */
+@media(max-width:600px){#repos .vr-v footer{flex-wrap:wrap;row-gap:8px}#repos .vr-cl{flex-basis:100%}#repos .vr-st{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 </style>
 <script>
 /* Command tabs rotate on their own, so every tab's terminal gets played: a thin line along the tab's bottom edge fills while the terminal types, then for a short read,
@@ -1742,6 +1751,8 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 </script>
 <script src="code-hero.js"></script>
 <script src="subnav.js?v=4" defer></script>
+<script src="cta-waves.js"></script>
+<script src="cta-tool.js"></script>
 <script>
 /* Hero: a request log. Sample requests across the thirteen formats; a new one arrives every second or so.
    Cached = fetched from the upstream once, now stored in Depot; Cache hit = already stored; Private = your own package */

@@ -1385,6 +1385,9 @@ const F={bazel:'.bazelrc',turbo:'~/acme/web',nx:'~/acme/web',go:'~/acme/api',gra
 
 /* the open question's bar is now the settled travelling light, so its own grow-down bar is off */
 #faq details::before,#faq details[open]::before{display:none!important}
+/* phones: resource cards stay inside the screen and long commands wrap instead of being cut off */
+#resources .res>.rc{min-width:0}
+@media(max-width:600px){#resources .rcmd{white-space:normal;overflow-wrap:anywhere;line-height:1.5}#resources .rcmd>*{flex:none;white-space:nowrap}}
 
 /* steps: the light carries its own full bar, like the other sliders; no auto-advance */
 #steps .sbar{display:none}
@@ -1422,6 +1425,8 @@ const F={bazel:'.bazelrc',turbo:'~/acme/web',nx:'~/acme/web',go:'~/acme/api',gra
 </script>
 <script src="code-hero.js"></script>
 <script src="subnav.js?v=4" defer></script>
+<script src="cta-waves.js"></script>
+<script src="cta-tool.js"></script>
 <script>
 /* Hero: the same Bazel build, run twice (illustrative timings). Run 1 builds all eight targets in dependency waves;
    run 2, on another machine with one file changed, pulls seven from the cache in a quick cascade and rebuilds only //web:app */

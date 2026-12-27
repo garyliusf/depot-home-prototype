@@ -1466,6 +1466,9 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 
 /* the open question's bar is now the settled travelling light, so its own grow-down bar is off */
 #faq details::before,#faq details[open]::before{display:none!important}
+/* phones: resource cards stay inside the screen and long commands wrap instead of being cut off */
+#resources .res>.rc{min-width:0}
+@media(max-width:600px){#resources .rcmd{white-space:normal;overflow-wrap:anywhere;line-height:1.5}#resources .rcmd>*{flex:none;white-space:nowrap}}
 
 /* Upstream outage proof: two status tracks over time, then a live install log */
 #outage .sh2{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
@@ -1547,6 +1550,19 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 }
 #migrate .mphases li:nth-child(2) button::before{background-color:var(--blue,#00aaff)}   /* Bridge: blue static with violet flecks */
 
+/* step cards: the travelling light. A wash falls from the top edge with a static line on it; it slides to the hovered
+   step and settles on the current one, in that step's colour (grey Today, blue Bridge, violet Retire) */
+#migrate .mphases{position:relative}
+#migrate .mphases .mglow{position:absolute;left:0;top:0;height:100%;width:0;pointer-events:none;opacity:0;list-style:none;border:0!important;transition:transform .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease;--c:var(--violet)}
+#migrate .mphases .mglow.now{transition:opacity .3s ease}
+#migrate .mphases .mglow::before{content:"";position:absolute;inset:0;background-color:var(--c);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;opacity:.13;-webkit-mask:linear-gradient(180deg,#000 0,rgba(0,0,0,.4) 25%,rgba(0,0,0,.06) 60%,transparent 100%);mask:linear-gradient(180deg,#000 0,rgba(0,0,0,.4) 25%,rgba(0,0,0,.06) 60%,transparent 100%)}
+#migrate .mphases .mglow::after{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background-color:var(--c);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+#migrate .mphases .mglow.c0{--c:#8a8a92}#migrate .mphases .mglow.c0::before,#migrate .mphases .mglow.c0::after{filter:grayscale(1)}
+#migrate .mphases .mglow.c1{--c:var(--blue,#00aaff)}
+#migrate .mphases.lit button::before{display:none}
+#migrate .mphases button{z-index:1}
+@media (prefers-reduced-motion:reduce){#migrate .mphases .mglow::before,#migrate .mphases .mglow::after{animation:none}}
+
 /* Repositories, Publishing and Migrate headers: heading and subtitle stacked and centred on the page. Other sections keep the standard heading-left, subtitle-right row */
 #repos .sh2,#migrate .sh2,#publish .sh2{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
 #repos .sh2 h2,#migrate .sh2 h2,#publish .sh2 h2{margin-left:auto;margin-right:auto}
@@ -1556,7 +1572,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 #publish .cli{grid-template-columns:1fr}
 #publish .cmds{display:grid!important;grid-template-columns:repeat(3,1fr);flex-direction:row;border-bottom:1px solid #2c2c31}
 #publish .cmds>li{display:block!important;flex:none}
-#publish .cmds .cglow,#publish .cmds .sbar{display:none!important}
+#publish .cmds .sbar{display:none!important}
 #publish .cmds>li+li{border-left:1px solid #2c2c31}
 #publish .cmds button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:96px;padding:0 16px;background:none!important;text-align:center}
 #publish .cmds button::before{display:none!important}
@@ -1586,6 +1602,16 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 #publish .term footer{background:#08080a}
 #publish .term footer{order:2;margin-top:auto}
 
+/* publish tabs: the travelling light, sideways. A violet wash rises from the bottom edge with a static line under it;
+   it slides to the hovered tab and settles on the selected one (grey on GitHub and GitLab, violet on Depot CI) */
+#publish .cmds{position:relative}
+#publish .cmds .cglow{display:block!important;right:auto;width:0;transition:transform .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
+#publish .cmds .cglow::before{-webkit-mask:linear-gradient(0deg,#000 0,rgba(0,0,0,.4) 35%,rgba(0,0,0,.06) 80%,transparent 100%)!important;mask:linear-gradient(0deg,#000 0,rgba(0,0,0,.4) 35%,rgba(0,0,0,.06) 80%,transparent 100%)!important}
+#publish .cmds .cglow::after{content:"";position:absolute;left:0;right:0;top:auto;bottom:-1px;width:auto;height:4px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+#publish .cmds .cglow.gr::before,#publish .cmds .cglow.gr::after{background-color:#8a8a92;filter:grayscale(1)}
+#publish .cmds.lit button::after{display:none}
+#publish .cmds button{z-index:1}
+
 /* type scale for small blocks: label 11px mono uppercase .14em; title 17px medium; description 15px/1.5 */
 .cmds button span,#policy ul[role=tablist] button p{font-size:15px!important;line-height:1.5!important}
 #pricing .pstats p.mono{letter-spacing:.14em}
@@ -1598,6 +1624,12 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 #policy .sbar{display:none}
 #policy .slist li.cglow::after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
 @media (prefers-reduced-motion:reduce){#policy .slist li.cglow::after{animation:none}}
+/* phones: the Virtual repository panel fits the screen */
+@media(max-width:900px){#repos .vrep{grid-template-columns:minmax(0,1fr)}#repos .vr-v{min-width:0}}
+/* phones: "npmjs versions excluded" sits on its own line under acme-tokens, so "← internal" stays on screen; the line is reserved before it shows, so the row doesn't jump */
+@media(max-width:600px){#repos .vr-list li span{flex-wrap:wrap;white-space:normal;min-width:0}#repos .vr-list li span>*{white-space:nowrap}#repos .vr-list em{flex-basis:100%;margin:2px 0 0 21px}#repos .vr-list li{padding-top:10px;padding-bottom:10px}}
+/* phones: the panel footer always takes two lines (clients, then status), so it keeps one height whatever the status says */
+@media(max-width:600px){#repos .vr-v footer{flex-wrap:wrap;row-gap:8px}#repos .vr-cl{flex-basis:100%}#repos .vr-st{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 
 /* ===== Depot Registry page ===== */
 #explore{border-top:0!important;padding-top:50px!important}
@@ -1739,8 +1771,26 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 </script>
 <script src="code-hero.js"></script>
 <script src="subnav.js?v=4" defer></script>
+<script src="cta-waves.js"></script>
+<script src="cta-tool.js"></script>
 
 
+<script>
+/* Migrate step cards: travelling light follows the hovered step and settles on the current one */
+(function(){ const ol=document.querySelector('#migrate .mphases'); if(!ol) return;
+  const g=document.createElement('li'); g.className='mglow'; g.setAttribute('aria-hidden','true'); g.setAttribute('role','presentation'); ol.appendChild(g);
+  const bs=[...ol.querySelectorAll('button')]; let hov=null;
+  const to=b=>{ b=b||bs.find(x=>x.getAttribute('aria-selected')==='true'); if(!b) return; const i=bs.indexOf(b), col=getComputedStyle(ol).gridTemplateColumns.split(' ').length>1;
+    const r=b.parentElement.getBoundingClientRect(), u=ol.getBoundingClientRect(), jump=g.style.opacity!=='1';
+    g.classList.toggle('now',jump); g.className=g.className.replace(/\bc\d\b/g,'').trim()+' c'+i;
+    if(col){ g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px' }
+    else { g.style.transform='translateY('+(r.top-u.top)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px' }
+    if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
+  bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)) });
+  ol.addEventListener('mouseleave',()=>{ hov=null; to(null) });
+  new MutationObserver(()=>{ if(!hov) to(null) }).observe(ol,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
+  ol.classList.add('lit'); to(null); addEventListener('load',()=>to(hov)); addEventListener('resize',()=>to(hov)) })();
+</script>
 
 <script>
 /* One artifact, every environment: one image per pass. It arrives from one source (grey streak), the registry stores it and shows
