@@ -773,6 +773,15 @@ h1 svg.x{width:.5em;height:.5em;margin:0 .04em 0 .06em;vertical-align:0;stroke-w
 .pname em,.tlx{font-size:11px}
 section ul li>button>p{font-size:15px;line-height:1.5}
 a.tl i.tlx{font-size:11px}
+
+/* Footer logo: colour on arrival, then solid white; the static only moves while it is hovered */
+.flogo i,.flogo i::before{animation-play-state:paused}
+.flogo.live i,.flogo.live i::before{animation-play-state:running}
+.flogo i::after{content:"";position:absolute;inset:0;background:var(--ink);opacity:1;transition:opacity .9s ease}
+.flogo.live i::after{opacity:0;transition:none}
+@media(hover:hover){.flogo:hover i::after{opacity:0;transition-duration:.6s} .flogo:hover i{animation-play-state:running}}
+.flogow{filter:none;transition:filter .9s ease}
+.flogow:has(.live){filter:drop-shadow(-1.5px 0 0 rgba(255,70,110,.6)) drop-shadow(1.5px 0 0 rgba(90,214,245,.6));transition:none}
 </style>
 </head>
 <body>
@@ -1205,15 +1214,16 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   let t=0,f=0,raf=0,h=0,d=1,a=0,ta=0;   // a: how far the scan lines have opened (0 at rest = solid logo, 1 while hovered)
   const cl=v=>Math.min(1,Math.max(0,v)), ease=v=>1-Math.pow(1-v,3);
   const draw=()=>{h=Math.round(m.clientHeight); if(!h) return; let r=''; const fy=f*h, n=Math.ceil(h/P);
-    for(let y=0,i=0;y<h;y+=P,i++){const k=Math.max(0,1-Math.abs(y-fy)/(h*.95)), th=P-a*(P-Math.max(1,Math.round(P*Math.pow(k,1.15)))), o=(1-a*(1-(.06+.94*Math.pow(k,1.45)))).toFixed(3), w=Math.round(1000*ease(cl(d*1.7-.7*i/n)));
+    for(let y=0,i=0;y<h;y+=P,i++){const k=Math.max(0,1-Math.abs(y-fy)/(h*.95)), th=P-a*(P-Math.max(1.5,P*Math.pow(k,1.15))), o=(1-a*(1-(.62+.38*Math.pow(k,1.45)))).toFixed(3), w=Math.round(1000*ease(cl(d*1.7-.7*i/n)));
       if(w) r+="<rect y='"+y+"' width='"+w+"' height='"+th+"' fill-opacity='"+o+"'/>"}
     const u='url("data:image/svg+xml,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='"+h+"' preserveAspectRatio='none' viewBox='0 0 1000 "+h+"'>"+r+"</svg>")+'")';
     el.style.webkitMaskImage=u; el.style.maskImage=u};
-  const tick=()=>{f+=(t-f)*.14; a+=(ta-a)*.14; draw(); raf=Math.abs(t-f)>.003||Math.abs(ta-a)>.003?requestAnimationFrame(tick):0};
+  const tick=()=>{f+=(t-f)*.07; a+=(ta-a)*.07; draw(); raf=Math.abs(t-f)>.003||Math.abs(ta-a)>.003?requestAnimationFrame(tick):0};
   const go=v=>{t=v; if(!raf) raf=requestAnimationFrame(tick)};
   m.addEventListener('pointermove',e=>{const b=m.getBoundingClientRect(); ta=1; go(cl((e.clientY-b.top)/b.height))});
   m.addEventListener('pointerleave',()=>{ta=0; go(t)});
   addEventListener('resize',draw); draw();
+  if(!still&&!document.body.classList.contains('hero-exp')&&'IntersectionObserver' in window) new IntersectionObserver((es,io)=>{if(es[0].isIntersecting){io.disconnect(); m.classList.add('live'); setTimeout(()=>m.classList.remove('live'),1500)}},{rootMargin:'0px 0px -10% 0px'}).observe(m);
 })();
 </script>
 
