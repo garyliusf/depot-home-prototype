@@ -1,5 +1,5 @@
 /* Closing background: glittering violet scan lines that begin below the "Learn more" cards, crest over "Start building" and fade out above the footer line.
-   Load it at the end of the page. It finds the two sections itself (#resources and section.end) and does nothing if either is missing.
+   Load it at the end of the page. It finds the sections itself (#resources and section.end); without #resources, as on the home page, it starts below whatever comes before section.end.
    It also centres the glistening line above the footer, on pages that load this file. */
 (function(){
   const cl=v=>Math.max(0,Math.min(1,v)), ease=v=>{ v=cl(v); return v*v*(3-2*v) }, mix=(a,b,t)=>a+(b-a)*t, hash=n=>{ const s=Math.sin(n*127.1+311.7)*43758.5453; return s-Math.floor(s) };
@@ -53,5 +53,8 @@
     size();
     const io=new IntersectionObserver(es=>{ vis=es[es.length-1].isIntersecting; if(still){ draw(0); return } if(vis&&!raf){ raf=requestAnimationFrame(frame) } }); io.observe(stage);
     window.CTAWAVES={opt:O,cards,cta,show:on=>{ stage.style.display=on?'':'none'; if(on){ size(); draw(0) } },redraw:()=>{ if(stage.style.display!=='none') draw(performance.now()) }} }
-  const cards=document.querySelector('#resources'), cta=document.querySelector('section.end');
+  const cta=document.querySelector('section.end'); let cards=document.querySelector('#resources');
+  /* the home page has no cards: an empty, invisible stand-in takes their place just above the ending. It adds no height, and its bottom marks where the content above stops */
+  if(!cards&&cta&&cta.previousElementSibling){ const above=cta.previousElementSibling; cards=document.createElement('div'); cards.setAttribute('aria-hidden','true'); cards.innerHTML='<div class="wrap"><h2 style="position:absolute;top:0;margin:0"></h2></div><div class="rc" style="position:absolute;left:0;right:0;top:0"></div>';
+    const fit=()=>{ const h=innerWidth>760?600:1100, pb=parseFloat(getComputedStyle(above).paddingBottom)||0; cards.style.height=h+'px'; cards.style.marginTop=-h+'px'; cards.lastElementChild.style.height=(h-pb)+'px' }; cards.style.cssText='visibility:hidden;pointer-events:none'; fit(); addEventListener('resize',fit); if(getComputedStyle(above).position==='static') above.style.position='relative'; above.style.zIndex=1; cta.parentElement.insertBefore(cards,cta) }
   if(cards&&cta&&cards.querySelector('.rc')&&cards.querySelector('h2')&&cards.parentElement===cta.parentElement){ const st=document.createElement('style'); st.textContent=`footer .fline{-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,1) 30%,rgba(0,0,0,1) 70%,transparent 100%),linear-gradient(90deg,transparent 8%,rgba(0,0,0,0.72) 38%,rgba(0,0,0,0.72) 62%,transparent 92%),linear-gradient(90deg,transparent 18%,rgba(0,0,0,0.5) 44%,rgba(0,0,0,0.5) 56%,transparent 82%),linear-gradient(90deg,transparent 28%,rgba(0,0,0,0.3) 48%,rgba(0,0,0,0.3) 52%,transparent 72%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,1) 30%,rgba(0,0,0,1) 70%,transparent 100%),linear-gradient(90deg,transparent 8%,rgba(0,0,0,0.72) 38%,rgba(0,0,0,0.72) 62%,transparent 92%),linear-gradient(90deg,transparent 18%,rgba(0,0,0,0.5) 44%,rgba(0,0,0,0.5) 56%,transparent 82%),linear-gradient(90deg,transparent 28%,rgba(0,0,0,0.3) 48%,rgba(0,0,0,0.3) 52%,transparent 72%)}`; document.head.appendChild(st); start(cards,cta) } })();
