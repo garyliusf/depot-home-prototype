@@ -2122,6 +2122,46 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 #settings .bm-cpu i.on::after{display:none}
 /* lit vCPU cells: the blue bullet colour, #00aaff with only the fine grain (no streak bands) */
 #settings .bm-cpu i.on{background-color:#00aaff!important;background-image:var(--grain)!important;background-size:180px 180px!important}
+
+/* You / Depot switch: one light slides between the two, as on the benchmark tabs. Grey static on You, violet on Depot; it follows the pointer and settles on the selected one */
+#ops .otog{position:relative;background:#0e0e11;isolation:isolate}
+#ops#ops .opsp .otog button[data-w]{position:relative;z-index:1;min-width:84px;padding:10px 18px 9px;background:none!important;box-shadow:none!important;filter:none!important;animation:none!important;color:var(--body)!important;transition:color .3s ease}
+#ops#ops .opsp .otog button[data-w]::after{display:none!important}
+#ops#ops .opsp .otog button[data-w][aria-pressed="true"],#ops#ops .opsp .otog button[data-w]:hover{color:var(--ink)!important}
+#ops .oglow{position:absolute;z-index:0;top:0;bottom:0;left:0;width:0;pointer-events:none;--c:#77777f;transition:transform .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1)}
+#ops .oglow[data-w="depot"]{--c:var(--violet)}
+#ops .oglow::before,#ops .oglow::after{content:"";position:absolute;left:0;right:0;bottom:0;background-color:var(--c);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;transition:background-color .35s ease}
+#ops .oglow::before{top:0;opacity:.42;-webkit-mask-image:linear-gradient(0deg,#000,rgba(0,0,0,.3) 45%,transparent 95%);mask-image:linear-gradient(0deg,#000,rgba(0,0,0,.3) 45%,transparent 95%)}
+#ops .oglow::after{height:2px}
+#ops .oglow[data-w="you"]::before,#ops .oglow[data-w="you"]::after{filter:grayscale(1)}
+#ops .oglow[data-w="you"]::before{opacity:.3}
+/* the switch is the panel's top row: two equal tabs, edge to edge, so nothing floats off the column lines below */
+#ops#ops .opsp header{display:block;padding:0}
+#ops#ops .opsp header>span{display:none}
+#ops#ops .otog{width:100%;border:0;background:none}
+#ops#ops .opsp .otog button[data-w]{flex:1 1 0;min-width:0;font-size:12px;padding:22px 18px 21px;outline:none}
+#ops#ops .otog:has(button:focus-visible) .oglow::after{height:4px}   /* keyboard focus: a thicker line instead of a box */
+/* the numbers sit under the last three job columns, on the same left edges */
+@media (min-width:1240px){#ops#ops .ostats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:0;justify-content:stretch}
+  #ops#ops .ostats>div{padding:20px 12px 20px 24px;gap:12px}
+  #ops#ops .ostats>div:first-child{grid-column:3}
+  #ops#ops .ostats span{letter-spacing:.1em}}
+/* the invitation: sits in the empty left of the stats row; once Depot has the jobs it turns into the result */
+#ops .opsp{position:relative}
+#ops .ohand{display:grid;justify-items:start;align-items:center;padding:20px 24px;border-top:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+#ops .ohand>*{grid-area:1/1;transition:opacity .35s ease,visibility .35s}
+#ops .ohand button{position:relative;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);background:none;border:0;padding:8px 0;cursor:pointer;white-space:nowrap}
+#ops .ohand button::before{content:"";position:absolute;inset:-8px -16px}   /* a bigger target than the words */
+#ops .ohand button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent);transform:scaleX(.32);transform-origin:0 50%;transition:transform .55s ease}
+#ops .ohand button:hover::after,#ops .ohand button:focus-visible::after{transform:scaleX(1)}
+#ops .ohand button:focus{outline:none}
+#ops .ohand span{color:var(--grey);opacity:0;visibility:hidden}
+#ops .opsp[data-w="depot"] .ohand button{opacity:0;visibility:hidden}
+#ops .opsp[data-w="depot"] .ohand span{opacity:1;visibility:visible;transition-delay:1.7s}   /* after the fifth job has flipped */
+@media (min-width:901px){#ops .ohand{position:absolute;left:0;bottom:0;height:73px;padding:0 24px;z-index:1}}
+@media (max-width:900px){#ops .ohand{border-bottom:1px solid #2c2c31}}
+@media (prefers-reduced-motion:reduce){#ops .ohand *,#ops .ohand button::after{animation:none;transition:none!important}}
+@media (prefers-reduced-motion:reduce){#ops .oglow{transition:none}#ops .oglow::before,#ops .oglow::after{animation:none}}
 </style>
 <script>
 /* Command tabs rotate on their own, so every tab's terminal gets played: a thin line along the tab's bottom edge fills while the terminal types, then for a short read,
@@ -2472,5 +2512,22 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const io=new IntersectionObserver(es=>{ if(es[0].isIntersecting){ r.classList.add('in'); io.disconnect() } },{threshold:.4}); io.observe(r) })();
 </script>
 <script src="managed-agents-hero.js"></script>
+<script>
+/* You / Depot switch: moves its light to the hovered or selected side */
+(function(){ const g=document.querySelector('#ops .otog'); if(!g) return; const b=[...g.querySelectorAll('button')], l=document.createElement('i'); l.className='oglow'; l.setAttribute('aria-hidden','true'); g.prepend(l);
+  const to=x=>{ l.style.width=x.offsetWidth+'px'; l.style.transform='translateX('+x.offsetLeft+'px)'; l.dataset.w=x.dataset.w }, home=()=>to(b.find(x=>x.getAttribute('aria-pressed')==='true')||b[0]);
+  b.forEach(x=>{ x.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') to(x) }); x.addEventListener('focus',()=>{ if(x.matches(':focus-visible')) to(x) }); x.addEventListener('blur',home); new MutationObserver(home).observe(x,{attributes:true,attributeFilter:['aria-pressed']}) });
+  g.addEventListener('pointerleave',home); new ResizeObserver(home).observe(g); home();
+  /* the invitation: a plain-words button that does the same as the Depot side */
+  const p=g.closest('.opsp'), d=b.find(x=>x.dataset.w==='depot'), st=p.querySelector('.ostats'); if(!d||!st) return;
+  const w=document.createElement('div'); w.className='ohand mono'; w.innerHTML='<button type="button">Hand it to Depot</button><span>Depot runs all five</span>'; p.insertBefore(w,st); const h=w.firstChild;
+  h.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') to(d) }); h.addEventListener('pointerleave',home);
+  h.addEventListener('click',()=>{ const kb=h.matches(':focus-visible'); d.click(); if(kb) d.focus({focusVisible:true}) });
+  /* on arrival the light leans over to Depot and comes back, twice at most, and never after a click */
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let n=0, tm=0, seen=false; const idle=()=>!p.classList.contains('tried')&&!p.matches(':hover');
+  const peek=()=>{ if(!seen||n>=2||p.classList.contains('tried')) return; if(idle()){ n++; to(d); setTimeout(()=>{ if(idle()) home() },1100) } tm=setTimeout(peek,7000) };
+  new IntersectionObserver(es=>{ seen=es[es.length-1].isIntersecting; clearTimeout(tm); if(seen) tm=setTimeout(peek,1500) },{threshold:.7}).observe(p) })();
+</script>
 </body>
 </html>
