@@ -1406,6 +1406,16 @@ const F={bazel:'.bazelrc',turbo:'~/acme/web',nx:'~/acme/web',go:'~/acme/api',gra
 #steps .sbar{display:none}
 #steps .slist li.cglow::after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
 @media (prefers-reduced-motion:reduce){#steps .slist li.cglow::after{animation:none}}
+
+/* tool grid: the travelling light. One violet static wash glides to the hovered cell, rising from a static line on its bottom edge; the logos stay untouched */
+#why .tools{position:relative}
+#why .tools .tl{z-index:1;background:none!important}
+#why .tools .tl::after{display:none}
+#why .tools .tglow{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;z-index:0;transition:transform .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1),height .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
+#why .tools .tglow.now{transition:opacity .3s ease}
+#why .tools .tglow::before{content:"";position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;opacity:.16;-webkit-mask:linear-gradient(0deg,#000 0,rgba(0,0,0,.4) 30%,rgba(0,0,0,.06) 75%,transparent 100%);mask:linear-gradient(0deg,#000 0,rgba(0,0,0,.4) 30%,rgba(0,0,0,.06) 75%,transparent 100%)}
+#why .tools .tglow::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+@media (prefers-reduced-motion:reduce){#why .tools .tglow,#why .tools .tglow::before,#why .tools .tglow::after{transition:none;animation:none}}
 </style>
 <script>
 /* Command tabs rotate on their own, so every tab's terminal gets played: a thin line along the tab's bottom edge fills while the terminal types, then for a short read,
@@ -1499,5 +1509,14 @@ const F={bazel:'.bazelrc',turbo:'~/acme/web',nx:'~/acme/web',go:'~/acme/api',gra
 })();
 </script>
 <script src="cache-hero.js"></script>
+<script>
+/* tool grid light: glides between cells like the FAQ light; jumps in from nothing, fades out when the pointer leaves the grid */
+(function(){ const g=document.querySelector('#why .tools'); if(!g) return; const L=document.createElement('div'); L.className='tglow'; L.setAttribute('aria-hidden','true'); g.appendChild(L);
+  const to=c=>{ if(!c){ L.style.opacity=0; return } const r=c.getBoundingClientRect(), b=g.getBoundingClientRect(), jump=L.style.opacity!=='1';
+    if(jump) L.classList.add('now'); L.style.transform='translate('+(r.left-b.left-g.clientLeft)+'px,'+(r.top-b.top-g.clientTop)+'px)'; L.style.width=r.width+'px'; L.style.height=r.height+'px';
+    if(jump){ L.offsetWidth; L.classList.remove('now') } L.style.opacity=1 };
+  g.querySelectorAll('.tl').forEach(c=>{ c.addEventListener('pointerenter',()=>to(c)); c.addEventListener('focus',()=>to(c)); c.addEventListener('blur',()=>to(null)) });
+  g.addEventListener('pointerleave',()=>to(null)) })();
+</script>
 </body>
 </html>
