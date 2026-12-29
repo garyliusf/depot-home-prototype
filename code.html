@@ -1382,6 +1382,16 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 /* phones: resource cards stay inside the screen and long commands wrap instead of being cut off */
 #resources .res>.rc{min-width:0}
 @media(max-width:600px){#resources .rcmd{white-space:normal;overflow-wrap:anywhere;line-height:1.5}#resources .rcmd>*{flex:none;white-space:nowrap}}
+
+/* feature grid: the travelling light, as on the Cache tool grid. One violet static wash glides to the hovered card, rising from a static line on its bottom edge */
+#why .feats{position:relative}
+#why .feats .feat{z-index:1}
+#why .feats .feat::after{display:none}
+#why .feats .tglow{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;z-index:0;transition:transform .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1),height .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
+#why .feats .tglow.now{transition:opacity .3s ease}
+#why .feats .tglow::before{content:"";position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;opacity:.16;-webkit-mask:linear-gradient(0deg,#000 0,rgba(0,0,0,.4) 30%,rgba(0,0,0,.06) 75%,transparent 100%);mask:linear-gradient(0deg,#000 0,rgba(0,0,0,.4) 30%,rgba(0,0,0,.06) 75%,transparent 100%)}
+#why .feats .tglow::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+@media (prefers-reduced-motion:reduce){#why .feats .tglow,#why .feats .tglow::before,#why .feats .tglow::after{transition:none;animation:none}}
 </style>
 <script>
 /* Command tabs rotate on their own, so every tab's terminal gets played: a thin line along the tab's bottom edge fills while the terminal types, then for a short read,
@@ -1416,5 +1426,14 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js?v=4" defer></script>
 <script src="cta-waves.js?v=3"></script>
 <script src="cta-tool.js"></script>
+<script>
+/* feature grid light: glides between cards like the FAQ light; jumps in from nothing, fades out when the pointer leaves the grid */
+(function(){ const g=document.querySelector('#why .feats'); if(!g) return; const L=document.createElement('div'); L.className='tglow'; L.setAttribute('aria-hidden','true'); g.appendChild(L);
+  const to=c=>{ if(!c){ L.style.opacity=0; return } const r=c.getBoundingClientRect(), b=g.getBoundingClientRect(), jump=L.style.opacity!=='1';
+    if(jump) L.classList.add('now'); L.style.transform='translate('+(r.left-b.left-g.clientLeft)+'px,'+(r.top-b.top-g.clientTop)+'px)'; L.style.width=r.width+'px'; L.style.height=r.height+'px';
+    if(jump){ L.offsetWidth; L.classList.remove('now') } L.style.opacity=1 };
+  g.querySelectorAll('.feat').forEach(c=>c.addEventListener('pointerenter',()=>to(c)));
+  g.addEventListener('pointerleave',()=>to(null)) })();
+</script>
 </body>
 </html>
