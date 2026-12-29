@@ -2,6 +2,9 @@
 <html lang="en" data-stage="text">
 <head>
 <meta name="robots" content="noindex,nofollow">
+<script>/* decided options: forget any old choices so every visitor gets the defaults */["pick-hero","pick-acc","pick-stage2","pick-morph","pick-copyh","pick-copys","pick-logo","pick-ci-hero","pick-pname"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}})</script>
+<style>.pick details.decided{display:none!important}</style>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Depot CI · Product page (prototype)</title>
@@ -1195,10 +1198,10 @@ a.tl i.tlx{font-size:11px}
     <div class="row" data-k="cta"><span class="mono"></span></div>
     <div class="row" data-k="rest"><span class="mono"></span></div>
   </details>
-  <details name="pick"><summary class="mono">Hero<b></b><i></i></summary>
+  <details name="pick" class="decided"><summary class="mono">Hero<b></b><i></i></summary>
     <div class="herorow"><button type="button" data-ho="cheetah">Cheetah</button><button type="button" data-ho="cube">Cube</button></div>
   </details>
-  <details name="pick"><summary class="mono">Product name<b></b><i></i></summary>
+  <details name="pick" class="decided"><summary class="mono">Product name<b></b><i></i></summary>
     <div class="herorow"><button type="button" data-pn="eyebrow">Eyebrow</button><button type="button" data-pn="chip">Chip</button><button type="button" data-pn="none">None</button></div>
   </details>
 </div>

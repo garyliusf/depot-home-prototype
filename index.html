@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
+<script>/* decided options: forget any old choices so every visitor gets the defaults */["pick-hero","pick-acc","pick-stage2","pick-morph","pick-copyh","pick-copys","pick-logo","pick-ci-hero","pick-pname"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}})</script>
+<style>.pick details.decided{display:none!important}</style>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Depot · Home page redesign (prototype)</title>
@@ -1639,24 +1642,24 @@ body.hero-exp .flogo i{background-color:#6f8bff!important;background-image:var(-
     <div class="row" data-k="cta"><span class="mono"></span></div>
     <div class="row" data-k="rest"><span class="mono"></span></div>
   </details>
-  <details name="pick"><summary class="mono">Concept<b></b><i></i></summary>
+  <details name="pick" class="decided"><summary class="mono">Concept<b></b><i></i></summary>
     <div class="herorow"><button type="button" data-h="streak">Energy</button><button type="button" data-h="line">Static</button><button type="button" data-h="experiment">Strands</button><button type="button" data-h="beam">Prism</button><button type="button" data-h="lights">Fiber</button><button type="button" data-h="fiber2">Fiber 2</button></div>
   </details>
-  <details name="pick" class="accpick"><summary class="mono">Accents<b></b><i></i></summary>
+  <details name="pick" class="decided accpick"><summary class="mono">Accents<b></b><i></i></summary>
     <div class="herorow"><button type="button" data-a="static">Static</button><button type="button" data-a="strand">Strand</button><button type="button" data-a="flow">Flow</button></div>
   </details>
-  <details name="pick"><summary class="mono">Slider<b></b><i></i></summary>
+  <details name="pick" class="decided"><summary class="mono">Slider<b></b><i></i></summary>
     <div class="herorow"><button type="button" data-s="text">Script</button><button type="button" data-s="static">Signal</button><button type="button" data-s="lines">Lines</button><button type="button" data-s="type">ASCII</button></div>
     <p class="picklab mono">Transition</p>
     <div class="herorow"><button type="button" data-m="fade">Fade</button><button type="button" data-m="wipe">Wipe</button></div>
   </details>
-  <details name="pick"><summary class="mono">Copy<b></b><i></i></summary>
+  <details name="pick" class="decided"><summary class="mono">Copy<b></b><i></i></summary>
     <p class="picklab mono">Headline</p>
     <div class="herorow"><button type="button" data-ch="machine">Machine scale</button><button type="button" data-ch="engineers">Engineers</button><button type="button" data-ch="orig">Original</button><button type="button" data-ch="push">Push</button><button type="button" data-ch="keepup">Keeps up</button><button type="button" data-ch="lanes">Lanes</button><button type="button" data-ch="shipall">Ship it</button></div>
     <p class="picklab mono">Subtitle</p>
     <div class="herorow"><button type="button" data-cs="parallel">Parallel</button><button type="button" data-cs="list">Full list</button><button type="button" data-cs="orig">Original</button></div>
   </details>
-  <details name="pick"><summary class="mono">Logo<b></b><i></i></summary>
+  <details name="pick" class="decided"><summary class="mono">Logo<b></b><i></i></summary>
     <div class="herorow logorow"><button type="button" data-l="live">Live</button><button type="button" data-l="flat">Flat</button></div>
   </details>
 </div>
