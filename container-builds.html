@@ -1670,6 +1670,9 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 /* phones: resource cards stay inside the screen and long commands wrap instead of being cut off */
 #resources .res>.rc{min-width:0}
 @media(max-width:600px){#resources .rcmd{white-space:normal;overflow-wrap:anywhere;line-height:1.5}#resources .rcmd>*{flex:none;white-space:nowrap}}
+
+/* design options panel: home page only; the choices it holds still apply here */
+.pick{display:none!important}
 </style>
 <script>
 /* Command tabs rotate on their own, so every tab's terminal gets played: a thin line along the tab's bottom edge fills while the terminal types, then for a short read,

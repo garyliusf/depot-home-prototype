@@ -1362,6 +1362,9 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 #resources .res>.rc{min-width:0}
 @media(max-width:600px){#resources .rcmd{white-space:normal;overflow-wrap:anywhere;line-height:1.5}#resources .rcmd>*{flex:none;white-space:nowrap}}
 
+/* design options panel: home page only; the choices it holds still apply here */
+.pick{display:none!important}
+
 /* benchmark tabs: the selected line is simply there, no grow */
 #bench .blist button::before{transition:none!important}
 /* 3x3 features: six cards spread across nine cells; three cells hold a number instead, on a diagonal */

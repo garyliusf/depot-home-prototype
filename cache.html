@@ -1402,6 +1402,9 @@ const F={bazel:'.bazelrc',turbo:'~/acme/web',nx:'~/acme/web',go:'~/acme/api',gra
 #resources .res>.rc{min-width:0}
 @media(max-width:600px){#resources .rcmd{white-space:normal;overflow-wrap:anywhere;line-height:1.5}#resources .rcmd>*{flex:none;white-space:nowrap}}
 
+/* design options panel: home page only; the choices it holds still apply here */
+.pick{display:none!important}
+
 /* steps: the light carries its own full bar, like the other sliders; no auto-advance */
 #steps .sbar{display:none}
 #steps .slist li.cglow::after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}

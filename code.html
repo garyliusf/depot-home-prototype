@@ -1392,6 +1392,9 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 #why .feats .tglow::before{content:"";position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;opacity:.16;-webkit-mask:linear-gradient(0deg,#000 0,rgba(0,0,0,.4) 30%,rgba(0,0,0,.06) 75%,transparent 100%);mask:linear-gradient(0deg,#000 0,rgba(0,0,0,.4) 30%,rgba(0,0,0,.06) 75%,transparent 100%)}
 #why .feats .tglow::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
 @media (prefers-reduced-motion:reduce){#why .feats .tglow,#why .feats .tglow::before,#why .feats .tglow::after{transition:none;animation:none}}
+
+/* design options panel: home page only; the choices it holds still apply here */
+.pick{display:none!important}
 </style>
 <script>
 /* Command tabs rotate on their own, so every tab's terminal gets played: a thin line along the tab's bottom edge fills while the terminal types, then for a short read,
