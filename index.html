@@ -848,6 +848,8 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 /* every tab is the same size; only colour and the light mark the chosen one */
 .advi{padding:30px 28px 34px}.advi b{font-size:clamp(26px,2.55vw,38px);line-height:1.02}.advi .d{margin-top:20px;font-size:16px;color:var(--grey);opacity:1;transition:color .3s}
 .advi.on .d,.advi:hover .d{color:var(--body)}.advi:hover b{color:var(--ink)}.advi:focus-visible{outline:1px solid var(--grey);outline-offset:-1px}
+/* brightness goes with the light: the chosen tab dims while another is hovered or focused */
+.advlist:has(.advi:not(.on):is(:hover,:focus-visible)) .advi.on:not(:hover) :is(b,.d){color:var(--grey)}
 /* Testimonials */
 #voices{border-top:1px solid var(--line);overflow:hidden}
 .thead.mid{justify-content:center}
@@ -1284,6 +1286,7 @@ body.hero-exp .flogo i{background-color:#6f8bff!important;background-image:var(-
 .cstabs{position:relative;isolation:isolate}
 .cstab::after{display:none}
 .cstab{z-index:1}
+.cstabs:has(.cstab:not(.on):hover) .cstab.on:not(:hover){color:var(--grey)}   /* brightness goes with the light */
 .cstab:focus{outline:none}.cstab:focus-visible{outline:1px solid var(--grey);outline-offset:-1px}
 .cslight{position:absolute;z-index:0;top:0;left:0;height:100%;width:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1)}
 .cslight::before{content:"";position:absolute;inset:0;background:var(--violet);opacity:.16;-webkit-mask:linear-gradient(0deg,#000 0,rgba(0,0,0,.4) 30%,rgba(0,0,0,.06) 75%,transparent 100%);mask:linear-gradient(0deg,#000 0,rgba(0,0,0,.4) 30%,rgba(0,0,0,.06) 75%,transparent 100%)}
