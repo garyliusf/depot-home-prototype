@@ -2003,6 +2003,12 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 .chead .chp.pop{isolation:isolate}
 .chead .chp.pop::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.3;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask-image:linear-gradient(0deg,#000 0,rgba(0,0,0,.4) 35%,rgba(0,0,0,.08) 75%,transparent 100%);mask-image:linear-gradient(0deg,#000 0,rgba(0,0,0,.4) 35%,rgba(0,0,0,.08) 75%,transparent 100%)}
 @media (prefers-reduced-motion:reduce){.chead .chp.pop::before{animation:none}}
+/* "Most popular": lighter, and ends exactly at the button's right edge (the negative margin cancels the last letter's spacing) */
+.chead .chp.pop b{display:flex;justify-content:space-between;align-items:baseline}
+.chead .chm{color:var(--body);margin-right:-.12em}
+/* centred over the button (same width as it); narrower windows, where the button is much shorter than the label, keep the right edge */
+@media (min-width:1101px){.chead .chm{display:flex;justify-content:center;width:76px;margin:0;text-indent:.12em}}
+@media (min-width:1361px){.chead .chm{width:96px}}
 </style>
 <script>
 /* Command tabs rotate on their own, so every tab's terminal gets played: a thin line along the tab's bottom edge fills while the terminal types, then for a short read,
