@@ -2009,8 +2009,8 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
       if(sec.classList.contains('held')) p=scrollY/((sec.offsetTop+sec.offsetHeight-61-hold.offsetHeight)*.86);
       else { const top=say.getBoundingClientRect().top+scrollY, from=Math.max(0,top-h*.8), to=Math.max(from+240,top+say.offsetHeight-h*.55); p=(scrollY-from)/(to-from) }
       const n=first+Math.ceil(Math.max(0,p)*(sp.length-first));
-      while(done<n&&done<sp.length) sp[done++].classList.add('on');   // lit words stay lit
-      if(done>=sp.length) removeEventListener('scroll',ask) };
+      while(done<n&&done<sp.length) sp[done++].classList.add('on');
+      while(done>n&&done>first) sp[--done].classList.remove('on') };   // scrolling back up greys the words out again, last one first
     let lastW=innerWidth; addEventListener('resize',()=>{ if(innerWidth!==lastW){ lastW=innerWidth; fit() } });
     const ask=()=>{ if(!wait){ wait=true; requestAnimationFrame(read) } };
     addEventListener('scroll',ask,{passive:true}); const go=()=>{ fit(); read() }; if(document.fonts) document.fonts.ready.then(go); else go();   // wait for the font, so the first line is measured right
