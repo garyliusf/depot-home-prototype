@@ -828,7 +828,7 @@ a.tl i.tlx{font-size:11px}
               </div>
               <span class="back mono" aria-hidden="true">↺ &nbsp;Use one stage, or run the whole loop</span>
             </div>
-            <div class="mbase"><span><b>Every stage runs on Switchyard,</b> one compute layer for agents and engineers.</span><a class="link" href="#">See pricing</a></div>
+            <div class="mbase"><span><b>Every stage runs on Switchyard,</b> one compute layer for agents and engineers.</span><a class="link" href="pricing.html">See pricing</a></div>
           </div>
         </div>
       </li>
@@ -840,15 +840,15 @@ a.tl i.tlx{font-size:11px}
           </div>
         </div>
       </li>
-      <li><a href="#cases">Customers</a></li>
-      <li><a href="#">Blog</a></li>
-      <li><a href="#">Docs</a></li>
+      <li><a href="customers.html">Customers</a></li>
+      <li><a href="https://depot.dev/blog">Blog</a></li>
+      <li><a href="https://depot.dev/docs">Docs</a></li>
       <li><a href="about.html">Company</a></li>
       <li><a href="pricing.html">Pricing</a></li>
     </ul>
     <div class="right">
-      <a href="#">Log in</a>
-      <a class="btn btn-ghost" href="#">Get started</a>
+      <a href="https://depot.dev/sign-in">Log in</a>
+      <a class="btn btn-ghost" href="https://depot.dev/sign-up">Get started</a>
     </div>
   </div>
 </nav>
@@ -901,7 +901,7 @@ a.tl i.tlx{font-size:11px}
         <li><button role="tab" aria-selected="true" data-k="build"><code class="cl">depot build</code><span>A drop-in for docker build. Same Dockerfile and flags, built remotely.</span></button></li>
         <li><button role="tab" aria-selected="false" data-k="bake"><code class="cl">depot bake</code><span>Build the targets in a bake or Compose file, in parallel.</span></button></li>
         <li><button role="tab" aria-selected="false" data-k="docker"><code class="cl">depot configure-docker</code><span>Keep typing docker build. Depot becomes Docker's builder.</span></button></li>
-        <li><button role="tab" aria-selected="false" data-k="gha"><code>GitHub Actions</code><span>Swap Docker's action for depot/build-push-action, with the same inputs.</span></button></li>
+        <li><button role="tab" aria-selected="false" data-k="gha"><code>GitHub Actions</code><span>Add depot/setup-action, then swap Docker's action for depot/build-push-action.</span></button></li>
       </ul>
       <div class="term" role="tabpanel">
         <header class="mono"><span>~/acme/api</span><i aria-hidden="true"><b></b><b></b><b></b></i></header>
@@ -981,7 +981,7 @@ a.tl i.tlx{font-size:11px}
       <div class="fmore"><div class="fml"><a class="link" href="https://depot.dev/docs/container-builds/overview" data-lk>Read the docs</a><a class="link" href="https://discord.gg/depot" data-lk>Join Discord</a></div></div></div>
     <div class="qa"><span class="qglow" aria-hidden="true"></span>
       <details name="faq" open><summary><span class="qn">01</span><span class="qt">Do I need to change my Dockerfile?</span><i aria-hidden="true"></i></summary><div class="ans"><p>No. Depot runs an optimized BuildKit, so your Dockerfile works as it is.</p></div></details>
-      <details name="faq"><summary><span class="qn">02</span><span class="qt">Does it work with my CI provider?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Yes. Install the CLI and swap <code>docker build</code> for <code>depot build</code> in any CI provider. On GitHub Actions, use <code>depot/build-push-action</code> in place of Docker's action.</p></div></details>
+      <details name="faq"><summary><span class="qn">02</span><span class="qt">Does it work with my CI provider?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Yes. Install the CLI and swap <code>docker build</code> for <code>depot build</code> in any CI provider. On GitHub Actions, add <code>depot/setup-action</code>, then use <code>depot/build-push-action</code> in place of Docker's action.</p></div></details>
       <details name="faq"><summary><span class="qn">03</span><span class="qt">How does the cache work?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Each project's layer cache lives on fast storage next to its builders and persists between builds. Everyone on the project shares it, in CI and locally.</p></div></details>
       <details name="faq"><summary><span class="qn">04</span><span class="qt">Can I build multi-platform images?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Yes. Pass <code>--platform linux/amd64,linux/arm64</code> and Depot builds each platform on its own native builder, side by side, for one multi-platform image. No QEMU emulation.</p></div></details>
       <details name="faq"><summary><span class="qn">05</span><span class="qt">Where do my images go?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Wherever you push them today, with <code>--push</code> or <code>--load</code>. Or add <code>--save</code> to keep them in Depot Registry and pull them later.</p></div></details>
@@ -1039,15 +1039,15 @@ a.tl i.tlx{font-size:11px}
     <i class="fline" aria-hidden="true"></i>
     <div class="fgrid">
       <div class="fbrand"><div class="flogow"><div class="flogo" role="img" aria-label="Depot"><i></i></div></div><p class="ftag">Software delivery<br><span>built for machine scale.</span></p></div>
-      <nav aria-label="Products"><p class="mono fh">Products</p><ul><li><a href="registry.html">Depot Registry</a></li><li><a href="packages.html">Depot Packages</a></li><li><a href="code.html">Depot Code</a></li><li><a href="managed-agents.html">Managed Agents</a></li><li><a href="https://depot.dev/docs/sandboxes/overview">Sandboxes</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="#">Customers</a></li><li><a href="#">Security</a></li><li><a href="#">Dockerfile Explorer</a></li></ul></nav>
-      <nav aria-label="Support"><p class="mono fh">Support</p><ul><li><a href="#">Documentation</a></li><li><a href="#">Help</a></li><li><a href="#">Discord <em>[105 online]</em></a></li><li><a href="#">System status</a></li></ul></nav>
-      <nav aria-label="Company"><p class="mono fh">Company</p><ul><li><a href="#">About</a></li><li><a href="careers.html">Careers</a></li><li><a href="#">Blog</a></li><li><a href="#">Newsletter</a></li><li><a href="#">Events</a></li><li><a href="#">Changelog</a></li><li><a href="#">Merch</a></li><li><a href="#">Brand assets</a></li></ul></nav>
-      <nav aria-label="Social media"><p class="mono fh">Social media</p><ul><li><a href="#">Discord</a></li><li><a href="#">GitHub</a></li><li><a href="#">X</a></li><li><a href="#">YouTube</a></li><li><a href="#">LinkedIn</a></li></ul></nav>
+      <nav aria-label="Products"><p class="mono fh">Products</p><ul><li><a href="registry.html">Depot Registry</a></li><li><a href="packages.html">Depot Packages</a></li><li><a href="code.html">Depot Code</a></li><li><a href="managed-agents.html">Managed Agents</a></li><li><a href="https://depot.dev/docs/sandboxes/overview">Sandboxes</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="customers.html">Customers</a></li><li><a href="security.html">Security</a></li><li><a href="https://depot.dev/dockerfile-explorer">Dockerfile Explorer</a></li></ul></nav>
+      <nav aria-label="Support"><p class="mono fh">Support</p><ul><li><a href="https://depot.dev/docs">Documentation</a></li><li><a href="help.html">Help</a></li><li><a href="https://discord.gg/depot">Discord <em>[105 online]</em></a></li><li><a href="https://status.depot.dev">System status</a></li></ul></nav>
+      <nav aria-label="Company"><p class="mono fh">Company</p><ul><li><a href="about.html">About</a></li><li><a href="careers.html">Careers</a></li><li><a href="https://depot.dev/blog">Blog</a></li><li><a href="https://depot.dev/newsletter">Newsletter</a></li><li><a href="events.html">Events</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="merch.html">Merch</a></li><li><a href="https://depot.dev/about/brand-assets">Brand assets</a></li></ul></nav>
+      <nav aria-label="Social media"><p class="mono fh">Social media</p><ul><li><a href="https://discord.gg/depot">Discord</a></li><li><a href="https://github.com/depot">GitHub</a></li><li><a href="https://x.com/depotdev">X</a></li><li><a href="https://www.youtube.com/@depotdev">YouTube</a></li><li><a href="https://www.linkedin.com/company/depot-technologies">LinkedIn</a></li></ul></nav>
     </div>
     <div class="fbase mono">
       <span>© 2026 Depot Technologies Inc.</span>
-      <ul><li><a href="#">Terms of Service</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Cookies</a></li></ul>
-      <a class="fstat" href="#"><i aria-hidden="true"></i>All systems operational</a>
+      <ul><li><a href="https://depot.dev/terms-of-service">Terms of Service</a></li><li><a href="https://depot.dev/privacy-policy">Privacy Policy</a></li><li><a href="https://depot.dev/cookies">Cookies</a></li></ul>
+      <a class="fstat" href="https://status.depot.dev"><i aria-hidden="true"></i>All systems operational</a>
       <div class="ftheme" role="group" aria-label="Theme"><button type="button" class="on">Dark</button><button type="button">Light</button><button type="button">System</button></div>
     </div>
   </div>
@@ -1578,7 +1578,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
     build:[['cm','# the same flags you pass to docker build'],['c','depot build -t acme/api --platform linux/amd64,linux/arm64 --push .'],['o','[+] Building 15.9s (14/14) FINISHED'],['o',' =&gt; [depot] connecting to amd64 and arm64 builders'],['o',' =&gt; <span class="v">CACHED</span> [deps 3/3] RUN pnpm install --frozen-lockfile'],['o',' =&gt; [build 2/2] RUN pnpm build                    11.8s'],['o',' =&gt; exporting to image                              2.1s'],['ok',' =&gt; pushed acme/api:latest (linux/amd64, linux/arm64)']],
     bake:[['cm','# build the targets in docker-bake.hcl, in parallel'],['c','depot bake'],['o','[+] Building 21.4s (31/31) FINISHED'],['o',' =&gt; [api] <span class="v">CACHED</span> RUN go mod download'],['o',' =&gt; [web] RUN pnpm build                         12.0s'],['o',' =&gt; [worker] RUN go build ./cmd/worker            8.7s'],['ok',' =&gt; built 3 targets: api, web, worker'],['cm','# or point it at Compose: depot bake -f docker-compose.yml']],
     docker:[['cm','# keep typing docker build: Depot becomes its builder'],['c','depot configure-docker'],['ok','Successfully installed Depot as a Docker CLI plugin'],['c','docker build -t acme/api .'],['o','[+] Building 4.2s (12/12) FINISHED'],['o',' =&gt; [depot] connecting to amd64 builder'],['o',' =&gt; <span class="v">CACHED</span> [build 2/2] RUN pnpm build'],['ok',' =&gt; naming to docker.io/acme/api:latest']],
-    gha:[['cm','# .github/workflows/build.yml'],['o','<span class="bad">-     - uses: docker/build-push-action@v6</span>'],['o','<span class="ok">+     - uses: depot/build-push-action@v1</span>'],['o','        with:'],['o','          project: &lt;project-id&gt;'],['o','          platforms: linux/amd64,linux/arm64'],['o','          tags: acme/api:latest'],['o','          push: true'],['cm','# signs in with GitHub OIDC: give the job id-token: write']]};
+    gha:[['cm','# .github/workflows/build.yml'],['o','<span class="bad">-     - uses: docker/build-push-action@v6</span>'],['o','<span class="ok">+     - uses: depot/setup-action@v1</span>'],['o','<span class="ok">+     - uses: depot/build-push-action@v1</span>'],['o','        with:'],['o','          project: &lt;project-id&gt;'],['o','          platforms: linux/amd64,linux/arm64'],['o','          tags: acme/api:latest'],['o','          push: true'],['cm','# signs in with GitHub OIDC: give the job id-token: write']]};
   let tm=[];
   const lines=k=>S[k].map(([t,x])=>t==='c'?'<span class="p">$ </span><span class="c">'+x+'</span>':t==='cm'?'<span class="cm">'+x+'</span>':t==='ok'?'<span class="ok">'+x+'</span>':x);
   /* the terminal is held at the height of its longest session, so the box never grows while a session types out */
@@ -1722,5 +1722,6 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 </body>
 </html>
