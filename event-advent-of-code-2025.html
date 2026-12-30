@@ -156,7 +156,7 @@ footer{border-image:none}
 .fmark i{position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 @media(prefers-reduced-motion:reduce){.fmark i{animation:none}}
 footer .fh{color:var(--ink);margin-bottom:20px}
-footer nav{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
+footer nav{position:static;z-index:auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
 footer nav ul{list-style:none;display:grid;gap:13px;margin:0}
 footer nav li a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);transition:color .2s}
 footer nav li a em{font-style:normal;color:var(--blue);-webkit-text-stroke:.4px var(--blue)}
@@ -1023,7 +1023,7 @@ a.tl i.tlx{font-size:11px}
                 <a class="mi" href="actions.html"><b>GitHub Actions Runners</b><span>Fully managed runners for GitHub Actions.</span></a>
               </div>
               <div class="stg lit" style="--i:4"><i aria-hidden="true"></i><p class="mono sh">Deploy</p>
-                <a class="mi" href="registry.html" aria-current="page"><b>Depot Registry</b><span>Store, cache and distribute container images and OCI artifacts.</span></a>
+                <a class="mi" href="registry.html"><b>Depot Registry</b><span>Store, cache and distribute container images and OCI artifacts.</span></a>
                 <a class="mi" href="packages.html"><b>Depot Packages</b><span>Publish private packages and cache upstream dependencies.</span></a>
               </div>
               <span class="back mono" aria-hidden="true">↺ &nbsp;Use one stage, or run the whole loop</span>
@@ -1058,35 +1058,27 @@ a.tl i.tlx{font-size:11px}
   <a class="back mono" href="events.html">← All events</a>
   <p class="mono ameta">Advent of Code 2025 <span>168/200 participants joined</span></p>
   <h1>12 days of puzzles.<br>One community.<br><span class="grey">Real impact.</span></h1>
-  <p class="body">Join the Depot Advent of Code leaderboard. Solve daily programming challenges with developers of all skill levels and help direct donations to the causes you care about.</p>
-  <div class="cta"><a class="btn btn-primary" href="#request-access">Join the community leaderboard</a><a class="btn btn-ghost" href="https://depot.dev/events/advent-of-code-2025-leaderboard">View leaderboard</a></div>
+  <p class="body">The Depot Advent of Code leaderboard has closed. For 12 days, developers of all skill levels solved daily programming challenges and helped direct donations to the causes they care about.</p>
+  <div class="cta"><a class="btn btn-primary" href="https://depot.dev/events/advent-of-code-2025-leaderboard">View leaderboard</a></div>
 </div></section>
 <section class="agive"><div class="wrap">
   <h2><span class="anum">$7,500</span> in donations</h2>
-  <p class="body">Top five finishers each direct $1,000 to a registered charity of their choice with a 50% donation boost for donations that support STEM education or the developer ecosystem.</p>
+  <p class="body">The top five finishers each directed $1,000 to a registered charity of their choice, with a 50% boost for donations that support STEM education or the developer ecosystem.</p>
 </div></section>
 <section class="aabout story"><div class="wrap ab">
   <div class="art ah"><h2>About Advent of Code</h2><p>A yearly programming challenge created by Eric Wastl, featuring daily puzzles throughout December. Full Advent of Code details are available on <a class="tl" href="https://adventofcode.com" target="_blank" rel="noopener">adventofcode.com</a>.</p></div>
   <div class="ag two"><div class="ac"><h3>About Advent of Code</h3><p>Solve puzzles in Python, JavaScript, Rust, Go, or any language you choose. The challenge is language-agnostic.</p></div><div class="ac"><h3>Any skill level</h3><p>Whether you're learning to code or have decades of experience, everyone can participate and learn.</p></div><div class="ac"><h3>Daily puzzles</h3><p>Each day unlocks a new two-part programming puzzle. Solve at your own pace — there's no time limit.</p></div><div class="ac"><h3>Global Community</h3><p>Join hundreds of thousands of developers worldwide solving the same challenges and sharing solutions.</p></div></div>
 </div></section>
 <section class="aabout story"><div class="wrap ab">
-  <div class="art ah"><h2>How it works</h2><p>Join our private leaderboard, solve puzzles, and help make an impact. Puzzles unlock daily starting at midnight EST (UTC-5) on December 1st through December 12th.</p></div>
-  <div class="ag three"><div class="ac"><span class="mono an">01</span><h3>Request access</h3><p>Sign up below to receive the private leaderboard code via email. Advent of Code requires codes to be shared privately.</p></div><div class="ac"><span class="mono an">02</span><h3>Solve daily puzzles</h3><p>Work through 12 days of programming challenges at your own pace. Compete for the leaderboard or solve casually — both approaches are welcome.</p></div><div class="ac"><span class="mono an">03</span><h3>Direct charitable donations</h3><p>The top five finishers each choose a registered charity to receive a $1,000 donation. STEM and developer-focused charities get an extra 50% boost.</p></div></div>
+  <div class="art ah"><h2>How it worked</h2><p>Puzzles unlocked daily at midnight EST (UTC-5), from December 1st through December 12th.</p></div>
+  <div class="ag three"><div class="ac"><span class="mono an">01</span><h3>Join the leaderboard</h3><p>Everyone who signed up received a private leaderboard code by email.</p></div><div class="ac"><span class="mono an">02</span><h3>Solve daily puzzles</h3><p>12 days of programming challenges, solved for the leaderboard or just for fun.</p></div><div class="ac"><span class="mono an">03</span><h3>Direct charitable donations</h3><p>The top five finishers each chose a registered charity for a $1,000 donation. STEM and developer-focused charities got an extra 50% boost.</p></div></div>
 </div></section>
-<section class="areq story" id="request-access"><div class="wrap">
-  <div class="art ah"><h2>Request access to <br>the leaderboard</h2><p>We'll email you the private leaderboard code and instructions to join.</p></div>
-  <form class="af art" novalidate>
-    <label for="af-e">Email address</label><input id="af-e" type="email" autocomplete="off" placeholder="you@example.com">
-    <label for="af-u">Advent of Code username <span class="grey">(optional)</span></label><input id="af-u" type="text" autocomplete="off" placeholder="Your AoC username">
-    <p class="afh">No username yet? Join the <a class="tl" href="https://discord.gg/depot" target="_blank" rel="noopener">Discord AoC channel</a> and drop it in later.</p>
-    <button class="btn btn-primary" type="submit">Request access</button>
-    <p class="afm" role="status"></p>
-  </form>
-  <p class="adis">Advent of Code is created by Eric Wastl. Depot is not affiliated or endorsed; we're simply hosting a community leaderboard and charitable challenge.</p>
+<section class="areq story"><div class="wrap">
+  <p class="adis">Advent of Code is created by Eric Wastl. Depot is not affiliated or endorsed; we simply hosted a community leaderboard and charitable challenge.</p>
 </div></section>
 <section class="vmore"><div class="wrap">
   <div class="vmh"><h2>More events</h2><a class="link" href="events.html">All events</a></div>
-  <div class="rows"><a class="er" href="event-workos-interview-reinvent-2025.html"><span class="ed mono"><b>Dec 1</b>2025</span><span class="et"><span class="mono ek">interview</span><b>WorkOS Interview: The Future of Build Systems</b></span><span class="el mono">AWS re:Invent, Las Vegas</span><span class="ego"><svg class="arr" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></a><a class="er" href="event-kubecon-na-2025.html"><span class="ed mono"><b>Nov 12</b>2025</span><span class="et"><span class="mono ek">conference</span><b>KubeCon + CloudNativeCon NA 2025</b></span><span class="el mono">Atlanta, GA</span><span class="ego"><svg class="arr" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></a><a class="er" href="event-aws-developers-podcast-2025.html"><span class="ed mono"><b>Aug 22</b>2025</span><span class="et"><span class="mono ek">podcast</span><b>AWS Developers Podcast: The Future of Fast Builds</b></span><span class="el mono"></span><span class="ego"><svg class="arr" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></a><span class="rglow" aria-hidden="true"></span></div>
+  <div class="rows"><a class="er" href="event-workos-interview-reinvent-2025.html"><span class="ed mono"><b>Dec 1</b>2025</span><span class="et"><span class="mono ek">interview</span><b>WorkOS Interview: The Future of Build Systems</b></span><span class="el mono">AWS re:Invent, Las Vegas</span><span class="ego"><svg class="arr" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></a><a class="er" href="event-kubecon-na-2025.html"><span class="ed mono"><b>Nov 10</b>2025</span><span class="et"><span class="mono ek">conference</span><b>KubeCon + CloudNativeCon NA 2025</b></span><span class="el mono">Atlanta, GA</span><span class="ego"><svg class="arr" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></a><a class="er" href="event-aws-developers-podcast-2025.html"><span class="ed mono"><b>Aug 22</b>2025</span><span class="et"><span class="mono ek">podcast</span><b>AWS Developers Podcast: The Future of Fast Builds</b></span><span class="el mono"></span><span class="ego"><svg class="arr" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></a><span class="rglow" aria-hidden="true"></span></div>
 </div></section>
 <section class="end">
   <div class="wrap">
@@ -1135,7 +1127,6 @@ a.tl i.tlx{font-size:11px}
       <span>© 2026 Depot Technologies Inc.</span>
       <ul><li><a href="https://depot.dev/terms-of-service">Terms of Service</a></li><li><a href="https://depot.dev/privacy-policy">Privacy Policy</a></li><li><a href="https://depot.dev/cookies">Cookies</a></li></ul>
       <a class="fstat" href="https://status.depot.dev"><i aria-hidden="true"></i>All systems operational</a>
-      <div class="ftheme" role="group" aria-label="Theme"><button type="button" class="on">Dark</button><button type="button">Light</button><button type="button">System</button></div>
     </div>
   </div>
 </footer>
@@ -1732,6 +1723,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 @media (prefers-reduced-motion:reduce){.rows::before{display:none}.rows.easing{transition:none}}
 /* tabs join the panel: the line under them is the panel's own top edge */
 .ebar{margin-bottom:-1px;position:relative;z-index:3}
+.rows:not(.sw)::before{transition:none}   /* once wiped, the scan lines are gone at once, with no second flash */
 /* ===== customer story template ===== */
 .chero{padding:clamp(120px,12vw,168px) 0 clamp(48px,5vw,72px);border-bottom:1px solid var(--line)}
 .chero .back{display:inline-block;font-size:11px;color:var(--grey);margin-bottom:clamp(48px,6vw,88px);transition:color .2s}

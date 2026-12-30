@@ -156,7 +156,7 @@ footer{border-image:none}
 .fmark i{position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 @media(prefers-reduced-motion:reduce){.fmark i{animation:none}}
 footer .fh{color:var(--ink);margin-bottom:20px}
-footer nav{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
+footer nav{position:static;z-index:auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
 footer nav ul{list-style:none;display:grid;gap:13px;margin:0}
 footer nav li a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);transition:color .2s}
 footer nav li a em{font-style:normal;color:var(--blue);-webkit-text-stroke:.4px var(--blue)}
@@ -1023,7 +1023,7 @@ a.tl i.tlx{font-size:11px}
                 <a class="mi" href="actions.html"><b>GitHub Actions Runners</b><span>Fully managed runners for GitHub Actions.</span></a>
               </div>
               <div class="stg lit" style="--i:4"><i aria-hidden="true"></i><p class="mono sh">Deploy</p>
-                <a class="mi" href="registry.html" aria-current="page"><b>Depot Registry</b><span>Store, cache and distribute container images and OCI artifacts.</span></a>
+                <a class="mi" href="registry.html"><b>Depot Registry</b><span>Store, cache and distribute container images and OCI artifacts.</span></a>
                 <a class="mi" href="packages.html"><b>Depot Packages</b><span>Publish private packages and cache upstream dependencies.</span></a>
               </div>
               <span class="back mono" aria-hidden="true">↺ &nbsp;Use one stage, or run the whole loop</span>
@@ -1167,7 +1167,6 @@ a.tl i.tlx{font-size:11px}
       <span>© 2026 Depot Technologies Inc.</span>
       <ul><li><a href="https://depot.dev/terms-of-service">Terms of Service</a></li><li><a href="https://depot.dev/privacy-policy">Privacy Policy</a></li><li><a href="https://depot.dev/cookies">Cookies</a></li></ul>
       <a class="fstat" href="https://status.depot.dev"><i aria-hidden="true"></i>All systems operational</a>
-      <div class="ftheme" role="group" aria-label="Theme"><button type="button" class="on">Dark</button><button type="button">Light</button><button type="button">System</button></div>
     </div>
   </div>
 </footer>
@@ -2261,7 +2260,7 @@ function usage(plan){
     });
     const extraEq=Math.max(0,eq-inc[pool]); out[pool]={inc:inc[pool],used:eq-extraEq,extraEq,cost:extraEq?full*extraEq/eq:0,per};
   });
-  const g=S.gb, gi=inc.gb; out.gb={inc:gi,used:Math.min(g,gi),extraEq:Math.max(0,g-gi),cost:Math.max(0,g-gi)*0.2,per:{}};
+  const g=S.prods.size?S.gb:0, gi=inc.gb;   /* storage belongs to a product: nothing chosen, nothing charged */ out.gb={inc:gi,used:Math.min(g,gi),extraEq:Math.max(0,g-gi),cost:Math.max(0,g-gi)*0.2,per:{}};
   return out;
 }
 function calc(){

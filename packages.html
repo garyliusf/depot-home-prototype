@@ -156,7 +156,7 @@ footer{border-image:none}
 .fmark i{position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 @media(prefers-reduced-motion:reduce){.fmark i{animation:none}}
 footer .fh{color:var(--ink);margin-bottom:20px}
-footer nav{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
+footer nav{position:static;z-index:auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
 footer nav ul{list-style:none;display:grid;gap:13px;margin:0}
 footer nav li a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);transition:color .2s}
 footer nav li a em{font-style:normal;color:var(--blue);-webkit-text-stroke:.4px var(--blue)}
@@ -1155,8 +1155,8 @@ a.tl i.tlx{font-size:11px}
         <div class="sp on">
           <header class="mono"><span>npm install · team</span><span>Policy check</span></header>
           <div class="pchk mono">
-          <div class="pc" data-f="1 3" data-st="served"><span class="pc-n">typescript <i>7.1.2</i></span><span class="pc-r">Exempt from minimum age</span><b class="pc-s">Served</b></div>
-          <div class="pc" data-f="1" data-st="held"><span class="pc-n">vite <i>8.4.5</i></span><span class="pc-r">Newer than the 7d minimum age</span><b class="pc-s">Held</b></div>
+          <div class="pc" data-f="1 3" data-st="served"><span class="pc-n">northwind-ui <i>3.2.0</i></span><span class="pc-r">Exempt from minimum age</span><b class="pc-s">Served</b></div>
+          <div class="pc" data-f="1" data-st="held"><span class="pc-n">tablekit-core <i>4.1.0</i></span><span class="pc-r">Newer than the 7d minimum age</span><b class="pc-s">Held</b></div>
           <div class="pc" data-f="0 3" data-st="blocked"><span class="pc-n">flatmap-stream <i>0.1.1</i></span><span class="pc-r">Malicious package</span><b class="pc-s">Blocked</b></div>
           <div class="pc" data-f="0" data-st="blocked"><span class="pc-n">minimist <i>1.2.5</i></span><span class="pc-r">Critical severity · fixed in 1.2.6</span><b class="pc-s">Blocked</b></div>
           <div class="pc" data-f="2" data-st="private"><span class="pc-n">acme-tokens <i>1.8.0</i></span><span class="pc-r">npmjs versions excluded · from internal</span><b class="pc-s">Served</b></div>
@@ -1325,7 +1325,6 @@ a.tl i.tlx{font-size:11px}
       <span>© 2026 Depot Technologies Inc.</span>
       <ul><li><a href="https://depot.dev/terms-of-service">Terms of Service</a></li><li><a href="https://depot.dev/privacy-policy">Privacy Policy</a></li><li><a href="https://depot.dev/cookies">Cookies</a></li></ul>
       <a class="fstat" href="https://status.depot.dev"><i aria-hidden="true"></i>All systems operational</a>
-      <div class="ftheme" role="group" aria-label="Theme"><button type="button" class="on">Dark</button><button type="button">Light</button><button type="button">System</button></div>
     </div>
   </div>
 </footer>

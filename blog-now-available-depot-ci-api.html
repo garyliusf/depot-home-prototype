@@ -7,7 +7,7 @@
 <title>Now available: Depot CI API and CLI · Depot (prototype)</title>
 <meta name="description" content="The Depot CI API and CLI are now generally available, so everything you could do in the dashboard you can now do from your terminal or hand off to an agent.">
 <meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
-<link rel="stylesheet" href="blog-post.css?v=aafa6955">
+<link rel="stylesheet" href="blog-post.css?v=a2b94939">
 </head>
 <body>
 <div class="notice mono"><a href="blog-now-available-review-agents.html">Depot Review Agents are now available &nbsp;→</a></div>
@@ -39,7 +39,7 @@
                 <a class="mi" href="actions.html"><b>GitHub Actions Runners</b><span>Fully managed runners for GitHub Actions.</span></a>
               </div>
               <div class="stg lit" style="--i:4"><i aria-hidden="true"></i><p class="mono sh">Deploy</p>
-                <a class="mi" href="registry.html" aria-current="page"><b>Depot Registry</b><span>Store, cache and distribute container images and OCI artifacts.</span></a>
+                <a class="mi" href="registry.html"><b>Depot Registry</b><span>Store, cache and distribute container images and OCI artifacts.</span></a>
                 <a class="mi" href="packages.html"><b>Depot Packages</b><span>Publish private packages and cache upstream dependencies.</span></a>
               </div>
               <span class="back mono" aria-hidden="true">↺ &nbsp;Use one stage, or run the whole loop</span>
@@ -107,7 +107,7 @@
 <div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> ci</span><span style="color:#B9B9C1"> run</span><span style="color:#B9B9C1"> list</span></span>
 <span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> ci</span><span style="color:#B9B9C1"> workflow</span><span style="color:#B9B9C1"> list</span></span>
 <span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> ci</span><span style="color:#B9B9C1"> diagnose</span><span style="color:#A89BFF"> --run</span><span style="color:#8E8E97"> &#x3C;run-id></span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>It&#39;s all available over the API too, using the OpenAPI v3 spec as the contract, so you can wire it into scripts or hand it to an agent.</p>
-<p>For details, check out the Depot CI <a class="tl" href="https://depot.dev/docs/api/ci/reference">API reference</a> and <a class="tl" href="docs-cli-reference-depot-ci.html">CLI reference</a>.</p>
+<p>For details, check out the Depot CI <a class="tl" href="docs-api-ci-reference.html">API reference</a> and <a class="tl" href="docs-cli-reference-depot-ci.html">CLI reference</a>.</p>
 <h2 id="what-it-costs">What it costs<a class="ha" href="#what-it-costs" aria-label="Link to this section">#</a></h2><p>Nothing new. The API and CLI use the same usage-based <a class="tl" href="pricing.html">pricing</a> Depot already has, which is all public on our pricing page. If a call spins up compute, like running a workflow, you pay for that compute the same as you always did. Listing your runs, diagnosing a failure, hitting the API itself, none of that adds a separate charge. There&#39;s no API tax.</p>
 <h2 id="whats-next">What&#39;s next<a class="ha" href="#whats-next" aria-label="Link to this section">#</a></h2><p>We&#39;re shipping new Depot CI stuff fast right now, and the entire point of this project was to stop letting the API and CLI fall behind the dashboard. So as we add things, expect them to land in the API and CLI right next to the dashboard. Anyway, update your CLI, and next time something goes red, try pointing <code class="nb">diagnose</code> at it instead of opening the dashboard. Or don&#39;t even do that yourself. Ask your agent to.</p>
 </div>
@@ -162,7 +162,6 @@
       <span>© 2026 Depot Technologies Inc.</span>
       <ul><li><a href="https://depot.dev/terms-of-service">Terms of Service</a></li><li><a href="https://depot.dev/privacy-policy">Privacy Policy</a></li><li><a href="https://depot.dev/cookies">Cookies</a></li></ul>
       <a class="fstat" href="https://status.depot.dev"><i aria-hidden="true"></i>All systems operational</a>
-      <div class="ftheme" role="group" aria-label="Theme"><button type="button" class="on">Dark</button><button type="button">Light</button><button type="button">System</button></div>
     </div>
   </div>
 </footer>

@@ -624,7 +624,7 @@ footer{border-image:none}
 .fmark i{position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 @media(prefers-reduced-motion:reduce){.fmark i{animation:none}}
 footer .fh{color:var(--ink);margin-bottom:20px}
-footer nav{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
+footer nav{position:static;z-index:auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
 footer nav ul{list-style:none;display:grid;gap:13px;margin:0}
 footer nav li a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);transition:color .2s}
 footer nav li a em{font-style:normal;color:var(--blue);-webkit-text-stroke:.4px var(--blue)}
@@ -1645,7 +1645,6 @@ body.hero-exp .flogo i{background-color:#6f8bff!important;background-image:var(-
       <span>© 2026 Depot Technologies Inc.</span>
       <ul><li><a href="https://depot.dev/terms-of-service">Terms of Service</a></li><li><a href="https://depot.dev/privacy-policy">Privacy Policy</a></li><li><a href="https://depot.dev/cookies">Cookies</a></li></ul>
       <a class="fstat" href="https://status.depot.dev"><i aria-hidden="true"></i>All systems operational</a>
-      <div class="ftheme" role="group" aria-label="Theme"><button type="button" class="on">Dark</button><button type="button">Light</button><button type="button">System</button></div>
     </div>
   </div>
 </footer>
@@ -1702,6 +1701,7 @@ body.hero-exp .flogo i{background-color:#6f8bff!important;background-image:var(-
     <div class="herorow logorow"><button type="button" data-l="live">Live</button><button type="button" data-l="flat">Flat</button></div>
   </details>
 </div>
+<script>if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!/[?&]options\b/.test(location.search)) document.querySelector('.pick').style.display='none'</script>   <!-- design options: only when working locally, or with ?options -->
 <script>
 /* Slider variant: how the Advantages stage is drawn. */
 (function(){ const btns=[...document.querySelectorAll('.pick .herorow button[data-s]')]; if(!btns.length) return;

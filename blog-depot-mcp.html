@@ -7,7 +7,7 @@
 <title>We forgot to tell you about our MCP · Depot (prototype)</title>
 <meta name="description" content="Yes, we have an MCP server. Your agent can use it to investigate failed builds, explain changes in usage, and report problems to Depot.">
 <meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
-<link rel="stylesheet" href="blog-post.css?v=aafa6955">
+<link rel="stylesheet" href="blog-post.css?v=a2b94939">
 </head>
 <body>
 <div class="notice mono"><a href="blog-now-available-review-agents.html">Depot Review Agents are now available &nbsp;→</a></div>
@@ -39,7 +39,7 @@
                 <a class="mi" href="actions.html"><b>GitHub Actions Runners</b><span>Fully managed runners for GitHub Actions.</span></a>
               </div>
               <div class="stg lit" style="--i:4"><i aria-hidden="true"></i><p class="mono sh">Deploy</p>
-                <a class="mi" href="registry.html" aria-current="page"><b>Depot Registry</b><span>Store, cache and distribute container images and OCI artifacts.</span></a>
+                <a class="mi" href="registry.html"><b>Depot Registry</b><span>Store, cache and distribute container images and OCI artifacts.</span></a>
                 <a class="mi" href="packages.html"><b>Depot Packages</b><span>Publish private packages and cache upstream dependencies.</span></a>
               </div>
               <span class="back mono" aria-hidden="true">↺ &nbsp;Use one stage, or run the whole loop</span>
@@ -89,7 +89,7 @@
 <div class="code"><pre tabindex="0"><code><span class="line"><span>https://mcp.depot.dev/mcp</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>We built it a little while ago and added it to the <a class="tl" href="https://github.com/depot/skills">Depot skills</a> and the docs. The skills already tell agents which MCP tools to use. So your agent might be ahead of us on this one.</p>
 <p>The server gives your agent access to your Depot organization. You sign in, choose the organization, and ask questions about your builds, CI runs, and usage. You don&#39;t need to copy an API token into a chat.</p>
 <h2 id="get-started-with-the-depot-mcp-server">Get started with the Depot MCP server<a class="ha" href="#get-started-with-the-depot-mcp-server" aria-label="Link to this section">#</a></h2><p>Add <code class="nb">https://mcp.depot.dev/mcp</code> to your MCP client&#39;s remote server connections. Sign in to Depot and select your organization. Then try one of the questions below.</p>
-<p>For setup instructions for your application, see the <a class="tl" href="https://depot.dev/docs/mcp">MCP docs</a>.</p>
+<p>For setup instructions for your application, see the <a class="tl" href="docs-mcp.html">MCP docs</a>.</p>
 <p>If your agent also works in a terminal, install the <a class="tl" href="https://github.com/depot/skills">Depot skills</a>:</p>
 <div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">npx</span><span style="color:#B9B9C1"> skills</span><span style="color:#B9B9C1"> add</span><span style="color:#B9B9C1"> depot/skills</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>The skills guide your agent to the right tool: MCP for inspecting builds and managing CI runs, or the Depot CLI for building container images from local files.</p>
 <p>Here are a few things to try.</p>
@@ -170,7 +170,6 @@
       <span>© 2026 Depot Technologies Inc.</span>
       <ul><li><a href="https://depot.dev/terms-of-service">Terms of Service</a></li><li><a href="https://depot.dev/privacy-policy">Privacy Policy</a></li><li><a href="https://depot.dev/cookies">Cookies</a></li></ul>
       <a class="fstat" href="https://status.depot.dev"><i aria-hidden="true"></i>All systems operational</a>
-      <div class="ftheme" role="group" aria-label="Theme"><button type="button" class="on">Dark</button><button type="button">Light</button><button type="button">System</button></div>
     </div>
   </div>
 </footer>

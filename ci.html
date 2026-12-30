@@ -169,7 +169,7 @@ footer{border-image:none}
 .fmark i{position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 @media(prefers-reduced-motion:reduce){.fmark i{animation:none}}
 footer .fh{color:var(--ink);margin-bottom:20px}
-footer nav{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
+footer nav{position:static;z-index:auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
 footer nav ul{list-style:none;display:grid;gap:13px;margin:0}
 footer nav li a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);transition:color .2s}
 footer nav li a em{font-style:normal;color:var(--blue);-webkit-text-stroke:.4px var(--blue)}
@@ -799,7 +799,7 @@ a.tl i.tlx{font-size:11px}
         <pre aria-live="polite"></pre>
       </div>
     </div>
-    <p class="aftl"><a class="link" href="docs-cli-reference-depot-ci.html" data-lk>CLI reference</a><a class="link" href="https://depot.dev/docs/api/ci/reference" data-lk>API reference</a></p>
+    <p class="aftl"><a class="link" href="docs-cli-reference-depot-ci.html" data-lk>CLI reference</a><a class="link" href="docs-api-ci-reference.html" data-lk>API reference</a></p>
   </div>
 </section>
 
@@ -866,7 +866,6 @@ a.tl i.tlx{font-size:11px}
       <span>© 2026 Depot Technologies Inc.</span>
       <ul><li><a href="https://depot.dev/terms-of-service">Terms of Service</a></li><li><a href="https://depot.dev/privacy-policy">Privacy Policy</a></li><li><a href="https://depot.dev/cookies">Cookies</a></li></ul>
       <a class="fstat" href="https://status.depot.dev"><i aria-hidden="true"></i>All systems operational</a>
-      <div class="ftheme" role="group" aria-label="Theme"><button type="button" class="on">Dark</button><button type="button">Light</button><button type="button">System</button></div>
     </div>
   </div>
 </footer>
@@ -929,7 +928,7 @@ a.tl i.tlx{font-size:11px}
   const S={
     migrate:[P+'<span class="c">depot ci migrate</span>','Detected repository: <b>acme/api</b>','Depot Code Access app is installed and configured for <b>acme/api</b>','','<b>Migrated</b> 3 workflow(s) to .depot/workflows/','  ci.yml — migrated as is','  lint.yml — migrated as is','  release.yml — 2 change(s) applied','','<b>Next steps:</b>','  1. Your workflows depend on 2 secret(s) and 0 variable(s) which need to be imported from GitHub:','     - Import them automatically with `depot ci migrate secrets-and-vars`'],
     run:[P+'<span class="c">depot ci run --workflow .depot/workflows/ci.yml</span>','Base: main','Merge base: 4e1a9c2','Patch size: 2184 bytes','Patch uploaded to Depot Cache','Repo: acme/api','Jobs: (all) lint, test, build','Checking out commit: 4e1a9c2','','Org: acme','Run: <span class="v">8f3c21</span>','','Check status:  <span class="c">depot ci status 8f3c21</span>','View in Depot: https://depot.dev/orgs/acme/workflows/8f3c21'],
-    ssh:[P+'<span class="c">depot ci ssh 8f3c21 --job test</span>','Waiting for job "test" to start...','Waiting for sandbox to be provisioned...','Connecting to sandbox sbx_7h2k9q...','<span class="v">runner@sandbox</span>:~/work$ <span class="c">ls</span>','src/  tests/  Makefile  package.json','<span class="v">runner@sandbox</span>:~/work$ <span class="c">make test</span>'],
+    ssh:[P+'<span class="c">depot ci ssh 8f3c21 --job test</span>','Waiting for job "test" to start...','Waiting for sandbox to be provisioned...','Connecting to sandbox sbx_7h2k9q...','<span class="v">runner@sandbox</span>:~$ <span class="c">nproc</span>','2','<span class="v">runner@sandbox</span>:~$ <span class="c">uptime -p</span>','up 1 minute','','<span class="p"># Need your code? Pause the job after a step:</span>','<span class="p"># depot ci run --workflow .depot/workflows/ci.yml \\</span>','<span class="p">#   --job test --ssh-after-step 4</span>'],
     diagnose:[P+'<span class="c">depot ci diagnose --run 8f3c22</span>','Org: acme','Target: run 8f3c22 (failed)','Source: acme/api @ main (4e1a9c2)','','Failure groups: 1','','Group 1: expected status 503, received 500','  <span class="bad">2 failures</span>','','  Diagnosis: the fixture server now answers 500, not 503.','','  Possible fix: update tests/fixtures/server.ts to return 503.','','<span class="p">This diagnosis is AI-generated and can make mistakes.</span>'],
     logs:[P+'<span class="c">depot ci logs 8f3c21 --job test --follow</span>','Run actions/checkout@v4','Syncing repository: acme/api','Run pnpm install','Packages: +812','Done in 3.2s','Run pnpm test',' Test Files  38 passed (38)','      Tests  412 passed (412)'],
     secrets:[P+'<span class="c">depot ci secrets set NPM_TOKEN</span>',"Enter value for secret 'NPM_TOKEN': ","Successfully set CI secret 'NPM_TOKEN' variant 'default'",P+'<span class="c">depot ci secrets list</span>','NAME          VARIANT      DESCRIPTION        UPDATED','------------  -----------  -----------------  ----------','NPM_TOKEN     default      npm publish token  2026-12-17','SENTRY_DSN    production   -                  2026-12-14']
