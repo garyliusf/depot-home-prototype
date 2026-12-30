@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en" data-stage="text">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Depot Sandboxes · Depot Docs (prototype)</title>
+<meta name="description" content="Run code, tests, and agents in isolated Linux microVMs on Depot Metal. Create and manage environments programmatically with the Depot Sandbox SDK.">
+<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
+<link rel="stylesheet" href="docs.css?v=cdd2dd9a">
+</head>
+<body>
+<div class="notice mono"><a href="https://depot.dev/blog/now-available-review-agents">Depot Review Agents are now available &nbsp;→</a></div>
+
+<nav>
+  <div class="wrap">
+    <a href="./" aria-label="Depot home"><img src="depot-logo-horizontal-on-dark.svg" alt="Depot"></a>
+    <ul>
+      <li class="hasmega">
+        <button class="megabtn" type="button" aria-expanded="false" aria-controls="mega-products">Products<svg class="chev" viewBox="0 0 8 5" aria-hidden="true"><path d="M.6.6 4 4 7.4.6"/></svg></button>
+        <div class="mega" id="mega-products">
+          <div class="wrap">
+            <div class="loop">
+              <span class="rail" aria-hidden="true"><i></i></span>
+              <div class="stg" style="--i:0"><i aria-hidden="true"></i><p class="mono sh">Write</p>
+                <a class="mi" href="https://depot.dev/docs/sandboxes/overview"><b>Sandboxes</b><span>Isolated machines for agents and engineers, from the Sandbox SDK.</span></a>
+                <a class="mi" href="managed-agents.html"><b>Managed Agents</b><span>Run Claude Code, OpenAI, Devin and Amp sessions in Depot sandboxes.</span></a>
+              </div>
+              <div class="stg" style="--i:1"><i aria-hidden="true"></i><p class="mono sh">Commit</p>
+                <a class="mi" href="code.html"><b>Depot Code <em>Beta</em></b><span>Git-backed source control built for agent throughput.</span></a>
+              </div>
+              <div class="stg" style="--i:2"><i aria-hidden="true"></i><p class="mono sh">Review</p>
+                <a class="mi" href="https://depot.dev/docs/review-agents/overview"><b>Review Agents <em class="new">New</em></b><span>Review every change against rules you write.</span></a>
+              </div>
+              <div class="stg" style="--i:3"><i aria-hidden="true"></i><p class="mono sh">CI</p>
+                <a class="mi" href="ci.html"><b>Depot CI</b><span>Programmable CI engine. Bring your GitHub Actions workflows, run them 10× faster.</span></a>
+                <a class="mi" href="container-builds.html"><b>Container Builds</b><span>Remote container builds, for CI and local development.</span></a>
+                <a class="mi" href="cache.html"><b>Depot Cache</b><span>Remote caching for Bazel, Go, Gradle, Turborepo, Sccache and Pants.</span></a>
+                <a class="mi" href="actions.html"><b>GitHub Actions Runners</b><span>Fully managed runners for GitHub Actions.</span></a>
+              </div>
+              <div class="stg lit" style="--i:4"><i aria-hidden="true"></i><p class="mono sh">Deploy</p>
+                <a class="mi" href="registry.html" aria-current="page"><b>Depot Registry</b><span>Store, cache and distribute container images and OCI artifacts.</span></a>
+                <a class="mi" href="packages.html"><b>Depot Packages</b><span>Publish private packages and cache upstream dependencies.</span></a>
+              </div>
+              <span class="back mono" aria-hidden="true">↺ &nbsp;Use one stage, or run the whole loop</span>
+            </div>
+            <div class="mbase"><a class="link" href="pricing.html">See pricing</a></div>
+          </div>
+        </div>
+      </li>
+      <li class="hasmega">
+        <button class="megabtn" type="button" aria-expanded="false" aria-controls="mega-resources">Resources<svg class="chev" viewBox="0 0 8 5" aria-hidden="true"><path d="M.6.6 4 4 7.4.6"/></svg></button>
+        <div class="mega" id="mega-resources">
+          <div class="wrap">
+            <div class="rloop"><span class="rail" aria-hidden="true"><i></i></span><div class="stg" style="--i:0"><i aria-hidden="true"></i><p class="mono sh">Learn</p><a class="mi" href="resources.html"><b>Resources Hub</b><span>Guides, tools, and everything to get the most out of Depot.</span></a><a class="mi" href="changelog.html"><b>Changelog</b><span>Updates and new features.</span></a><a class="mi" href="https://depot.dev/dockerfile-explorer"><b>Dockerfile Explorer</b><span>Visualize and understand the Dockerfile build graph.</span></a></div><div class="stg" style="--i:1"><i aria-hidden="true"></i><p class="mono sh">Platform</p><a class="mi" href="integrations.html"><b>Integrations</b><span>Third-party integrations.</span></a><a class="mi" href="security.html"><b>Security</b><span>Security features.</span></a></div><div class="stg" style="--i:2"><i aria-hidden="true"></i><p class="mono sh">Community</p><a class="mi" href="help.html"><b>Help</b><span>Help and support.</span></a><a class="mi" href="events.html"><b>Events</b><span>Conferences, meetups, and podcasts.</span></a><a class="mi" href="merch.html"><b>Merch</b><span>Depot store and apparel.</span></a></div></div>
+          </div>
+        </div>
+      </li>
+      <li><a href="customers.html">Customers</a></li>
+      <li><a href="https://depot.dev/blog">Blog</a></li>
+      <li><a href="docs.html">Docs</a></li>
+      <li><a href="about.html">Company</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+    </ul>
+    <div class="right">
+      <a href="https://depot.dev/sign-in">Log in</a>
+      <a class="btn btn-primary" href="https://depot.dev/sign-up">Get started</a>
+    </div>
+  </div>
+</nav>
+
+<main class="docs">
+<div class="dbar"><button type="button" class="dmenu" aria-expanded="false" aria-controls="dside"><i></i><span>Depot Sandboxes</span><span class="grey">/ Overview</span></button><button type="button" class="dfind" data-find aria-label="Search the docs"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 11l3.5 3.5M12.2 7.1a5.1 5.1 0 1 1-10.2 0 5.1 5.1 0 0 1 10.2 0Z"/></svg></button></div>
+<div class="wrap dgrid">
+  <div class="dside" id="dside" role="navigation" aria-label="Docs">
+    <button type="button" class="dsearch" data-find><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 11l3.5 3.5M12.2 7.1a5.1 5.1 0 1 1-10.2 0 5.1 5.1 0 0 1 10.2 0Z"/></svg><span>Search docs</span><kbd class="mono">⌘K</kbd></button>
+    <div class="dscroll"><div class="dtree"><details class="g"><summary>Get Started<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs.html">Get Started</a></li><li><a href="docs-account.html">Manage Accounts</a></li></ul></div></details><details class="g"><summary>Using Depot<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-observability.html">Observability</a></li><li><a href="docs-troubleshooting.html">Troubleshooting</a></li><li><a href="docs-environment-variables.html">Environment variables</a></li><li><a href="docs-ai-at-depot.html">AI and agent resources</a></li><li><a href="https://depot.dev/docs/mcp">Depot MCP</a></li><li><a href="docs-network-policies.html">Network policies</a></li><li><a href="docs-security.html">Security</a></li><li><a href="changelog.html">Changelog</a></li></ul></div></details><details class="g"><summary>Depot CI<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-ci-overview.html">Overview</a></li><li><a href="docs-ci-quickstart.html">Quickstart</a></li></ul><details class="sg"><summary>Observability<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-ci-observability-depot-ci-metrics.html">Depot CI metrics</a></li><li><a href="docs-ci-observability-depot-ci-logs.html">Depot CI logs</a></li><li><a href="docs-ci-observability-depot-ci-test-results.html">Depot CI test results</a></li><li><a href="docs-ci-observability-github-checks.html">GitHub checks</a></li><li><a href="docs-ci-observability-datadog-ci-visibility.html">Datadog CI Visibility</a></li></ul></div></details><details class="sg"><summary>How-To Guides<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-ci-how-to-guides-manage-workflow-runs.html">Manage workflow runs</a></li><li><a href="docs-ci-how-to-guides-manage-secrets-and-variables.html">Manage secrets</a></li><li><a href="docs-ci-oidc.html">Configure OIDC</a></li><li><a href="docs-ci-how-to-guides-custom-images.html">Build custom images</a></li><li><a href="docs-ci-how-to-guides-debug-with-ssh.html">Debug jobs with SSH</a></li><li><a href="docs-ci-how-to-guides-parallel-steps.html">Run steps in parallel</a></li><li><a href="docs-ci-how-to-guides-split-tests.html">Split tests by timing</a></li><li><a href="docs-ci-how-to-guides-cache-disks.html">Mount a durable cache disk</a></li><li><a href="docs-ci-how-to-guides-retry-steps.html">Retry failed steps</a></li><li><a href="docs-ci-how-to-guides-coding-agents.html">Coding agent loops</a></li></ul></div></details><details class="sg"><summary>Integrations<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-ci-integrations-origin.html">Origin</a></li><li><a href="docs-ci-integrations-entire.html">Entire</a></li><li><a href="docs-integrations-tailscale.html">Tailscale</a></li></ul></div></details><details class="sg"><summary>Reference<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-ci-compatibility.html">Compatibility</a></li><li><a href="https://depot.dev/docs/api/ci/reference">API Reference</a></li><li><a href="docs-cli-reference-depot-ci.html">CLI Reference</a></li></ul></div></details></div></details><details class="g"><summary>Container Builds<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-container-builds-overview.html">Overview</a></li><li><a href="docs-container-builds-quickstart.html">Quickstart</a></li><li><a href="docs-container-builds-troubleshooting.html">Troubleshooting</a></li><li><a href="docs-container-builds-build-parallelism.html">Build Parallelism</a></li></ul><details class="sg"><summary>Observability<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-container-builds-observability-container-build-metrics.html">Container build metrics</a></li><li><a href="docs-container-builds-observability-container-build-logs.html">Container build logs</a></li></ul></div></details><details class="sg"><summary>How-To Guides<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-container-builds-how-to-guides-local-development.html">Local Development</a></li><li><a href="docs-container-builds-how-to-guides-continuous-integration.html">Continuous Integration</a></li><li><a href="docs-container-builds-how-to-guides-autoscaling.html">Build Autoscaling</a></li><li><a href="docs-container-builds-how-to-guides-devcontainers.html">Dev Containers</a></li><li><a href="docs-container-builds-how-to-guides-docker-bake.html">Docker Bake</a></li><li><a href="docs-container-builds-how-to-guides-docker-build.html">Docker Build</a></li><li><a href="docs-container-builds-how-to-guides-docker-compose.html">Docker Compose</a></li><li><a href="docs-container-builds-how-to-guides-arm-containers.html">Arm Containers</a></li><li><a href="docs-container-builds-how-to-guides-private-registries.html">Private Registries</a></li></ul></div></details><details class="sg"><summary>Integrations<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-container-builds-integrations-aws-codebuild.html">AWS CodeBuild</a></li><li><a href="docs-container-builds-integrations-bitbucket-pipelines.html">Bitbucket Pipelines</a></li><li><a href="docs-container-builds-integrations-buildkite.html">Buildkite</a></li><li><a href="docs-container-builds-integrations-circleci.html">CircleCI</a></li><li><a href="docs-container-builds-integrations-depot-ci.html">Depot CI</a></li><li><a href="docs-container-builds-integrations-fly.html">Fly.io</a></li><li><a href="docs-container-builds-integrations-github-actions.html">GitHub Actions</a></li><li><a href="docs-container-builds-integrations-gitlab-ci.html">GitLab CI</a></li><li><a href="docs-container-builds-integrations-google-cloud-build.html">Google Cloud Build</a></li><li><a href="docs-container-builds-integrations-jenkins.html">Jenkins</a></li><li><a href="docs-integrations-tailscale.html">Tailscale</a></li><li><a href="docs-container-builds-integrations-travis-ci.html">Travis CI</a></li></ul></div></details><details class="sg"><summary>Optimal Dockerfiles<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-container-builds-optimal-dockerfiles-overview.html">Overview</a></li><li><a href="docs-container-builds-optimal-dockerfiles-dotnet.html">.NET</a></li><li><a href="docs-container-builds-optimal-dockerfiles-go-dockerfile.html">Go</a></li><li><a href="docs-container-builds-optimal-dockerfiles-java.html">Java</a></li><li><a href="docs-container-builds-optimal-dockerfiles-node.html">Node.js</a></li><li><a href="docs-container-builds-optimal-dockerfiles-php-composer-dockerfile.html">PHP</a></li><li><a href="docs-container-builds-optimal-dockerfiles-python.html">Python</a></li><li><a href="docs-container-builds-optimal-dockerfiles-ruby-bundler-dockerfile.html">Ruby</a></li><li><a href="docs-container-builds-optimal-dockerfiles-rust-dockerfile.html">Rust</a></li></ul></div></details></div></details><details class="g"><summary>GitHub Actions Runners<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-github-actions-overview.html">Overview</a></li><li><a href="docs-github-actions-quickstart.html">Quickstart</a></li><li><a href="docs-github-actions-troubleshooting.html">Troubleshooting</a></li><li><a href="docs-github-actions-runner-types.html">Runner Types</a></li></ul><details class="sg"><summary>Observability<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-github-actions-observability-github-actions-metrics.html">GitHub Actions metrics</a></li><li><a href="docs-github-actions-observability-github-actions-logs.html">GitHub Actions logs</a></li><li><a href="docs-github-actions-observability-github-actions-test-results.html">GitHub Actions test results</a></li></ul></div></details><details class="sg"><summary>How-To Guides<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-github-actions-how-to-guides-access-private-resources.html">Access Private Resources</a></li></ul></div></details><details class="sg"><summary>Integrations<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-github-actions-integrations-dependabot.html">Dependabot</a></li><li><a href="docs-integrations-tailscale.html">Tailscale</a></li></ul></div></details></div></details><details class="g"><summary>Managed Agents<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-managed-agents-overview.html">Overview</a></li><li><a href="docs-managed-agents-amp.html">Amp</a></li><li><a href="docs-managed-agents-claude-code-self-hosted.html">Claude Code</a></li><li><a href="docs-managed-agents-claude-managed-agents.html">Claude Managed Agents</a></li><li><a href="docs-managed-agents-devin.html">Devin</a></li><li><a href="docs-managed-agents-openai.html">OpenAI</a></li></ul></div></details><details class="g" open><summary>Depot Sandboxes<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-sandboxes-overview.html" aria-current="page">Overview</a></li><li><a href="docs-api-sandbox-sdk-reference.html">Sandbox SDK</a></li></ul></div></details><details class="g"><summary>Depot Cache<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-cache-overview.html">Overview</a></li><li><a href="docs-cache-authentication.html">Authentication</a></li></ul><details class="sg"><summary>Integrations<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-cache-integrations-github-actions.html">GitHub Actions</a></li><li><a href="docs-cache-integrations-bazel.html">Bazel</a></li><li><a href="docs-cache-integrations-gocache.html">Go</a></li><li><a href="docs-cache-integrations-gradle.html">Gradle</a></li><li><a href="docs-cache-integrations-maven.html">Maven</a></li><li><a href="docs-cache-integrations-moonrepo.html">moonrepo</a></li><li><a href="docs-cache-integrations-nx.html">Nx</a></li><li><a href="docs-cache-integrations-pants.html">Pants</a></li><li><a href="docs-cache-integrations-sccache.html">sccache</a></li><li><a href="docs-cache-integrations-turbo.html">Turborepo</a></li><li><a href="docs-cache-integrations-xcode.html">Xcode</a></li></ul></div></details></div></details><details class="g"><summary>Depot Packages<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-packages-overview.html">Overview</a></li><li><a href="docs-packages-quickstart.html">Quickstart</a></li><li><a href="docs-packages-authentication.html">Authentication and CI</a></li><li><a href="docs-packages-trusted-publishing.html">Trusted publishing</a></li><li><a href="docs-packages-repositories.html">Manage repositories</a></li><li><a href="docs-packages-troubleshooting.html">Troubleshooting</a></li></ul><details class="sg"><summary>Package managers<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-packages-npm.html">npm, pnpm, Yarn, and Bun</a></li><li><a href="docs-packages-python.html">Python</a></li><li><a href="docs-packages-maven.html">Maven, Gradle, and sbt</a></li><li><a href="docs-packages-nuget.html">NuGet</a></li><li><a href="docs-packages-rubygems.html">RubyGems and Bundler</a></li><li><a href="docs-packages-cargo.html">Cargo</a></li><li><a href="docs-packages-helm.html">Helm</a></li><li><a href="docs-packages-apt.html">APT</a></li><li><a href="docs-packages-rpm.html">RPM</a></li><li><a href="docs-packages-alpine.html">Alpine</a></li><li><a href="docs-packages-terraform.html">Terraform and OpenTofu</a></li><li><a href="docs-packages-composer.html">Composer</a></li><li><a href="docs-packages-conda.html">Conda, mamba, and Pixi</a></li></ul></div></details></div></details><details class="g"><summary>Depot Registry<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-registry-overview.html">Overview</a></li><li><a href="docs-registry-quickstart.html">Quickstart</a></li><li><a href="docs-registry-pull-through-cache.html">Pull-through cache</a></li><li><a href="docs-cli-reference-registry.html">CLI Reference</a></li></ul></div></details><details class="g"><summary>Depot Code<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-code-overview.html">Overview</a></li><li><a href="docs-code-quickstart.html">Quickstart</a></li></ul></div></details><details class="g"><summary>Review Agents<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-review-agents-overview.html">Overview</a></li><li><a href="docs-review-agents-quickstart.html">Quickstart</a></li></ul><details class="sg"><summary>How-To Guides<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-review-agents-create-agents.html">Create a review agent</a></li><li><a href="docs-review-agents-review-results.html">Run reviews and read results</a></li></ul></div></details><details class="sg"><summary>Reference<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-review-agents-models-and-pricing.html">Models and pricing</a></li><li><a href="docs-cli-reference-agent-checks.html">CLI reference</a></li></ul></div></details></div></details><details class="g"><summary>Depot CLI<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-cli-installation.html">Installation</a></li><li><a href="docs-cli-authentication.html">Authentication</a></li></ul><details class="sg"><summary>Reference<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-cli-reference-overview.html">Overview</a></li><li><a href="docs-cli-reference-depot-ci.html">Depot CI</a></li><li><a href="docs-cli-reference-container-builds.html">Container Builds</a></li><li><a href="docs-cli-reference-github-actions.html">GitHub Actions</a></li><li><a href="docs-cli-reference-agent-checks.html">Review Agents</a></li><li><a href="docs-cli-reference-registry.html">Registry</a></li><li><a href="docs-cli-reference-compute.html">Compute</a></li></ul></div></details></div></details><details class="g"><summary>Depot API<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-api-overview.html">Overview</a></li><li><a href="docs-api-authentication.html">Authentication</a></li></ul><details class="sg"><summary>Depot CI API<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="https://depot.dev/docs/api/ci/reference">CI API Reference</a></li></ul></div></details><details class="sg"><summary>GitHub Actions API<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-api-github-actions-api.html">GitHub Actions API</a></li></ul></div></details><details class="sg"><summary>Container Builds API<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-api-sdk-reference.html">Container Builds SDK</a></li><li><a href="docs-api-api-container-builds-tutorial.html">Container Builds Tutorial</a></li></ul></div></details><details class="sg"><summary>Depot Code API<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-api-code-reference.html">Repository API</a></li></ul></div></details><details class="sg"><summary>Sandbox API<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-api-sandbox-sdk-reference.html">Sandbox SDK</a></li></ul></div></details></div></details><details class="g"><summary>Depot Managed<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-managed-overview.html">Overview</a></li><li><a href="docs-managed-on-aws.html">Depot Managed on AWS</a></li><li><a href="docs-managed-using-gpus.html">Using GPUs</a></li></ul></div></details><span class="dlight" aria-hidden="true"></span></div></div>
+  </div>
+  <article class="dart">
+    <p class="crumb mono">Depot Sandboxes</p>
+    <h1>Depot Sandboxes</h1>
+    <details class="otpm"><summary>On this page<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><ul><li class="d2"><a href="#get-started-with-the-sandbox-sdk">Get started with the Sandbox SDK</a></li><li class="d2"><a href="#feature-summary">Feature summary</a></li><li class="d2"><a href="#use-secrets-private-networking-and-build-caches">Use secrets, private networking, and build caches</a></li><li class="d2"><a href="#save-files-and-resume-work">Save files and resume work</a></li><li class="d2"><a href="#how-depot-sandboxes-work">How Depot Sandboxes work</a></li><li class="d3"><a href="#depot-on-depot-sandboxes">Depot on Depot Sandboxes</a></li><li class="d2"><a href="#pricing">Pricing</a></li><li class="d2"><a href="#next-steps">Next steps</a></li></ul></details>
+    <div class="prose"><p>Depot Sandboxes give you isolated Linux microVMs for running code, tests, and agents on x86-64 or ARM64. Each sandbox provides a full Linux environment where you can install dependencies, run commands, and use Docker. Depot manages the underlying compute, so you don&#39;t need to operate a fleet of machines.</p>
+<p>Sandboxes run on <a class="tl" href="https://depot.dev/blog/announcing-depot-metal">Depot Metal</a>, the compute and storage platform that powers Depot CI. Use the <a class="tl" href="docs-api-sandbox-sdk-reference.html">Sandbox SDK</a> to create and control sandboxes from your own code.</p>
+<h2 id="get-started-with-the-sandbox-sdk">Get started with the Sandbox SDK<a class="ha" href="#get-started-with-the-sandbox-sdk" aria-label="Link to this section">#</a></h2><p>The <a class="tl" href="https://www.npmjs.com/package/@depot/sandbox"><code class="nb">@depot/sandbox</code></a> package provides a Node.js SDK for creating sandboxes, running commands, and working with files. It requires Node.js 20 or newer.</p>
+<p>Follow the <a class="tl" href="docs-api-sandbox-sdk-reference.html#quickstart">SDK quickstart</a> to create a sandbox, run a command, write a file, and stop the sandbox. The reference also covers authentication, resource configuration, and timeouts.</p>
+<h2 id="feature-summary">Feature summary<a class="ha" href="#feature-summary" aria-label="Link to this section">#</a></h2><div class="tw"><table class="t2"> <thead><tr><th scope="col">Feature</th><th scope="col">What you can do</th></tr></thead><tbody><tr><td><strong>Isolated Linux environments</strong></td><td>Run workloads in microVMs with a full Linux system call interface, including support for Docker.</td></tr><tr><td><strong>Configurable resources</strong></td><td>Choose x86-64 or ARM64 architecture, CPU, memory, and disk resources when you create a sandbox.</td></tr><tr><td><strong>Command execution</strong></td><td>Run commands, stream their output, and inspect their exit codes from your application.</td></tr><tr><td><strong>Durable logs</strong></td><td>Retrieve captured command output after a sandbox stops, query a time range, or follow live output. See the <a class="tl" href="docs-api-sandbox-sdk-reference.html#sandbox-logs">Sandbox logs reference</a>.</td></tr><tr><td><strong>File system access</strong></td><td>Read and write files, create directories, and inspect file metadata through an interface modeled on <code class="nb">node:fs/promises</code>.</td></tr><tr><td><strong>Lifecycle control</strong></td><td>Create, get, list, stop, and kill sandboxes. Set timeouts to control how long environments remain available.</td></tr><tr><td><strong>Custom images</strong></td><td>Start with Depot&#39;s default base image or specify an image with the tools and dependencies your workload needs.</td></tr></tbody> </table></div>
+
+
+
+<h2 id="use-secrets-private-networking-and-build-caches">Use secrets, private networking, and build caches<a class="ha" href="#use-secrets-private-networking-and-build-caches" aria-label="Link to this section">#</a></h2><p>Sandboxes integrate with the Depot services your workloads already use:</p>
+<ul><li><div><strong><a class="tl" href="docs-api-sandbox-sdk-reference.html#use-depot-ci-secrets">Depot CI secrets</a></strong>: Select organization-wide secrets and expose them to commands as environment variables. Organization Members can use organization-wide secrets; selecting repository- or environment-scoped secrets requires Owner access.</div></li><li><div><strong><a class="tl" href="docs-integrations-tailscale.html">Tailscale</a></strong>: Sandboxes automatically join your organization&#39;s tailnet when the integration is configured and enabled for sandboxes, giving commands access to private services.</div></li><li><div><strong><a class="tl" href="docs-cache-overview.html">Depot Cache</a></strong>: Supported build tools receive cache credentials and configuration automatically. Depot Cache is enabled by default.</div></li></ul><p>The SDK lets you <a class="tl" href="docs-api-sandbox-sdk-reference.html#tailscale">disable Tailscale</a> or <a class="tl" href="docs-api-sandbox-sdk-reference.html#depot-cache">automatic cache configuration</a> for an individual sandbox.</p>
+<h2 id="save-files-and-resume-work">Save files and resume work<a class="ha" href="#save-files-and-resume-work" aria-label="Link to this section">#</a></h2><p>Use <a class="tl" href="docs-api-sandbox-sdk-reference.html#snapshot-and-resume"><code class="nb">sandbox.snapshot()</code></a> to save files from a running sandbox, then pass the snapshot to <code>Sandbox.create(client, {snapshot})</code> to restore them into a new sandbox. The new sandbox uses the snapshot&#39;s runtime and architecture by default.</p>
+<p>Snapshots preserve files from the sandbox user&#39;s home directory and writable <code class="nb">/workspace</code> directory, not running processes or memory. Sandboxes with repository- or environment-scoped secrets cannot be snapshotted. <a class="tl" href="docs-managed-agents-overview.html#session-continuity">Managed Agents</a> handles workspace snapshots automatically; the SDK gives you control over when to save and restore files.</p>
+<p>You can&#39;t restart a stopped sandbox. Take a snapshot before stopping if you need to restore its files into a new sandbox later.</p>
+<h2 id="how-depot-sandboxes-work">How Depot Sandboxes work<a class="ha" href="#how-depot-sandboxes-work" aria-label="Link to this section">#</a></h2><p>Your application requests a sandbox through the SDK. Depot provisions a microVM with the requested resources and starts its Linux environment. You can then run commands and modify files remotely. Stop the sandbox when your work finishes, or let its configured timeout end the run.</p>
+<figure class="own dia"><div role="region" aria-label="Sandbox compute and storage diagram, scroll horizontally on small screens" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 600" role="img" aria-labelledby="SandboxArchitectureDiagram-0-title SandboxArchitectureDiagram-0-description" font-family="inherit"><title id="SandboxArchitectureDiagram-0-title">Sandbox lifecycle, compute, and storage</title><desc id="SandboxArchitectureDiagram-0-description">Your application requests a sandbox through the SDK. Depot manages its resources and lifetime and starts a Linux microVM on a bare-metal compute host. The microVM runs your commands and tools. Dedicated storage servers provide its disk over NVMe-oF/TCP, cache disk blocks on NVMe SSDs, and read and write base images and snapshots in S3.</desc><defs><marker id="SandboxArchitectureDiagram-0-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="var(--color-depot-light-blue)" stroke-width="1.5"></path></marker></defs><g><rect x="24" y="24" width="284" height="88" rx="6" fill="var(--diagram-card)" stroke="var(--diagram-border)"></rect><text x="44" y="57" fill="var(--diagram-text)" font-size="20" font-weight="600">Your application</text><text x="44" y="86" fill="var(--diagram-body)" font-size="15">Sandbox SDK</text></g><g><rect x="466" y="24" width="350" height="88" rx="6" fill="var(--diagram-card)" stroke="var(--diagram-border)"></rect><text x="486" y="57" fill="var(--diagram-text)" font-size="20" font-weight="600">Sandbox management</text><text x="486" y="86" fill="var(--diagram-body)" font-size="15">Resources, startup, and lifetime</text></g><path d="M308 68 H464" stroke="var(--color-depot-light-blue)" marker-end="url(#SandboxArchitectureDiagram-0-arrow)"></path><text x="387" y="53" text-anchor="middle" fill="var(--diagram-blue-label)" font-size="14">Create sandbox</text><path d="M641 112 V148 H264 V250" fill="none" stroke="var(--color-depot-light-blue)" marker-end="url(#SandboxArchitectureDiagram-0-arrow)"></path><text x="454" y="138" fill="var(--diagram-blue-label)" font-size="14">Starts microVM</text><rect x="24" y="180" width="792" height="396" rx="12" fill="none" stroke="var(--color-depot-light-blue)" stroke-opacity="0.3"></rect><text x="48" y="216" fill="var(--diagram-text)" font-size="20" font-weight="600">Depot Metal</text><rect x="48" y="252" width="310" height="296" rx="6" fill="var(--diagram-card)" stroke="var(--diagram-border)"></rect><text x="68" y="285" fill="var(--diagram-text)" font-size="18" font-weight="600">Bare-metal compute host</text><rect x="68" y="306" width="270" height="130" rx="6" fill="var(--color-depot-light-blue)" fill-opacity="0.09" stroke="var(--color-depot-light-blue)" stroke-opacity="0.6"></rect><text x="88" y="336" fill="var(--diagram-blue-label)" font-size="14" font-weight="600">Depot sandbox</text><text x="88" y="366" fill="var(--diagram-text)" font-size="18" font-weight="600">Linux microVM</text><text x="88" y="405" fill="var(--diagram-body)" font-size="15">Commands, tools, and Docker</text><text x="68" y="476" fill="var(--diagram-body)" font-size="15">MicroVM hypervisor</text><text x="68" y="510" fill="var(--diagram-body)" font-size="15">In-memory disk cache</text><g><rect x="520" y="252" width="272" height="110" rx="6" fill="var(--diagram-card)" stroke="var(--diagram-border)"></rect><text x="540" y="282" fill="var(--diagram-text)" font-size="18" font-weight="600">Storage servers</text><text x="540" y="312" fill="var(--diagram-body)" font-size="15">NVMe SSDs cache disk blocks</text><text x="540" y="338" fill="var(--diagram-body)" font-size="15">In-memory disk cache</text></g><g><rect x="520" y="438" width="272" height="110" rx="6" fill="var(--diagram-card)" stroke="var(--diagram-border)"></rect><text x="540" y="468" fill="var(--diagram-text)" font-size="18" font-weight="600">S3</text><text x="540" y="498" fill="var(--diagram-body)" font-size="15">Base images and snapshots</text><text x="540" y="524" fill="var(--diagram-body)" font-size="15">Durable disk block storage</text></g><path d="M360 322 H518" stroke="var(--color-depot-light-blue)" marker-start="url(#SandboxArchitectureDiagram-0-arrow)" marker-end="url(#SandboxArchitectureDiagram-0-arrow)"></path><text x="439" y="302" text-anchor="middle" fill="var(--diagram-blue-label)" font-size="14">Disk reads / writes</text><text x="439" y="349" text-anchor="middle" fill="var(--diagram-body)" font-size="14">NVMe-oF/TCP</text><path d="M656 364 V436" stroke="var(--color-depot-light-blue)" marker-start="url(#SandboxArchitectureDiagram-0-arrow)" marker-end="url(#SandboxArchitectureDiagram-0-arrow)"></path><text x="672" y="405" fill="var(--diagram-blue-label)" font-size="14">Disk blocks</text></svg></div></figure>
+
+
+
+<p>Depot Metal separates compute from storage. MicroVMs run on bare-metal compute hosts, while dedicated storage servers provide their disks from NVMe-backed storage. Depot Metal uses S3 to store base images and snapshots, and caches disk blocks close to the compute. You don&#39;t need to configure these infrastructure components to use a sandbox.</p>
+<h3 id="depot-on-depot-sandboxes">Depot on Depot Sandboxes<a class="ha" href="#depot-on-depot-sandboxes" aria-label="Link to this section">#</a></h3><p>Sandboxes also provide the execution environments for Depot products:</p>
+<ul><li><div><strong>Depot CI</strong>: Workflow jobs run in sandboxes with the tools needed to execute GitHub Actions workflows. Depot CI handles job scheduling, logs, and workflow orchestration. See the <a class="tl" href="docs-ci-overview.html">Depot CI overview</a>.</div></li><li><div><strong><a class="tl" href="docs-managed-agents-overview.html">Managed agents</a></strong>: Depot provisions sandboxes to run coding agents through connected providers. Managed agents handles provider setup and workspace snapshots so sessions can continue across sandbox runs.</div></li></ul><p>Use the Sandbox SDK when you want to control the environment and execution directly, such as giving each task a separate test environment or building your own agent runner.</p>
+<figure class="own dia"><div role="region" aria-label="Depot Sandboxes architecture diagram, scroll horizontally on small screens" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 450" role="img" aria-labelledby="SandboxesDiagram-3-title SandboxesDiagram-3-description" font-family="var(--font-marketing-v2-text)"><title id="SandboxesDiagram-3-title">Products that use Depot Sandboxes</title><desc id="SandboxesDiagram-3-description">Depot CI runs workflow jobs, Managed agents runs coding agents, and your application uses the Sandbox SDK. Each workload runs in an isolated Linux microVM on Depot Metal, with bare-metal compute and NVMe-backed storage.</desc><defs><marker id="SandboxesDiagram-0-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="var(--color-depot-light-blue)" stroke-width="1.5"></path></marker></defs><g><rect x="24" y="24" width="248" height="88" rx="6" fill="var(--diagram-card)" stroke="var(--diagram-border)"></rect><text x="44" y="58" fill="var(--diagram-text)" font-size="20" font-weight="600">Depot CI</text><text x="44" y="86" fill="var(--diagram-body)" font-size="15">Workflow jobs</text><path d="M148 112 V205" fill="none" stroke="var(--color-depot-light-blue)" stroke-width="1.5" marker-end="url(#SandboxesDiagram-0-arrow)"></path><rect x="36" y="208" width="224" height="104" rx="6" fill="var(--color-depot-light-blue)" fill-opacity="0.09" stroke="var(--color-depot-light-blue)" stroke-opacity="0.6"></rect><text x="52" y="236" fill="var(--diagram-blue-label)" font-size="14" font-weight="600">Depot sandbox</text><text x="52" y="265" fill="var(--diagram-text)" font-size="18" font-weight="600">Linux microVM</text><text x="52" y="291" fill="var(--diagram-body)" font-size="14">Builds and tests</text></g><g><rect x="296" y="24" width="248" height="88" rx="6" fill="var(--diagram-card)" stroke="var(--diagram-border)"></rect><text x="316" y="58" fill="var(--diagram-text)" font-size="20" font-weight="600">Managed agents</text><text x="316" y="86" fill="var(--diagram-body)" font-size="15">Coding agent sessions</text><path d="M420 112 V205" fill="none" stroke="var(--color-depot-light-blue)" stroke-width="1.5" marker-end="url(#SandboxesDiagram-0-arrow)"></path><rect x="308" y="208" width="224" height="104" rx="6" fill="var(--color-depot-light-blue)" fill-opacity="0.09" stroke="var(--color-depot-light-blue)" stroke-opacity="0.6"></rect><text x="324" y="236" fill="var(--diagram-blue-label)" font-size="14" font-weight="600">Depot sandbox</text><text x="324" y="265" fill="var(--diagram-text)" font-size="18" font-weight="600">Linux microVM</text><text x="324" y="291" fill="var(--diagram-body)" font-size="14">Agent commands and tools</text></g><g><rect x="568" y="24" width="248" height="88" rx="6" fill="var(--diagram-card)" stroke="var(--diagram-border)"></rect><text x="588" y="58" fill="var(--diagram-text)" font-size="20" font-weight="600">Your application</text><text x="588" y="86" fill="var(--diagram-body)" font-size="15">Sandbox SDK</text><path d="M692 112 V205" fill="none" stroke="var(--color-depot-light-blue)" stroke-width="1.5" marker-end="url(#SandboxesDiagram-0-arrow)"></path><rect x="580" y="208" width="224" height="104" rx="6" fill="var(--color-depot-light-blue)" fill-opacity="0.09" stroke="var(--color-depot-light-blue)" stroke-opacity="0.6"></rect><text x="596" y="236" fill="var(--diagram-blue-label)" font-size="14" font-weight="600">Depot sandbox</text><text x="596" y="265" fill="var(--diagram-text)" font-size="18" font-weight="600">Linux microVM</text><text x="596" y="291" fill="var(--diagram-body)" font-size="14">Your code and processes</text></g><rect x="24" y="180" width="792" height="246" rx="12" fill="none" stroke="var(--color-depot-light-blue)" stroke-opacity="0.3"></rect><path d="M48 336 H792" stroke="var(--diagram-border)"></path><svg viewBox="0 0 64 64" fill="var(--diagram-text)" xmlns="http://www.w3.org/2000/svg" x="48" y="359" width="24" height="24" aria-hidden="true"><path d="M64 54.8574H45.7139C43.4923 54.8576 41.5177 55.9148 40.2637 57.5527C40.2607 57.5603 40.256 57.5662 40.25 57.5723C40.2287 57.5997 40.2073 57.6278 40.1875 57.6553L40.1797 57.6592C37.7203 60.9003 34.0572 63.1789 29.8516 63.8174C29.0623 63.9378 28.253 64 27.4287 64H0V54.8574H22.8574C23.6817 54.8574 24.491 54.7942 25.2803 54.6738C29.4858 54.0353 33.149 51.7577 35.6084 48.5166L35.6162 48.5117C35.636 48.4844 35.6575 48.457 35.6787 48.4297C35.6847 48.4237 35.6894 48.4177 35.6924 48.4102C36.9464 46.7721 38.921 45.714 41.1426 45.7139H64V54.8574ZM21.333 36.5723C24.7174 36.5723 27.6727 38.4114 29.2529 41.1436C27.6727 43.8757 24.7174 45.7148 21.333 45.7148H0V36.5723H21.333ZM27.4287 18.2842C28.253 18.2842 29.0623 18.3464 29.8516 18.4668C34.0572 19.1053 37.7203 21.3839 40.1797 24.625L40.1875 24.6289C40.2073 24.6563 40.2287 24.6845 40.25 24.7119C40.256 24.718 40.2607 24.7239 40.2637 24.7314C41.5177 26.3694 43.4923 27.4266 45.7139 27.4268H64V36.5703H41.1426C38.921 36.5702 36.9464 35.5121 35.6924 33.874C35.6894 33.8665 35.6847 33.8605 35.6787 33.8545C35.6574 33.8271 35.636 33.7998 35.6162 33.7725L35.6084 33.7676C33.149 30.5265 29.4858 28.2489 25.2803 27.6104C24.491 27.49 23.6817 27.4268 22.8574 27.4268H0V18.2842H27.4287ZM36.5713 0C37.3956 0 38.2049 0.062254 38.9941 0.182617C43.1998 0.821091 46.8628 3.0997 49.3223 6.34082L49.3301 6.34473C49.3499 6.37216 49.3712 6.40031 49.3926 6.42773C49.3986 6.43379 49.4032 6.4397 49.4062 6.44727C50.6603 8.08536 52.6357 9.14258 54.8574 9.14258H64V18.2861H50.2861C48.0644 18.2861 46.0891 17.2279 44.835 15.5898C44.8319 15.5823 44.8273 15.5763 44.8213 15.5703C44.8 15.5429 44.7786 15.5157 44.7588 15.4883L44.751 15.4834C42.2916 12.2423 38.6285 9.96465 34.4229 9.32617C33.6335 9.20579 32.8244 9.14258 32 9.14258H0V0H36.5713Z"></path></svg><text x="84" y="380" fill="var(--diagram-text)" font-size="20" font-weight="600">Depot Metal</text><text x="48" y="406" fill="var(--diagram-body)" font-size="15">Bare-metal compute · NVMe-backed storage · Base images and snapshots in S3</text></svg></div></figure>
+
+
+
+<h2 id="pricing">Pricing<a class="ha" href="#pricing" aria-label="Link to this section">#</a></h2><p>Depot Sandboxes, <a class="tl" href="docs-managed-agents-overview.html">Managed Agents</a>, and <a class="tl" href="docs-ci-overview.html">Depot CI</a> share one pool of included sandbox minutes. There&#39;s no separate allowance for each product. Compute is tracked and billed by the second, with no one-minute minimum per run.</p>
+<p>Included minutes are measured at 2 vCPUs. Larger sandboxes consume the pool proportionally faster. For example, a 4-vCPU sandbox uses 2 included minutes for every minute it runs.</p>
+<div class="tw"><table><thead><tr><th></th><th>Developer plan</th><th>Startup plan</th><th>Business plan</th></tr></thead><tbody><tr><td><strong>Plan cost</strong></td><td>$20/month</td><td>$200/month</td><td>Custom</td></tr><tr><td><strong>Shared sandbox minutes</strong></td><td>2,000/month</td><td>20,000/month</td><td>Custom</td></tr><tr><td><strong>Additional compute</strong></td><td>$0.00005/vCPU-second</td><td>$0.00005/vCPU-second</td><td>Custom</td></tr><tr><td><strong>Cache and registry storage</strong></td><td>25 GB included<br/>+ $0.20/GB/month after</td><td>250 GB included<br/>+ $0.20/GB/month after</td><td>Custom</td></tr></tbody></table></div><p>The included minutes aren&#39;t a hard cap. Additional usage is billed automatically at $0.00005 per vCPU-second on Developer and Startup. A 2-vCPU sandbox costs $0.0001 per second after the shared allowance is used.</p>
+<p><a class="dcta" href="https://depot.dev/sign-up"><span>Try out Depot free for 7 days, no credit card required.</span><b class="btn btn-primary">Try it free for 7 days</b></a></p>
+<p>Plans also include separate <a class="tl" href="docs-container-builds-overview.html">container build</a> and <a class="tl" href="docs-github-actions-overview.html">GitHub Actions runner</a> minutes. See <a class="tl" href="pricing.html">Pricing</a> for plan features and costs.</p>
+<h2 id="next-steps">Next steps<a class="ha" href="#next-steps" aria-label="Link to this section">#</a></h2><ul><li><div><a class="tl" href="docs-api-sandbox-sdk-reference.html#quickstart">Create your first sandbox with the SDK</a></div></li><li><div><a class="tl" href="https://depot.dev/blog/announcing-depot-metal">Learn about Depot Metal</a></div></li></ul></div>
+    <div class="steps"><a class="pv" href="docs-managed-agents-openai.html"><span class="mono">Previous</span><b>OpenAI</b><em>Managed Agents</em><svg class="arr" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a><a class="nx" href="docs-api-sandbox-sdk-reference.html"><span class="mono">Next</span><b>Sandbox SDK</b><svg class="arr" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div>
+  </article>
+  <aside class="drail"><p class="mono">On this page</p><div class="otp"><ul><li class="d2"><a href="#get-started-with-the-sandbox-sdk">Get started with the Sandbox SDK</a></li><li class="d2"><a href="#feature-summary">Feature summary</a></li><li class="d2"><a href="#use-secrets-private-networking-and-build-caches">Use secrets, private networking, and build caches</a></li><li class="d2"><a href="#save-files-and-resume-work">Save files and resume work</a></li><li class="d2"><a href="#how-depot-sandboxes-work">How Depot Sandboxes work</a></li><li class="d3"><a href="#depot-on-depot-sandboxes">Depot on Depot Sandboxes</a></li><li class="d2"><a href="#pricing">Pricing</a></li><li class="d2"><a href="#next-steps">Next steps</a></li></ul><span class="tmark" aria-hidden="true"></span></div>
+    <div class="acts"><button type="button" class="cmd"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/></svg><span>Copy markdown</span></button><a href="https://github.com/depot/docs/edit/main/content/docs/sandboxes/overview.mdx" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10.5 2.5 3 3-8 8h-3v-3zM8.5 4.5l3 3"/></svg><span>Edit on GitHub</span></a></div>
+  </aside>
+</div>
+<dialog class="dfd" aria-label="Search the docs"><div class="fb"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 11l3.5 3.5M12.2 7.1a5.1 5.1 0 1 1-10.2 0 5.1 5.1 0 0 1 10.2 0Z"/></svg><input type="text" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false"><kbd class="mono">Esc</kbd></div><div class="fc" hidden></div><div class="fr"></div><button type="button" class="fask"><img src="docs-sherlock.png" alt="" width="40" height="40"><span></span><svg class="arr" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button><p class="sr" role="status"></p></dialog>
+<button type="button" class="askb" aria-haspopup="dialog" aria-expanded="false"><img src="docs-sherlock.png" alt="" width="40" height="40"><span class="mono">Ask AI</span></button>
+<div class="ask" role="dialog" aria-label="Sherlock" hidden><div class="ah"><img src="docs-sherlock.png" alt="" width="40" height="40"><b>Sherlock</b><button type="button" class="ac" aria-label="Copy conversation" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/></svg></button><button type="button" class="ae" aria-label="Expand chat" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5l-5 5M6.5 13.5h-4v-4M2.5 13.5l5-5"/></svg></button><button type="button" class="ax" aria-label="Close chat"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 3.5 9 9M12.5 3.5l-9 9"/></svg></button></div>
+<div class="am" aria-live="polite"><p class="ai">Hi! I'm Sherlock. <br>I can fetch answers for you from Depot's documentation. <br>I don't have access to your builds or account details.</p></div>
+<form class="af"><input type="text" placeholder="Ask a question..." aria-label="Ask a question" autocomplete="off"><button type="submit" class="mono" disabled>Send</button></form><p class="an mono">Sherlock is AI-powered and can make mistakes. Please double-check responses.</p></div>
+<template id="mdsrc"><pre># Depot Sandboxes
+
+import {SandboxesDiagram} from '~/components/marketing/docs/common/SandboxesDiagram'
+import {SandboxArchitectureDiagram} from '~/components/marketing/docs/common/SandboxArchitectureDiagram'
+import {CTA} from '~/components/marketing/post/common/PostCTA'
+
+Depot Sandboxes give you isolated Linux microVMs for running code, tests, and agents on x86-64 or ARM64. Each sandbox provides a full Linux environment where you can install dependencies, run commands, and use Docker. Depot manages the underlying compute, so you don't need to operate a fleet of machines.
+
+Sandboxes run on [Depot Metal](/blog/announcing-depot-metal), the compute and storage platform that powers Depot CI. Use the [Sandbox SDK](/docs/api/sandbox-sdk-reference) to create and control sandboxes from your own code.
+
+## Get started with the Sandbox SDK
+
+The [`@depot/sandbox`](https://www.npmjs.com/package/@depot/sandbox) package provides a Node.js SDK for creating sandboxes, running commands, and working with files. It requires Node.js 20 or newer.
+
+Follow the [SDK quickstart](/docs/api/sandbox-sdk-reference#quickstart) to create a sandbox, run a command, write a file, and stop the sandbox. The reference also covers authentication, resource configuration, and timeouts.
+
+## Feature summary
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope=&quot;col&quot;&gt;Feature&lt;/th&gt;
+      &lt;th scope=&quot;col&quot;&gt;What you can do&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;
+        &lt;strong&gt;Isolated Linux environments&lt;/strong&gt;
+      &lt;/td&gt;
+      &lt;td&gt;Run workloads in microVMs with a full Linux system call interface, including support for Docker.&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;
+        &lt;strong&gt;Configurable resources&lt;/strong&gt;
+      &lt;/td&gt;
+      &lt;td&gt;Choose x86-64 or ARM64 architecture, CPU, memory, and disk resources when you create a sandbox.&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;
+        &lt;strong&gt;Command execution&lt;/strong&gt;
+      &lt;/td&gt;
+      &lt;td&gt;Run commands, stream their output, and inspect their exit codes from your application.&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;
+        &lt;strong&gt;Durable logs&lt;/strong&gt;
+      &lt;/td&gt;
+      &lt;td&gt;
+        Retrieve captured command output after a sandbox stops, query a time range, or follow live output. See the{' '}
+        &lt;a href=&quot;/docs/api/sandbox-sdk-reference#sandbox-logs&quot;&gt;Sandbox logs reference&lt;/a&gt;.
+      &lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;
+        &lt;strong&gt;File system access&lt;/strong&gt;
+      &lt;/td&gt;
+      &lt;td&gt;
+        Read and write files, create directories, and inspect file metadata through an interface modeled on{' '}
+        &lt;code&gt;node:fs/promises&lt;/code&gt;.
+      &lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;
+        &lt;strong&gt;Lifecycle control&lt;/strong&gt;
+      &lt;/td&gt;
+      &lt;td&gt;
+        Create, get, list, stop, and kill sandboxes. Set timeouts to control how long environments remain available.
+      &lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;
+        &lt;strong&gt;Custom images&lt;/strong&gt;
+      &lt;/td&gt;
+      &lt;td&gt;
+        Start with Depot's default base image or specify an image with the tools and dependencies your workload needs.
+      &lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+## Use secrets, private networking, and build caches
+
+Sandboxes integrate with the Depot services your workloads already use:
+
+- **[Depot CI secrets](/docs/api/sandbox-sdk-reference#use-depot-ci-secrets)**: Select organization-wide secrets and expose them to commands as environment variables. Organization Members can use organization-wide secrets; selecting repository- or environment-scoped secrets requires Owner access.
+- **[Tailscale](/docs/integrations/tailscale)**: Sandboxes automatically join your organization's tailnet when the integration is configured and enabled for sandboxes, giving commands access to private services.
+- **[Depot Cache](/docs/cache/overview)**: Supported build tools receive cache credentials and configuration automatically. Depot Cache is enabled by default.
+
+The SDK lets you [disable Tailscale](/docs/api/sandbox-sdk-reference#tailscale) or [automatic cache configuration](/docs/api/sandbox-sdk-reference#depot-cache) for an individual sandbox.
+
+## Save files and resume work
+
+Use [`sandbox.snapshot()`](/docs/api/sandbox-sdk-reference#snapshot-and-resume) to save files from a running sandbox, then pass the snapshot to `Sandbox.create(client, {snapshot})` to restore them into a new sandbox. The new sandbox uses the snapshot's runtime and architecture by default.
+
+Snapshots preserve files from the sandbox user's home directory and writable `/workspace` directory, not running processes or memory. Sandboxes with repository- or environment-scoped secrets cannot be snapshotted. [Managed Agents](/docs/managed-agents/overview#session-continuity) handles workspace snapshots automatically; the SDK gives you control over when to save and restore files.
+
+You can't restart a stopped sandbox. Take a snapshot before stopping if you need to restore its files into a new sandbox later.
+
+## How Depot Sandboxes work
+
+Your application requests a sandbox through the SDK. Depot provisions a microVM with the requested resources and starts its Linux environment. You can then run commands and modify files remotely. Stop the sandbox when your work finishes, or let its configured timeout end the run.
+
+&lt;SandboxArchitectureDiagram /&gt;
+
+Depot Metal separates compute from storage. MicroVMs run on bare-metal compute hosts, while dedicated storage servers provide their disks from NVMe-backed storage. Depot Metal uses S3 to store base images and snapshots, and caches disk blocks close to the compute. You don't need to configure these infrastructure components to use a sandbox.
+
+### Depot on Depot Sandboxes
+
+Sandboxes also provide the execution environments for Depot products:
+
+- **Depot CI**: Workflow jobs run in sandboxes with the tools needed to execute GitHub Actions workflows. Depot CI handles job scheduling, logs, and workflow orchestration. See the [Depot CI overview](/docs/ci/overview).
+- **[Managed agents](/docs/managed-agents/overview)**: Depot provisions sandboxes to run coding agents through connected providers. Managed agents handles provider setup and workspace snapshots so sessions can continue across sandbox runs.
+
+Use the Sandbox SDK when you want to control the environment and execution directly, such as giving each task a separate test environment or building your own agent runner.
+
+&lt;SandboxesDiagram /&gt;
+
+## Pricing
+
+Depot Sandboxes, [Managed Agents](/docs/managed-agents/overview), and [Depot CI](/docs/ci/overview) share one pool of included sandbox minutes. There's no separate allowance for each product. Compute is tracked and billed by the second, with no one-minute minimum per run.
+
+Included minutes are measured at 2 vCPUs. Larger sandboxes consume the pool proportionally faster. For example, a 4-vCPU sandbox uses 2 included minutes for every minute it runs.
+
+|                                | Developer plan                            | Startup plan                               | Business plan |
+| ------------------------------ | ----------------------------------------- | ------------------------------------------ | ------------- |
+| **Plan cost**                  | $20/month                                 | $200/month                                 | Custom        |
+| **Shared sandbox minutes**     | 2,000/month                               | 20,000/month                               | Custom        |
+| **Additional compute**         | $0.00005/vCPU-second                      | $0.00005/vCPU-second                       | Custom        |
+| **Cache and registry storage** | 25 GB included&lt;br/&gt;+ $0.20/GB/month after | 250 GB included&lt;br/&gt;+ $0.20/GB/month after | Custom        |
+
+The included minutes aren't a hard cap. Additional usage is billed automatically at $0.00005 per vCPU-second on Developer and Startup. A 2-vCPU sandbox costs $0.0001 per second after the shared allowance is used.
+
+&lt;CTA href=&quot;/sign-up&quot; button=&quot;Try it free for 7 days&quot; data-ph-capture-attribute-button-id=&quot;sandboxes-docs-cta&quot;&gt;
+  Try out Depot free for 7 days, no credit card required.
+&lt;/CTA&gt;
+
+Plans also include separate [container build](/docs/container-builds/overview) and [GitHub Actions runner](/docs/github-actions/overview) minutes. See [Pricing](/pricing) for plan features and costs.
+
+## Next steps
+
+- [Create your first sandbox with the SDK](/docs/api/sandbox-sdk-reference#quickstart)
+- [Learn about Depot Metal](/blog/announcing-depot-metal)
+</pre></template>
+</main>
+
+<script>
+/* FAQ light: follows the hovered or focused question, and settles on the open one (full height, no grow) */
+(function(){ const qa=document.querySelector('#faq .qa'), g=qa&&qa.querySelector('.qglow'); if(!g) return;
+  const sums=[...qa.querySelectorAll('summary')];
+  const to=(el)=>{ const o=qa.querySelector('details[open]'); if(!el) el=o; else if(el.parentElement.open) el=el.parentElement;   /* the light rests on the open question, like a selected tab */
+    if(!el){ g.style.opacity=0; return }
+    const r=el.getBoundingClientRect(), q=qa.getBoundingClientRect(), jump=g.style.opacity!=='1';
+    g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-q.top)+'px)'; g.style.height=r.height+'px';
+    if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
+  const home=()=>to(null);
+  let hov=null;
+  sums.forEach(s=>{ s.addEventListener('mouseenter',()=>{ hov=s; to(s) }); s.addEventListener('focus',()=>to(s)) });
+  qa.addEventListener('mouseleave',()=>{ hov=null; home() });
+  /* while an answer opens or closes, keep the light on its row */
+  qa.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{ const t0=performance.now();
+    (function f(){ to(hov); if(performance.now()-t0<500) requestAnimationFrame(f) })() }));
+  addEventListener('resize',()=>to(hov));
+  addEventListener('load',home); home() })();
+</script>
+
+
+<footer>
+  <div class="wrap">
+    <i class="fline" aria-hidden="true"></i>
+    <div class="fgrid">
+      <div class="fbrand"><div class="flogow"><div class="flogo" role="img" aria-label="Depot"><i></i></div></div><p class="ftag">Software delivery<br><span>built for machine scale.</span></p></div>
+      <nav aria-label="Products"><p class="mono fh">Products</p><ul><li><a href="registry.html">Depot Registry</a></li><li><a href="packages.html">Depot Packages</a></li><li><a href="code.html">Depot Code</a></li><li><a href="managed-agents.html">Managed Agents</a></li><li><a href="https://depot.dev/docs/sandboxes/overview">Sandboxes</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="customers.html">Customers</a></li><li><a href="security.html">Security</a></li><li><a href="https://depot.dev/dockerfile-explorer">Dockerfile Explorer</a></li></ul></nav>
+      <nav aria-label="Support"><p class="mono fh">Support</p><ul><li><a href="docs.html">Documentation</a></li><li><a href="help.html">Help</a></li><li><a href="https://discord.gg/depot">Discord <em>[105 online]</em></a></li><li><a href="https://status.depot.dev">System status</a></li></ul></nav>
+      <nav aria-label="Company"><p class="mono fh">Company</p><ul><li><a href="about.html">About</a></li><li><a href="careers.html">Careers</a></li><li><a href="https://depot.dev/blog">Blog</a></li><li><a href="https://depot.dev/newsletter">Newsletter</a></li><li><a href="events.html">Events</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="merch.html">Merch</a></li><li><a href="https://depot.dev/about/brand-assets">Brand assets</a></li></ul></nav>
+      <nav aria-label="Social media"><p class="mono fh">Social media</p><ul><li><a href="https://discord.gg/depot">Discord</a></li><li><a href="https://github.com/depot">GitHub</a></li><li><a href="https://x.com/depotdev">X</a></li><li><a href="https://www.youtube.com/@depotdev">YouTube</a></li><li><a href="https://www.linkedin.com/company/depot-technologies">LinkedIn</a></li></ul></nav>
+    </div>
+    <div class="fbase mono">
+      <span>© 2026 Depot Technologies Inc.</span>
+      <ul><li><a href="https://depot.dev/terms-of-service">Terms of Service</a></li><li><a href="https://depot.dev/privacy-policy">Privacy Policy</a></li><li><a href="https://depot.dev/cookies">Cookies</a></li></ul>
+      <a class="fstat" href="https://status.depot.dev"><i aria-hidden="true"></i>All systems operational</a>
+      <div class="ftheme" role="group" aria-label="Theme"><button type="button" class="on">Dark</button><button type="button">Light</button><button type="button">System</button></div>
+    </div>
+  </div>
+</footer>
+
+<div class="pick" aria-label="Design options (temporary)">
+  <div class="pickbar mono"><span>Options</span><button type="button" class="pickmin" aria-label="Minimise options" aria-expanded="true"><i></i></button></div>
+  <details name="pick"><summary class="mono">Color<span class="dots" aria-hidden="true"><u style="background:var(--btn)"></u><u style="background:var(--violet)"></u></span><i></i></summary>
+    <div class="row" data-k="cta"><span class="mono"></span></div>
+    <div class="row" data-k="rest"><span class="mono"></span></div>
+  </details>
+</div>
+
+<script>
+// Products menu: opens on hover (with a short grace period on the way out), on click, and from the keyboard; Escape closes it
+(function(){
+  document.querySelectorAll('.hasmega').forEach(li=>{
+    const btn=li.querySelector('.megabtn'); let t=0;
+    const set=o=>{ clearTimeout(t); li.classList.toggle('mopen',o); btn.setAttribute('aria-expanded',o) };
+    const fine=matchMedia('(hover:hover)');
+    li.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse'&&fine.matches) set(true) });
+    li.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') t=setTimeout(()=>set(false),140) });
+    /* the menu's backdrop spans the whole width, so leaving the content itself (the loop and the line under it) counts as leaving the menu */
+    const mega=li.querySelector('.mega'), inner=mega&&mega.querySelector('.wrap');
+    if(mega&&inner) mega.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse'||!li.classList.contains('mopen')) return;
+      const kids=[...inner.children].map(k=>k.getBoundingClientRect()).filter(r=>r.width); if(!kids.length) return;
+      const L=Math.min(...kids.map(r=>r.left))-24, R=Math.max(...kids.map(r=>r.right))+24, B=Math.max(...kids.map(r=>r.bottom))+24;
+      const out=e.clientX<L||e.clientX>R||e.clientY>B;
+      if(out){ if(!ot) ot=setTimeout(()=>{ ot=0; set(false) },140) } else { clearTimeout(ot); ot=0 } }); let ot=0;
+    btn.addEventListener('click',()=>set(!li.classList.contains('mopen')));
+    li.addEventListener('focusout',e=>{ if(!li.contains(e.relatedTarget)) set(false) });
+    addEventListener('keydown',e=>{ if(e.key==='Escape'&&li.classList.contains('mopen')){ set(false); btn.focus() } });
+  });
+})();
+</script>
+<script>
+/* Hero variant: the galloping cheetah or the cube, both drawn in Script. */
+(function(){ const btns=[...document.querySelectorAll('.pick button[data-ho]')], el=document.querySelector('#advantages'); if(!btns.length||!el) return;
+  function set(v){ el.dataset.obj=v; btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.ho===v)); try{localStorage.setItem('pick-ci-hero',v)}catch(e){} }
+  btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.ho)));
+  let saved=null; try{saved=localStorage.getItem('pick-ci-hero')}catch(e){} set(saved==='cube'?'cube':'cheetah') })();
+/* Product name variant: a plain eyebrow, the scan-line chip, or nothing above the headline. */
+(function(){ const btns=[...document.querySelectorAll('.pick button[data-pn]')], el=document.querySelector('.pname'); if(!btns.length||!el) return;
+  function set(v){ el.classList.toggle('chip',v==='chip'); el.classList.toggle('edge',v==='chip'); el.hidden=v==='none'; btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.pn===v)); try{localStorage.setItem('pick-pname',v)}catch(e){} }
+  btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.pn)));
+  let saved=null; try{saved=localStorage.getItem('pick-pname')}catch(e){} set(['chip','none'].includes(saved)?saved:'eyebrow') })();
+/* Options panel: drag it by its top bar; the button tucks it into the bottom-right corner, and clicking the bar there opens it again where it was. */
+(function(){ const el=document.querySelector('.pick'), bar=el&&el.querySelector('.pickbar'), btn=bar&&bar.querySelector('.pickmin'); if(!bar) return;
+  let pos=null, min=false; try{ pos=JSON.parse(localStorage.getItem('pick-pos')||'null'); min=localStorage.getItem('pick-min')==='1' }catch(e){}
+  const save=()=>{ try{ localStorage.setItem('pick-pos',JSON.stringify(pos)); localStorage.setItem('pick-min',min?'1':'0') }catch(e){} };
+  const clamp=()=>{ if(!pos) return; const r=el.getBoundingClientRect(); pos.x=Math.max(8,Math.min(innerWidth-r.width-8,pos.x)); pos.y=Math.max(8,Math.min(innerHeight-40,pos.y)) };
+  const place=()=>{ el.classList.toggle('min',min); btn.setAttribute('aria-expanded',!min); btn.setAttribute('aria-label',min?'Open options':'Minimise options');
+    if(min||!pos){ el.style.left=el.style.top=''; el.style.right=el.style.bottom='' } else { clamp(); el.style.right=el.style.bottom='auto'; el.style.left=pos.x+'px'; el.style.top=pos.y+'px' } };
+  let d=null, moved=false;
+  bar.addEventListener('pointerdown',e=>{ if(min||e.button!==0||e.target.closest('.pickmin')) return; const r=el.getBoundingClientRect(); d={dx:e.clientX-r.left,dy:e.clientY-r.top}; moved=false; bar.setPointerCapture(e.pointerId); el.classList.add('drag') });
+  bar.addEventListener('pointermove',e=>{ if(!d) return; moved=true; pos={x:e.clientX-d.dx,y:e.clientY-d.dy}; place() });
+  const end=()=>{ if(!d) return; d=null; el.classList.remove('drag'); if(moved) save() };
+  bar.addEventListener('pointerup',end); bar.addEventListener('pointercancel',end);
+  btn.addEventListener('click',e=>{ e.stopPropagation(); min=!min; place(); save() });
+  bar.addEventListener('click',e=>{ if(min&&!e.target.closest('.pickmin')){ min=false; place(); save() } });
+  addEventListener('resize',place); place() })();
+/* Each closed group shows its current choice beside its name. */
+(function(){ const groups=[...document.querySelectorAll('.pick details')];
+  const sync=()=>groups.forEach(d=>{ const out=d.querySelector('summary b'), on=d.querySelector('.herorow button[aria-pressed=true]'); if(out) out.textContent=on?on.textContent:'' });
+  document.querySelector('.pick').addEventListener('click',()=>setTimeout(sync,0)); addEventListener('load',sync); setTimeout(sync,0) })();
+</script>
+<script>
+(function(){
+  const root=document.documentElement;
+  const lum=c=>{const v=[1,3,5].map(i=>{const x=parseInt(c.substr(i,2),16)/255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*v[0]+.7152*v[1]+.0722*v[2]};   // button text is whichever of near-black or white contrasts more with the purple (they tie at a luminance of about .187)
+  /* five per row, each measured. CTA: text on the button is 5.7:1 or better (dark text on the three light ones, white on the two deep ones).
+     Rest: the accent against the black page. Both rows end with the two colours in use now, #6e3ff2 and #a033ff, so either can be tried in either role;
+     those two are the weaker ones: white text on #a033ff is 4.8:1, and #6e3ff2 against the black page is 3.5:1. */
+  const rows={cta:{name:'CTA',key:'pick3-cta',def:'#6e3ff2',opts:['#b9aeff','#a89bff','#9a88ff','#6e3ff2','#a033ff','#00aaff'],apply(c){const dark=lum(c)>.187; root.style.setProperty('--btn',c);root.style.setProperty('--on-violet',dark?'#0b0b10':'#fff');root.style.setProperty('--btn-hover',dark?'color-mix(in srgb,'+c+' 80%,#fff)':'color-mix(in srgb,'+c+' 58%,#080808)')}},   /* hover goes lighter under dark text and darker under white text, so contrast only ever rises */
+              rest:{name:'Rest',def:'#a033ff',opts:['#b07cff','#a56bff','#9a5cff','#6e3ff2','#a033ff','#00aaff'],apply(c){root.style.setProperty('--violet',c)}}};
+  document.querySelectorAll('.pick .row').forEach(row=>{ const k=row.dataset.k, r=rows[k], label=row.querySelector('span');
+    function set(c){ r.apply(c); label.textContent=r.name+' '+c; row.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c)); try{localStorage.setItem(r.key||'pick-'+k,c)}catch(e){} }
+    const opts=r.opts; opts.forEach(c=>{const b=document.createElement('button');b.dataset.c=c;b.style.background=c;b.title=c;b.setAttribute('aria-label',r.name+' colour '+c);b.onclick=()=>set(c);row.appendChild(b)});
+    let saved=null; try{saved=localStorage.getItem(r.key||'pick-'+k)}catch(e){} set(opts.includes(saved)?saved:r.def); });
+})();
+</script>
+<script>
+/* Bottleneck cards: each gets a small scan-line icon (same method as the home page security deck):
+   the shape is rasterised into horizontal lines, bright edges, a violet face and a dim side face swept below */
+(function(){
+  const cvs=[...document.querySelectorAll('#why .ficon')]; if(!cvs.length) return;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const PATHS={
+    jobs:['M4 7 L12 3 L20 7 V17 L12 21 L4 17 Z','M4 7 L12 11 L20 7 M12 11 V21'],
+    billing:['M12 21.5 A8 8 0 1 0 12 5.5 A8 8 0 1 0 12 21.5 Z','M12 9.5 V13.5 L14.8 15.5 M9.5 2.5 H14.5 M12 2.5 V5.5'],
+    debug:['M3 4.5 H21 V19.5 H3 Z','M6.5 9 L9.5 12 L6.5 15 M11.5 15 H16.5'],
+    images:['M12 3 L21 8 L12 13 L3 8 Z','M3 12 L12 17 L21 12 M3 16 L12 21 L21 16'],
+    parallel:['M2.5 10 H7.5 V14 H2.5 Z M16.5 3 H21.5 V7 H16.5 Z M16.5 10 H21.5 V14 H16.5 Z M16.5 17 H21.5 V21 H16.5 Z','M7.5 12 H16.5 M12 5 V19 M12 5 H16.5 M12 19 H16.5'],
+    agents:['','M8 6 L2.5 12 L8 18 M16 6 L21.5 12 L16 18 M13.5 4 L10.5 20'],
+    git:['M3 4.5 H21 V19.5 H3 Z','M6.5 9 L9.5 12 L6.5 15 M11.5 15 H16.5'],
+    store:['M7 18 H17.5 A4 4 0 0 0 18 10 A6 6 0 0 0 6.5 9 A4.5 4.5 0 0 0 7 18 Z',''],
+    scale:['M2.5 10 H7.5 V14 H2.5 Z M16.5 3 H21.5 V7 H16.5 Z M16.5 10 H21.5 V14 H16.5 Z M16.5 17 H21.5 V21 H16.5 Z','M7.5 12 H16.5 M12 5 V19 M12 5 H16.5 M12 19 H16.5']};
+  const PITCH=3, SAMPLE=2, EXTRUDE=14, EDGE=4;
+  function build(icon,w,h){
+    const rows=Math.floor(h/PITCH), cols=Math.ceil(w/SAMPLE), c=document.createElement('canvas'); c.width=w|0; c.height=h|0;
+    const x=c.getContext('2d',{willReadFrequently:true}), sc=Math.min(h*.86,w*.7)*.92/24, def=PATHS[icon], body=def[0]?new Path2D(def[0]):null, extra=new Path2D(def[1]);
+    const place=(dx,dy)=>{x.setTransform(1,0,0,1,0,0);x.translate(w*.54+dx,h*.44+dy);x.transform(1,0,-.32,.78,0,0);x.scale(sc,sc);x.translate(-12,-12)};
+    x.lineCap=x.lineJoin='round'; x.strokeStyle=x.fillStyle='#fff';
+    const cells=new Uint8Array(cols*rows);
+    const read=level=>{const d=x.getImageData(0,0,c.width,c.height).data;
+      for(let r=0;r<rows;r++){const y=Math.min(c.height-1,r*PITCH+2);for(let q=0;q<cols;q++){const px=Math.min(c.width-1,q*SAMPLE);if(d[(y*c.width+px)*4+3]>110)cells[r*cols+q]=level}}
+      x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height)};
+    const solid=()=>{ if(body){x.fill(body);x.lineWidth=2.6;x.stroke(body)} x.lineWidth=body?2.6:3.4; x.stroke(extra) };
+    for(let d=1;d<=EXTRUDE;d++){place(d*.35,d);solid()} read(1);
+    place(0,0);solid();read(2);
+    place(0,0);x.lineWidth=EDGE/sc;if(body)x.stroke(body);x.stroke(extra);read(3);
+    const lines=[];let top=rows,bottom=0;
+    for(let r=0;r<rows;r++){const runs=[];let start=0,level=0;
+      for(let q=0;q<=cols;q++){const nx=q<cols?cells[r*cols+q]:0;if(nx===level)continue;if(level){runs.push([start*SAMPLE,(q-start)*SAMPLE,level]);top=Math.min(top,r);bottom=Math.max(bottom,r)}start=q;level=nx}
+      lines.push(runs)}
+    return {lines,top,bottom};
+  }
+  let V=[160,51,255]; const m=/^#([0-9a-f]{6})$/i.exec(getComputedStyle(document.documentElement).getPropertyValue('--violet').trim()); if(m){const n=parseInt(m[1],16);V=[n>>16,(n>>8)&255,n&255]}
+  const F=cvs.map((cv,i)=>({cv,icon:cv.dataset.icon,ph:i*1.3,w:0}));
+  function paint(f,now){
+    const dpr=Math.min(2,devicePixelRatio||1), w=f.cv.clientWidth, h=f.cv.clientHeight; if(!w||!h) return;
+    if(w!==f.w){f.w=w;f.h=h;f.cv.width=Math.round(w*dpr);f.cv.height=Math.round(h*dpr);f.ctx=f.cv.getContext('2d');f.ctx.setTransform(dpr,0,0,dpr,0,0);f.mask=build(f.icon,w,h)}
+    const {ctx,mask}=f, [R,G,B]=V; ctx.clearRect(0,0,w,h);
+    const float=still?2:(Math.sin(now/1500+f.ph)+1)*2, hot=f.cv.parentElement.matches(':hover')?1:0;
+    for(let r=mask.top;r<=mask.bottom;r++){ const runs=mask.lines[r]; if(!runs.length) continue;
+      const jolt=!still&&Math.random()<.02, sh=jolt?(Math.random()-.5)*8:0, y=r*PITCH+2-float;
+      for(const [rx,rw,lv] of runs){
+        ctx.fillStyle=lv===3?'rgba('+(R+(255-R)*.42|0)+','+(G+(255-G)*.42|0)+','+(B+(255-B)*.42|0)+','+(.8+.15*hot)+')':lv===2?'rgba('+R+','+G+','+B+','+(.5+.15*hot)+')':'rgba('+(R*.5|0)+','+(G*.5|0)+','+(B*.5|0)+',.5)';
+        const hh=lv===3?2:1; ctx.fillRect(rx+sh,y-(hh-1)/2,rw,hh) } } }
+  let on=false;
+  function tick(now){ F.forEach(f=>paint(f,now)); if(on&&!still) requestAnimationFrame(tick) }
+  new IntersectionObserver(es=>{ const v=es.some(e=>e.isIntersecting); if(v&&!on){on=true;requestAnimationFrame(tick)} else if(!v) on=false }).observe(document.querySelector('#why .feats'));
+  requestAnimationFrame(t=>F.forEach(f=>paint(f,t)));
+})();
+</script>
+<script>
+/* Strand accents: every line gets its own phase and pace, so the strands never move in step */
+(function(){
+  const sel=['.stg>i', '.mi[aria-current] b', '.mi', 'footer .fline', '.fmark i', 'footer nav li a', '.fstat i', '.vs', '.edge', '.where span.on', '.badge', '.lane.dp .step .bar i', '.caps span', '.feat', '.link', '.mrun', '.loop .rail i', '.cmds button', '.lsteps button'];
+  const tag=()=>sel.forEach(q=>{ try{ document.querySelectorAll(q).forEach(e=>{ if(e.style.getPropertyValue('--sd')) return; e.style.setProperty('--sd',(Math.random()*30).toFixed(2)); e.style.setProperty('--sk',(.75+Math.random()*.7).toFixed(2)) }) }catch(_){} });
+  tag(); addEventListener('load',tag); new MutationObserver(tag).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<script>
+window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHeight; if(!w||!h){ done&&done(); return }
+  /* Scan-line entrance (Kyle preferred the footer hover to the old line build): the logo draws in as the same 3px scan lines the hover opens into,
+     rows sliding in from the left top to bottom, brightest and thickest around a focus that sweeps down; then the lines close up into the solid logo */
+  const dpr=Math.min(2,devicePixelRatio||1), cv=document.createElement('canvas'); cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+  Object.assign(cv.style,{position:'absolute',inset:'0',width:'100%',height:'100%',pointerEvents:'none'}); host.appendChild(cv);
+  const x=cv.getContext('2d'); x.scale(dpr,dpr);
+  let bg=getComputedStyle(document.body).backgroundColor; if(!bg||bg==='rgba(0, 0, 0, 0)') bg='#0a0a0a';
+  const P=3, n=Math.ceil(h/P), t0=performance.now(), D=1500, cl=v=>Math.max(0,Math.min(1,v)), eo=v=>1-Math.pow(1-v,3), sm=v=>v*v*(3-2*v);
+  (function f(now){ const T=(now-t0)/D; x.fillStyle=bg; x.fillRect(0,0,w,h);
+    const d=cl(T/.55), fy=sm(cl(T/.8))*h, a=1-sm(cl((T-.55)/.45));   // draw-in, focus sweep, then the lines close
+    x.fillStyle='#f2f2f5';
+    for(let y=0,i=0;y<h;y+=P,i++){ const k=Math.max(0,1-Math.abs(y-fy)/(h*.95)), th=P-a*(P-Math.max(1,Math.round(P*Math.pow(k,1.15)))), o=1-a*(1-(.06+.94*Math.pow(k,1.45))), ww=w*eo(cl(d*1.7-.7*i/n));
+      if(ww<=0) continue; x.globalAlpha=o; x.fillRect(0,y,ww,th) }
+    x.globalAlpha=1;
+    if(T<1) requestAnimationFrame(f); else { cv.remove(); done&&done() } })(t0) };
+
+(()=>{ const fw=document.querySelector('.flogow'), fl=fw&&fw.querySelector('.flogo'); if(!fl||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  fl.style.opacity='0';
+  function tune(){ const SX=document.body.classList.contains('hero-exp'); if(SX&&window.logoTravel){ fl.style.opacity=''; return logoTravel(fl) } const t0=performance.now(), D=SX?900:450; fl.classList.add('tune');   /* under Strands it glides in: no flicker, no jitter */
+    (function f(now){ const t=Math.min(1,(now-t0)/D), lock=t>=1, fl_=SX?1:t<.5?(Math.random()<.35+.6*t?1:.15):1, sp=1.5+6*(1-t*t);
+      fl.style.opacity=lock?'':(SX?(t*t*(3-2*t)):fl_*Math.min(1,t*3)).toFixed(2); fw.style.filter=lock?'':SX?'drop-shadow(-'+sp.toFixed(2)+'px 0 0 rgba(160,51,255,.55)) drop-shadow('+sp.toFixed(2)+'px 0 0 rgba(0,170,255,.5))':'drop-shadow(-'+sp.toFixed(2)+'px 0 0 rgba(255,70,110,.6)) drop-shadow('+sp.toFixed(2)+'px 0 0 rgba(90,214,245,.6))';
+      fl.style.transform=lock||SX?'':'translate3d('+(((Math.floor(now/50)*7919)%9)-4)*(1-t)+'px,0,0)';
+      if(lock){ fl.classList.remove('tune') } else requestAnimationFrame(f) })(t0) }
+  new IntersectionObserver((es,io)=>{ if(es[0].isIntersecting){ io.disconnect(); setTimeout(tune,150) } },{rootMargin:'0px 0px -10% 0px'}).observe(fw);
+})();
+</script>
+<script>
+/* Footer logo hover, as on the home page: the logo opens into scan lines, thickest near the cursor */
+(()=>{const m=document.querySelector('.flogo'); if(!m) return; const el=m.firstElementChild, P=3, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let t=0,f=0,raf=0,h=0,d=1,a=0,ta=0;   // a: how far the scan lines have opened (0 at rest = solid logo, 1 while hovered)
+  const cl=v=>Math.min(1,Math.max(0,v)), ease=v=>1-Math.pow(1-v,3);
+  const draw=()=>{h=Math.round(m.clientHeight); if(!h) return; let r=''; const fy=f*h, n=Math.ceil(h/P);
+    for(let y=0,i=0;y<h;y+=P,i++){const k=Math.max(0,1-Math.abs(y-fy)/(h*.95)), th=P-a*(P-Math.max(1.5,P*Math.pow(k,1.15))), o=(1-a*(1-(.62+.38*Math.pow(k,1.45)))).toFixed(3), w=Math.round(1000*ease(cl(d*1.7-.7*i/n)));
+      if(w) r+="<rect y='"+y+"' width='"+w+"' height='"+th+"' fill-opacity='"+o+"'/>"}
+    const u='url("data:image/svg+xml,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='"+h+"' preserveAspectRatio='none' viewBox='0 0 1000 "+h+"'>"+r+"</svg>")+'")';
+    el.style.webkitMaskImage=u; el.style.maskImage=u};
+  const tick=()=>{f+=(t-f)*.07; a+=(ta-a)*.07; draw(); raf=Math.abs(t-f)>.003||Math.abs(ta-a)>.003?requestAnimationFrame(tick):0};
+  const go=v=>{t=v; if(!raf) raf=requestAnimationFrame(tick)};
+  m.addEventListener('pointermove',e=>{const b=m.getBoundingClientRect(); ta=1; go(cl((e.clientY-b.top)/b.height))});
+  m.addEventListener('pointerleave',()=>{ta=0; go(t)});
+  addEventListener('resize',draw); draw();
+  if(!still&&!document.body.classList.contains('hero-exp')&&'IntersectionObserver' in window) new IntersectionObserver((es,io)=>{if(es[0].isIntersecting){io.disconnect(); m.classList.add('live'); setTimeout(()=>m.classList.remove('live'),1500)}},{rootMargin:'0px 0px -10% 0px'}).observe(m);
+})();
+</script>
+
+
+
+<script>
+/* Right-hand subtitles: shrink each one to its longest wrapped line, so it ends exactly on the right edge of the box below (no forced line breaks) */
+(function(){
+  const ps=[...document.querySelectorAll('.sh2 .body')].filter(p=>getComputedStyle(p).justifySelf==='end'); if(!ps.length) return;
+  const fit=()=>ps.forEach(p=>{ p.style.width=''; const r=document.createRange(); r.selectNodeContents(p); const L=p.getBoundingClientRect().left;
+    const w=Math.max(...[...r.getClientRects()].map(x=>x.right-L)); if(w>0) p.style.width=Math.ceil(w+1)+'px' });
+  fit(); addEventListener('resize',fit); if(document.fonts) document.fonts.ready.then(fit);
+})();
+</script>
+
+<script>
+/* Page-wide momentum scrolling: each wheel movement sets a target and the page eases towards it */
+(()=>{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(pointer: coarse)').matches) return;
+  const root=document.documentElement; root.style.scrollBehavior='auto';
+  let cur=scrollY, tgt=scrollY, raf=0, mine=false;
+  const max=()=>root.scrollHeight-innerHeight;
+  const inner=el=>{ for(;el instanceof Element&&el!==document.body;el=el.parentElement){ const o=getComputedStyle(el).overflowY; if((o==='auto'||o==='scroll')&&el.scrollHeight>el.clientHeight+1) return true } return false };
+  function step(){
+    cur+=(tgt-cur)*.1;
+    if(Math.abs(tgt-cur)<.4){ cur=tgt; raf=0 } else raf=requestAnimationFrame(step);
+    mine=true; scrollTo(0,cur);
+  }
+  addEventListener('wheel',e=>{
+    if(e.ctrlKey||e.metaKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||inner(e.target)) return;
+    e.preventDefault();
+    const d=e.deltaMode===1?e.deltaY*32:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY;
+    tgt=Math.max(0,Math.min(max(),tgt+d)); if(!raf) raf=requestAnimationFrame(step);
+  },{passive:false});
+  // Keys, the scrollbar and in-page links still scroll natively; pick up from wherever they leave the page
+  addEventListener('scroll',()=>{ if(mine){ mine=false; return } if(!raf){ cur=tgt=scrollY } },{passive:true});
+  addEventListener('click',e=>{ const l=e.target.closest&&e.target.closest('a[href^="#"]'); if(!l||l.getAttribute('href').length<2) return; const to=document.querySelector(l.getAttribute('href')); if(!to) return;
+    e.preventDefault(); let y=0; for(let n=to;n;n=n.offsetParent) y+=n.offsetTop; tgt=Math.max(0,Math.min(max(),y-(parseFloat(getComputedStyle(to).scrollMarginTop)||0))); if(!raf) raf=requestAnimationFrame(step) });
+  addEventListener('resize',()=>{ tgt=Math.min(tgt,max()) });
+})();
+</script>
+<script>
+/* command tabs light: follows the hovered or focused tab, skips the selected one, fades when the cursor leaves */
+(function(){ document.querySelectorAll('.cmds').forEach(ul=>{
+  const g=document.createElement('li'); g.className='cglow'; g.setAttribute('aria-hidden','true'); g.setAttribute('role','presentation'); ul.appendChild(g);
+  const bs=[...ul.querySelectorAll('button')]; let hov=null;
+  const sel=()=>bs.find(x=>x.getAttribute('aria-selected')==='true');
+  const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
+    const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
+    const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
+    if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
+  bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
+  ul.addEventListener('mouseleave',()=>{ hov=null; to(null) });
+  ul.classList.add('lit'); to(null); addEventListener('load',()=>to(hov)); addEventListener('resize',()=>to(hov)) }) })();
+</script>
+<script>
+/* Command tabs rotate on their own, so every tab's terminal gets played: a thin line along the tab's bottom edge fills while the terminal types, then for a short read,
+   then the next tab starts. Hovering the slider pauses it; a click stops the rotation and the light settles on that tab. Only runs while on screen */
+(function(){ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cli').forEach(cli=>{ const ul=cli.querySelector('.cmds'), pre=cli.querySelector('pre'); if(!ul||!pre) return;
+    const bs=[...ul.querySelectorAll('button')]; if(bs.length<2) return;
+    bs.forEach(b=>{ const i=document.createElement('i'); i.className='sbar'; i.setAttribute('aria-hidden','true'); b.parentElement.appendChild(i) });
+    const bar=b=>b.parentElement.querySelector('.sbar'), sel=()=>Math.max(0,bs.findIndex(b=>b.getAttribute('aria-selected')==='true'));
+    const READ=3200, fixed=ul.hasAttribute('data-noauto'); let auto=false,   /* no auto-advance on any slider: tabs change only when clicked */ vis=false, hover=false, last=performance.now(), t=0, tDone=0, pDone=0, cur=sel(), prev=0, raf=0;
+    new MutationObserver(()=>{ last=performance.now() }).observe(pre,{childList:true,subtree:true,characterData:true});
+    const zero=()=>bs.forEach(b=>{ const s=bar(b); s.style.transition='none'; s.style.transform='scaleX(0)' });
+    const reset=()=>{ cur=sel(); t=0; tDone=0; pDone=0; zero() };
+    bs.forEach(b=>b.addEventListener('click',e=>{ if(!e.isTrusted) return; auto=false; requestAnimationFrame(()=>{ zero(); cur=sel() })   /* a click just settles the light on the row: no bar grows in */ }));
+    /* fixed lists show no timer bar: the travelling light marks the selected tab */   /* data-noauto: this slider never rotates by itself; the selected tab simply shows its full bar */
+    cli.addEventListener('mouseenter',()=>hover=true); cli.addEventListener('mouseleave',()=>hover=false);
+    const g=()=>ul.querySelector('.cglow');
+    const step=now=>{ raf=0; const dt=Math.min(64,now-(prev||now)); prev=now;
+      const gl=g(); if(gl){ const li=bs[sel()].parentElement, m=/translateY\(([-\d.]+)px\)/.exec(gl.style.transform||''); gl.classList.toggle('onsel',!!m&&Math.abs(parseFloat(m[1])-li.offsetTop)<4) }
+      if(auto){ if(sel()!==cur) reset();
+        if(!hover) t+=dt;
+        let p;
+        if(!tDone){ p=.72*(1-Math.exp(-t/5000)); if(t>1200&&now-last>900){ tDone=t; pDone=p } }
+        else { p=pDone+(1-pDone)*Math.min(1,(t-tDone)/READ); if(p>=1){ bs[(cur+1)%bs.length].click(); reset(); p=0 } }
+        const s=bar(bs[cur]); s.style.transition='none'; s.style.transform='scaleX('+p+')' }
+      if(vis) raf=requestAnimationFrame(step) };
+    new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!raf){ prev=0; raf=requestAnimationFrame(step) } },{threshold:.3}).observe(cli);
+  });
+})();
+</script>
+
+<script src="subnav.js" defer></script>
+<script src="cta-waves.js"></script>
+<script src="cta-tool.js"></script>
+
+
+<script>
+/* Migrate step cards: travelling light follows the hovered step and settles on the current one */
+(function(){ const ol=document.querySelector('#migrate .mphases'); if(!ol) return;
+  const g=document.createElement('li'); g.className='mglow'; g.setAttribute('aria-hidden','true'); g.setAttribute('role','presentation'); ol.appendChild(g);
+  const bs=[...ol.querySelectorAll('button')]; let hov=null;
+  const to=b=>{ b=b||bs.find(x=>x.getAttribute('aria-selected')==='true'); if(!b) return; const i=bs.indexOf(b), col=getComputedStyle(ol).gridTemplateColumns.split(' ').length>1;
+    const r=b.parentElement.getBoundingClientRect(), u=ol.getBoundingClientRect(), jump=g.style.opacity!=='1';
+    g.classList.toggle('now',jump); g.className=g.className.replace(/\bc\d\b/g,'').trim()+' c'+i;
+    if(col){ g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px' }
+    else { g.style.transform='translateY('+(r.top-u.top)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px' }
+    if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
+  bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)) });
+  ol.addEventListener('mouseleave',()=>{ hov=null; to(null) });
+  new MutationObserver(()=>{ if(!hov) to(null) }).observe(ol,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
+  ol.classList.add('lit'); to(null); addEventListener('load',()=>to(hov)); addEventListener('resize',()=>to(hov)) })();
+</script>
+
+<script>
+/* One artifact, every environment: one image per pass. It arrives from one source (grey streak), the registry stores it and shows
+   its tag and digest, then three violet streaks leave together and each environment lands the same digest. Then the next source.
+   Tails are filled with the site's animated static, as on the Packages migrate canvas. Tags and digests are sample */
+(function(){ const sec=document.getElementById('flow'); if(!sec) return;
+  const box=sec.querySelector('.fcanvas'), cv=box.querySelector('canvas'), ctx=cv.getContext('2d');
+  const ins=[...box.querySelectorAll('.fl-in')], outs=[...box.querySelectorAll('.fl-out')], kk=box.querySelector('.fl-k'), kt=kk.querySelector('.fk-t'), kd=kk.querySelector('.fk-d'), node=box.querySelector('.fnode');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const IMG=[['apps/api:v1.42.0','sha256:4b1c9e…a07e'],['acme-web:v1','sha256:9e02d7…41bc'],['base/node:22','sha256:c2e8b1…9f36']];   /* same names and digests as the registry explorer below */
+  const T_IN=1.3, T_STORE=1.42, T_OUT=1.4, T_END=4.05, T_GAP=.45;   /* the beams leave as the mark lights up;    /* about 1.2s to read the landed digest, then the next image */   /* seconds within a pass */
+  let W=0,H=0,DPR=1,pin=[],pout=[],last=0,vis=false,raf=0,t=0,src=0,ui=-1,hov=-1;
+  const cl=(x,a,b)=>Math.max(a,Math.min(b,x)), ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
+  function bez(p0,p1,p2,p3,n){ const o=[]; for(let i=0;i<=n;i++){ const u=i/n,v=1-u; o.push([v*v*v*p0[0]+3*v*v*u*p1[0]+3*v*u*u*p2[0]+u*u*u*p3[0], v*v*v*p0[1]+3*v*v*u*p1[1]+3*v*u*u*p2[1]+u*u*u*p3[1]]) } return o }
+  function poly(pts){ const L=[0]; for(let i=1;i<pts.length;i++) L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])); return {pts,L,len:L[L.length-1]} }
+  function at(p,s){ if(s<=0) return p.pts[0]; if(s>=p.len) return p.pts[p.pts.length-1]; let i=1; while(p.L[i]<s) i++; const f=(s-p.L[i-1])/(p.L[i]-p.L[i-1]||1), a=p.pts[i-1], b=p.pts[i]; return [a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f] }
+  function size(){ const r=box.getBoundingClientRect(); W=r.width; H=r.height; DPR=Math.min(2,devicePixelRatio||1); cv.width=W*DPR; cv.height=H*DPR;
+    /* each lane plugs into its own bar of the Depot mark (42px node): in on the left to the three full bars, out on the right from its three bar ends */
+    const cx=W/2, cy=H/2, g=21, MS=42/102.37, IN=[7.19,36.56,95.18].map(v=>(v-51.18)*MS), OUT=[21.8,51.19,80.56].map(v=>(v-51.18)*MS);
+    pin=ins.map((l,i)=>{ const q=l.getBoundingClientRect(), x=q.right-r.left+18, y=q.top-r.top+q.height/2, ey=cy+IN[i]; return poly(bez([x,y],[x+(cx-x)*.55,y],[cx-(cx-x)*.35,ey],[cx-g,ey],50)) });
+    pout=outs.map((l,i)=>{ const q=l.getBoundingClientRect(), x=q.left-r.left-18, y=q.top-r.top+q.height/2, sy=cy+OUT[i]; return poly(bez([cx+g,sy],[cx+(x-cx)*.35,sy],[x-(x-cx)*.55,y],[x,y],50)) }) }
+  const off={}; function layer(key){ let o=off[key]; if(!o){ o=off[key]=document.createElement('canvas'); o.c=o.getContext('2d') } if(o.width!==cv.width||o.height!==cv.height){ o.width=cv.width; o.height=cv.height } o.c.setTransform(DPR,0,0,DPR,0,0); o.c.clearRect(0,0,W,H); return o }
+  const tex=[]; { const cs=getComputedStyle(document.documentElement); ['--streak','--grain'].forEach(v=>{ const s=cs.getPropertyValue(v), i=s.indexOf('url('); if(i<0) return; let u=s.slice(i+4,s.lastIndexOf(')')).trim(); if(/^["']/.test(u)) u=u.slice(1,-1); const im=new Image(); im.src=u; tex.push(im) }) }
+  let pat={}, patT=-1;
+  function pattern(base){ const step=Math.floor(performance.now()/100); if(patT!==step){ patT=step; pat={} } if(pat[base]) return pat[base];
+    const pc=document.createElement('canvas'); pc.width=pc.height=360; const g=pc.getContext('2d'); g.fillStyle=base; g.fillRect(0,0,360,360);
+    const [st,gr]=tex, sx=Math.random()*320|0, sy=Math.random()*320|0, gx=Math.random()*180|0, gy=Math.random()*180|0;
+    if(st&&st.complete) for(let x=-320;x<360;x+=320) for(let y=-320;y<360;y+=320) g.drawImage(st,x+sx,y+sy,320,320);
+    if(gr&&gr.complete) for(let x=-180;x<360;x+=180) for(let y=-180;y<360;y+=180) g.drawImage(gr,x+gx,y+gy,180,180);
+    return pat[base]=ctx.createPattern(pc,'repeat') }
+  function lane(p,a,col,upto){ if(a<.005) return; ctx.strokeStyle='rgba('+col+','+a+')'; ctx.lineWidth=1; ctx.beginPath(); let n=0;
+    for(let i=0;i<p.pts.length;i++){ if(upto!=null&&p.L[i]>upto) break; const q=p.pts[i]; i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]); n++ }
+    if(upto!=null&&n<p.pts.length){ const q=at(p,upto); ctx.lineTo(q[0],q[1]) } ctx.stroke() }
+  /* one streak at position s along p: white head, tapered tail filled with static on layer L */
+  function streak(p,s,tail,L,heads){ const n=Math.ceil(tail/5);
+    for(let i=0;i<n;i++){ const s1=s-i*5, s0=s1-3.4; if(s1<0||s0>p.len) continue; const a=at(p,cl(s0,0,p.len)), b=at(p,cl(s1,0,p.len)), f=1-i/n;
+      if(i===0){ heads.push([a,b]); continue }
+      L.strokeStyle='rgba(255,255,255,'+(f*f*.95)+')'; L.lineWidth=2*f+.5; L.lineCap='butt'; L.beginPath(); L.moveTo(a[0],a[1]); L.lineTo(b[0],b[1]); L.stroke() } }
+  function state(t){ const pin_=ease(t/T_IN), pout_=ease((t-T_STORE)/T_OUT), fade=t>T_END?cl((t-T_END)/T_GAP,0,1):0;
+    return {pin:pin_, stored:t>=T_IN, pout:t<T_STORE?0:pout_, landed:t>=T_STORE+T_OUT, fade} }
+  /* tracks as in the home hero, only thinner: soft bands of the animated static with a gentle bloom */
+  function trace(L,p,w,upto){ L.lineWidth=w; L.lineCap='butt'; L.lineJoin='round'; L.strokeStyle='#fff'; L.beginPath(); let n=0;
+    for(let i=0;i<p.pts.length;i++){ if(upto!=null&&p.L[i]>upto) break; const q=p.pts[i]; i?L.lineTo(q[0],q[1]):L.moveTo(q[0],q[1]); n++ }
+    if(upto!=null&&n<p.pts.length&&upto>0){ const q=at(p,upto); L.lineTo(q[0],q[1]) } L.stroke() }
+  function put(o,base,alpha,blur){ if(alpha<.005) return; o.c.globalCompositeOperation='source-in'; o.c.fillStyle=pattern(base); o.c.fillRect(0,0,W,H); o.c.globalCompositeOperation='source-over';
+    ctx.save(); ctx.setTransform(1,0,0,1,0,0); if(blur){ ctx.filter='blur('+Math.round(blur*DPR)+'px)'; ctx.globalCompositeOperation='lighter' } ctx.globalAlpha=alpha; ctx.drawImage(o,0,0); ctx.restore() }
+  function draw(S){ ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H); const k=1-S.fade, P=pin[src];
+    const tg=layer('tg'), tv=layer('tv'); pin.forEach((p,i)=>{ if(i!==hov) trace(tg.c,p,3) }); pout.forEach(p=>trace(tv.c,p,3)); put(tg,'#8a8a92',.16); put(tv,'#a033ff',.22);
+    if(hov>=0&&hov!==src){ const th=layer('th'); trace(th.c,pin[hov],3); put(th,'#b4b4bc',.5) }   /* the hovered source's lane brightens */
+    /* the image's route stays lit once it has passed: in from its source, out to all three */
+    const rg=layer('rg'), rv=layer('rv'); trace(rg.c,P,3.5,P.len*S.pin); if(S.pout>0) pout.forEach(p=>trace(rv.c,p,3.5,p.len*S.pout));
+    put(rg,'#b4b4bc',.75*k); put(rg,'#8a8a92',.35*k,7); put(rv,'#a033ff',.95*k); put(rv,'#a033ff',.55*k,7)   /* the beams leave in the mark's violet, so mark and beams read as one */;
+    const lv=layer('v'), lg=layer('g'), heads=[];
+    if(S.pin<1) streak(P,P.len*S.pin,120,lg.c,heads);
+    if(S.pout>0&&S.pout<1) pout.forEach(p=>streak(p,p.len*S.pout,120,lv.c,heads));
+    [[lv,'#a033ff'],[lg,'#8a8a92']].forEach(([o,c])=>{ o.c.globalCompositeOperation='source-in'; o.c.fillStyle=pattern(c); o.c.fillRect(0,0,W,H); o.c.globalCompositeOperation='source-over';
+      ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(o,0,0); ctx.restore() });
+    ctx.strokeStyle='rgba(255,255,255,.95)'; ctx.lineWidth=2; ctx.lineCap='butt'; heads.forEach(([a,b])=>{ ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke() });
+    pin.forEach((p,i)=>{ const q=p.pts[0]; ctx.fillStyle='rgba(237,237,240,'+(i===src?.95:i===hov?.75:.35)+')'; ctx.fillRect(q[0]-3,q[1]-3,6,6) });
+    ctx.save(); ctx.fillStyle=pattern('#00aaff'); ctx.globalAlpha=S.landed?.95*k+.4*(1-k):.4; pout.forEach(p=>{ const q=p.pts[p.pts.length-1]; ctx.fillRect(q[0]-3.5,q[1]-3.5,7,7) }); ctx.restore()   /* each environment's end point: Depot blue static with violet flecks */ }
+  function setUI(S){ const st=(S.stored&&S.fade<.5?1:0)+(S.landed&&S.fade<.5?2:0)+src*4; if(st===ui) return; ui=st;
+    ins.forEach((l,i)=>l.classList.toggle('act',i===src));
+    kt.textContent=IMG[src][0]; kd.textContent=IMG[src][1]; kk.classList.toggle('on',S.stored&&S.fade<.5);
+    outs.forEach(l=>{ l.querySelector('.fl-got').textContent=IMG[src][1]; l.classList.toggle('got',S.landed&&S.fade<.5) });
+    node.classList.toggle('on',S.stored&&S.fade<.5) }
+  function frame(now){ raf=0; const dt=Math.min(.05,(now-(last||now))/1000); last=now; t+=dt;
+    if(t>=T_END+T_GAP){ t=0; src=(src+1)%ins.length }
+    const S=state(t); draw(S); setUI(S); if(vis) raf=requestAnimationFrame(frame) }
+  const still_=()=>{ t=T_STORE+T_OUT+.1; const S=state(t); draw(S); setUI(S) };
+  addEventListener('resize',()=>{ size(); if(still) still_() }); if(document.fonts) document.fonts.ready.then(()=>{ size(); if(still) still_() });
+  /* hover a source, or its lane, to light it; click (or Enter) to play that image from the start */
+  const go=i=>{ src=i; t=0; ui=-1; if(still) t=T_STORE+T_OUT+.1; const S=state(t); draw(S); setUI(S) };
+  const setHov=i=>{ if(i===hov) return; hov=i; ins.forEach((l,k)=>l.classList.toggle('hov',k===i)); box.style.cursor=i>=0?'pointer':''; if(!raf) draw(state(t)) };
+  function laneAt(e){ const r=box.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top; let best=-1, bd=12;
+    pin.forEach((p,i)=>{ for(let k=1;k<p.pts.length;k++){ const a=p.pts[k-1], b=p.pts[k], dx=b[0]-a[0], dy=b[1]-a[1], u=cl(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1),0,1), d=Math.hypot(x-a[0]-u*dx,y-a[1]-u*dy); if(d<bd){ bd=d; best=i } } });
+    return best }
+  box.addEventListener('mousemove',e=>{ const l=e.target.closest&&e.target.closest('.fl-in'); setHov(l?ins.indexOf(l):laneAt(e)) });
+  box.addEventListener('mouseleave',()=>setHov(-1));
+  box.addEventListener('click',e=>{ const l=e.target.closest&&e.target.closest('.fl-in'), i=l?ins.indexOf(l):laneAt(e); if(i>=0) go(i) });
+  ins.forEach((l,i)=>l.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(i) } }));
+  size();
+  if(still){ still_(); return }
+  setUI(state(0)); draw(state(0));
+  new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!raf){ last=0; raf=requestAnimationFrame(frame) } },{threshold:.3}).observe(box);
+})();
+
+/* Three ways in: each tab types its session. Commands from the Depot Registry docs; output is sample */
+(function(){ const sec=document.getElementById('ways'); if(!sec) return;
+  const O='<span class="url">&lt;org-id&gt;</span>', R=O+'.registry.depot.dev', P='<span class="url">&lt;project-id&gt;</span>', B='<span class="url">&lt;build-id&gt;</span>';
+  const S={
+    push:[['cm','# log in with a registry access token that can push'],['c','printf \'%s\' "$DEPOT_REGISTRY_TOKEN" | docker login '+R+' \\'],['y','    --username x-token --password-stdin'],['ok','Login Succeeded'],['c','docker tag api:v1.42.0 '+R+'/apps/api:v1.42.0'],['c','docker push '+R+'/apps/api:v1.42.0'],['o','The push refers to repository ['+R+'/apps/api]'],['o','5f70bf18a086: Pushed'],['o','v1.42.0: digest: sha256:4b1c9e…a07e size: 1784']],
+    save:[['cm','# build, then store the result in Depot Registry'],['c','depot build --save --save-tag v1 .'],['o','[+] Building 38.4s (12/12) FINISHED'],['cm','# pull it into a test environment'],['c','depot pull --project '+P+' -t acme-web:v1 '+B],['cm','# or copy it to another registry, straight from Depot'],['c','depot push --project '+P+' -t ghcr.io/acme/web:v1 '+B]],
+    cache:[['cm','# Registry settings: add Docker Hub as an upstream,'],['cm','# then create a pull-through repository called base/node that mirrors library/node'],['c','docker pull '+R+'/base/node:22'],['o','22: Pulling from base/node'],['o','Status: Downloaded newer image for '+R+'/base/node:22'],['cm','# first pull: Depot fetched the manifest and layers from Docker Hub'],['cm','# next pulls, from any machine, reuse cached layers while they stay cached']]};
+  const F={push:'~/acme/api',save:'~/acme/web',cache:'~/acme/ci'};
+  const pre=sec.querySelector('.term pre'), hd=sec.querySelector('.term header span'), btns=[...sec.querySelectorAll('.cmds button')], still=matchMedia('(prefers-reduced-motion: reduce)').matches; let tm=[];
+  const lines=k=>S[k].map(([t,x])=>t==='c'?'<span class="p">$ </span><span class="c">'+x+'</span>':t==='cm'?'<span class="cm">'+x+'</span>':t==='ok'?'<span class="ok">'+x+'</span>':x);
+  function lock(){ const keep=pre.innerHTML; pre.style.minHeight=''; let m=0; Object.keys(S).forEach(k=>{ pre.innerHTML=lines(k).join('\n'); m=Math.max(m,pre.offsetHeight) }); pre.innerHTML=keep; pre.style.minHeight=m+'px' }
+  lock(); addEventListener('resize',lock); if(document.fonts) document.fonts.ready.then(lock);
+  function show(k){ tm.forEach(clearTimeout); tm=[]; btns.forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k)); hd.textContent=F[k];
+    const L=lines(k); if(still){ pre.innerHTML=L.join('\n'); return }
+    pre.innerHTML=''; let i=0;
+    const next=()=>{ if(i>=L.length){ pre.innerHTML=L.join('\n'); return }
+      pre.innerHTML=L.slice(0,i+1).join('\n')+'<span class="cur"></span>'; const t=S[k][i][0]; i++; tm.push(setTimeout(next,t==='c'?460:t==='cm'?320:t==='y'?60:130)) };
+    next() }
+  btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)));
+  let started=false; new IntersectionObserver(es=>{ if(es[0].isIntersecting&&!started){ started=true; show('push') } },{threshold:.3}).observe(sec.querySelector('.cli'));
+  hd.textContent=F.push;
+})();
+
+/* Registry explorer: picks a repository, lists its tags, picks the newest, then shows what's inside. Four repositories take turns:
+   a pushed multi-platform image, a saved Depot build (links back to its build), a pull-through cached image, and a Helm chart; an AI model sits in the list. Sample data */
+(function(){ const sec=document.getElementById('explore'); if(!sec) return;
+  const rx=sec.querySelector('.rx'), rl=rx.querySelector('.rx-repos ul'), tl=rx.querySelector('.rx-tags ul'), dl=rx.querySelector('.rx-det dl'), cr=rx.querySelector('.rx-crumb');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const REPOS=[
+    {n:'apps/api',m:'24 tags',z:'3.13 GB',tags:[['v1.42.0','2 min'],['v1.41.3','1 day'],['v1.41.2','3 days'],['v1.41.1','6 days']],
+      d:[['Digest','sha256:4b1c9e…a07e'],['Type','OCI image index'],['Platforms','linux/amd64 · 182 MB<br>linux/arm64 · 176 MB'],['Attestations','2 attached'],['Source','docker push'],['Retention','Keep tagged 30 days · untagged 3 days']]},
+    {n:'apps/web',m:'18 tags',z:'2.05 GB'},
+    {n:'acme-web',e:'Project',m:'16 tags',z:'1.37 GB',tags:[['v1','12 min'],['main','1 hour'],['pr-418','3 hours']],
+      d:[['Digest','sha256:9e02d7…41bc'],['Type','OCI image index'],['Platforms','linux/amd64 · 96 MB<br>linux/arm64 · 91 MB'],['Saved from','<a>View build</a> · depot build --save'],['Built in','38s'],['Retention','Project setting · keep 14 days']]},
+    {n:'base/node',e:'Cache',m:'6 tags',z:'980 MB',tags:[['22','4 hours'],['22-slim','1 day'],['20','5 days']],
+      d:[['Digest','sha256:c2e8b1…9f36'],['Upstream','docker.io/library/node:22'],['Repository','Pull-through cache · Docker Hub'],['Platforms','linux/amd64 · 412 MB<br>linux/arm64 · 405 MB'],['Layers','Cached, refetched after 6 hours unused']]},
+    {n:'charts/platform',m:'8 tags',z:'96 KB',tags:[['2.6.1','1 day'],['2.6.0','9 days'],['2.5.4','3 weeks']],
+      d:[['Digest','sha256:71a3f0…0c5d'],['Type','Helm chart'],['Config type','application/vnd.cncf.helm.config.v1+json'],['Size','12 KB'],['Retention','Keep last 20 tagged']]},
+    {n:'models/embeddings',e:'Artifact',m:'5 tags',z:'4.20 GB'}   /* an AI model stored as an OCI artifact (docs: up to 50 GB) */];
+  const TURN=[0,2,3,4];
+  rl.innerHTML=REPOS.map(r=>'<li><i class="sq"></i><b>'+r.n+'</b>'+(r.e?'<em>'+r.e+'</em>':'')+'<small>'+r.m+' · '+r.z+'</small></li>').join('');
+  const rows=[...rl.children];
+  let tm=[], vis=false, running=false, idx=0; const at=(t,f)=>tm.push(setTimeout(f,t));
+  function render(r,anim){ const R=REPOS[r]; rows.forEach((li,i)=>li.classList.toggle('on',i===r)); cr.textContent=' / '+R.n;
+    /* old rows fade out as the new ones come in, so the panes never sit empty: tags swap first, details when the new tag is picked */
+    const swap=(box)=>{ const old=[...box.children]; if(!anim){ old.forEach(n=>n.remove()); return } old.forEach(n=>n.style.top=n.offsetTop+'px'); old.forEach(n=>n.classList.add('rx-out')); at(300,()=>old.forEach(n=>n.remove())) };   /* old rows lift out of the flow and fade on top of the incoming ones */
+    swap(tl);
+    R.tags.forEach((t,i)=>{ const li=document.createElement('li'); li.innerHTML='<i class="sq"></i><b>'+t[0]+'</b><small>'+t[1]+'</small>';
+      if(anim){ li.style.visibility='hidden'; at(90+i*110,()=>{ li.style.visibility=''; li.classList.add('rx-in') }) } tl.appendChild(li) });
+    const pick=()=>{ swap(dl); tl.querySelector('li:not(.rx-out)').classList.add('on'); cr.textContent=' / '+R.n+':'+R.tags[0][0];
+      R.d.forEach(([k,v],i)=>{ const d=document.createElement('div'); d.innerHTML='<dt>'+k+'</dt><dd>'+v+'</dd>';
+        if(anim){ d.style.visibility='hidden'; at(90+i*130,()=>{ d.style.visibility=''; d.classList.add('rx-in') }) } dl.appendChild(d) }) };
+    if(anim) at(260+R.tags.length*110+600,pick); else pick() }
+  function run(){ running=true; tm.forEach(clearTimeout); tm=[]; render(TURN[idx],true);
+    at(6200,()=>{ idx=(idx+1)%TURN.length; running=false; if(vis) run() }) }
+  if(still){ render(TURN[0],false); return }
+  render(TURN[0],false); rows.forEach(r=>r.classList.remove('on')); tl.innerHTML=''; dl.innerHTML=''; cr.textContent='';
+  new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
+})();
+</script>
+<script src="phone-menu.js"></script>
+<script src="docs.js?v=0620b173"></script>
+</body>
+</html>

@@ -1,0 +1,1566 @@
+<!doctype html>
+<html lang="en" data-stage="text">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Depot CLI: Container builds commands reference · Depot Docs (prototype)</title>
+<meta name="description" content="Reference for all Depot container build CLI commands, including build, bake, cache, pull, push, and more.">
+<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
+<link rel="stylesheet" href="docs.css?v=cdd2dd9a">
+</head>
+<body>
+<div class="notice mono"><a href="https://depot.dev/blog/now-available-review-agents">Depot Review Agents are now available &nbsp;→</a></div>
+
+<nav>
+  <div class="wrap">
+    <a href="./" aria-label="Depot home"><img src="depot-logo-horizontal-on-dark.svg" alt="Depot"></a>
+    <ul>
+      <li class="hasmega">
+        <button class="megabtn" type="button" aria-expanded="false" aria-controls="mega-products">Products<svg class="chev" viewBox="0 0 8 5" aria-hidden="true"><path d="M.6.6 4 4 7.4.6"/></svg></button>
+        <div class="mega" id="mega-products">
+          <div class="wrap">
+            <div class="loop">
+              <span class="rail" aria-hidden="true"><i></i></span>
+              <div class="stg" style="--i:0"><i aria-hidden="true"></i><p class="mono sh">Write</p>
+                <a class="mi" href="https://depot.dev/docs/sandboxes/overview"><b>Sandboxes</b><span>Isolated machines for agents and engineers, from the Sandbox SDK.</span></a>
+                <a class="mi" href="managed-agents.html"><b>Managed Agents</b><span>Run Claude Code, OpenAI, Devin and Amp sessions in Depot sandboxes.</span></a>
+              </div>
+              <div class="stg" style="--i:1"><i aria-hidden="true"></i><p class="mono sh">Commit</p>
+                <a class="mi" href="code.html"><b>Depot Code <em>Beta</em></b><span>Git-backed source control built for agent throughput.</span></a>
+              </div>
+              <div class="stg" style="--i:2"><i aria-hidden="true"></i><p class="mono sh">Review</p>
+                <a class="mi" href="https://depot.dev/docs/review-agents/overview"><b>Review Agents <em class="new">New</em></b><span>Review every change against rules you write.</span></a>
+              </div>
+              <div class="stg" style="--i:3"><i aria-hidden="true"></i><p class="mono sh">CI</p>
+                <a class="mi" href="ci.html"><b>Depot CI</b><span>Programmable CI engine. Bring your GitHub Actions workflows, run them 10× faster.</span></a>
+                <a class="mi" href="container-builds.html"><b>Container Builds</b><span>Remote container builds, for CI and local development.</span></a>
+                <a class="mi" href="cache.html"><b>Depot Cache</b><span>Remote caching for Bazel, Go, Gradle, Turborepo, Sccache and Pants.</span></a>
+                <a class="mi" href="actions.html"><b>GitHub Actions Runners</b><span>Fully managed runners for GitHub Actions.</span></a>
+              </div>
+              <div class="stg lit" style="--i:4"><i aria-hidden="true"></i><p class="mono sh">Deploy</p>
+                <a class="mi" href="registry.html" aria-current="page"><b>Depot Registry</b><span>Store, cache and distribute container images and OCI artifacts.</span></a>
+                <a class="mi" href="packages.html"><b>Depot Packages</b><span>Publish private packages and cache upstream dependencies.</span></a>
+              </div>
+              <span class="back mono" aria-hidden="true">↺ &nbsp;Use one stage, or run the whole loop</span>
+            </div>
+            <div class="mbase"><a class="link" href="pricing.html">See pricing</a></div>
+          </div>
+        </div>
+      </li>
+      <li class="hasmega">
+        <button class="megabtn" type="button" aria-expanded="false" aria-controls="mega-resources">Resources<svg class="chev" viewBox="0 0 8 5" aria-hidden="true"><path d="M.6.6 4 4 7.4.6"/></svg></button>
+        <div class="mega" id="mega-resources">
+          <div class="wrap">
+            <div class="rloop"><span class="rail" aria-hidden="true"><i></i></span><div class="stg" style="--i:0"><i aria-hidden="true"></i><p class="mono sh">Learn</p><a class="mi" href="resources.html"><b>Resources Hub</b><span>Guides, tools, and everything to get the most out of Depot.</span></a><a class="mi" href="changelog.html"><b>Changelog</b><span>Updates and new features.</span></a><a class="mi" href="https://depot.dev/dockerfile-explorer"><b>Dockerfile Explorer</b><span>Visualize and understand the Dockerfile build graph.</span></a></div><div class="stg" style="--i:1"><i aria-hidden="true"></i><p class="mono sh">Platform</p><a class="mi" href="integrations.html"><b>Integrations</b><span>Third-party integrations.</span></a><a class="mi" href="security.html"><b>Security</b><span>Security features.</span></a></div><div class="stg" style="--i:2"><i aria-hidden="true"></i><p class="mono sh">Community</p><a class="mi" href="help.html"><b>Help</b><span>Help and support.</span></a><a class="mi" href="events.html"><b>Events</b><span>Conferences, meetups, and podcasts.</span></a><a class="mi" href="merch.html"><b>Merch</b><span>Depot store and apparel.</span></a></div></div>
+          </div>
+        </div>
+      </li>
+      <li><a href="customers.html">Customers</a></li>
+      <li><a href="https://depot.dev/blog">Blog</a></li>
+      <li><a href="docs.html">Docs</a></li>
+      <li><a href="about.html">Company</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+    </ul>
+    <div class="right">
+      <a href="https://depot.dev/sign-in">Log in</a>
+      <a class="btn btn-primary" href="https://depot.dev/sign-up">Get started</a>
+    </div>
+  </div>
+</nav>
+
+<main class="docs">
+<div class="dbar"><button type="button" class="dmenu" aria-expanded="false" aria-controls="dside"><i></i><span>Depot CLI</span><span class="grey">/ Container Builds</span></button><button type="button" class="dfind" data-find aria-label="Search the docs"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 11l3.5 3.5M12.2 7.1a5.1 5.1 0 1 1-10.2 0 5.1 5.1 0 0 1 10.2 0Z"/></svg></button></div>
+<div class="wrap dgrid">
+  <div class="dside" id="dside" role="navigation" aria-label="Docs">
+    <button type="button" class="dsearch" data-find><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 11l3.5 3.5M12.2 7.1a5.1 5.1 0 1 1-10.2 0 5.1 5.1 0 0 1 10.2 0Z"/></svg><span>Search docs</span><kbd class="mono">⌘K</kbd></button>
+    <div class="dscroll"><div class="dtree"><details class="g"><summary>Get Started<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs.html">Get Started</a></li><li><a href="docs-account.html">Manage Accounts</a></li></ul></div></details><details class="g"><summary>Using Depot<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-observability.html">Observability</a></li><li><a href="docs-troubleshooting.html">Troubleshooting</a></li><li><a href="docs-environment-variables.html">Environment variables</a></li><li><a href="docs-ai-at-depot.html">AI and agent resources</a></li><li><a href="https://depot.dev/docs/mcp">Depot MCP</a></li><li><a href="docs-network-policies.html">Network policies</a></li><li><a href="docs-security.html">Security</a></li><li><a href="changelog.html">Changelog</a></li></ul></div></details><details class="g"><summary>Depot CI<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-ci-overview.html">Overview</a></li><li><a href="docs-ci-quickstart.html">Quickstart</a></li></ul><details class="sg"><summary>Observability<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-ci-observability-depot-ci-metrics.html">Depot CI metrics</a></li><li><a href="docs-ci-observability-depot-ci-logs.html">Depot CI logs</a></li><li><a href="docs-ci-observability-depot-ci-test-results.html">Depot CI test results</a></li><li><a href="docs-ci-observability-github-checks.html">GitHub checks</a></li><li><a href="docs-ci-observability-datadog-ci-visibility.html">Datadog CI Visibility</a></li></ul></div></details><details class="sg"><summary>How-To Guides<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-ci-how-to-guides-manage-workflow-runs.html">Manage workflow runs</a></li><li><a href="docs-ci-how-to-guides-manage-secrets-and-variables.html">Manage secrets</a></li><li><a href="docs-ci-oidc.html">Configure OIDC</a></li><li><a href="docs-ci-how-to-guides-custom-images.html">Build custom images</a></li><li><a href="docs-ci-how-to-guides-debug-with-ssh.html">Debug jobs with SSH</a></li><li><a href="docs-ci-how-to-guides-parallel-steps.html">Run steps in parallel</a></li><li><a href="docs-ci-how-to-guides-split-tests.html">Split tests by timing</a></li><li><a href="docs-ci-how-to-guides-cache-disks.html">Mount a durable cache disk</a></li><li><a href="docs-ci-how-to-guides-retry-steps.html">Retry failed steps</a></li><li><a href="docs-ci-how-to-guides-coding-agents.html">Coding agent loops</a></li></ul></div></details><details class="sg"><summary>Integrations<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-ci-integrations-origin.html">Origin</a></li><li><a href="docs-ci-integrations-entire.html">Entire</a></li><li><a href="docs-integrations-tailscale.html">Tailscale</a></li></ul></div></details><details class="sg"><summary>Reference<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-ci-compatibility.html">Compatibility</a></li><li><a href="https://depot.dev/docs/api/ci/reference">API Reference</a></li><li><a href="docs-cli-reference-depot-ci.html">CLI Reference</a></li></ul></div></details></div></details><details class="g"><summary>Container Builds<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-container-builds-overview.html">Overview</a></li><li><a href="docs-container-builds-quickstart.html">Quickstart</a></li><li><a href="docs-container-builds-troubleshooting.html">Troubleshooting</a></li><li><a href="docs-container-builds-build-parallelism.html">Build Parallelism</a></li></ul><details class="sg"><summary>Observability<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-container-builds-observability-container-build-metrics.html">Container build metrics</a></li><li><a href="docs-container-builds-observability-container-build-logs.html">Container build logs</a></li></ul></div></details><details class="sg"><summary>How-To Guides<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-container-builds-how-to-guides-local-development.html">Local Development</a></li><li><a href="docs-container-builds-how-to-guides-continuous-integration.html">Continuous Integration</a></li><li><a href="docs-container-builds-how-to-guides-autoscaling.html">Build Autoscaling</a></li><li><a href="docs-container-builds-how-to-guides-devcontainers.html">Dev Containers</a></li><li><a href="docs-container-builds-how-to-guides-docker-bake.html">Docker Bake</a></li><li><a href="docs-container-builds-how-to-guides-docker-build.html">Docker Build</a></li><li><a href="docs-container-builds-how-to-guides-docker-compose.html">Docker Compose</a></li><li><a href="docs-container-builds-how-to-guides-arm-containers.html">Arm Containers</a></li><li><a href="docs-container-builds-how-to-guides-private-registries.html">Private Registries</a></li></ul></div></details><details class="sg"><summary>Integrations<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-container-builds-integrations-aws-codebuild.html">AWS CodeBuild</a></li><li><a href="docs-container-builds-integrations-bitbucket-pipelines.html">Bitbucket Pipelines</a></li><li><a href="docs-container-builds-integrations-buildkite.html">Buildkite</a></li><li><a href="docs-container-builds-integrations-circleci.html">CircleCI</a></li><li><a href="docs-container-builds-integrations-depot-ci.html">Depot CI</a></li><li><a href="docs-container-builds-integrations-fly.html">Fly.io</a></li><li><a href="docs-container-builds-integrations-github-actions.html">GitHub Actions</a></li><li><a href="docs-container-builds-integrations-gitlab-ci.html">GitLab CI</a></li><li><a href="docs-container-builds-integrations-google-cloud-build.html">Google Cloud Build</a></li><li><a href="docs-container-builds-integrations-jenkins.html">Jenkins</a></li><li><a href="docs-integrations-tailscale.html">Tailscale</a></li><li><a href="docs-container-builds-integrations-travis-ci.html">Travis CI</a></li></ul></div></details><details class="sg"><summary>Optimal Dockerfiles<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-container-builds-optimal-dockerfiles-overview.html">Overview</a></li><li><a href="docs-container-builds-optimal-dockerfiles-dotnet.html">.NET</a></li><li><a href="docs-container-builds-optimal-dockerfiles-go-dockerfile.html">Go</a></li><li><a href="docs-container-builds-optimal-dockerfiles-java.html">Java</a></li><li><a href="docs-container-builds-optimal-dockerfiles-node.html">Node.js</a></li><li><a href="docs-container-builds-optimal-dockerfiles-php-composer-dockerfile.html">PHP</a></li><li><a href="docs-container-builds-optimal-dockerfiles-python.html">Python</a></li><li><a href="docs-container-builds-optimal-dockerfiles-ruby-bundler-dockerfile.html">Ruby</a></li><li><a href="docs-container-builds-optimal-dockerfiles-rust-dockerfile.html">Rust</a></li></ul></div></details></div></details><details class="g"><summary>GitHub Actions Runners<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-github-actions-overview.html">Overview</a></li><li><a href="docs-github-actions-quickstart.html">Quickstart</a></li><li><a href="docs-github-actions-troubleshooting.html">Troubleshooting</a></li><li><a href="docs-github-actions-runner-types.html">Runner Types</a></li></ul><details class="sg"><summary>Observability<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-github-actions-observability-github-actions-metrics.html">GitHub Actions metrics</a></li><li><a href="docs-github-actions-observability-github-actions-logs.html">GitHub Actions logs</a></li><li><a href="docs-github-actions-observability-github-actions-test-results.html">GitHub Actions test results</a></li></ul></div></details><details class="sg"><summary>How-To Guides<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-github-actions-how-to-guides-access-private-resources.html">Access Private Resources</a></li></ul></div></details><details class="sg"><summary>Integrations<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-github-actions-integrations-dependabot.html">Dependabot</a></li><li><a href="docs-integrations-tailscale.html">Tailscale</a></li></ul></div></details></div></details><details class="g"><summary>Managed Agents<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-managed-agents-overview.html">Overview</a></li><li><a href="docs-managed-agents-amp.html">Amp</a></li><li><a href="docs-managed-agents-claude-code-self-hosted.html">Claude Code</a></li><li><a href="docs-managed-agents-claude-managed-agents.html">Claude Managed Agents</a></li><li><a href="docs-managed-agents-devin.html">Devin</a></li><li><a href="docs-managed-agents-openai.html">OpenAI</a></li></ul></div></details><details class="g"><summary>Depot Sandboxes<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-sandboxes-overview.html">Overview</a></li><li><a href="docs-api-sandbox-sdk-reference.html">Sandbox SDK</a></li></ul></div></details><details class="g"><summary>Depot Cache<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-cache-overview.html">Overview</a></li><li><a href="docs-cache-authentication.html">Authentication</a></li></ul><details class="sg"><summary>Integrations<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-cache-integrations-github-actions.html">GitHub Actions</a></li><li><a href="docs-cache-integrations-bazel.html">Bazel</a></li><li><a href="docs-cache-integrations-gocache.html">Go</a></li><li><a href="docs-cache-integrations-gradle.html">Gradle</a></li><li><a href="docs-cache-integrations-maven.html">Maven</a></li><li><a href="docs-cache-integrations-moonrepo.html">moonrepo</a></li><li><a href="docs-cache-integrations-nx.html">Nx</a></li><li><a href="docs-cache-integrations-pants.html">Pants</a></li><li><a href="docs-cache-integrations-sccache.html">sccache</a></li><li><a href="docs-cache-integrations-turbo.html">Turborepo</a></li><li><a href="docs-cache-integrations-xcode.html">Xcode</a></li></ul></div></details></div></details><details class="g"><summary>Depot Packages<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-packages-overview.html">Overview</a></li><li><a href="docs-packages-quickstart.html">Quickstart</a></li><li><a href="docs-packages-authentication.html">Authentication and CI</a></li><li><a href="docs-packages-trusted-publishing.html">Trusted publishing</a></li><li><a href="docs-packages-repositories.html">Manage repositories</a></li><li><a href="docs-packages-troubleshooting.html">Troubleshooting</a></li></ul><details class="sg"><summary>Package managers<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-packages-npm.html">npm, pnpm, Yarn, and Bun</a></li><li><a href="docs-packages-python.html">Python</a></li><li><a href="docs-packages-maven.html">Maven, Gradle, and sbt</a></li><li><a href="docs-packages-nuget.html">NuGet</a></li><li><a href="docs-packages-rubygems.html">RubyGems and Bundler</a></li><li><a href="docs-packages-cargo.html">Cargo</a></li><li><a href="docs-packages-helm.html">Helm</a></li><li><a href="docs-packages-apt.html">APT</a></li><li><a href="docs-packages-rpm.html">RPM</a></li><li><a href="docs-packages-alpine.html">Alpine</a></li><li><a href="docs-packages-terraform.html">Terraform and OpenTofu</a></li><li><a href="docs-packages-composer.html">Composer</a></li><li><a href="docs-packages-conda.html">Conda, mamba, and Pixi</a></li></ul></div></details></div></details><details class="g"><summary>Depot Registry<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-registry-overview.html">Overview</a></li><li><a href="docs-registry-quickstart.html">Quickstart</a></li><li><a href="docs-registry-pull-through-cache.html">Pull-through cache</a></li><li><a href="docs-cli-reference-registry.html">CLI Reference</a></li></ul></div></details><details class="g"><summary>Depot Code<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-code-overview.html">Overview</a></li><li><a href="docs-code-quickstart.html">Quickstart</a></li></ul></div></details><details class="g"><summary>Review Agents<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-review-agents-overview.html">Overview</a></li><li><a href="docs-review-agents-quickstart.html">Quickstart</a></li></ul><details class="sg"><summary>How-To Guides<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-review-agents-create-agents.html">Create a review agent</a></li><li><a href="docs-review-agents-review-results.html">Run reviews and read results</a></li></ul></div></details><details class="sg"><summary>Reference<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-review-agents-models-and-pricing.html">Models and pricing</a></li><li><a href="docs-cli-reference-agent-checks.html">CLI reference</a></li></ul></div></details></div></details><details class="g" open><summary>Depot CLI<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-cli-installation.html">Installation</a></li><li><a href="docs-cli-authentication.html">Authentication</a></li></ul><details class="sg" open><summary>Reference<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-cli-reference-overview.html">Overview</a></li><li><a href="docs-cli-reference-depot-ci.html">Depot CI</a></li><li><a href="docs-cli-reference-container-builds.html" aria-current="page">Container Builds</a></li><li><a href="docs-cli-reference-github-actions.html">GitHub Actions</a></li><li><a href="docs-cli-reference-agent-checks.html">Review Agents</a></li><li><a href="docs-cli-reference-registry.html">Registry</a></li><li><a href="docs-cli-reference-compute.html">Compute</a></li></ul></div></details></div></details><details class="g"><summary>Depot API<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-api-overview.html">Overview</a></li><li><a href="docs-api-authentication.html">Authentication</a></li></ul><details class="sg"><summary>Depot CI API<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="https://depot.dev/docs/api/ci/reference">CI API Reference</a></li></ul></div></details><details class="sg"><summary>GitHub Actions API<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-api-github-actions-api.html">GitHub Actions API</a></li></ul></div></details><details class="sg"><summary>Container Builds API<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-api-sdk-reference.html">Container Builds SDK</a></li><li><a href="docs-api-api-container-builds-tutorial.html">Container Builds Tutorial</a></li></ul></div></details><details class="sg"><summary>Depot Code API<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-api-code-reference.html">Repository API</a></li></ul></div></details><details class="sg"><summary>Sandbox API<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-api-sandbox-sdk-reference.html">Sandbox SDK</a></li></ul></div></details></div></details><details class="g"><summary>Depot Managed<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-managed-overview.html">Overview</a></li><li><a href="docs-managed-on-aws.html">Depot Managed on AWS</a></li><li><a href="docs-managed-using-gpus.html">Using GPUs</a></li></ul></div></details><span class="dlight" aria-hidden="true"></span></div></div>
+  </div>
+  <article class="dart">
+    <p class="crumb mono">Depot CLI / Reference</p>
+    <h1>Depot CLI: Container builds commands reference</h1>
+    <details class="otpm"><summary>On this page<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><ul><li class="d2"><a href="#specifying-a-depot-project">Specifying a Depot project</a></li><li class="d2"><a href="#authentication">Authentication</a></li><li class="d3"><a href="#local-builds-with-the-cli">Local builds with the CLI</a></li><li class="d3"><a href="#build-with-the-cli-in-a-ci-environment">Build with the CLI in a CI environment</a></li><li class="d3"><a href="#the---token-flag">The --token flag</a></li><li class="d2"><a href="#depot-bake">depot bake</a></li><li class="d3"><a href="#use-different-depot-projects">Use different Depot projects</a></li><li class="d3"><a href="#save-images-to-depot-registry">Save images to Depot Registry</a></li><li class="d3"><a href="#docker-compose-support">Docker Compose support</a></li><li class="d3"><a href="#flags-for-bake">Flags for bake</a></li><li class="d2"><a href="#depot-build">depot build</a></li><li class="d3"><a href="#flags-for-build">Flags for build</a></li><li class="d3"><a href="#depot-build-cancel">depot build cancel</a></li><li class="d2"><a href="#depot-cache">depot cache</a></li><li class="d3"><a href="#depot-cache-reset">depot cache reset</a></li><li class="d2"><a href="#depot-cargo">depot cargo</a></li><li class="d2"><a href="#depot-configure-docker">depot configure-docker</a></li><li class="d2"><a href="#depot-gocache">depot gocache</a></li><li class="d2"><a href="#depot-init">depot init</a></li><li class="d2"><a href="#depot-list">depot list</a></li><li class="d2"><a href="#depot-list-builds">depot list builds</a></li><li class="d2"><a href="#depot-projects-create">depot projects create</a></li><li class="d3"><a href="#flags-for-create">Flags for create</a></li><li class="d2"><a href="#depot-projects-delete">depot projects delete</a></li><li class="d3"><a href="#flags-for-delete">Flags for delete</a></li><li class="d2"><a href="#depot-projects-get">depot projects get</a></li><li class="d3"><a href="#flags-for-get">Flags for get</a></li><li class="d2"><a href="#depot-projects-list">depot projects list</a></li><li class="d2"><a href="#depot-list-projects">depot list projects</a></li><li class="d2"><a href="#depot-projects-update">depot projects update</a></li><li class="d3"><a href="#flags-for-update">Flags for update</a></li><li class="d2"><a href="#depot-projects-trust-policy">depot projects trust-policy</a></li><li class="d3"><a href="#depot-projects-trust-policy-list">depot projects trust-policy list</a></li><li class="d3"><a href="#depot-projects-trust-policy-add">depot projects trust-policy add</a></li><li class="d3"><a href="#depot-projects-trust-policy-update">depot projects trust-policy update</a></li><li class="d3"><a href="#depot-projects-trust-policy-remove">depot projects trust-policy remove</a></li><li class="d2"><a href="#depot-image-list">depot image list</a></li><li class="d2"><a href="#depot-image-rm">depot image rm</a></li><li class="d2"><a href="#depot-pull">depot pull</a></li><li class="d3"><a href="#flags-for-pull">Flags for pull</a></li><li class="d2"><a href="#depot-pull-token">depot pull-token</a></li><li class="d3"><a href="#flags-for-pull-token">Flags for pull-token</a></li><li class="d2"><a href="#depot-push">depot push</a></li><li class="d3"><a href="#flags-for-push">Flags for push</a></li></ul></details>
+    <div class="prose ref"><p>Reference for all <code class="nb">depot</code> commands related to container builds. To install the Depot CLI, see <a class="tl" href="docs-cli-installation.html">Installation</a>.</p>
+<p>Other Depot product CLI references:</p>
+<ul><li><div><a class="tl" href="docs-cli-reference-overview.html">CLI overview and platform commands</a></div></li><li><div><a class="tl" href="docs-cli-reference-depot-ci.html">Depot CI commands</a></div></li></ul><h2 id="specifying-a-depot-project">Specifying a Depot project<a class="ha" href="#specifying-a-depot-project" aria-label="Link to this section">#</a></h2><p>Some commands need to know which <a class="tl" href="docs-container-builds-overview.html#projects">project</a> to route the build to.</p>
+<p>For interactive terminals calling <a class="tl" href="#depot-build"><code class="nb">build</code></a> or <a class="tl" href="#depot-bake"><code class="nb">bake</code></a>, if you don&#39;t specify a project, you will be prompted to choose a project when using an interactive prompt and given the option to save that project for future use in a <code class="nb">depot.json</code> file.</p>
+<p>Alternatively, you can specify the Depot project for any command using any of the following methods:</p>
+<ol><li><div>Use the <code class="nb">--project</code> flag with the ID of the project you want to use</div></li><li><div>Set the <code class="nb">DEPOT_PROJECT_ID</code> environment variable to the ID of the project you want to use</div></li></ol><h2 id="authentication">Authentication<a class="ha" href="#authentication" aria-label="Link to this section">#</a></h2><p>The Depot CLI supports different authentication mechanisms based on where you&#39;re running your build, you can read more about them in our <a class="tl" href="docs-cli-authentication.html">authentication docs</a>.</p>
+<h3 id="local-builds-with-the-cli">Local builds with the CLI<a class="ha" href="#local-builds-with-the-cli" aria-label="Link to this section">#</a></h3><p>For the CLI running locally, you can use the <code class="nb">depot login</code> command to authenticate with your Depot account, and the <code class="nb">depot logout</code> command to log out. This will generate a <a class="tl" href="docs-cli-authentication.html#user-access-tokens">user token</a> and store it on your local machine. We recommended only using this option when running builds locally.</p>
+<h3 id="build-with-the-cli-in-a-ci-environment">Build with the CLI in a CI environment<a class="ha" href="#build-with-the-cli-in-a-ci-environment" aria-label="Link to this section">#</a></h3><p>When using the CLI in a CI environment like GitHub Actions, we recommend configuring your workflows to leverage our <a class="tl" href="docs-cli-authentication.html#oidc-trust-relationships">OIDC trust relationships</a>. These prevent the need to store user tokens in your CI environment and allow you to authenticate with Depot using your CI provider&#39;s identity.</p>
+<p>For CI providers that don&#39;t support OIDC, we recommended configuring your CI environment to use a <a class="tl" href="docs-cli-authentication.html#project-tokens">project token</a>.</p>
+<h3 id="the---token-flag">The <code class="nb">--token</code> flag<a class="ha" href="#the---token-flag" aria-label="Link to this section">#</a></h3><p>Many Depot CLI commands accept a <code class="nb">--token</code> flag. The supported token types depend on the command. If no token is specified, the CLI checks <code class="nb">DEPOT_TOKEN</code> before the token stored on your local machine. See <a class="tl" href="docs-cli-authentication.html#token-resolution">token resolution</a> for details.</p>
+<p><code class="nb">depot projects get</code> and <code class="nb">depot projects update</code> require an <a class="tl" href="docs-cli-authentication.html#organization-tokens">organization token</a>, even when you run them locally. User tokens from <code class="nb">depot login</code> do not work for these commands.</p>
+<h2 id="depot-bake"><code class="nb">depot bake</code><a class="ha" href="#depot-bake" aria-label="Link to this section">#</a></h2><p>The <code class="nb">bake</code> command builds images from an HCL, JSON, or Docker Compose file. Each target defines an image to build, including its Dockerfile, platforms, tags, and build arguments.</p>
+<p>By default, <code class="nb">depot bake</code> will leave the built image in the remote builder cache. If you want to download the image to your local Docker daemon (for instance, to <code class="nb">docker run</code> the result), use the <code class="nb">--load</code> flag. In some cases it is more efficient to load from the registry, so this may result in the build getting saved to the Depot Registry.</p>
+<p>Alternatively, to push the image to a remote registry directly from the builder instance, use the <code class="nb">--push</code> flag.</p>
+<p><strong>Example</strong></p>
+<p>This <code class="nb">docker-bake.hcl</code> file defines two targets, <code class="nb">app</code> and <code class="nb">db</code>. A group lists targets to build together. The <code class="nb">default</code> group includes both targets:</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">group</span><span style="color:#B9B9C1"> "default" {</span></span>
+<span class="line"><span style="color:#B9B9C1">  targets </span><span style="color:#A89BFF">=</span><span style="color:#B9B9C1"> [</span><span style="color:#7CC7F2">"app"</span><span style="color:#B9B9C1">, </span><span style="color:#7CC7F2">"db"</span><span style="color:#B9B9C1">]</span></span>
+<span class="line"><span style="color:#B9B9C1">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#ECECEF">target</span><span style="color:#B9B9C1"> "app" {</span></span>
+<span class="line"><span style="color:#B9B9C1">  dockerfile </span><span style="color:#A89BFF">=</span><span style="color:#7CC7F2"> "Dockerfile"</span></span>
+<span class="line"><span style="color:#B9B9C1">  platforms </span><span style="color:#A89BFF">=</span><span style="color:#B9B9C1"> [</span><span style="color:#7CC7F2">"linux/amd64"</span><span style="color:#B9B9C1">, </span><span style="color:#7CC7F2">"linux/arm64"</span><span style="color:#B9B9C1">]</span></span>
+<span class="line"><span style="color:#B9B9C1">  tags </span><span style="color:#A89BFF">=</span><span style="color:#B9B9C1"> [</span><span style="color:#7CC7F2">"example/app:test"</span><span style="color:#B9B9C1">]</span></span>
+<span class="line"><span style="color:#B9B9C1">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#ECECEF">target</span><span style="color:#B9B9C1"> "db" {</span></span>
+<span class="line"><span style="color:#B9B9C1">  dockerfile </span><span style="color:#A89BFF">=</span><span style="color:#7CC7F2"> "Dockerfile.db"</span></span>
+<span class="line"><span style="color:#B9B9C1">  platforms </span><span style="color:#A89BFF">=</span><span style="color:#B9B9C1"> [</span><span style="color:#7CC7F2">"linux/amd64"</span><span style="color:#B9B9C1">, </span><span style="color:#7CC7F2">"linux/arm64"</span><span style="color:#B9B9C1">]</span></span>
+<span class="line"><span style="color:#B9B9C1">  tags </span><span style="color:#A89BFF">=</span><span style="color:#B9B9C1"> [</span><span style="color:#7CC7F2">"example/db:test"</span><span style="color:#B9B9C1">]</span></span>
+<span class="line"><span style="color:#B9B9C1">}</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>Without a target name, <code class="nb">depot bake</code> builds the targets in the <code class="nb">default</code> group:</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> bake</span><span style="color:#A89BFF"> -f</span><span style="color:#B9B9C1"> docker-bake.hcl</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>To build only specific targets, include their names. For example:</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> bake</span><span style="color:#A89BFF"> -f</span><span style="color:#B9B9C1"> docker-bake.hcl</span><span style="color:#B9B9C1"> app</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><h3 id="use-different-depot-projects">Use different Depot projects<a class="ha" href="#use-different-depot-projects" aria-label="Link to this section">#</a></h3><p>To build each target with a different Depot project, set <code class="nb">project_id</code> in each target block. Replace <code class="nb">&lt;app-project-id&gt;</code> and <code class="nb">&lt;db-project-id&gt;</code> with your Depot project IDs:</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">group</span><span style="color:#B9B9C1"> "default" {</span></span>
+<span class="line"><span style="color:#B9B9C1">  targets </span><span style="color:#A89BFF">=</span><span style="color:#B9B9C1"> [</span><span style="color:#7CC7F2">"app"</span><span style="color:#B9B9C1">, </span><span style="color:#7CC7F2">"db"</span><span style="color:#B9B9C1">]</span></span>
+<span class="line"><span style="color:#B9B9C1">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#ECECEF">target</span><span style="color:#B9B9C1"> "app" {</span></span>
+<span class="line"><span style="color:#B9B9C1">  dockerfile </span><span style="color:#A89BFF">=</span><span style="color:#7CC7F2"> "Dockerfile"</span></span>
+<span class="line"><span style="color:#B9B9C1">  platforms </span><span style="color:#A89BFF">=</span><span style="color:#B9B9C1"> [</span><span style="color:#7CC7F2">"linux/amd64"</span><span style="color:#B9B9C1">, </span><span style="color:#7CC7F2">"linux/arm64"</span><span style="color:#B9B9C1">]</span></span>
+<span class="line"><span style="color:#B9B9C1">  tags </span><span style="color:#A89BFF">=</span><span style="color:#B9B9C1"> [</span><span style="color:#7CC7F2">"example/app:test"</span><span style="color:#B9B9C1">]</span></span>
+<span class="line"><span style="color:#B9B9C1">  project_id </span><span style="color:#A89BFF">=</span><span style="color:#7CC7F2"> "&#x3C;app-project-id>"</span></span>
+<span class="line"><span style="color:#B9B9C1">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#ECECEF">target</span><span style="color:#B9B9C1"> "db" {</span></span>
+<span class="line"><span style="color:#B9B9C1">  dockerfile </span><span style="color:#A89BFF">=</span><span style="color:#7CC7F2"> "Dockerfile.db"</span></span>
+<span class="line"><span style="color:#B9B9C1">  platforms </span><span style="color:#A89BFF">=</span><span style="color:#B9B9C1"> [</span><span style="color:#7CC7F2">"linux/amd64"</span><span style="color:#B9B9C1">, </span><span style="color:#7CC7F2">"linux/arm64"</span><span style="color:#B9B9C1">]</span></span>
+<span class="line"><span style="color:#B9B9C1">  tags </span><span style="color:#A89BFF">=</span><span style="color:#B9B9C1"> [</span><span style="color:#7CC7F2">"example/db:test"</span><span style="color:#B9B9C1">]</span></span>
+<span class="line"><span style="color:#B9B9C1">  project_id </span><span style="color:#A89BFF">=</span><span style="color:#7CC7F2"> "&#x3C;db-project-id>"</span></span>
+<span class="line"><span style="color:#B9B9C1">}</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><h3 id="save-images-to-depot-registry">Save images to Depot Registry<a class="ha" href="#save-images-to-depot-registry" aria-label="Link to this section">#</a></h3><p>Use the <code class="nb">--save</code> flag to store the built image in <a class="tl" href="docs-registry-overview.html">Depot Registry</a> for later use. For example:</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> bake</span><span style="color:#A89BFF"> -f</span><span style="color:#B9B9C1"> docker-bake.hcl</span><span style="color:#B9B9C1"> app</span><span style="color:#A89BFF"> --save</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>Depot saves the image in Depot Registry with a <code>&lt;build-id&gt;-&lt;target-name&gt;</code> tag.</p>
+<p>To add a custom tag, use the <code class="nb">--save-tag</code> flag. For example:</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> bake</span><span style="color:#A89BFF"> -f</span><span style="color:#B9B9C1"> docker-bake.hcl</span><span style="color:#B9B9C1"> app</span><span style="color:#A89BFF"> --save</span><span style="color:#A89BFF"> --save-tag</span><span style="color:#B9B9C1"> v1.0.0</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>Depot appends the target name to the prefix you provide (<code>&lt;custom-tag&gt;-&lt;target-name&gt;</code>) and saves the image in Depot Registry. For the preceding example, the tag would be <code class="nb">v1.0.0-app</code>.</p>
+<p>To save the image in Depot Registry and also push its configured tags, use the <code class="nb">--push</code> flag. You need to authenticate to the destination registry before running the command. This example pushes <code class="nb">example/app:test</code> to Docker Hub:</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> bake</span><span style="color:#A89BFF"> -f</span><span style="color:#B9B9C1"> docker-bake.hcl</span><span style="color:#B9B9C1"> app</span><span style="color:#A89BFF"> --save</span><span style="color:#A89BFF"> --push</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>To build and save every target in the <code class="nb">default</code> group, run the command without a target name. For example:</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> bake</span><span style="color:#A89BFF"> -f</span><span style="color:#B9B9C1"> docker-bake.hcl</span><span style="color:#A89BFF"> --save</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>For the preceding example, Depot builds <code class="nb">app</code> and <code class="nb">db</code> and saves their images with <code class="nb">&lt;build-id&gt;-app</code> and <code class="nb">&lt;build-id&gt;-db</code> tags.</p>
+<p>For details about configured tags and output settings, see <a class="tl" href="docs-container-builds-how-to-guides-docker-bake.html#using-the-depot-registry-with-bake">Using the Depot Registry with bake</a>.</p>
+<h3 id="docker-compose-support">Docker Compose support<a class="ha" href="#docker-compose-support" aria-label="Link to this section">#</a></h3><p>Depot supports using bake to build <a class="tl" href="https://depot.dev/blog/depot-with-docker-compose">Docker Compose</a> files.</p>
+<p>To use <code class="nb">depot bake</code> with a Docker Compose file, you can specify the file with the <code class="nb">-f</code> flag:</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> bake</span><span style="color:#A89BFF"> -f</span><span style="color:#B9B9C1"> docker-compose.yml</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>Compose files have special extensions prefixed with <code class="nb">x-</code> to give additional information to the build process.</p>
+<p>In this example, the <code class="nb">x-bake</code> extension is used to specify the tags for each service and the <code class="nb">x-depot</code> extension is used to specify different project IDs for each.</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">services</span><span style="color:#B9B9C1">:</span></span>
+<span class="line"><span style="color:#ECECEF">  mydb</span><span style="color:#B9B9C1">:</span></span>
+<span class="line"><span style="color:#ECECEF">    build</span><span style="color:#B9B9C1">:</span></span>
+<span class="line"><span style="color:#ECECEF">      dockerfile</span><span style="color:#B9B9C1">: </span><span style="color:#B9B9C1">./Dockerfile.db</span></span>
+<span class="line"><span style="color:#ECECEF">      x-bake</span><span style="color:#B9B9C1">:</span></span>
+<span class="line"><span style="color:#ECECEF">        tags</span><span style="color:#B9B9C1">:</span></span>
+<span class="line"><span style="color:#B9B9C1">          - </span><span style="color:#B9B9C1">ghcr.io/myorg/mydb:latest</span></span>
+<span class="line"><span style="color:#B9B9C1">          - </span><span style="color:#B9B9C1">ghcr.io/myorg/mydb:v1.0.0</span></span>
+<span class="line"><span style="color:#ECECEF">      x-depot</span><span style="color:#B9B9C1">:</span></span>
+<span class="line"><span style="color:#ECECEF">        project-id</span><span style="color:#B9B9C1">: </span><span style="color:#A89BFF">1234567890</span></span>
+<span class="line"><span style="color:#ECECEF">  myapp</span><span style="color:#B9B9C1">:</span></span>
+<span class="line"><span style="color:#ECECEF">    build</span><span style="color:#B9B9C1">:</span></span>
+<span class="line"><span style="color:#ECECEF">      dockerfile</span><span style="color:#B9B9C1">: </span><span style="color:#B9B9C1">./Dockerfile.app</span></span>
+<span class="line"><span style="color:#ECECEF">      x-bake</span><span style="color:#B9B9C1">:</span></span>
+<span class="line"><span style="color:#ECECEF">        tags</span><span style="color:#B9B9C1">:</span></span>
+<span class="line"><span style="color:#B9B9C1">          - </span><span style="color:#B9B9C1">ghcr.io/myorg/myapp:latest</span></span>
+<span class="line"><span style="color:#B9B9C1">          - </span><span style="color:#B9B9C1">ghcr.io/myorg/myapp:v1.0.0</span></span>
+<span class="line"><span style="color:#ECECEF">      x-depot</span><span style="color:#B9B9C1">:</span></span>
+<span class="line"><span style="color:#ECECEF">        project-id</span><span style="color:#B9B9C1">: </span><span style="color:#A89BFF">9876543210</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><h3 id="flags-for-bake">Flags for <code class="nb">bake</code><a class="ha" href="#flags-for-bake" aria-label="Link to this section">#</a></h3><p>This command accepts all the command line flags as Docker&#39;s <code class="nb">docker buildx bake</code> command.</p>
+<div class="tw"><table class="t2"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><code class="nb">build-platform</code></td><td>Run builds on this platform (&quot;dynamic&quot;, &quot;linux/amd64&quot;, &quot;linux/arm64&quot;) (default &quot;dynamic&quot;)</td></tr><tr><td><code class="nb">file</code></td><td>Build definition file</td></tr><tr><td><code class="nb">help</code></td><td>Show the help doc for <code class="nb">bake</code></td></tr><tr><td><code class="nb">lint</code></td><td>Lint Dockerfiles of targets before the build</td></tr><tr><td><code class="nb">lint-fail-on</code></td><td>Set the lint severity that fails the build (&quot;info&quot;, &quot;warn&quot;, &quot;error&quot;, &quot;none&quot;) (default &quot;error&quot;)</td></tr><tr><td><code class="nb">load</code></td><td>Shorthand for &quot;--set=*.output=type=docker&quot;</td></tr><tr><td><code class="nb">metadata-file</code></td><td>Write build result metadata to the file</td></tr><tr><td><code class="nb">no-cache</code></td><td>Do not use cache when building the image</td></tr><tr><td><code class="nb">print</code></td><td>Print the options without building</td></tr><tr><td><code class="nb">progress</code></td><td>Set type of progress output (&quot;auto&quot;, &quot;plain&quot;, &quot;tty&quot;). Use plain to show container output (default &quot;auto&quot;)</td></tr><tr><td><code class="nb">project</code></td><td>Depot project ID</td></tr><tr><td><code class="nb">provenance</code></td><td>Shorthand for &quot;--set=*.attest=type=provenance&quot;</td></tr><tr><td><code class="nb">pull</code></td><td>Always attempt to pull all referenced images</td></tr><tr><td><code class="nb">push</code></td><td>Shorthand for &quot;--set=*.output=type=registry&quot;</td></tr><tr><td><code class="nb">save</code></td><td>Saves the build to the Depot Registry</td></tr><tr><td><code class="nb">save-tag</code></td><td>Saves the tag prepended to each target to the Depot Registry</td></tr><tr><td><code class="nb">sbom</code></td><td>Shorthand for &quot;--set=*.attest=type=sbom&quot;</td></tr><tr><td><code class="nb">sbom-dir</code></td><td>Directory to store SBOM attestations</td></tr><tr><td><code class="nb">set</code></td><td>Override target value (e.g., &quot;targetpattern.key=value&quot;)</td></tr><tr><td><code class="nb">token</code></td><td>Depot token (<a class="tl" href="docs-cli-authentication.html">authentication docs</a>)</td></tr></tbody></table></div><h2 id="depot-build"><code class="nb">depot build</code><a class="ha" href="#depot-build" aria-label="Link to this section">#</a></h2><p>Runs a Docker build using Depot&#39;s remote builder infrastructure.</p>
+<p>By default, <code class="nb">depot build</code> will leave the built image in the remote builder cache. If you would like to download the image to your local Docker daemon (for instance, to <code class="nb">docker run</code> the result), you can use the <code class="nb">--load</code> flag. In some cases it is more efficient to load from the registry, so this may result in the build getting saved to the Depot Registry.</p>
+<p>Alternatively, to push the image to a remote registry directly from the builder instance, you can use the <code class="nb">--push</code> flag.</p>
+<p><strong>Example</strong></p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#77777F"># Build remotely</span></span>
+<span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> build</span><span style="color:#A89BFF"> -t</span><span style="color:#B9B9C1"> repo/image:tag</span><span style="color:#B9B9C1"> .</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#77777F"># Build remotely, download the container locally</span></span>
+<span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> build</span><span style="color:#A89BFF"> -t</span><span style="color:#B9B9C1"> repo/image:tag</span><span style="color:#B9B9C1"> .</span><span style="color:#A89BFF"> --load</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#77777F"># Lint your dockerfile</span></span>
+<span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> build</span><span style="color:#A89BFF"> -t</span><span style="color:#B9B9C1"> repo/image:tag</span><span style="color:#B9B9C1"> .</span><span style="color:#A89BFF"> --lint</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#77777F"># Build remotely, push to a registry</span></span>
+<span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> build</span><span style="color:#A89BFF"> -t</span><span style="color:#B9B9C1"> repo/image:tag</span><span style="color:#B9B9C1"> .</span><span style="color:#A89BFF"> --push</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><h3 id="flags-for-build">Flags for <code class="nb">build</code><a class="ha" href="#flags-for-build" aria-label="Link to this section">#</a></h3><p>This command accepts all the command line flags as Docker&#39;s <code class="nb">docker buildx build</code> command.</p>
+<div class="tw"><table class="t2"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><code class="nb">add-host</code></td><td>Add a custom host-to-IP mapping (format: &quot;host:ip&quot;)</td></tr><tr><td><code class="nb">allow</code></td><td>Allow extra privileged entitlement (e.g., &quot;network.host&quot;, &quot;security.insecure&quot;)</td></tr><tr><td><code class="nb">attest</code></td><td>Attestation parameters (format: &quot;type=sbom,generator=image&quot;)</td></tr><tr><td><code class="nb">build-arg</code></td><td>Set build-time variables</td></tr><tr><td><code class="nb">build-context</code></td><td>Additional build contexts (e.g., name=path)</td></tr><tr><td><code class="nb">build-platform</code></td><td>Run builds on this platform (&quot;dynamic&quot;, &quot;linux/amd64&quot;, &quot;linux/arm64&quot;) (default &quot;dynamic&quot;)</td></tr><tr><td><code class="nb">cache-from</code></td><td>External cache sources (e.g., &quot;user/app:cache&quot;, &quot;type=local,src=path/to/dir&quot;)</td></tr><tr><td><code class="nb">cache-to</code></td><td>Cache export destinations (e.g., &quot;user/app:cache&quot;, &quot;type=local,dest=path/to/dir&quot;)</td></tr><tr><td><code class="nb">cgroup-parent</code></td><td>Optional parent cgroup for the container</td></tr><tr><td><code class="nb">file</code></td><td>Name of the Dockerfile (default: &quot;PATH/Dockerfile&quot;)</td></tr><tr><td><code class="nb">help</code></td><td>Show help doc for <code class="nb">build</code></td></tr><tr><td><code class="nb">iidfile</code></td><td>Write the image ID to the file</td></tr><tr><td><code class="nb">label</code></td><td>Set metadata for an image</td></tr><tr><td><code class="nb">lint</code></td><td>Lint Dockerfile before the build</td></tr><tr><td><code class="nb">lint-fail-on</code></td><td>Set the lint severity that fails the build (&quot;info&quot;, &quot;warn&quot;, &quot;error&quot;, &quot;none&quot;) (default &quot;error&quot;)</td></tr><tr><td><code class="nb">load</code></td><td>Shorthand for &quot;--output=type=docker&quot;</td></tr><tr><td><code class="nb">metadata-file</code></td><td>Write build result metadata to the file</td></tr><tr><td><code class="nb">network</code></td><td>Set the networking mode for the &quot;RUN&quot; instructions during build (default &quot;default&quot;)</td></tr><tr><td><code class="nb">no-cache</code></td><td>Do not use cache when building the image</td></tr><tr><td><code class="nb">no-cache-filter</code></td><td>Do not cache specified stages</td></tr><tr><td><code class="nb">output</code></td><td>Output destination (format: &quot;type=local,dest=path&quot;)</td></tr><tr><td><code class="nb">platform</code></td><td>Set target platform for build</td></tr><tr><td><code class="nb">progress</code></td><td>Set type of progress output (&quot;auto&quot;, &quot;plain&quot;, &quot;tty&quot;). Use plain to show container output (default &quot;auto&quot;)</td></tr><tr><td><code class="nb">project</code></td><td>Depot project ID</td></tr><tr><td><code class="nb">provenance</code></td><td>Shorthand for &quot;--attest=type=provenance&quot;</td></tr><tr><td><code class="nb">pull</code></td><td>Always attempt to pull all referenced images</td></tr><tr><td><code class="nb">push</code></td><td>Shorthand for &quot;--output=type=registry&quot;</td></tr><tr><td><code class="nb">quiet</code></td><td>Suppress the build output and print image ID on success</td></tr><tr><td><code class="nb">save</code></td><td>Saves the build to the Depot Registry</td></tr><tr><td><code class="nb">save-tag</code></td><td>Saves the tag provided to the Depot Registry</td></tr><tr><td><code class="nb">sbom</code></td><td>Shorthand for &quot;--attest=type=sbom&quot;</td></tr><tr><td><code class="nb">sbom-dir</code></td><td>Directory to store SBOM attestations</td></tr><tr><td><code class="nb">secret</code></td><td>Secret to expose to the build (format: &quot;id=mysecret[,src=/local/secret]&quot;)</td></tr><tr><td><code class="nb">shm-size</code></td><td>Size of &quot;/dev/shm&quot;</td></tr><tr><td><code class="nb">ssh</code></td><td>SSH agent socket or keys to expose to the build</td></tr><tr><td><code class="nb">tag</code></td><td>Name and optionally a tag (format: &quot;name:tag&quot;)</td></tr><tr><td><code class="nb">target</code></td><td>Set the target build stage to build</td></tr><tr><td><code class="nb">token</code></td><td>Depot token</td></tr><tr><td><code class="nb">ulimit</code></td><td>Ulimit options (default [])</td></tr></tbody></table></div><h3 id="depot-build-cancel"><code class="nb">depot build cancel</code><a class="ha" href="#depot-build-cancel" aria-label="Link to this section">#</a></h3><p>Request cancellation of one or more builds. This requires an
+<a class="tl" href="docs-cli-authentication.html#organization-tokens">organization API token</a> in <code class="nb">DEPOT_TOKEN</code> or <code class="nb">--token</code>.
+Project tokens, read-only organization tokens, stored login tokens, and CI OIDC credentials cannot cancel builds.</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> build</span><span style="color:#B9B9C1"> cancel</span><span style="color:#8E8E97"> &#x3C;build-id></span><span style="color:#8E8E97"> &#x3C;another-build-id></span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>Cancellation is asynchronous: a successful request doesn&#39;t mean execution has stopped. Already finished builds are
+successful no-ops. Each selected build has its own result; any failed request makes the command exit with an error.</p>
+<p>To select running builds, explicitly supply both <code class="nb">--all-running</code> and <code class="nb">--project</code>. Preview the selection before cancelling:</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> build</span><span style="color:#B9B9C1"> cancel</span><span style="color:#A89BFF"> --project</span><span style="color:#8E8E97"> &#x3C;project-id></span><span style="color:#A89BFF"> --all-running</span><span style="color:#A89BFF"> --dry-run</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>Bulk cancellation previews the selected IDs and asks for confirmation. Use <code class="nb">--yes</code> for scripts:</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> build</span><span style="color:#B9B9C1"> cancel</span><span style="color:#A89BFF"> --project</span><span style="color:#8E8E97"> &#x3C;project-id></span><span style="color:#A89BFF"> --all-running</span><span style="color:#A89BFF"> --yes</span><span style="color:#A89BFF"> --output</span><span style="color:#B9B9C1"> json</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>Bulk selection reads all pages before requesting cancellation. Builds started after selection are excluded.
+<code class="nb">--output json</code> is also available when supplying individual build IDs.</p>
+<h2 id="depot-cache"><code class="nb">depot cache</code><a class="ha" href="#depot-cache" aria-label="Link to this section">#</a></h2><p>Interact with the cache associated with a Depot project. The <code class="nb">cache</code> command consists of subcommands for each operation.</p>
+<h3 id="depot-cache-reset"><code class="nb">depot cache reset</code><a class="ha" href="#depot-cache-reset" aria-label="Link to this section">#</a></h3><p>Reset the cache of the Depot project to force a new empty cache volume to be created.</p>
+<p><strong>Example</strong></p>
+<p>Reset the cache of the current project ID in the root <code class="nb">depot.json</code></p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> cache</span><span style="color:#B9B9C1"> reset</span><span style="color:#B9B9C1"> .</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>Reset the cache of a specific project ID</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> cache</span><span style="color:#B9B9C1"> reset</span><span style="color:#A89BFF"> --project</span><span style="color:#A89BFF"> 12345678910</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><h2 id="depot-cargo"><code class="nb">depot cargo</code><a class="ha" href="#depot-cargo" aria-label="Link to this section">#</a></h2><p>Run any Cargo command with Depot Cache configured as the remote
+<a class="tl" href="https://github.com/mozilla/sccache"><code class="nb">sccache</code></a> backend. Install <code class="nb">sccache</code> and authenticate with <code class="nb">depot login</code> before
+using this command.</p>
+<p>All arguments other than <code class="nb">--org</code> are passed directly to Cargo:</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> cargo</span><span style="color:#B9B9C1"> build</span><span style="color:#A89BFF"> --release</span></span>
+<span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> cargo</span><span style="color:#B9B9C1"> test</span><span style="color:#A89BFF"> --workspace</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>If you belong to multiple organizations, select the cache namespace with <code class="nb">--org</code>:</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> cargo</span><span style="color:#A89BFF"> --org</span><span style="color:#8E8E97"> &#x3C;organization-id></span><span style="color:#B9B9C1"> build</span><span style="color:#A89BFF"> --release</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><h2 id="depot-configure-docker"><code class="nb">depot configure-docker</code><a class="ha" href="#depot-configure-docker" aria-label="Link to this section">#</a></h2><p>Configure Docker to use Depot&#39;s remote builder infrastructure. This command installs Depot as a Docker CLI plugin (i.e., <code class="nb">docker depot ...</code>), sets the Depot plugin as the default Docker builder (i.e., <code class="nb">docker build</code>), and activates a buildx driver (i.e. <code class="nb">docker buildx buildx ...</code>).</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> configure-docker</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>If you want to uninstall the plugin, you can specify the <code class="nb">--uninstall</code> flag.</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> configure-docker</span><span style="color:#A89BFF"> --uninstall</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><h2 id="depot-gocache"><code class="nb">depot gocache</code><a class="ha" href="#depot-gocache" aria-label="Link to this section">#</a></h2><p>Configure Go tools to use Depot Cache. The Go tools will use the remote cache service to store and retrieve build artifacts.</p>
+<p><em>Note: This requires Go 1.24 or later.</em></p>
+<p>Set the environment variable <code class="nb">GOCACHEPROG</code> to <code class="nb">depot gocache</code> to configure Go to use Depot Cache.</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#A89BFF">export</span><span style="color:#B9B9C1"> GOCACHEPROG</span><span style="color:#A89BFF">=</span><span style="color:#7CC7F2">'depot gocache'</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>Next, run your Go build commands as usual.</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">go</span><span style="color:#B9B9C1"> build</span><span style="color:#B9B9C1"> ./...</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>To set verbose output, add the --verbose option:</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#A89BFF">export</span><span style="color:#B9B9C1"> GOCACHEPROG</span><span style="color:#A89BFF">=</span><span style="color:#7CC7F2">'depot gocache --verbose'</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>To clean the cache, you can use the typical <code class="nb">go clean</code> workflow:</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">go</span><span style="color:#B9B9C1"> clean</span><span style="color:#A89BFF"> -cache</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>If you are in multiple Depot organizations and want to specify the organization, you can use the <code class="nb">--organization</code> flag.</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#A89BFF">export</span><span style="color:#B9B9C1"> GOCACHEPROG</span><span style="color:#A89BFF">=</span><span style="color:#7CC7F2">'depot gocache --organization ORG_ID'</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><h2 id="depot-init"><code class="nb">depot init</code><a class="ha" href="#depot-init" aria-label="Link to this section">#</a></h2><p>Initialize an existing Depot project in the current directory. The CLI will display an interactive list of your Depot projects for you to choose from, then write a <code class="nb">depot.json</code> file in the current directory with the contents <code>{&quot;id&quot;: &quot;PROJECT_ID&quot;}</code>.</p>
+<p><strong>Example</strong></p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> init</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><h2 id="depot-list"><code class="nb">depot list</code><a class="ha" href="#depot-list" aria-label="Link to this section">#</a></h2><p>Interact with Depot builds.</p>
+<h2 id="depot-list-builds"><code class="nb">depot list builds</code><a class="ha" href="#depot-list-builds" aria-label="Link to this section">#</a></h2><p>Display the latest Depot builds for a project. By default the command runs an interactive listing of depot builds showing status and build duration.</p>
+<p>To exit type <code class="nb">q</code> or <code class="nb">ctrl+c</code></p>
+<p><strong>Example</strong></p>
+<p>List builds for the project in the current directory.</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> list</span><span style="color:#B9B9C1"> builds</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p><strong>Example</strong></p>
+<p>List builds for a specific project ID</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> list</span><span style="color:#B9B9C1"> builds</span><span style="color:#A89BFF"> --project</span><span style="color:#A89BFF"> 12345678910</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p><strong>Example</strong></p>
+<p>The list command can output build information to stdout with the <code class="nb">--output</code> option. It supports <code class="nb">json</code> and <code class="nb">csv</code>.</p>
+<p>Output builds in JSON for the project in the current directory.</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> list</span><span style="color:#B9B9C1"> builds</span><span style="color:#A89BFF"> --output</span><span style="color:#B9B9C1"> json</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><h2 id="depot-projects-create"><code class="nb">depot projects create</code><a class="ha" href="#depot-projects-create" aria-label="Link to this section">#</a></h2><p>Create a new project in your Depot organization.</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> projects</span><span style="color:#B9B9C1"> create</span><span style="color:#7CC7F2"> "your-project-name"</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>Projects will be created with the default region <code class="nb">us-east-1</code> and cache storage policy of 50 GB per architecture. You can specify a different region and cache storage policy using the <code class="nb">--region</code> and <code class="nb">--cache-storage-policy</code> flags.</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> projects</span><span style="color:#B9B9C1"> create</span><span style="color:#A89BFF"> --region</span><span style="color:#B9B9C1"> eu-central-1</span><span style="color:#A89BFF"> --cache-storage-policy</span><span style="color:#A89BFF"> 100</span><span style="color:#7CC7F2"> "your-project-name"</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>If you are in more than one organization, you can specify the ID of the organization you want the project to be created in using the <code class="nb">--organization</code> flag.</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> projects</span><span style="color:#B9B9C1"> create</span><span style="color:#A89BFF"> --organization</span><span style="color:#8E8E97"> &#x3C;org-id></span><span style="color:#7CC7F2"> "your-project-name"</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><h3 id="flags-for-create">Flags for <code class="nb">create</code><a class="ha" href="#flags-for-create" aria-label="Link to this section">#</a></h3><p>Additional flags that can be used with this command.</p>
+<div class="tw"><table class="t2"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><code class="nb">organization</code></td><td>Depot organization ID</td></tr><tr><td><code class="nb">region</code></td><td>Build data will be stored in the chosen region (default &quot;us-east-1&quot;)</td></tr><tr><td><code class="nb">cache-storage-policy</code></td><td>Build cache to keep per architecture in GB, 25 to 1000 for Depot-hosted projects (default 50)</td></tr><tr><td><code class="nb">cache-policy-keep-days</code></td><td>Build cache retention in days, 1 to 30 (default 14; 0 uses the default)</td></tr><tr><td><code class="nb">max-concurrent-builds</code></td><td>Positive maximum concurrent builds per builder instance before autoscaling</td></tr><tr><td><code class="nb">token</code></td><td>Depot token</td></tr></tbody></table></div><h2 id="depot-projects-delete"><code class="nb">depot projects delete</code><a class="ha" href="#depot-projects-delete" aria-label="Link to this section">#</a></h2><p>Delete a project from your Depot organization. This permanently removes the project and all associated build data.</p>
+<p><strong>Note: Only organization admins can delete projects.</strong></p>
+<p><strong>Example</strong></p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> projects</span><span style="color:#B9B9C1"> delete</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>You can also use the <code class="nb">--project-id</code> flag to specify the project ID:</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> projects</span><span style="color:#B9B9C1"> delete</span><span style="color:#A89BFF"> --project-id</span><span style="color:#8E8E97"> &#x3C;project-id></span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><h3 id="flags-for-delete">Flags for <code class="nb">delete</code><a class="ha" href="#flags-for-delete" aria-label="Link to this section">#</a></h3><p>Additional flags that can be used with this command.</p>
+<div class="tw"><table class="t2"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><code class="nb">project-id</code></td><td>Depot project ID</td></tr><tr><td><code class="nb">yes</code></td><td>Confirm deletion, skip the confirmation prompt</td></tr><tr><td><code class="nb">token</code></td><td>Depot token</td></tr></tbody></table></div><h2 id="depot-projects-get"><code class="nb">depot projects get</code><a class="ha" href="#depot-projects-get" aria-label="Link to this section">#</a></h2><p>Display the details and configuration of a Depot project.</p>
+<p>This command requires an <a class="tl" href="docs-cli-authentication.html#organization-tokens">organization token</a>. User tokens from <code class="nb">depot login</code> do not work. Create one in <strong>Organization Settings &gt; API Tokens</strong> and pass it with <code class="nb">--token</code> or set <code class="nb">DEPOT_TOKEN</code>.</p>
+<p>If no project ID is provided, the command uses <code class="nb">DEPOT_PROJECT_ID</code> or the project configured in <code class="nb">depot.json</code> in the current
+directory.</p>
+<p><strong>Example</strong></p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> projects</span><span style="color:#B9B9C1"> get</span><span style="color:#A89BFF"> --token</span><span style="color:#8E8E97"> &#x3C;organization-token></span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>You can pass a project ID as an argument, and use <code class="nb">--output json</code> for machine-readable output:</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> projects</span><span style="color:#B9B9C1"> get</span><span style="color:#8E8E97"> &#x3C;project-id></span><span style="color:#A89BFF"> --output</span><span style="color:#B9B9C1"> json</span><span style="color:#A89BFF"> --token</span><span style="color:#8E8E97"> &#x3C;organization-token></span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><h3 id="flags-for-get">Flags for <code class="nb">get</code><a class="ha" href="#flags-for-get" aria-label="Link to this section">#</a></h3><p>Additional flags that can be used with this command.</p>
+<div class="tw"><table class="t2"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><code class="nb">project-id</code></td><td>Depot project ID</td></tr><tr><td><code class="nb">output</code></td><td>Output format (<code class="nb">json</code>)</td></tr><tr><td><code class="nb">token</code></td><td>Organization token (or set <code class="nb">DEPOT_TOKEN</code>)</td></tr></tbody></table></div><h2 id="depot-projects-list"><code class="nb">depot projects list</code><a class="ha" href="#depot-projects-list" aria-label="Link to this section">#</a></h2><p>Display an interactive listing of current Depot projects. Selecting a specific project will display the latest builds.
+To return from the latest builds to projects, press <code class="nb">ESC</code>.</p>
+<p>To exit type <code class="nb">q</code> or <code class="nb">ctrl+c</code></p>
+<p><strong>Example</strong></p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> projects</span><span style="color:#B9B9C1"> list</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><h2 id="depot-list-projects"><code class="nb">depot list projects</code><a class="ha" href="#depot-list-projects" aria-label="Link to this section">#</a></h2><p>An alternate entry point for <a class="tl" href="#depot-projects-list"><code class="nb">depot projects list</code></a>. Use <code class="nb">--output json</code> or <code class="nb">--output csv</code> for
+non-interactive output:</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> list</span><span style="color:#B9B9C1"> projects</span><span style="color:#A89BFF"> --output</span><span style="color:#B9B9C1"> json</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><h2 id="depot-projects-update"><code class="nb">depot projects update</code><a class="ha" href="#depot-projects-update" aria-label="Link to this section">#</a></h2><p>Update the name, region, cache storage policy, or autoscaling of a Depot project. Only the values you pass as flags are
+changed. Supply at least one of <code class="nb">--name</code>, <code class="nb">--region</code>, <code class="nb">--cache-storage-policy</code>, <code class="nb">--max-concurrent-builds</code>, or
+<code class="nb">--disable-autoscaling</code>.</p>
+<p>This command requires an <a class="tl" href="docs-cli-authentication.html#organization-tokens">organization token</a>. User tokens from <code class="nb">depot login</code> do not work. Create one in <strong>Organization Settings &gt; API Tokens</strong> and pass it with <code class="nb">--token</code> or set <code class="nb">DEPOT_TOKEN</code>.</p>
+<p>If no project ID is provided, the command uses <code class="nb">DEPOT_PROJECT_ID</code> or the project configured in <code class="nb">depot.json</code> in the current
+directory.</p>
+<p><strong>Example</strong></p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> projects</span><span style="color:#B9B9C1"> update</span><span style="color:#A89BFF"> --name</span><span style="color:#7CC7F2"> "New project name"</span><span style="color:#A89BFF"> --token</span><span style="color:#8E8E97"> &#x3C;organization-token></span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>You can pass a project ID as an argument, and use <code class="nb">--output json</code> for machine-readable output:</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> projects</span><span style="color:#B9B9C1"> update</span><span style="color:#8E8E97"> &#x3C;project-id></span><span style="color:#A89BFF"> --region</span><span style="color:#B9B9C1"> eu-central-1</span><span style="color:#A89BFF"> --output</span><span style="color:#B9B9C1"> json</span><span style="color:#A89BFF"> --token</span><span style="color:#8E8E97"> &#x3C;organization-token></span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><h3 id="flags-for-update">Flags for <code class="nb">update</code><a class="ha" href="#flags-for-update" aria-label="Link to this section">#</a></h3><p>Additional flags that can be used with this command.</p>
+<div class="tw"><table class="t2"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><code class="nb">project-id</code></td><td>Depot project ID</td></tr><tr><td><code class="nb">name</code></td><td>Project name</td></tr><tr><td><code class="nb">region</code></td><td>Build data storage region</td></tr><tr><td><code class="nb">cache-storage-policy</code></td><td>Build cache to keep per architecture in GB, 25 to 1000 for Depot-hosted projects</td></tr><tr><td><code class="nb">max-concurrent-builds</code></td><td>Positive maximum concurrent builds per builder instance before autoscaling</td></tr><tr><td><code class="nb">disable-autoscaling</code></td><td>Disable project autoscaling; cannot be combined with <code class="nb">--max-concurrent-builds</code></td></tr><tr><td><code class="nb">output</code></td><td>Output format (<code class="nb">json</code>)</td></tr><tr><td><code class="nb">token</code></td><td>Organization token (or set <code class="nb">DEPOT_TOKEN</code>)</td></tr></tbody></table></div><h2 id="depot-projects-trust-policy"><code class="nb">depot projects trust-policy</code><a class="ha" href="#depot-projects-trust-policy" aria-label="Link to this section">#</a></h2><p>Manage the CI providers allowed to authenticate to a project. These commands require an
+<a class="tl" href="docs-cli-authentication.html#organization-tokens">organization API token</a>, passed through <code class="nb">DEPOT_TOKEN</code> or <code class="nb">--token</code>.
+Select the project with <code class="nb">--project-id</code>, <code class="nb">DEPOT_PROJECT_ID</code>, or <code class="nb">depot.json</code>. Add <code class="nb">--output json</code> for structured output.</p>
+<h3 id="depot-projects-trust-policy-list"><code>depot projects trust-policy list</code><a class="ha" href="#depot-projects-trust-policy-list" aria-label="Link to this section">#</a></h3><p>List one page of policies. <code class="nb">--page-size</code> accepts 1–250 and defaults to 250. Pass the returned <code class="nb">nextPageToken</code> as
+<code class="nb">--page-token</code> to continue. Use <code class="nb">--provider</code> to filter by <code class="nb">github</code>, <code class="nb">gitlab</code>, <code class="nb">circleci</code>, or <code class="nb">buildkite</code>.</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> projects</span><span style="color:#B9B9C1"> trust-policy</span><span style="color:#B9B9C1"> list</span><span style="color:#A89BFF"> --project-id</span><span style="color:#8E8E97"> &#x3C;project-id></span><span style="color:#A89BFF"> --output</span><span style="color:#B9B9C1"> json</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><h3 id="depot-projects-trust-policy-add"><code>depot projects trust-policy add</code><a class="ha" href="#depot-projects-trust-policy-add" aria-label="Link to this section">#</a></h3><p>Add a policy with <code class="nb">--provider</code> and its required identity flags:</p>
+<div class="tw"><table><thead><tr><th>Provider</th><th>Required flags</th><th>Optional restriction</th></tr></thead><tbody><tr><td><code class="nb">github</code></td><td><code class="nb">--repository-owner</code>, <code class="nb">--repository</code></td><td><code class="nb">--allow-public-pull-requests</code> allows public pull requests from forks.</td></tr><tr><td><code class="nb">gitlab</code></td><td><code class="nb">--namespace-id</code>, <code class="nb">--gitlab-project-id</code></td><td><code class="nb">--protected-refs-only</code> restricts authentication to protected refs.</td></tr><tr><td><code class="nb">circleci</code></td><td><code class="nb">--organization-uuid</code>, <code class="nb">--project-uuid</code></td><td>None.</td></tr><tr><td><code class="nb">buildkite</code></td><td><code class="nb">--organization-slug</code>, <code class="nb">--pipeline-slug</code></td><td>None.</td></tr></tbody></table></div><p>For example, allow a GitLab project to authenticate only from protected refs:</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> projects</span><span style="color:#B9B9C1"> trust-policy</span><span style="color:#B9B9C1"> add</span><span style="color:#A89BFF"> --project-id</span><span style="color:#8E8E97"> &#x3C;depot-project-id></span><span style="color:#A89BFF"> --provider</span><span style="color:#B9B9C1"> gitlab</span><span style="color:#B9B9C1"> \</span></span>
+<span class="line"><span style="color:#A89BFF">  --namespace-id</span><span style="color:#8E8E97"> &#x3C;numeric-namespace-id></span><span style="color:#A89BFF"> --gitlab-project-id</span><span style="color:#8E8E97"> &#x3C;numeric-gitlab-project-id></span><span style="color:#A89BFF"> --protected-refs-only</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>The GitLab project ID is separate from the Depot project ID. Adding an existing policy returns its saved settings without
+changing its restrictions; use <code class="nb">update</code> to change them.</p>
+<h3 id="depot-projects-trust-policy-update"><code>depot projects trust-policy update</code><a class="ha" href="#depot-projects-trust-policy-update" aria-label="Link to this section">#</a></h3><p>Change a GitHub or GitLab policy&#39;s restrictions. Only explicitly supplied flags change. Supply <code class="nb">false</code> to remove a
+restriction, for example:</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> projects</span><span style="color:#B9B9C1"> trust-policy</span><span style="color:#B9B9C1"> update</span><span style="color:#8E8E97"> &#x3C;trust-policy-id></span><span style="color:#A89BFF"> --project-id</span><span style="color:#8E8E97"> &#x3C;project-id></span><span style="color:#A89BFF"> --protected-refs-only=false</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>Use <code>--allow-public-pull-requests=true|false</code> for GitHub. Provider identities cannot be edited; add a new policy and remove
+the old one instead.</p>
+<h3 id="depot-projects-trust-policy-remove"><code>depot projects trust-policy remove</code><a class="ha" href="#depot-projects-trust-policy-remove" aria-label="Link to this section">#</a></h3><p>Revoke a policy&#39;s authorization to authenticate to the project. <code class="nb">rm</code> is an alias for <code class="nb">remove</code>.</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> projects</span><span style="color:#B9B9C1"> trust-policy</span><span style="color:#B9B9C1"> remove</span><span style="color:#8E8E97"> &#x3C;trust-policy-id></span><span style="color:#A89BFF"> --project-id</span><span style="color:#8E8E97"> &#x3C;project-id></span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><h2 id="depot-image-list"><code class="nb">depot image list</code><a class="ha" href="#depot-image-list" aria-label="Link to this section">#</a></h2><p>List images saved in a project&#39;s Depot Registry. In a terminal, the command opens an interactive table. When output
+is redirected, it defaults to CSV.</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> image</span><span style="color:#B9B9C1"> list</span><span style="color:#A89BFF"> --project</span><span style="color:#8E8E97"> &#x3C;project-id></span></span>
+<span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> image</span><span style="color:#B9B9C1"> list</span><span style="color:#A89BFF"> --project</span><span style="color:#8E8E97"> &#x3C;project-id></span><span style="color:#A89BFF"> --output</span><span style="color:#B9B9C1"> json</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><div class="tw"><table class="t2"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><code class="nb">output</code></td><td>Non-interactive output format (<code class="nb">json</code> or <code class="nb">csv</code>)</td></tr><tr><td><code class="nb">project</code></td><td>Depot project ID</td></tr><tr><td><code class="nb">token</code></td><td>Depot API token</td></tr></tbody></table></div><h2 id="depot-image-rm"><code class="nb">depot image rm</code><a class="ha" href="#depot-image-rm" aria-label="Link to this section">#</a></h2><p>Delete one or more images from the Depot Registry by tag. The aliases <code class="nb">remove</code> and <code class="nb">delete</code> are also available.</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> image</span><span style="color:#B9B9C1"> rm</span><span style="color:#A89BFF"> --project</span><span style="color:#8E8E97"> &#x3C;project-id></span><span style="color:#B9B9C1"> app:old</span><span style="color:#B9B9C1"> app:staging</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><div class="tw"><table class="t2"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><code class="nb">project</code></td><td>Depot project ID</td></tr><tr><td><code class="nb">token</code></td><td>Depot API token</td></tr></tbody></table></div><h2 id="depot-pull"><code class="nb">depot pull</code><a class="ha" href="#depot-pull" aria-label="Link to this section">#</a></h2><p>Pull an image from the Depot Registry by build ID in a project.</p>
+<p><strong>Example</strong></p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> pull</span><span style="color:#A89BFF"> --project</span><span style="color:#8E8E97"> &#x3C;project-id></span><span style="color:#8E8E97"> &#x3C;build-id></span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>You can also specify the tag to assign to the image using the <code class="nb">-t</code> flag.</p>
+<p><strong>Example</strong></p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> pull</span><span style="color:#A89BFF"> --project</span><span style="color:#8E8E97"> &#x3C;project-id></span><span style="color:#A89BFF"> -t</span><span style="color:#8E8E97"> &#x3C;image-name></span><span style="color:#B9B9C1">:</span><span style="color:#8E8E97">&#x3C;tag></span><span style="color:#8E8E97"> &#x3C;build-id></span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>There is also the option to pull an image for a specific platform.</p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> pull</span><span style="color:#A89BFF"> --project</span><span style="color:#8E8E97"> &#x3C;project-id></span><span style="color:#A89BFF"> --platform</span><span style="color:#B9B9C1"> linux/arm64</span><span style="color:#8E8E97"> &#x3C;build-id></span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><h3 id="flags-for-pull">Flags for <code class="nb">pull</code><a class="ha" href="#flags-for-pull" aria-label="Link to this section">#</a></h3><p>Additional flags that can be used with this command.</p>
+<div class="tw"><table class="t2"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><code class="nb">platform</code></td><td>Pulls image for specific platform (&quot;linux/amd64&quot;, &quot;linux/arm64&quot;)</td></tr><tr><td><code class="nb">progress</code></td><td>Set type of progress output (&quot;auto&quot;, &quot;plain&quot;, &quot;tty&quot;, &quot;quiet&quot;) (default &quot;auto&quot;)</td></tr><tr><td><code class="nb">project</code></td><td>Depot project ID</td></tr><tr><td><code class="nb">tag</code></td><td>Optional tags to apply to the image</td></tr><tr><td><code class="nb">token</code></td><td>Depot token</td></tr></tbody></table></div><h2 id="depot-pull-token"><code class="nb">depot pull-token</code><a class="ha" href="#depot-pull-token" aria-label="Link to this section">#</a></h2><p>Generate a short-lived token (valid for 1 hour) to pull an image from the Depot Registry.</p>
+<p><strong>Example</strong></p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> pull-token</span><span style="color:#A89BFF"> --project</span><span style="color:#8E8E97"> &#x3C;project-id></span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>You can also specify a build ID to generate a token for a specific build.</p>
+<p><strong>Example</strong></p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> pull-token</span><span style="color:#A89BFF"> --project</span><span style="color:#8E8E97"> &#x3C;project-id></span><span style="color:#8E8E97"> &#x3C;build-id></span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><h3 id="flags-for-pull-token">Flags for <code class="nb">pull-token</code><a class="ha" href="#flags-for-pull-token" aria-label="Link to this section">#</a></h3><p>Additional flags that can be used with this command.</p>
+<div class="tw"><table class="t2"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><code class="nb">project</code></td><td>Depot project ID</td></tr><tr><td><code class="nb">token</code></td><td>Depot token</td></tr></tbody></table></div><h2 id="depot-push"><code class="nb">depot push</code><a class="ha" href="#depot-push" aria-label="Link to this section">#</a></h2><p>Push an image from the Depot Registry to another registry. It uses registry credentials stored in Docker when pushing to registries. If you have not already authenticated with your registry, you should do so with <code class="nb">docker login</code> before running <code class="nb">depot push</code>.</p>
+<p>Alternatively, you can specify the environment variables <code class="nb">DEPOT_PUSH_REGISTRY_USERNAME</code> and <code class="nb">DEPOT_PUSH_REGISTRY_PASSWORD</code>
+for the registry credentials. This allows you to skip the <code class="nb">docker login</code> step.</p>
+<p><strong>Example</strong></p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> push</span><span style="color:#A89BFF"> --project</span><span style="color:#8E8E97"> &#x3C;project-id></span><span style="color:#8E8E97"> &#x3C;build-id></span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>You can also specify the tag to assign to the image that is being pushed by using the <code class="nb">-t</code> flag.</p>
+<p><strong>Example</strong></p>
+<div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> push</span><span style="color:#A89BFF"> --project</span><span style="color:#8E8E97"> &#x3C;project-id></span><span style="color:#A89BFF"> -t</span><span style="color:#8E8E97"> &#x3C;image-name></span><span style="color:#B9B9C1">:</span><span style="color:#8E8E97">&#x3C;tag></span><span style="color:#8E8E97"> &#x3C;build-id></span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><h3 id="flags-for-push">Flags for <code class="nb">push</code><a class="ha" href="#flags-for-push" aria-label="Link to this section">#</a></h3><p>Additional flags that can be used with this command.</p>
+<div class="tw"><table class="t2"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td><code class="nb">progress</code></td><td>Set type of progress output (&quot;auto&quot;, &quot;plain&quot;, &quot;tty&quot;, &quot;quiet&quot;) (default &quot;auto&quot;)</td></tr><tr><td><code class="nb">project</code></td><td>Depot project ID</td></tr><tr><td><code class="nb">tag</code></td><td>Optional tags to apply to the image</td></tr><tr><td><code class="nb">token</code></td><td>Depot token</td></tr></tbody></table></div></div>
+    <div class="steps"><a class="pv" href="docs-cli-reference-depot-ci.html"><span class="mono">Previous</span><b>Depot CI</b><svg class="arr" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a><a class="nx" href="docs-cli-reference-github-actions.html"><span class="mono">Next</span><b>GitHub Actions</b><svg class="arr" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div>
+  </article>
+  <aside class="drail"><p class="mono">On this page</p><div class="otp long"><ul><li class="d2"><a href="#specifying-a-depot-project">Specifying a Depot project</a></li><li class="d2"><a href="#authentication">Authentication</a></li><li class="d3"><a href="#local-builds-with-the-cli">Local builds with the CLI</a></li><li class="d3"><a href="#build-with-the-cli-in-a-ci-environment">Build with the CLI in a CI environment</a></li><li class="d3"><a href="#the---token-flag">The --token flag</a></li><li class="d2"><a href="#depot-bake">depot bake</a></li><li class="d3"><a href="#use-different-depot-projects">Use different Depot projects</a></li><li class="d3"><a href="#save-images-to-depot-registry">Save images to Depot Registry</a></li><li class="d3"><a href="#docker-compose-support">Docker Compose support</a></li><li class="d3"><a href="#flags-for-bake">Flags for bake</a></li><li class="d2"><a href="#depot-build">depot build</a></li><li class="d3"><a href="#flags-for-build">Flags for build</a></li><li class="d3"><a href="#depot-build-cancel">depot build cancel</a></li><li class="d2"><a href="#depot-cache">depot cache</a></li><li class="d3"><a href="#depot-cache-reset">depot cache reset</a></li><li class="d2"><a href="#depot-cargo">depot cargo</a></li><li class="d2"><a href="#depot-configure-docker">depot configure-docker</a></li><li class="d2"><a href="#depot-gocache">depot gocache</a></li><li class="d2"><a href="#depot-init">depot init</a></li><li class="d2"><a href="#depot-list">depot list</a></li><li class="d2"><a href="#depot-list-builds">depot list builds</a></li><li class="d2"><a href="#depot-projects-create">depot projects create</a></li><li class="d3"><a href="#flags-for-create">Flags for create</a></li><li class="d2"><a href="#depot-projects-delete">depot projects delete</a></li><li class="d3"><a href="#flags-for-delete">Flags for delete</a></li><li class="d2"><a href="#depot-projects-get">depot projects get</a></li><li class="d3"><a href="#flags-for-get">Flags for get</a></li><li class="d2"><a href="#depot-projects-list">depot projects list</a></li><li class="d2"><a href="#depot-list-projects">depot list projects</a></li><li class="d2"><a href="#depot-projects-update">depot projects update</a></li><li class="d3"><a href="#flags-for-update">Flags for update</a></li><li class="d2"><a href="#depot-projects-trust-policy">depot projects trust-policy</a></li><li class="d3"><a href="#depot-projects-trust-policy-list">depot projects trust-policy list</a></li><li class="d3"><a href="#depot-projects-trust-policy-add">depot projects trust-policy add</a></li><li class="d3"><a href="#depot-projects-trust-policy-update">depot projects trust-policy update</a></li><li class="d3"><a href="#depot-projects-trust-policy-remove">depot projects trust-policy remove</a></li><li class="d2"><a href="#depot-image-list">depot image list</a></li><li class="d2"><a href="#depot-image-rm">depot image rm</a></li><li class="d2"><a href="#depot-pull">depot pull</a></li><li class="d3"><a href="#flags-for-pull">Flags for pull</a></li><li class="d2"><a href="#depot-pull-token">depot pull-token</a></li><li class="d3"><a href="#flags-for-pull-token">Flags for pull-token</a></li><li class="d2"><a href="#depot-push">depot push</a></li><li class="d3"><a href="#flags-for-push">Flags for push</a></li></ul><span class="tmark" aria-hidden="true"></span></div>
+    <div class="acts"><button type="button" class="cmd"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/></svg><span>Copy markdown</span></button><a href="https://github.com/depot/docs/edit/main/content/docs/cli/reference/container-builds.mdx" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10.5 2.5 3 3-8 8h-3v-3zM8.5 4.5l3 3"/></svg><span>Edit on GitHub</span></a></div>
+  </aside>
+</div>
+<dialog class="dfd" aria-label="Search the docs"><div class="fb"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 11l3.5 3.5M12.2 7.1a5.1 5.1 0 1 1-10.2 0 5.1 5.1 0 0 1 10.2 0Z"/></svg><input type="text" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false"><kbd class="mono">Esc</kbd></div><div class="fc" hidden></div><div class="fr"></div><button type="button" class="fask"><img src="docs-sherlock.png" alt="" width="40" height="40"><span></span><svg class="arr" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button><p class="sr" role="status"></p></dialog>
+<button type="button" class="askb" aria-haspopup="dialog" aria-expanded="false"><img src="docs-sherlock.png" alt="" width="40" height="40"><span class="mono">Ask AI</span></button>
+<div class="ask" role="dialog" aria-label="Sherlock" hidden><div class="ah"><img src="docs-sherlock.png" alt="" width="40" height="40"><b>Sherlock</b><button type="button" class="ac" aria-label="Copy conversation" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/></svg></button><button type="button" class="ae" aria-label="Expand chat" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5l-5 5M6.5 13.5h-4v-4M2.5 13.5l5-5"/></svg></button><button type="button" class="ax" aria-label="Close chat"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 3.5 9 9M12.5 3.5l-9 9"/></svg></button></div>
+<div class="am" aria-live="polite"><p class="ai">Hi! I'm Sherlock. <br>I can fetch answers for you from Depot's documentation. <br>I don't have access to your builds or account details.</p></div>
+<form class="af"><input type="text" placeholder="Ask a question..." aria-label="Ask a question" autocomplete="off"><button type="submit" class="mono" disabled>Send</button></form><p class="an mono">Sherlock is AI-powered and can make mistakes. Please double-check responses.</p></div>
+<template id="mdsrc"><pre># Depot CLI: Container builds commands reference
+
+Reference for all `depot` commands related to container builds. To install the Depot CLI, see [Installation](/docs/cli/installation).
+
+Other Depot product CLI references:
+
+- [CLI overview and platform commands](/docs/cli/reference/overview)
+- [Depot CI commands](/docs/cli/reference/depot-ci)
+
+## Specifying a Depot project
+
+Some commands need to know which [project](/docs/container-builds/overview#projects) to route the build to.
+
+For interactive terminals calling [`build`](#depot-build) or [`bake`](#depot-bake), if you don't specify a project, you will be prompted to choose a project when using an interactive prompt and given the option to save that project for future use in a `depot.json` file.
+
+Alternatively, you can specify the Depot project for any command using any of the following methods:
+
+1. Use the `--project` flag with the ID of the project you want to use
+2. Set the `DEPOT_PROJECT_ID` environment variable to the ID of the project you want to use
+
+## Authentication
+
+The Depot CLI supports different authentication mechanisms based on where you're running your build, you can read more about them in our [authentication docs](/docs/cli/authentication).
+
+### Local builds with the CLI
+
+For the CLI running locally, you can use the `depot login` command to authenticate with your Depot account, and the `depot logout` command to log out. This will generate a [user token](/docs/cli/authentication#user-access-tokens) and store it on your local machine. We recommended only using this option when running builds locally.
+
+### Build with the CLI in a CI environment
+
+When using the CLI in a CI environment like GitHub Actions, we recommend configuring your workflows to leverage our [OIDC trust relationships](/docs/cli/authentication#oidc-trust-relationships). These prevent the need to store user tokens in your CI environment and allow you to authenticate with Depot using your CI provider's identity.
+
+For CI providers that don't support OIDC, we recommended configuring your CI environment to use a [project token](/docs/cli/authentication#project-tokens).
+
+### The `--token` flag
+
+Many Depot CLI commands accept a `--token` flag. The supported token types depend on the command. If no token is specified, the CLI checks `DEPOT_TOKEN` before the token stored on your local machine. See [token resolution](/docs/cli/authentication#token-resolution) for details.
+
+`depot projects get` and `depot projects update` require an [organization token](/docs/cli/authentication#organization-tokens), even when you run them locally. User tokens from `depot login` do not work for these commands.
+
+## `depot bake`
+
+The `bake` command builds images from an HCL, JSON, or Docker Compose file. Each target defines an image to build, including its Dockerfile, platforms, tags, and build arguments.
+
+By default, `depot bake` will leave the built image in the remote builder cache. If you want to download the image to your local Docker daemon (for instance, to `docker run` the result), use the `--load` flag. In some cases it is more efficient to load from the registry, so this may result in the build getting saved to the Depot Registry.
+
+Alternatively, to push the image to a remote registry directly from the builder instance, use the `--push` flag.
+
+**Example**
+
+This `docker-bake.hcl` file defines two targets, `app` and `db`. A group lists targets to build together. The `default` group includes both targets:
+
+```hcl
+group &quot;default&quot; {
+  targets = [&quot;app&quot;, &quot;db&quot;]
+}
+
+target &quot;app&quot; {
+  dockerfile = &quot;Dockerfile&quot;
+  platforms = [&quot;linux/amd64&quot;, &quot;linux/arm64&quot;]
+  tags = [&quot;example/app:test&quot;]
+}
+
+target &quot;db&quot; {
+  dockerfile = &quot;Dockerfile.db&quot;
+  platforms = [&quot;linux/amd64&quot;, &quot;linux/arm64&quot;]
+  tags = [&quot;example/db:test&quot;]
+}
+```
+
+Without a target name, `depot bake` builds the targets in the `default` group:
+
+```shell
+depot bake -f docker-bake.hcl
+```
+
+To build only specific targets, include their names. For example:
+
+```shell
+depot bake -f docker-bake.hcl app
+```
+
+### Use different Depot projects
+
+To build each target with a different Depot project, set `project_id` in each target block. Replace `&lt;app-project-id&gt;` and `&lt;db-project-id&gt;` with your Depot project IDs:
+
+```hcl
+group &quot;default&quot; {
+  targets = [&quot;app&quot;, &quot;db&quot;]
+}
+
+target &quot;app&quot; {
+  dockerfile = &quot;Dockerfile&quot;
+  platforms = [&quot;linux/amd64&quot;, &quot;linux/arm64&quot;]
+  tags = [&quot;example/app:test&quot;]
+  project_id = &quot;&lt;app-project-id&gt;&quot;
+}
+
+target &quot;db&quot; {
+  dockerfile = &quot;Dockerfile.db&quot;
+  platforms = [&quot;linux/amd64&quot;, &quot;linux/arm64&quot;]
+  tags = [&quot;example/db:test&quot;]
+  project_id = &quot;&lt;db-project-id&gt;&quot;
+}
+```
+
+### Save images to Depot Registry
+
+Use the `--save` flag to store the built image in [Depot Registry](/docs/registry/overview) for later use. For example:
+
+```shell
+depot bake -f docker-bake.hcl app --save
+```
+
+Depot saves the image in Depot Registry with a `&lt;build-id&gt;-&lt;target-name&gt;` tag.
+
+To add a custom tag, use the `--save-tag` flag. For example:
+
+```shell
+depot bake -f docker-bake.hcl app --save --save-tag v1.0.0
+```
+
+Depot appends the target name to the prefix you provide (`&lt;custom-tag&gt;-&lt;target-name&gt;`) and saves the image in Depot Registry. For the preceding example, the tag would be `v1.0.0-app`.
+
+To save the image in Depot Registry and also push its configured tags, use the `--push` flag. You need to authenticate to the destination registry before running the command. This example pushes `example/app:test` to Docker Hub:
+
+```shell
+depot bake -f docker-bake.hcl app --save --push
+```
+
+To build and save every target in the `default` group, run the command without a target name. For example:
+
+```shell
+depot bake -f docker-bake.hcl --save
+```
+
+For the preceding example, Depot builds `app` and `db` and saves their images with `&lt;build-id&gt;-app` and `&lt;build-id&gt;-db` tags.
+
+For details about configured tags and output settings, see [Using the Depot Registry with bake](/docs/container-builds/how-to-guides/docker-bake#using-the-depot-registry-with-bake).
+
+### Docker Compose support
+
+Depot supports using bake to build [Docker Compose](/blog/depot-with-docker-compose) files.
+
+To use `depot bake` with a Docker Compose file, you can specify the file with the `-f` flag:
+
+```shell
+depot bake -f docker-compose.yml
+```
+
+Compose files have special extensions prefixed with `x-` to give additional information to the build process.
+
+In this example, the `x-bake` extension is used to specify the tags for each service and the `x-depot` extension is used to specify different project IDs for each.
+
+```yaml
+services:
+  mydb:
+    build:
+      dockerfile: ./Dockerfile.db
+      x-bake:
+        tags:
+          - ghcr.io/myorg/mydb:latest
+          - ghcr.io/myorg/mydb:v1.0.0
+      x-depot:
+        project-id: 1234567890
+  myapp:
+    build:
+      dockerfile: ./Dockerfile.app
+      x-bake:
+        tags:
+          - ghcr.io/myorg/myapp:latest
+          - ghcr.io/myorg/myapp:v1.0.0
+      x-depot:
+        project-id: 9876543210
+```
+
+### Flags for `bake`
+
+This command accepts all the command line flags as Docker's `docker buildx bake` command.
+
+{/* &lt;!-- prettier-ignore-start --&gt; */}
+| Name | Description |
+| ---- | ----------- |
+| `build-platform` | Run builds on this platform (&quot;dynamic&quot;, &quot;linux/amd64&quot;, &quot;linux/arm64&quot;) (default &quot;dynamic&quot;) |
+| `file` | Build definition file |
+| `help` | Show the help doc for `bake` |
+| `lint` | Lint Dockerfiles of targets before the build |
+| `lint-fail-on` | Set the lint severity that fails the build (&quot;info&quot;, &quot;warn&quot;, &quot;error&quot;, &quot;none&quot;) (default &quot;error&quot;) |
+| `load` | Shorthand for &quot;--set=\*.output=type=docker&quot; |
+| `metadata-file` | Write build result metadata to the file |
+| `no-cache` | Do not use cache when building the image |
+| `print` | Print the options without building |
+| `progress` | Set type of progress output (&quot;auto&quot;, &quot;plain&quot;, &quot;tty&quot;). Use plain to show container output (default &quot;auto&quot;) |
+| `project` | Depot project ID |
+| `provenance` | Shorthand for &quot;--set=\*.attest=type=provenance&quot; |
+| `pull` | Always attempt to pull all referenced images |
+| `push` | Shorthand for &quot;--set=\*.output=type=registry&quot; |
+| `save` | Saves the build to the Depot Registry
+| `save-tag` | Saves the tag prepended to each target to the Depot Registry |
+| `sbom` | Shorthand for &quot;--set=\*.attest=type=sbom&quot; |
+| `sbom-dir` | Directory to store SBOM attestations |
+| `set` | Override target value (e.g., &quot;targetpattern.key=value&quot;) |
+| `token` | Depot token ([authentication docs](/docs/cli/authentication)) |
+{/* &lt;!-- prettier-ignore-end --&gt; */}
+
+## `depot build`
+
+Runs a Docker build using Depot's remote builder infrastructure.
+
+By default, `depot build` will leave the built image in the remote builder cache. If you would like to download the image to your local Docker daemon (for instance, to `docker run` the result), you can use the `--load` flag. In some cases it is more efficient to load from the registry, so this may result in the build getting saved to the Depot Registry.
+
+Alternatively, to push the image to a remote registry directly from the builder instance, you can use the `--push` flag.
+
+**Example**
+
+```shell
+# Build remotely
+depot build -t repo/image:tag .
+```
+
+```shell
+# Build remotely, download the container locally
+depot build -t repo/image:tag . --load
+```
+
+```shell
+# Lint your dockerfile
+depot build -t repo/image:tag . --lint
+```
+
+```shell
+# Build remotely, push to a registry
+depot build -t repo/image:tag . --push
+```
+
+### Flags for `build`
+
+This command accepts all the command line flags as Docker's `docker buildx build` command.
+
+{/* &lt;!-- prettier-ignore-start --&gt; */}
+| Name | Description |
+| ---- | ----------- |
+| `add-host` | Add a custom host-to-IP mapping (format: &quot;host:ip&quot;) |
+| `allow` | Allow extra privileged entitlement (e.g., &quot;network.host&quot;, &quot;security.insecure&quot;) |
+| `attest` | Attestation parameters (format: &quot;type=sbom,generator=image&quot;) |
+| `build-arg` | Set build-time variables |
+| `build-context` | Additional build contexts (e.g., name=path) |
+| `build-platform` | Run builds on this platform (&quot;dynamic&quot;, &quot;linux/amd64&quot;, &quot;linux/arm64&quot;) (default &quot;dynamic&quot;) |
+| `cache-from` | External cache sources (e.g., &quot;user/app:cache&quot;, &quot;type=local,src=path/to/dir&quot;) |
+| `cache-to` | Cache export destinations (e.g., &quot;user/app:cache&quot;, &quot;type=local,dest=path/to/dir&quot;) |
+| `cgroup-parent` | Optional parent cgroup for the container |
+| `file` | Name of the Dockerfile (default: &quot;PATH/Dockerfile&quot;) |
+| `help` | Show help doc for `build` |
+| `iidfile` | Write the image ID to the file |
+| `label` | Set metadata for an image |
+| `lint` | Lint Dockerfile before the build |
+| `lint-fail-on` | Set the lint severity that fails the build (&quot;info&quot;, &quot;warn&quot;, &quot;error&quot;, &quot;none&quot;) (default &quot;error&quot;) |
+| `load` | Shorthand for &quot;--output=type=docker&quot; |
+| `metadata-file` | Write build result metadata to the file |
+| `network` | Set the networking mode for the &quot;RUN&quot; instructions during build (default &quot;default&quot;) |
+| `no-cache` | Do not use cache when building the image |
+| `no-cache-filter` | Do not cache specified stages |
+| `output` | Output destination (format: &quot;type=local,dest=path&quot;) |
+| `platform` | Set target platform for build |
+| `progress` | Set type of progress output (&quot;auto&quot;, &quot;plain&quot;, &quot;tty&quot;). Use plain to show container output (default &quot;auto&quot;) |
+| `project` | Depot project ID |
+| `provenance` | Shorthand for &quot;--attest=type=provenance&quot; |
+| `pull` | Always attempt to pull all referenced images |
+| `push` | Shorthand for &quot;--output=type=registry&quot; |
+| `quiet` | Suppress the build output and print image ID on success |
+| `save` | Saves the build to the Depot Registry |
+| `save-tag` | Saves the tag provided to the Depot Registry |
+| `sbom` | Shorthand for &quot;--attest=type=sbom&quot; |
+| `sbom-dir` | Directory to store SBOM attestations |
+| `secret` | Secret to expose to the build (format: &quot;id=mysecret[,src=/local/secret]&quot;) |
+| `shm-size` | Size of &quot;/dev/shm&quot; |
+| `ssh` | SSH agent socket or keys to expose to the build |
+| `tag` | Name and optionally a tag (format: &quot;name:tag&quot;) |
+| `target` | Set the target build stage to build |
+| `token` | Depot token |
+| `ulimit` | Ulimit options (default []) |
+{/* &lt;!-- prettier-ignore-end --&gt; */}
+
+### `depot build cancel`
+
+Request cancellation of one or more builds. This requires an
+[organization API token](/docs/cli/authentication#organization-tokens) in `DEPOT_TOKEN` or `--token`.
+Project tokens, read-only organization tokens, stored login tokens, and CI OIDC credentials cannot cancel builds.
+
+```shell
+depot build cancel &lt;build-id&gt; &lt;another-build-id&gt;
+```
+
+Cancellation is asynchronous: a successful request doesn't mean execution has stopped. Already finished builds are
+successful no-ops. Each selected build has its own result; any failed request makes the command exit with an error.
+
+To select running builds, explicitly supply both `--all-running` and `--project`. Preview the selection before cancelling:
+
+```shell
+depot build cancel --project &lt;project-id&gt; --all-running --dry-run
+```
+
+Bulk cancellation previews the selected IDs and asks for confirmation. Use `--yes` for scripts:
+
+```shell
+depot build cancel --project &lt;project-id&gt; --all-running --yes --output json
+```
+
+Bulk selection reads all pages before requesting cancellation. Builds started after selection are excluded.
+`--output json` is also available when supplying individual build IDs.
+
+## `depot cache`
+
+Interact with the cache associated with a Depot project. The `cache` command consists of subcommands for each operation.
+
+### `depot cache reset`
+
+Reset the cache of the Depot project to force a new empty cache volume to be created.
+
+**Example**
+
+Reset the cache of the current project ID in the root `depot.json`
+
+```shell
+depot cache reset .
+```
+
+Reset the cache of a specific project ID
+
+```shell
+depot cache reset --project 12345678910
+```
+
+## `depot cargo`
+
+Run any Cargo command with Depot Cache configured as the remote
+[`sccache`](https://github.com/mozilla/sccache) backend. Install `sccache` and authenticate with `depot login` before
+using this command.
+
+All arguments other than `--org` are passed directly to Cargo:
+
+```shell
+depot cargo build --release
+depot cargo test --workspace
+```
+
+If you belong to multiple organizations, select the cache namespace with `--org`:
+
+```shell
+depot cargo --org &lt;organization-id&gt; build --release
+```
+
+## `depot configure-docker`
+
+Configure Docker to use Depot's remote builder infrastructure. This command installs Depot as a Docker CLI plugin (i.e., `docker depot ...`), sets the Depot plugin as the default Docker builder (i.e., `docker build`), and activates a buildx driver (i.e. `docker buildx buildx ...`).
+
+```shell
+depot configure-docker
+```
+
+If you want to uninstall the plugin, you can specify the `--uninstall` flag.
+
+```shell
+depot configure-docker --uninstall
+```
+
+## `depot gocache`
+
+Configure Go tools to use Depot Cache. The Go tools will use the remote cache service to store and retrieve build artifacts.
+
+_Note: This requires Go 1.24 or later._
+
+Set the environment variable `GOCACHEPROG` to `depot gocache` to configure Go to use Depot Cache.
+
+```shell
+export GOCACHEPROG='depot gocache'
+```
+
+Next, run your Go build commands as usual.
+
+```shell
+go build ./...
+```
+
+To set verbose output, add the --verbose option:
+
+```shell
+export GOCACHEPROG='depot gocache --verbose'
+```
+
+To clean the cache, you can use the typical `go clean` workflow:
+
+```shell
+go clean -cache
+```
+
+If you are in multiple Depot organizations and want to specify the organization, you can use the `--organization` flag.
+
+```shell
+export GOCACHEPROG='depot gocache --organization ORG_ID'
+```
+
+## `depot init`
+
+Initialize an existing Depot project in the current directory. The CLI will display an interactive list of your Depot projects for you to choose from, then write a `depot.json` file in the current directory with the contents `{&quot;id&quot;: &quot;PROJECT_ID&quot;}`.
+
+**Example**
+
+```shell
+depot init
+```
+
+## `depot list`
+
+Interact with Depot builds.
+
+## `depot list builds`
+
+Display the latest Depot builds for a project. By default the command runs an interactive listing of depot builds showing status and build duration.
+
+To exit type `q` or `ctrl+c`
+
+**Example**
+
+List builds for the project in the current directory.
+
+```shell
+depot list builds
+```
+
+**Example**
+
+List builds for a specific project ID
+
+```shell
+depot list builds --project 12345678910
+```
+
+**Example**
+
+The list command can output build information to stdout with the `--output` option. It supports `json` and `csv`.
+
+Output builds in JSON for the project in the current directory.
+
+```shell
+depot list builds --output json
+```
+
+## `depot projects create`
+
+Create a new project in your Depot organization.
+
+```shell
+depot projects create &quot;your-project-name&quot;
+```
+
+Projects will be created with the default region `us-east-1` and cache storage policy of 50 GB per architecture. You can specify a different region and cache storage policy using the `--region` and `--cache-storage-policy` flags.
+
+```shell
+depot projects create --region eu-central-1 --cache-storage-policy 100 &quot;your-project-name&quot;
+```
+
+If you are in more than one organization, you can specify the ID of the organization you want the project to be created in using the `--organization` flag.
+
+```shell
+depot projects create --organization &lt;org-id&gt; &quot;your-project-name&quot;
+```
+
+### Flags for `create`
+
+Additional flags that can be used with this command.
+
+{/* &lt;!-- prettier-ignore-start --&gt; */}
+| Name | Description |
+| ---- | ----------- |
+| `organization` | Depot organization ID |
+| `region` | Build data will be stored in the chosen region (default &quot;us-east-1&quot;) |
+| `cache-storage-policy` | Build cache to keep per architecture in GB, 25 to 1000 for Depot-hosted projects (default 50) |
+| `cache-policy-keep-days` | Build cache retention in days, 1 to 30 (default 14; 0 uses the default) |
+| `max-concurrent-builds` | Positive maximum concurrent builds per builder instance before autoscaling |
+| `token` | Depot token |
+{/* &lt;!-- prettier-ignore-end --&gt; */}
+
+## `depot projects delete`
+
+Delete a project from your Depot organization. This permanently removes the project and all associated build data.
+
+**Note: Only organization admins can delete projects.**
+
+**Example**
+
+```shell
+depot projects delete
+```
+
+You can also use the `--project-id` flag to specify the project ID:
+
+```shell
+depot projects delete --project-id &lt;project-id&gt;
+```
+
+### Flags for `delete`
+
+Additional flags that can be used with this command.
+
+{/* &lt;!-- prettier-ignore-start --&gt; */}
+| Name | Description |
+| ---- | ----------- |
+| `project-id` | Depot project ID |
+| `yes` | Confirm deletion, skip the confirmation prompt |
+| `token` | Depot token |
+{/* &lt;!-- prettier-ignore-end --&gt; */}
+
+## `depot projects get`
+
+Display the details and configuration of a Depot project.
+
+This command requires an [organization token](/docs/cli/authentication#organization-tokens). User tokens from `depot login` do not work. Create one in **Organization Settings &gt; API Tokens** and pass it with `--token` or set `DEPOT_TOKEN`.
+
+If no project ID is provided, the command uses `DEPOT_PROJECT_ID` or the project configured in `depot.json` in the current
+directory.
+
+**Example**
+
+```shell
+depot projects get --token &lt;organization-token&gt;
+```
+
+You can pass a project ID as an argument, and use `--output json` for machine-readable output:
+
+```shell
+depot projects get &lt;project-id&gt; --output json --token &lt;organization-token&gt;
+```
+
+### Flags for `get`
+
+Additional flags that can be used with this command.
+
+{/* &lt;!-- prettier-ignore-start --&gt; */}
+| Name | Description |
+| ---- | ----------- |
+| `project-id` | Depot project ID |
+| `output` | Output format (`json`) |
+| `token` | Organization token (or set `DEPOT_TOKEN`) |
+{/* &lt;!-- prettier-ignore-end --&gt; */}
+
+## `depot projects list`
+
+Display an interactive listing of current Depot projects. Selecting a specific project will display the latest builds.
+To return from the latest builds to projects, press `ESC`.
+
+To exit type `q` or `ctrl+c`
+
+**Example**
+
+```shell
+depot projects list
+```
+
+## `depot list projects`
+
+An alternate entry point for [`depot projects list`](#depot-projects-list). Use `--output json` or `--output csv` for
+non-interactive output:
+
+```shell
+depot list projects --output json
+```
+
+## `depot projects update`
+
+Update the name, region, cache storage policy, or autoscaling of a Depot project. Only the values you pass as flags are
+changed. Supply at least one of `--name`, `--region`, `--cache-storage-policy`, `--max-concurrent-builds`, or
+`--disable-autoscaling`.
+
+This command requires an [organization token](/docs/cli/authentication#organization-tokens). User tokens from `depot login` do not work. Create one in **Organization Settings &gt; API Tokens** and pass it with `--token` or set `DEPOT_TOKEN`.
+
+If no project ID is provided, the command uses `DEPOT_PROJECT_ID` or the project configured in `depot.json` in the current
+directory.
+
+**Example**
+
+```shell
+depot projects update --name &quot;New project name&quot; --token &lt;organization-token&gt;
+```
+
+You can pass a project ID as an argument, and use `--output json` for machine-readable output:
+
+```shell
+depot projects update &lt;project-id&gt; --region eu-central-1 --output json --token &lt;organization-token&gt;
+```
+
+### Flags for `update`
+
+Additional flags that can be used with this command.
+
+{/* &lt;!-- prettier-ignore-start --&gt; */}
+| Name | Description |
+| ---- | ----------- |
+| `project-id` | Depot project ID |
+| `name` | Project name |
+| `region` | Build data storage region |
+| `cache-storage-policy` | Build cache to keep per architecture in GB, 25 to 1000 for Depot-hosted projects |
+| `max-concurrent-builds` | Positive maximum concurrent builds per builder instance before autoscaling |
+| `disable-autoscaling` | Disable project autoscaling; cannot be combined with `--max-concurrent-builds` |
+| `output` | Output format (`json`) |
+| `token` | Organization token (or set `DEPOT_TOKEN`) |
+{/* &lt;!-- prettier-ignore-end --&gt; */}
+
+## `depot projects trust-policy`
+
+Manage the CI providers allowed to authenticate to a project. These commands require an
+[organization API token](/docs/cli/authentication#organization-tokens), passed through `DEPOT_TOKEN` or `--token`.
+Select the project with `--project-id`, `DEPOT_PROJECT_ID`, or `depot.json`. Add `--output json` for structured output.
+
+### `depot projects trust-policy list`
+
+List one page of policies. `--page-size` accepts 1–250 and defaults to 250. Pass the returned `nextPageToken` as
+`--page-token` to continue. Use `--provider` to filter by `github`, `gitlab`, `circleci`, or `buildkite`.
+
+```shell
+depot projects trust-policy list --project-id &lt;project-id&gt; --output json
+```
+
+### `depot projects trust-policy add`
+
+Add a policy with `--provider` and its required identity flags:
+
+| Provider    | Required flags                           | Optional restriction                                                   |
+| ----------- | ---------------------------------------- | ---------------------------------------------------------------------- |
+| `github`    | `--repository-owner`, `--repository`     | `--allow-public-pull-requests` allows public pull requests from forks. |
+| `gitlab`    | `--namespace-id`, `--gitlab-project-id`  | `--protected-refs-only` restricts authentication to protected refs.    |
+| `circleci`  | `--organization-uuid`, `--project-uuid`  | None.                                                                  |
+| `buildkite` | `--organization-slug`, `--pipeline-slug` | None.                                                                  |
+
+For example, allow a GitLab project to authenticate only from protected refs:
+
+```shell
+depot projects trust-policy add --project-id &lt;depot-project-id&gt; --provider gitlab \
+  --namespace-id &lt;numeric-namespace-id&gt; --gitlab-project-id &lt;numeric-gitlab-project-id&gt; --protected-refs-only
+```
+
+The GitLab project ID is separate from the Depot project ID. Adding an existing policy returns its saved settings without
+changing its restrictions; use `update` to change them.
+
+### `depot projects trust-policy update`
+
+Change a GitHub or GitLab policy's restrictions. Only explicitly supplied flags change. Supply `false` to remove a
+restriction, for example:
+
+```shell
+depot projects trust-policy update &lt;trust-policy-id&gt; --project-id &lt;project-id&gt; --protected-refs-only=false
+```
+
+Use `--allow-public-pull-requests=true|false` for GitHub. Provider identities cannot be edited; add a new policy and remove
+the old one instead.
+
+### `depot projects trust-policy remove`
+
+Revoke a policy's authorization to authenticate to the project. `rm` is an alias for `remove`.
+
+```shell
+depot projects trust-policy remove &lt;trust-policy-id&gt; --project-id &lt;project-id&gt;
+```
+
+## `depot image list`
+
+List images saved in a project's Depot Registry. In a terminal, the command opens an interactive table. When output
+is redirected, it defaults to CSV.
+
+```shell
+depot image list --project &lt;project-id&gt;
+depot image list --project &lt;project-id&gt; --output json
+```
+
+| Name      | Description                                     |
+| --------- | ----------------------------------------------- |
+| `output`  | Non-interactive output format (`json` or `csv`) |
+| `project` | Depot project ID                                |
+| `token`   | Depot API token                                 |
+
+## `depot image rm`
+
+Delete one or more images from the Depot Registry by tag. The aliases `remove` and `delete` are also available.
+
+```shell
+depot image rm --project &lt;project-id&gt; app:old app:staging
+```
+
+| Name      | Description      |
+| --------- | ---------------- |
+| `project` | Depot project ID |
+| `token`   | Depot API token  |
+
+## `depot pull`
+
+Pull an image from the Depot Registry by build ID in a project.
+
+**Example**
+
+```shell
+depot pull --project &lt;project-id&gt; &lt;build-id&gt;
+```
+
+You can also specify the tag to assign to the image using the `-t` flag.
+
+**Example**
+
+```shell
+depot pull --project &lt;project-id&gt; -t &lt;image-name&gt;:&lt;tag&gt; &lt;build-id&gt;
+```
+
+There is also the option to pull an image for a specific platform.
+
+```shell
+depot pull --project &lt;project-id&gt; --platform linux/arm64 &lt;build-id&gt;
+```
+
+### Flags for `pull`
+
+Additional flags that can be used with this command.
+
+{/* &lt;!-- prettier-ignore-start --&gt; */}
+| Name | Description |
+| ---- | ----------- |
+| `platform` | Pulls image for specific platform (&quot;linux/amd64&quot;, &quot;linux/arm64&quot;) |
+| `progress` | Set type of progress output (&quot;auto&quot;, &quot;plain&quot;, &quot;tty&quot;, &quot;quiet&quot;) (default &quot;auto&quot;) |
+| `project` | Depot project ID |
+| `tag` | Optional tags to apply to the image |
+| `token` | Depot token |
+{/* &lt;!-- prettier-ignore-end --&gt; */}
+
+## `depot pull-token`
+
+Generate a short-lived token (valid for 1 hour) to pull an image from the Depot Registry.
+
+**Example**
+
+```shell
+depot pull-token --project &lt;project-id&gt;
+```
+
+You can also specify a build ID to generate a token for a specific build.
+
+**Example**
+
+```shell
+depot pull-token --project &lt;project-id&gt; &lt;build-id&gt;
+```
+
+### Flags for `pull-token`
+
+Additional flags that can be used with this command.
+
+{/* &lt;!-- prettier-ignore-start --&gt; */}
+| Name | Description |
+| ---- | ----------- |
+| `project` | Depot project ID |
+| `token` | Depot token |
+{/* &lt;!-- prettier-ignore-end --&gt; */}
+
+## `depot push`
+
+Push an image from the Depot Registry to another registry. It uses registry credentials stored in Docker when pushing to registries. If you have not already authenticated with your registry, you should do so with `docker login` before running `depot push`.
+
+Alternatively, you can specify the environment variables `DEPOT_PUSH_REGISTRY_USERNAME` and `DEPOT_PUSH_REGISTRY_PASSWORD`
+for the registry credentials. This allows you to skip the `docker login` step.
+
+**Example**
+
+```shell
+depot push --project &lt;project-id&gt; &lt;build-id&gt;
+```
+
+You can also specify the tag to assign to the image that is being pushed by using the `-t` flag.
+
+**Example**
+
+```shell
+depot push --project &lt;project-id&gt; -t &lt;image-name&gt;:&lt;tag&gt; &lt;build-id&gt;
+```
+
+### Flags for `push`
+
+Additional flags that can be used with this command.
+
+{/* &lt;!-- prettier-ignore-start --&gt; */}
+| Name | Description |
+| ---- | ----------- |
+| `progress` | Set type of progress output (&quot;auto&quot;, &quot;plain&quot;, &quot;tty&quot;, &quot;quiet&quot;) (default &quot;auto&quot;) |
+| `project` | Depot project ID |
+| `tag` | Optional tags to apply to the image |
+| `token` | Depot token |
+{/* &lt;!-- prettier-ignore-end --&gt; */}
+</pre></template>
+</main>
+
+<script>
+/* FAQ light: follows the hovered or focused question, and settles on the open one (full height, no grow) */
+(function(){ const qa=document.querySelector('#faq .qa'), g=qa&&qa.querySelector('.qglow'); if(!g) return;
+  const sums=[...qa.querySelectorAll('summary')];
+  const to=(el)=>{ const o=qa.querySelector('details[open]'); if(!el) el=o; else if(el.parentElement.open) el=el.parentElement;   /* the light rests on the open question, like a selected tab */
+    if(!el){ g.style.opacity=0; return }
+    const r=el.getBoundingClientRect(), q=qa.getBoundingClientRect(), jump=g.style.opacity!=='1';
+    g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-q.top)+'px)'; g.style.height=r.height+'px';
+    if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
+  const home=()=>to(null);
+  let hov=null;
+  sums.forEach(s=>{ s.addEventListener('mouseenter',()=>{ hov=s; to(s) }); s.addEventListener('focus',()=>to(s)) });
+  qa.addEventListener('mouseleave',()=>{ hov=null; home() });
+  /* while an answer opens or closes, keep the light on its row */
+  qa.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{ const t0=performance.now();
+    (function f(){ to(hov); if(performance.now()-t0<500) requestAnimationFrame(f) })() }));
+  addEventListener('resize',()=>to(hov));
+  addEventListener('load',home); home() })();
+</script>
+
+
+<footer>
+  <div class="wrap">
+    <i class="fline" aria-hidden="true"></i>
+    <div class="fgrid">
+      <div class="fbrand"><div class="flogow"><div class="flogo" role="img" aria-label="Depot"><i></i></div></div><p class="ftag">Software delivery<br><span>built for machine scale.</span></p></div>
+      <nav aria-label="Products"><p class="mono fh">Products</p><ul><li><a href="registry.html">Depot Registry</a></li><li><a href="packages.html">Depot Packages</a></li><li><a href="code.html">Depot Code</a></li><li><a href="managed-agents.html">Managed Agents</a></li><li><a href="https://depot.dev/docs/sandboxes/overview">Sandboxes</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="customers.html">Customers</a></li><li><a href="security.html">Security</a></li><li><a href="https://depot.dev/dockerfile-explorer">Dockerfile Explorer</a></li></ul></nav>
+      <nav aria-label="Support"><p class="mono fh">Support</p><ul><li><a href="docs.html">Documentation</a></li><li><a href="help.html">Help</a></li><li><a href="https://discord.gg/depot">Discord <em>[105 online]</em></a></li><li><a href="https://status.depot.dev">System status</a></li></ul></nav>
+      <nav aria-label="Company"><p class="mono fh">Company</p><ul><li><a href="about.html">About</a></li><li><a href="careers.html">Careers</a></li><li><a href="https://depot.dev/blog">Blog</a></li><li><a href="https://depot.dev/newsletter">Newsletter</a></li><li><a href="events.html">Events</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="merch.html">Merch</a></li><li><a href="https://depot.dev/about/brand-assets">Brand assets</a></li></ul></nav>
+      <nav aria-label="Social media"><p class="mono fh">Social media</p><ul><li><a href="https://discord.gg/depot">Discord</a></li><li><a href="https://github.com/depot">GitHub</a></li><li><a href="https://x.com/depotdev">X</a></li><li><a href="https://www.youtube.com/@depotdev">YouTube</a></li><li><a href="https://www.linkedin.com/company/depot-technologies">LinkedIn</a></li></ul></nav>
+    </div>
+    <div class="fbase mono">
+      <span>© 2026 Depot Technologies Inc.</span>
+      <ul><li><a href="https://depot.dev/terms-of-service">Terms of Service</a></li><li><a href="https://depot.dev/privacy-policy">Privacy Policy</a></li><li><a href="https://depot.dev/cookies">Cookies</a></li></ul>
+      <a class="fstat" href="https://status.depot.dev"><i aria-hidden="true"></i>All systems operational</a>
+      <div class="ftheme" role="group" aria-label="Theme"><button type="button" class="on">Dark</button><button type="button">Light</button><button type="button">System</button></div>
+    </div>
+  </div>
+</footer>
+
+<div class="pick" aria-label="Design options (temporary)">
+  <div class="pickbar mono"><span>Options</span><button type="button" class="pickmin" aria-label="Minimise options" aria-expanded="true"><i></i></button></div>
+  <details name="pick"><summary class="mono">Color<span class="dots" aria-hidden="true"><u style="background:var(--btn)"></u><u style="background:var(--violet)"></u></span><i></i></summary>
+    <div class="row" data-k="cta"><span class="mono"></span></div>
+    <div class="row" data-k="rest"><span class="mono"></span></div>
+  </details>
+</div>
+
+<script>
+// Products menu: opens on hover (with a short grace period on the way out), on click, and from the keyboard; Escape closes it
+(function(){
+  document.querySelectorAll('.hasmega').forEach(li=>{
+    const btn=li.querySelector('.megabtn'); let t=0;
+    const set=o=>{ clearTimeout(t); li.classList.toggle('mopen',o); btn.setAttribute('aria-expanded',o) };
+    const fine=matchMedia('(hover:hover)');
+    li.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse'&&fine.matches) set(true) });
+    li.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') t=setTimeout(()=>set(false),140) });
+    /* the menu's backdrop spans the whole width, so leaving the content itself (the loop and the line under it) counts as leaving the menu */
+    const mega=li.querySelector('.mega'), inner=mega&&mega.querySelector('.wrap');
+    if(mega&&inner) mega.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse'||!li.classList.contains('mopen')) return;
+      const kids=[...inner.children].map(k=>k.getBoundingClientRect()).filter(r=>r.width); if(!kids.length) return;
+      const L=Math.min(...kids.map(r=>r.left))-24, R=Math.max(...kids.map(r=>r.right))+24, B=Math.max(...kids.map(r=>r.bottom))+24;
+      const out=e.clientX<L||e.clientX>R||e.clientY>B;
+      if(out){ if(!ot) ot=setTimeout(()=>{ ot=0; set(false) },140) } else { clearTimeout(ot); ot=0 } }); let ot=0;
+    btn.addEventListener('click',()=>set(!li.classList.contains('mopen')));
+    li.addEventListener('focusout',e=>{ if(!li.contains(e.relatedTarget)) set(false) });
+    addEventListener('keydown',e=>{ if(e.key==='Escape'&&li.classList.contains('mopen')){ set(false); btn.focus() } });
+  });
+})();
+</script>
+<script>
+/* Hero variant: the galloping cheetah or the cube, both drawn in Script. */
+(function(){ const btns=[...document.querySelectorAll('.pick button[data-ho]')], el=document.querySelector('#advantages'); if(!btns.length||!el) return;
+  function set(v){ el.dataset.obj=v; btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.ho===v)); try{localStorage.setItem('pick-ci-hero',v)}catch(e){} }
+  btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.ho)));
+  let saved=null; try{saved=localStorage.getItem('pick-ci-hero')}catch(e){} set(saved==='cube'?'cube':'cheetah') })();
+/* Product name variant: a plain eyebrow, the scan-line chip, or nothing above the headline. */
+(function(){ const btns=[...document.querySelectorAll('.pick button[data-pn]')], el=document.querySelector('.pname'); if(!btns.length||!el) return;
+  function set(v){ el.classList.toggle('chip',v==='chip'); el.classList.toggle('edge',v==='chip'); el.hidden=v==='none'; btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.pn===v)); try{localStorage.setItem('pick-pname',v)}catch(e){} }
+  btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.pn)));
+  let saved=null; try{saved=localStorage.getItem('pick-pname')}catch(e){} set(['chip','none'].includes(saved)?saved:'eyebrow') })();
+/* Options panel: drag it by its top bar; the button tucks it into the bottom-right corner, and clicking the bar there opens it again where it was. */
+(function(){ const el=document.querySelector('.pick'), bar=el&&el.querySelector('.pickbar'), btn=bar&&bar.querySelector('.pickmin'); if(!bar) return;
+  let pos=null, min=false; try{ pos=JSON.parse(localStorage.getItem('pick-pos')||'null'); min=localStorage.getItem('pick-min')==='1' }catch(e){}
+  const save=()=>{ try{ localStorage.setItem('pick-pos',JSON.stringify(pos)); localStorage.setItem('pick-min',min?'1':'0') }catch(e){} };
+  const clamp=()=>{ if(!pos) return; const r=el.getBoundingClientRect(); pos.x=Math.max(8,Math.min(innerWidth-r.width-8,pos.x)); pos.y=Math.max(8,Math.min(innerHeight-40,pos.y)) };
+  const place=()=>{ el.classList.toggle('min',min); btn.setAttribute('aria-expanded',!min); btn.setAttribute('aria-label',min?'Open options':'Minimise options');
+    if(min||!pos){ el.style.left=el.style.top=''; el.style.right=el.style.bottom='' } else { clamp(); el.style.right=el.style.bottom='auto'; el.style.left=pos.x+'px'; el.style.top=pos.y+'px' } };
+  let d=null, moved=false;
+  bar.addEventListener('pointerdown',e=>{ if(min||e.button!==0||e.target.closest('.pickmin')) return; const r=el.getBoundingClientRect(); d={dx:e.clientX-r.left,dy:e.clientY-r.top}; moved=false; bar.setPointerCapture(e.pointerId); el.classList.add('drag') });
+  bar.addEventListener('pointermove',e=>{ if(!d) return; moved=true; pos={x:e.clientX-d.dx,y:e.clientY-d.dy}; place() });
+  const end=()=>{ if(!d) return; d=null; el.classList.remove('drag'); if(moved) save() };
+  bar.addEventListener('pointerup',end); bar.addEventListener('pointercancel',end);
+  btn.addEventListener('click',e=>{ e.stopPropagation(); min=!min; place(); save() });
+  bar.addEventListener('click',e=>{ if(min&&!e.target.closest('.pickmin')){ min=false; place(); save() } });
+  addEventListener('resize',place); place() })();
+/* Each closed group shows its current choice beside its name. */
+(function(){ const groups=[...document.querySelectorAll('.pick details')];
+  const sync=()=>groups.forEach(d=>{ const out=d.querySelector('summary b'), on=d.querySelector('.herorow button[aria-pressed=true]'); if(out) out.textContent=on?on.textContent:'' });
+  document.querySelector('.pick').addEventListener('click',()=>setTimeout(sync,0)); addEventListener('load',sync); setTimeout(sync,0) })();
+</script>
+<script>
+(function(){
+  const root=document.documentElement;
+  const lum=c=>{const v=[1,3,5].map(i=>{const x=parseInt(c.substr(i,2),16)/255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*v[0]+.7152*v[1]+.0722*v[2]};   // button text is whichever of near-black or white contrasts more with the purple (they tie at a luminance of about .187)
+  /* five per row, each measured. CTA: text on the button is 5.7:1 or better (dark text on the three light ones, white on the two deep ones).
+     Rest: the accent against the black page. Both rows end with the two colours in use now, #6e3ff2 and #a033ff, so either can be tried in either role;
+     those two are the weaker ones: white text on #a033ff is 4.8:1, and #6e3ff2 against the black page is 3.5:1. */
+  const rows={cta:{name:'CTA',key:'pick3-cta',def:'#6e3ff2',opts:['#b9aeff','#a89bff','#9a88ff','#6e3ff2','#a033ff','#00aaff'],apply(c){const dark=lum(c)>.187; root.style.setProperty('--btn',c);root.style.setProperty('--on-violet',dark?'#0b0b10':'#fff');root.style.setProperty('--btn-hover',dark?'color-mix(in srgb,'+c+' 80%,#fff)':'color-mix(in srgb,'+c+' 58%,#080808)')}},   /* hover goes lighter under dark text and darker under white text, so contrast only ever rises */
+              rest:{name:'Rest',def:'#a033ff',opts:['#b07cff','#a56bff','#9a5cff','#6e3ff2','#a033ff','#00aaff'],apply(c){root.style.setProperty('--violet',c)}}};
+  document.querySelectorAll('.pick .row').forEach(row=>{ const k=row.dataset.k, r=rows[k], label=row.querySelector('span');
+    function set(c){ r.apply(c); label.textContent=r.name+' '+c; row.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c)); try{localStorage.setItem(r.key||'pick-'+k,c)}catch(e){} }
+    const opts=r.opts; opts.forEach(c=>{const b=document.createElement('button');b.dataset.c=c;b.style.background=c;b.title=c;b.setAttribute('aria-label',r.name+' colour '+c);b.onclick=()=>set(c);row.appendChild(b)});
+    let saved=null; try{saved=localStorage.getItem(r.key||'pick-'+k)}catch(e){} set(opts.includes(saved)?saved:r.def); });
+})();
+</script>
+<script>
+/* Bottleneck cards: each gets a small scan-line icon (same method as the home page security deck):
+   the shape is rasterised into horizontal lines, bright edges, a violet face and a dim side face swept below */
+(function(){
+  const cvs=[...document.querySelectorAll('#why .ficon')]; if(!cvs.length) return;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const PATHS={
+    jobs:['M4 7 L12 3 L20 7 V17 L12 21 L4 17 Z','M4 7 L12 11 L20 7 M12 11 V21'],
+    billing:['M12 21.5 A8 8 0 1 0 12 5.5 A8 8 0 1 0 12 21.5 Z','M12 9.5 V13.5 L14.8 15.5 M9.5 2.5 H14.5 M12 2.5 V5.5'],
+    debug:['M3 4.5 H21 V19.5 H3 Z','M6.5 9 L9.5 12 L6.5 15 M11.5 15 H16.5'],
+    images:['M12 3 L21 8 L12 13 L3 8 Z','M3 12 L12 17 L21 12 M3 16 L12 21 L21 16'],
+    parallel:['M2.5 10 H7.5 V14 H2.5 Z M16.5 3 H21.5 V7 H16.5 Z M16.5 10 H21.5 V14 H16.5 Z M16.5 17 H21.5 V21 H16.5 Z','M7.5 12 H16.5 M12 5 V19 M12 5 H16.5 M12 19 H16.5'],
+    agents:['','M8 6 L2.5 12 L8 18 M16 6 L21.5 12 L16 18 M13.5 4 L10.5 20'],
+    git:['M3 4.5 H21 V19.5 H3 Z','M6.5 9 L9.5 12 L6.5 15 M11.5 15 H16.5'],
+    store:['M7 18 H17.5 A4 4 0 0 0 18 10 A6 6 0 0 0 6.5 9 A4.5 4.5 0 0 0 7 18 Z',''],
+    scale:['M2.5 10 H7.5 V14 H2.5 Z M16.5 3 H21.5 V7 H16.5 Z M16.5 10 H21.5 V14 H16.5 Z M16.5 17 H21.5 V21 H16.5 Z','M7.5 12 H16.5 M12 5 V19 M12 5 H16.5 M12 19 H16.5']};
+  const PITCH=3, SAMPLE=2, EXTRUDE=14, EDGE=4;
+  function build(icon,w,h){
+    const rows=Math.floor(h/PITCH), cols=Math.ceil(w/SAMPLE), c=document.createElement('canvas'); c.width=w|0; c.height=h|0;
+    const x=c.getContext('2d',{willReadFrequently:true}), sc=Math.min(h*.86,w*.7)*.92/24, def=PATHS[icon], body=def[0]?new Path2D(def[0]):null, extra=new Path2D(def[1]);
+    const place=(dx,dy)=>{x.setTransform(1,0,0,1,0,0);x.translate(w*.54+dx,h*.44+dy);x.transform(1,0,-.32,.78,0,0);x.scale(sc,sc);x.translate(-12,-12)};
+    x.lineCap=x.lineJoin='round'; x.strokeStyle=x.fillStyle='#fff';
+    const cells=new Uint8Array(cols*rows);
+    const read=level=>{const d=x.getImageData(0,0,c.width,c.height).data;
+      for(let r=0;r<rows;r++){const y=Math.min(c.height-1,r*PITCH+2);for(let q=0;q<cols;q++){const px=Math.min(c.width-1,q*SAMPLE);if(d[(y*c.width+px)*4+3]>110)cells[r*cols+q]=level}}
+      x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height)};
+    const solid=()=>{ if(body){x.fill(body);x.lineWidth=2.6;x.stroke(body)} x.lineWidth=body?2.6:3.4; x.stroke(extra) };
+    for(let d=1;d<=EXTRUDE;d++){place(d*.35,d);solid()} read(1);
+    place(0,0);solid();read(2);
+    place(0,0);x.lineWidth=EDGE/sc;if(body)x.stroke(body);x.stroke(extra);read(3);
+    const lines=[];let top=rows,bottom=0;
+    for(let r=0;r<rows;r++){const runs=[];let start=0,level=0;
+      for(let q=0;q<=cols;q++){const nx=q<cols?cells[r*cols+q]:0;if(nx===level)continue;if(level){runs.push([start*SAMPLE,(q-start)*SAMPLE,level]);top=Math.min(top,r);bottom=Math.max(bottom,r)}start=q;level=nx}
+      lines.push(runs)}
+    return {lines,top,bottom};
+  }
+  let V=[160,51,255]; const m=/^#([0-9a-f]{6})$/i.exec(getComputedStyle(document.documentElement).getPropertyValue('--violet').trim()); if(m){const n=parseInt(m[1],16);V=[n>>16,(n>>8)&255,n&255]}
+  const F=cvs.map((cv,i)=>({cv,icon:cv.dataset.icon,ph:i*1.3,w:0}));
+  function paint(f,now){
+    const dpr=Math.min(2,devicePixelRatio||1), w=f.cv.clientWidth, h=f.cv.clientHeight; if(!w||!h) return;
+    if(w!==f.w){f.w=w;f.h=h;f.cv.width=Math.round(w*dpr);f.cv.height=Math.round(h*dpr);f.ctx=f.cv.getContext('2d');f.ctx.setTransform(dpr,0,0,dpr,0,0);f.mask=build(f.icon,w,h)}
+    const {ctx,mask}=f, [R,G,B]=V; ctx.clearRect(0,0,w,h);
+    const float=still?2:(Math.sin(now/1500+f.ph)+1)*2, hot=f.cv.parentElement.matches(':hover')?1:0;
+    for(let r=mask.top;r<=mask.bottom;r++){ const runs=mask.lines[r]; if(!runs.length) continue;
+      const jolt=!still&&Math.random()<.02, sh=jolt?(Math.random()-.5)*8:0, y=r*PITCH+2-float;
+      for(const [rx,rw,lv] of runs){
+        ctx.fillStyle=lv===3?'rgba('+(R+(255-R)*.42|0)+','+(G+(255-G)*.42|0)+','+(B+(255-B)*.42|0)+','+(.8+.15*hot)+')':lv===2?'rgba('+R+','+G+','+B+','+(.5+.15*hot)+')':'rgba('+(R*.5|0)+','+(G*.5|0)+','+(B*.5|0)+',.5)';
+        const hh=lv===3?2:1; ctx.fillRect(rx+sh,y-(hh-1)/2,rw,hh) } } }
+  let on=false;
+  function tick(now){ F.forEach(f=>paint(f,now)); if(on&&!still) requestAnimationFrame(tick) }
+  new IntersectionObserver(es=>{ const v=es.some(e=>e.isIntersecting); if(v&&!on){on=true;requestAnimationFrame(tick)} else if(!v) on=false }).observe(document.querySelector('#why .feats'));
+  requestAnimationFrame(t=>F.forEach(f=>paint(f,t)));
+})();
+</script>
+<script>
+/* Strand accents: every line gets its own phase and pace, so the strands never move in step */
+(function(){
+  const sel=['.stg>i', '.mi[aria-current] b', '.mi', 'footer .fline', '.fmark i', 'footer nav li a', '.fstat i', '.vs', '.edge', '.where span.on', '.badge', '.lane.dp .step .bar i', '.caps span', '.feat', '.link', '.mrun', '.loop .rail i', '.cmds button', '.lsteps button'];
+  const tag=()=>sel.forEach(q=>{ try{ document.querySelectorAll(q).forEach(e=>{ if(e.style.getPropertyValue('--sd')) return; e.style.setProperty('--sd',(Math.random()*30).toFixed(2)); e.style.setProperty('--sk',(.75+Math.random()*.7).toFixed(2)) }) }catch(_){} });
+  tag(); addEventListener('load',tag); new MutationObserver(tag).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<script>
+window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHeight; if(!w||!h){ done&&done(); return }
+  /* Scan-line entrance (Kyle preferred the footer hover to the old line build): the logo draws in as the same 3px scan lines the hover opens into,
+     rows sliding in from the left top to bottom, brightest and thickest around a focus that sweeps down; then the lines close up into the solid logo */
+  const dpr=Math.min(2,devicePixelRatio||1), cv=document.createElement('canvas'); cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+  Object.assign(cv.style,{position:'absolute',inset:'0',width:'100%',height:'100%',pointerEvents:'none'}); host.appendChild(cv);
+  const x=cv.getContext('2d'); x.scale(dpr,dpr);
+  let bg=getComputedStyle(document.body).backgroundColor; if(!bg||bg==='rgba(0, 0, 0, 0)') bg='#0a0a0a';
+  const P=3, n=Math.ceil(h/P), t0=performance.now(), D=1500, cl=v=>Math.max(0,Math.min(1,v)), eo=v=>1-Math.pow(1-v,3), sm=v=>v*v*(3-2*v);
+  (function f(now){ const T=(now-t0)/D; x.fillStyle=bg; x.fillRect(0,0,w,h);
+    const d=cl(T/.55), fy=sm(cl(T/.8))*h, a=1-sm(cl((T-.55)/.45));   // draw-in, focus sweep, then the lines close
+    x.fillStyle='#f2f2f5';
+    for(let y=0,i=0;y<h;y+=P,i++){ const k=Math.max(0,1-Math.abs(y-fy)/(h*.95)), th=P-a*(P-Math.max(1,Math.round(P*Math.pow(k,1.15)))), o=1-a*(1-(.06+.94*Math.pow(k,1.45))), ww=w*eo(cl(d*1.7-.7*i/n));
+      if(ww<=0) continue; x.globalAlpha=o; x.fillRect(0,y,ww,th) }
+    x.globalAlpha=1;
+    if(T<1) requestAnimationFrame(f); else { cv.remove(); done&&done() } })(t0) };
+
+(()=>{ const fw=document.querySelector('.flogow'), fl=fw&&fw.querySelector('.flogo'); if(!fl||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  fl.style.opacity='0';
+  function tune(){ const SX=document.body.classList.contains('hero-exp'); if(SX&&window.logoTravel){ fl.style.opacity=''; return logoTravel(fl) } const t0=performance.now(), D=SX?900:450; fl.classList.add('tune');   /* under Strands it glides in: no flicker, no jitter */
+    (function f(now){ const t=Math.min(1,(now-t0)/D), lock=t>=1, fl_=SX?1:t<.5?(Math.random()<.35+.6*t?1:.15):1, sp=1.5+6*(1-t*t);
+      fl.style.opacity=lock?'':(SX?(t*t*(3-2*t)):fl_*Math.min(1,t*3)).toFixed(2); fw.style.filter=lock?'':SX?'drop-shadow(-'+sp.toFixed(2)+'px 0 0 rgba(160,51,255,.55)) drop-shadow('+sp.toFixed(2)+'px 0 0 rgba(0,170,255,.5))':'drop-shadow(-'+sp.toFixed(2)+'px 0 0 rgba(255,70,110,.6)) drop-shadow('+sp.toFixed(2)+'px 0 0 rgba(90,214,245,.6))';
+      fl.style.transform=lock||SX?'':'translate3d('+(((Math.floor(now/50)*7919)%9)-4)*(1-t)+'px,0,0)';
+      if(lock){ fl.classList.remove('tune') } else requestAnimationFrame(f) })(t0) }
+  new IntersectionObserver((es,io)=>{ if(es[0].isIntersecting){ io.disconnect(); setTimeout(tune,150) } },{rootMargin:'0px 0px -10% 0px'}).observe(fw);
+})();
+</script>
+<script>
+/* Footer logo hover, as on the home page: the logo opens into scan lines, thickest near the cursor */
+(()=>{const m=document.querySelector('.flogo'); if(!m) return; const el=m.firstElementChild, P=3, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let t=0,f=0,raf=0,h=0,d=1,a=0,ta=0;   // a: how far the scan lines have opened (0 at rest = solid logo, 1 while hovered)
+  const cl=v=>Math.min(1,Math.max(0,v)), ease=v=>1-Math.pow(1-v,3);
+  const draw=()=>{h=Math.round(m.clientHeight); if(!h) return; let r=''; const fy=f*h, n=Math.ceil(h/P);
+    for(let y=0,i=0;y<h;y+=P,i++){const k=Math.max(0,1-Math.abs(y-fy)/(h*.95)), th=P-a*(P-Math.max(1.5,P*Math.pow(k,1.15))), o=(1-a*(1-(.62+.38*Math.pow(k,1.45)))).toFixed(3), w=Math.round(1000*ease(cl(d*1.7-.7*i/n)));
+      if(w) r+="<rect y='"+y+"' width='"+w+"' height='"+th+"' fill-opacity='"+o+"'/>"}
+    const u='url("data:image/svg+xml,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='"+h+"' preserveAspectRatio='none' viewBox='0 0 1000 "+h+"'>"+r+"</svg>")+'")';
+    el.style.webkitMaskImage=u; el.style.maskImage=u};
+  const tick=()=>{f+=(t-f)*.07; a+=(ta-a)*.07; draw(); raf=Math.abs(t-f)>.003||Math.abs(ta-a)>.003?requestAnimationFrame(tick):0};
+  const go=v=>{t=v; if(!raf) raf=requestAnimationFrame(tick)};
+  m.addEventListener('pointermove',e=>{const b=m.getBoundingClientRect(); ta=1; go(cl((e.clientY-b.top)/b.height))});
+  m.addEventListener('pointerleave',()=>{ta=0; go(t)});
+  addEventListener('resize',draw); draw();
+  if(!still&&!document.body.classList.contains('hero-exp')&&'IntersectionObserver' in window) new IntersectionObserver((es,io)=>{if(es[0].isIntersecting){io.disconnect(); m.classList.add('live'); setTimeout(()=>m.classList.remove('live'),1500)}},{rootMargin:'0px 0px -10% 0px'}).observe(m);
+})();
+</script>
+
+
+
+<script>
+/* Right-hand subtitles: shrink each one to its longest wrapped line, so it ends exactly on the right edge of the box below (no forced line breaks) */
+(function(){
+  const ps=[...document.querySelectorAll('.sh2 .body')].filter(p=>getComputedStyle(p).justifySelf==='end'); if(!ps.length) return;
+  const fit=()=>ps.forEach(p=>{ p.style.width=''; const r=document.createRange(); r.selectNodeContents(p); const L=p.getBoundingClientRect().left;
+    const w=Math.max(...[...r.getClientRects()].map(x=>x.right-L)); if(w>0) p.style.width=Math.ceil(w+1)+'px' });
+  fit(); addEventListener('resize',fit); if(document.fonts) document.fonts.ready.then(fit);
+})();
+</script>
+
+<script>
+/* Page-wide momentum scrolling: each wheel movement sets a target and the page eases towards it */
+(()=>{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(pointer: coarse)').matches) return;
+  const root=document.documentElement; root.style.scrollBehavior='auto';
+  let cur=scrollY, tgt=scrollY, raf=0, mine=false;
+  const max=()=>root.scrollHeight-innerHeight;
+  const inner=el=>{ for(;el instanceof Element&&el!==document.body;el=el.parentElement){ const o=getComputedStyle(el).overflowY; if((o==='auto'||o==='scroll')&&el.scrollHeight>el.clientHeight+1) return true } return false };
+  function step(){
+    cur+=(tgt-cur)*.1;
+    if(Math.abs(tgt-cur)<.4){ cur=tgt; raf=0 } else raf=requestAnimationFrame(step);
+    mine=true; scrollTo(0,cur);
+  }
+  addEventListener('wheel',e=>{
+    if(e.ctrlKey||e.metaKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||inner(e.target)) return;
+    e.preventDefault();
+    const d=e.deltaMode===1?e.deltaY*32:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY;
+    tgt=Math.max(0,Math.min(max(),tgt+d)); if(!raf) raf=requestAnimationFrame(step);
+  },{passive:false});
+  // Keys, the scrollbar and in-page links still scroll natively; pick up from wherever they leave the page
+  addEventListener('scroll',()=>{ if(mine){ mine=false; return } if(!raf){ cur=tgt=scrollY } },{passive:true});
+  addEventListener('click',e=>{ const l=e.target.closest&&e.target.closest('a[href^="#"]'); if(!l||l.getAttribute('href').length<2) return; const to=document.querySelector(l.getAttribute('href')); if(!to) return;
+    e.preventDefault(); let y=0; for(let n=to;n;n=n.offsetParent) y+=n.offsetTop; tgt=Math.max(0,Math.min(max(),y-(parseFloat(getComputedStyle(to).scrollMarginTop)||0))); if(!raf) raf=requestAnimationFrame(step) });
+  addEventListener('resize',()=>{ tgt=Math.min(tgt,max()) });
+})();
+</script>
+<script>
+/* command tabs light: follows the hovered or focused tab, skips the selected one, fades when the cursor leaves */
+(function(){ document.querySelectorAll('.cmds').forEach(ul=>{
+  const g=document.createElement('li'); g.className='cglow'; g.setAttribute('aria-hidden','true'); g.setAttribute('role','presentation'); ul.appendChild(g);
+  const bs=[...ul.querySelectorAll('button')]; let hov=null;
+  const sel=()=>bs.find(x=>x.getAttribute('aria-selected')==='true');
+  const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
+    const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
+    const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
+    if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
+  bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
+  ul.addEventListener('mouseleave',()=>{ hov=null; to(null) });
+  ul.classList.add('lit'); to(null); addEventListener('load',()=>to(hov)); addEventListener('resize',()=>to(hov)) }) })();
+</script>
+<script>
+/* Command tabs rotate on their own, so every tab's terminal gets played: a thin line along the tab's bottom edge fills while the terminal types, then for a short read,
+   then the next tab starts. Hovering the slider pauses it; a click stops the rotation and the light settles on that tab. Only runs while on screen */
+(function(){ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cli').forEach(cli=>{ const ul=cli.querySelector('.cmds'), pre=cli.querySelector('pre'); if(!ul||!pre) return;
+    const bs=[...ul.querySelectorAll('button')]; if(bs.length<2) return;
+    bs.forEach(b=>{ const i=document.createElement('i'); i.className='sbar'; i.setAttribute('aria-hidden','true'); b.parentElement.appendChild(i) });
+    const bar=b=>b.parentElement.querySelector('.sbar'), sel=()=>Math.max(0,bs.findIndex(b=>b.getAttribute('aria-selected')==='true'));
+    const READ=3200, fixed=ul.hasAttribute('data-noauto'); let auto=false,   /* no auto-advance on any slider: tabs change only when clicked */ vis=false, hover=false, last=performance.now(), t=0, tDone=0, pDone=0, cur=sel(), prev=0, raf=0;
+    new MutationObserver(()=>{ last=performance.now() }).observe(pre,{childList:true,subtree:true,characterData:true});
+    const zero=()=>bs.forEach(b=>{ const s=bar(b); s.style.transition='none'; s.style.transform='scaleX(0)' });
+    const reset=()=>{ cur=sel(); t=0; tDone=0; pDone=0; zero() };
+    bs.forEach(b=>b.addEventListener('click',e=>{ if(!e.isTrusted) return; auto=false; requestAnimationFrame(()=>{ zero(); cur=sel() })   /* a click just settles the light on the row: no bar grows in */ }));
+    /* fixed lists show no timer bar: the travelling light marks the selected tab */   /* data-noauto: this slider never rotates by itself; the selected tab simply shows its full bar */
+    cli.addEventListener('mouseenter',()=>hover=true); cli.addEventListener('mouseleave',()=>hover=false);
+    const g=()=>ul.querySelector('.cglow');
+    const step=now=>{ raf=0; const dt=Math.min(64,now-(prev||now)); prev=now;
+      const gl=g(); if(gl){ const li=bs[sel()].parentElement, m=/translateY\(([-\d.]+)px\)/.exec(gl.style.transform||''); gl.classList.toggle('onsel',!!m&&Math.abs(parseFloat(m[1])-li.offsetTop)<4) }
+      if(auto){ if(sel()!==cur) reset();
+        if(!hover) t+=dt;
+        let p;
+        if(!tDone){ p=.72*(1-Math.exp(-t/5000)); if(t>1200&&now-last>900){ tDone=t; pDone=p } }
+        else { p=pDone+(1-pDone)*Math.min(1,(t-tDone)/READ); if(p>=1){ bs[(cur+1)%bs.length].click(); reset(); p=0 } }
+        const s=bar(bs[cur]); s.style.transition='none'; s.style.transform='scaleX('+p+')' }
+      if(vis) raf=requestAnimationFrame(step) };
+    new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!raf){ prev=0; raf=requestAnimationFrame(step) } },{threshold:.3}).observe(cli);
+  });
+})();
+</script>
+
+<script src="subnav.js" defer></script>
+<script src="cta-waves.js"></script>
+<script src="cta-tool.js"></script>
+
+
+<script>
+/* Migrate step cards: travelling light follows the hovered step and settles on the current one */
+(function(){ const ol=document.querySelector('#migrate .mphases'); if(!ol) return;
+  const g=document.createElement('li'); g.className='mglow'; g.setAttribute('aria-hidden','true'); g.setAttribute('role','presentation'); ol.appendChild(g);
+  const bs=[...ol.querySelectorAll('button')]; let hov=null;
+  const to=b=>{ b=b||bs.find(x=>x.getAttribute('aria-selected')==='true'); if(!b) return; const i=bs.indexOf(b), col=getComputedStyle(ol).gridTemplateColumns.split(' ').length>1;
+    const r=b.parentElement.getBoundingClientRect(), u=ol.getBoundingClientRect(), jump=g.style.opacity!=='1';
+    g.classList.toggle('now',jump); g.className=g.className.replace(/\bc\d\b/g,'').trim()+' c'+i;
+    if(col){ g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px' }
+    else { g.style.transform='translateY('+(r.top-u.top)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px' }
+    if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
+  bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)) });
+  ol.addEventListener('mouseleave',()=>{ hov=null; to(null) });
+  new MutationObserver(()=>{ if(!hov) to(null) }).observe(ol,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
+  ol.classList.add('lit'); to(null); addEventListener('load',()=>to(hov)); addEventListener('resize',()=>to(hov)) })();
+</script>
+
+<script>
+/* One artifact, every environment: one image per pass. It arrives from one source (grey streak), the registry stores it and shows
+   its tag and digest, then three violet streaks leave together and each environment lands the same digest. Then the next source.
+   Tails are filled with the site's animated static, as on the Packages migrate canvas. Tags and digests are sample */
+(function(){ const sec=document.getElementById('flow'); if(!sec) return;
+  const box=sec.querySelector('.fcanvas'), cv=box.querySelector('canvas'), ctx=cv.getContext('2d');
+  const ins=[...box.querySelectorAll('.fl-in')], outs=[...box.querySelectorAll('.fl-out')], kk=box.querySelector('.fl-k'), kt=kk.querySelector('.fk-t'), kd=kk.querySelector('.fk-d'), node=box.querySelector('.fnode');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const IMG=[['apps/api:v1.42.0','sha256:4b1c9e…a07e'],['acme-web:v1','sha256:9e02d7…41bc'],['base/node:22','sha256:c2e8b1…9f36']];   /* same names and digests as the registry explorer below */
+  const T_IN=1.3, T_STORE=1.42, T_OUT=1.4, T_END=4.05, T_GAP=.45;   /* the beams leave as the mark lights up;    /* about 1.2s to read the landed digest, then the next image */   /* seconds within a pass */
+  let W=0,H=0,DPR=1,pin=[],pout=[],last=0,vis=false,raf=0,t=0,src=0,ui=-1,hov=-1;
+  const cl=(x,a,b)=>Math.max(a,Math.min(b,x)), ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
+  function bez(p0,p1,p2,p3,n){ const o=[]; for(let i=0;i<=n;i++){ const u=i/n,v=1-u; o.push([v*v*v*p0[0]+3*v*v*u*p1[0]+3*v*u*u*p2[0]+u*u*u*p3[0], v*v*v*p0[1]+3*v*v*u*p1[1]+3*v*u*u*p2[1]+u*u*u*p3[1]]) } return o }
+  function poly(pts){ const L=[0]; for(let i=1;i<pts.length;i++) L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])); return {pts,L,len:L[L.length-1]} }
+  function at(p,s){ if(s<=0) return p.pts[0]; if(s>=p.len) return p.pts[p.pts.length-1]; let i=1; while(p.L[i]<s) i++; const f=(s-p.L[i-1])/(p.L[i]-p.L[i-1]||1), a=p.pts[i-1], b=p.pts[i]; return [a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f] }
+  function size(){ const r=box.getBoundingClientRect(); W=r.width; H=r.height; DPR=Math.min(2,devicePixelRatio||1); cv.width=W*DPR; cv.height=H*DPR;
+    /* each lane plugs into its own bar of the Depot mark (42px node): in on the left to the three full bars, out on the right from its three bar ends */
+    const cx=W/2, cy=H/2, g=21, MS=42/102.37, IN=[7.19,36.56,95.18].map(v=>(v-51.18)*MS), OUT=[21.8,51.19,80.56].map(v=>(v-51.18)*MS);
+    pin=ins.map((l,i)=>{ const q=l.getBoundingClientRect(), x=q.right-r.left+18, y=q.top-r.top+q.height/2, ey=cy+IN[i]; return poly(bez([x,y],[x+(cx-x)*.55,y],[cx-(cx-x)*.35,ey],[cx-g,ey],50)) });
+    pout=outs.map((l,i)=>{ const q=l.getBoundingClientRect(), x=q.left-r.left-18, y=q.top-r.top+q.height/2, sy=cy+OUT[i]; return poly(bez([cx+g,sy],[cx+(x-cx)*.35,sy],[x-(x-cx)*.55,y],[x,y],50)) }) }
+  const off={}; function layer(key){ let o=off[key]; if(!o){ o=off[key]=document.createElement('canvas'); o.c=o.getContext('2d') } if(o.width!==cv.width||o.height!==cv.height){ o.width=cv.width; o.height=cv.height } o.c.setTransform(DPR,0,0,DPR,0,0); o.c.clearRect(0,0,W,H); return o }
+  const tex=[]; { const cs=getComputedStyle(document.documentElement); ['--streak','--grain'].forEach(v=>{ const s=cs.getPropertyValue(v), i=s.indexOf('url('); if(i<0) return; let u=s.slice(i+4,s.lastIndexOf(')')).trim(); if(/^["']/.test(u)) u=u.slice(1,-1); const im=new Image(); im.src=u; tex.push(im) }) }
+  let pat={}, patT=-1;
+  function pattern(base){ const step=Math.floor(performance.now()/100); if(patT!==step){ patT=step; pat={} } if(pat[base]) return pat[base];
+    const pc=document.createElement('canvas'); pc.width=pc.height=360; const g=pc.getContext('2d'); g.fillStyle=base; g.fillRect(0,0,360,360);
+    const [st,gr]=tex, sx=Math.random()*320|0, sy=Math.random()*320|0, gx=Math.random()*180|0, gy=Math.random()*180|0;
+    if(st&&st.complete) for(let x=-320;x<360;x+=320) for(let y=-320;y<360;y+=320) g.drawImage(st,x+sx,y+sy,320,320);
+    if(gr&&gr.complete) for(let x=-180;x<360;x+=180) for(let y=-180;y<360;y+=180) g.drawImage(gr,x+gx,y+gy,180,180);
+    return pat[base]=ctx.createPattern(pc,'repeat') }
+  function lane(p,a,col,upto){ if(a<.005) return; ctx.strokeStyle='rgba('+col+','+a+')'; ctx.lineWidth=1; ctx.beginPath(); let n=0;
+    for(let i=0;i<p.pts.length;i++){ if(upto!=null&&p.L[i]>upto) break; const q=p.pts[i]; i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]); n++ }
+    if(upto!=null&&n<p.pts.length){ const q=at(p,upto); ctx.lineTo(q[0],q[1]) } ctx.stroke() }
+  /* one streak at position s along p: white head, tapered tail filled with static on layer L */
+  function streak(p,s,tail,L,heads){ const n=Math.ceil(tail/5);
+    for(let i=0;i<n;i++){ const s1=s-i*5, s0=s1-3.4; if(s1<0||s0>p.len) continue; const a=at(p,cl(s0,0,p.len)), b=at(p,cl(s1,0,p.len)), f=1-i/n;
+      if(i===0){ heads.push([a,b]); continue }
+      L.strokeStyle='rgba(255,255,255,'+(f*f*.95)+')'; L.lineWidth=2*f+.5; L.lineCap='butt'; L.beginPath(); L.moveTo(a[0],a[1]); L.lineTo(b[0],b[1]); L.stroke() } }
+  function state(t){ const pin_=ease(t/T_IN), pout_=ease((t-T_STORE)/T_OUT), fade=t>T_END?cl((t-T_END)/T_GAP,0,1):0;
+    return {pin:pin_, stored:t>=T_IN, pout:t<T_STORE?0:pout_, landed:t>=T_STORE+T_OUT, fade} }
+  /* tracks as in the home hero, only thinner: soft bands of the animated static with a gentle bloom */
+  function trace(L,p,w,upto){ L.lineWidth=w; L.lineCap='butt'; L.lineJoin='round'; L.strokeStyle='#fff'; L.beginPath(); let n=0;
+    for(let i=0;i<p.pts.length;i++){ if(upto!=null&&p.L[i]>upto) break; const q=p.pts[i]; i?L.lineTo(q[0],q[1]):L.moveTo(q[0],q[1]); n++ }
+    if(upto!=null&&n<p.pts.length&&upto>0){ const q=at(p,upto); L.lineTo(q[0],q[1]) } L.stroke() }
+  function put(o,base,alpha,blur){ if(alpha<.005) return; o.c.globalCompositeOperation='source-in'; o.c.fillStyle=pattern(base); o.c.fillRect(0,0,W,H); o.c.globalCompositeOperation='source-over';
+    ctx.save(); ctx.setTransform(1,0,0,1,0,0); if(blur){ ctx.filter='blur('+Math.round(blur*DPR)+'px)'; ctx.globalCompositeOperation='lighter' } ctx.globalAlpha=alpha; ctx.drawImage(o,0,0); ctx.restore() }
+  function draw(S){ ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H); const k=1-S.fade, P=pin[src];
+    const tg=layer('tg'), tv=layer('tv'); pin.forEach((p,i)=>{ if(i!==hov) trace(tg.c,p,3) }); pout.forEach(p=>trace(tv.c,p,3)); put(tg,'#8a8a92',.16); put(tv,'#a033ff',.22);
+    if(hov>=0&&hov!==src){ const th=layer('th'); trace(th.c,pin[hov],3); put(th,'#b4b4bc',.5) }   /* the hovered source's lane brightens */
+    /* the image's route stays lit once it has passed: in from its source, out to all three */
+    const rg=layer('rg'), rv=layer('rv'); trace(rg.c,P,3.5,P.len*S.pin); if(S.pout>0) pout.forEach(p=>trace(rv.c,p,3.5,p.len*S.pout));
+    put(rg,'#b4b4bc',.75*k); put(rg,'#8a8a92',.35*k,7); put(rv,'#a033ff',.95*k); put(rv,'#a033ff',.55*k,7)   /* the beams leave in the mark's violet, so mark and beams read as one */;
+    const lv=layer('v'), lg=layer('g'), heads=[];
+    if(S.pin<1) streak(P,P.len*S.pin,120,lg.c,heads);
+    if(S.pout>0&&S.pout<1) pout.forEach(p=>streak(p,p.len*S.pout,120,lv.c,heads));
+    [[lv,'#a033ff'],[lg,'#8a8a92']].forEach(([o,c])=>{ o.c.globalCompositeOperation='source-in'; o.c.fillStyle=pattern(c); o.c.fillRect(0,0,W,H); o.c.globalCompositeOperation='source-over';
+      ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(o,0,0); ctx.restore() });
+    ctx.strokeStyle='rgba(255,255,255,.95)'; ctx.lineWidth=2; ctx.lineCap='butt'; heads.forEach(([a,b])=>{ ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke() });
+    pin.forEach((p,i)=>{ const q=p.pts[0]; ctx.fillStyle='rgba(237,237,240,'+(i===src?.95:i===hov?.75:.35)+')'; ctx.fillRect(q[0]-3,q[1]-3,6,6) });
+    ctx.save(); ctx.fillStyle=pattern('#00aaff'); ctx.globalAlpha=S.landed?.95*k+.4*(1-k):.4; pout.forEach(p=>{ const q=p.pts[p.pts.length-1]; ctx.fillRect(q[0]-3.5,q[1]-3.5,7,7) }); ctx.restore()   /* each environment's end point: Depot blue static with violet flecks */ }
+  function setUI(S){ const st=(S.stored&&S.fade<.5?1:0)+(S.landed&&S.fade<.5?2:0)+src*4; if(st===ui) return; ui=st;
+    ins.forEach((l,i)=>l.classList.toggle('act',i===src));
+    kt.textContent=IMG[src][0]; kd.textContent=IMG[src][1]; kk.classList.toggle('on',S.stored&&S.fade<.5);
+    outs.forEach(l=>{ l.querySelector('.fl-got').textContent=IMG[src][1]; l.classList.toggle('got',S.landed&&S.fade<.5) });
+    node.classList.toggle('on',S.stored&&S.fade<.5) }
+  function frame(now){ raf=0; const dt=Math.min(.05,(now-(last||now))/1000); last=now; t+=dt;
+    if(t>=T_END+T_GAP){ t=0; src=(src+1)%ins.length }
+    const S=state(t); draw(S); setUI(S); if(vis) raf=requestAnimationFrame(frame) }
+  const still_=()=>{ t=T_STORE+T_OUT+.1; const S=state(t); draw(S); setUI(S) };
+  addEventListener('resize',()=>{ size(); if(still) still_() }); if(document.fonts) document.fonts.ready.then(()=>{ size(); if(still) still_() });
+  /* hover a source, or its lane, to light it; click (or Enter) to play that image from the start */
+  const go=i=>{ src=i; t=0; ui=-1; if(still) t=T_STORE+T_OUT+.1; const S=state(t); draw(S); setUI(S) };
+  const setHov=i=>{ if(i===hov) return; hov=i; ins.forEach((l,k)=>l.classList.toggle('hov',k===i)); box.style.cursor=i>=0?'pointer':''; if(!raf) draw(state(t)) };
+  function laneAt(e){ const r=box.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top; let best=-1, bd=12;
+    pin.forEach((p,i)=>{ for(let k=1;k<p.pts.length;k++){ const a=p.pts[k-1], b=p.pts[k], dx=b[0]-a[0], dy=b[1]-a[1], u=cl(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1),0,1), d=Math.hypot(x-a[0]-u*dx,y-a[1]-u*dy); if(d<bd){ bd=d; best=i } } });
+    return best }
+  box.addEventListener('mousemove',e=>{ const l=e.target.closest&&e.target.closest('.fl-in'); setHov(l?ins.indexOf(l):laneAt(e)) });
+  box.addEventListener('mouseleave',()=>setHov(-1));
+  box.addEventListener('click',e=>{ const l=e.target.closest&&e.target.closest('.fl-in'), i=l?ins.indexOf(l):laneAt(e); if(i>=0) go(i) });
+  ins.forEach((l,i)=>l.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(i) } }));
+  size();
+  if(still){ still_(); return }
+  setUI(state(0)); draw(state(0));
+  new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!raf){ last=0; raf=requestAnimationFrame(frame) } },{threshold:.3}).observe(box);
+})();
+
+/* Three ways in: each tab types its session. Commands from the Depot Registry docs; output is sample */
+(function(){ const sec=document.getElementById('ways'); if(!sec) return;
+  const O='<span class="url">&lt;org-id&gt;</span>', R=O+'.registry.depot.dev', P='<span class="url">&lt;project-id&gt;</span>', B='<span class="url">&lt;build-id&gt;</span>';
+  const S={
+    push:[['cm','# log in with a registry access token that can push'],['c','printf \'%s\' "$DEPOT_REGISTRY_TOKEN" | docker login '+R+' \\'],['y','    --username x-token --password-stdin'],['ok','Login Succeeded'],['c','docker tag api:v1.42.0 '+R+'/apps/api:v1.42.0'],['c','docker push '+R+'/apps/api:v1.42.0'],['o','The push refers to repository ['+R+'/apps/api]'],['o','5f70bf18a086: Pushed'],['o','v1.42.0: digest: sha256:4b1c9e…a07e size: 1784']],
+    save:[['cm','# build, then store the result in Depot Registry'],['c','depot build --save --save-tag v1 .'],['o','[+] Building 38.4s (12/12) FINISHED'],['cm','# pull it into a test environment'],['c','depot pull --project '+P+' -t acme-web:v1 '+B],['cm','# or copy it to another registry, straight from Depot'],['c','depot push --project '+P+' -t ghcr.io/acme/web:v1 '+B]],
+    cache:[['cm','# Registry settings: add Docker Hub as an upstream,'],['cm','# then create a pull-through repository called base/node that mirrors library/node'],['c','docker pull '+R+'/base/node:22'],['o','22: Pulling from base/node'],['o','Status: Downloaded newer image for '+R+'/base/node:22'],['cm','# first pull: Depot fetched the manifest and layers from Docker Hub'],['cm','# next pulls, from any machine, reuse cached layers while they stay cached']]};
+  const F={push:'~/acme/api',save:'~/acme/web',cache:'~/acme/ci'};
+  const pre=sec.querySelector('.term pre'), hd=sec.querySelector('.term header span'), btns=[...sec.querySelectorAll('.cmds button')], still=matchMedia('(prefers-reduced-motion: reduce)').matches; let tm=[];
+  const lines=k=>S[k].map(([t,x])=>t==='c'?'<span class="p">$ </span><span class="c">'+x+'</span>':t==='cm'?'<span class="cm">'+x+'</span>':t==='ok'?'<span class="ok">'+x+'</span>':x);
+  function lock(){ const keep=pre.innerHTML; pre.style.minHeight=''; let m=0; Object.keys(S).forEach(k=>{ pre.innerHTML=lines(k).join('\n'); m=Math.max(m,pre.offsetHeight) }); pre.innerHTML=keep; pre.style.minHeight=m+'px' }
+  lock(); addEventListener('resize',lock); if(document.fonts) document.fonts.ready.then(lock);
+  function show(k){ tm.forEach(clearTimeout); tm=[]; btns.forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k)); hd.textContent=F[k];
+    const L=lines(k); if(still){ pre.innerHTML=L.join('\n'); return }
+    pre.innerHTML=''; let i=0;
+    const next=()=>{ if(i>=L.length){ pre.innerHTML=L.join('\n'); return }
+      pre.innerHTML=L.slice(0,i+1).join('\n')+'<span class="cur"></span>'; const t=S[k][i][0]; i++; tm.push(setTimeout(next,t==='c'?460:t==='cm'?320:t==='y'?60:130)) };
+    next() }
+  btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)));
+  let started=false; new IntersectionObserver(es=>{ if(es[0].isIntersecting&&!started){ started=true; show('push') } },{threshold:.3}).observe(sec.querySelector('.cli'));
+  hd.textContent=F.push;
+})();
+
+/* Registry explorer: picks a repository, lists its tags, picks the newest, then shows what's inside. Four repositories take turns:
+   a pushed multi-platform image, a saved Depot build (links back to its build), a pull-through cached image, and a Helm chart; an AI model sits in the list. Sample data */
+(function(){ const sec=document.getElementById('explore'); if(!sec) return;
+  const rx=sec.querySelector('.rx'), rl=rx.querySelector('.rx-repos ul'), tl=rx.querySelector('.rx-tags ul'), dl=rx.querySelector('.rx-det dl'), cr=rx.querySelector('.rx-crumb');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const REPOS=[
+    {n:'apps/api',m:'24 tags',z:'3.13 GB',tags:[['v1.42.0','2 min'],['v1.41.3','1 day'],['v1.41.2','3 days'],['v1.41.1','6 days']],
+      d:[['Digest','sha256:4b1c9e…a07e'],['Type','OCI image index'],['Platforms','linux/amd64 · 182 MB<br>linux/arm64 · 176 MB'],['Attestations','2 attached'],['Source','docker push'],['Retention','Keep tagged 30 days · untagged 3 days']]},
+    {n:'apps/web',m:'18 tags',z:'2.05 GB'},
+    {n:'acme-web',e:'Project',m:'16 tags',z:'1.37 GB',tags:[['v1','12 min'],['main','1 hour'],['pr-418','3 hours']],
+      d:[['Digest','sha256:9e02d7…41bc'],['Type','OCI image index'],['Platforms','linux/amd64 · 96 MB<br>linux/arm64 · 91 MB'],['Saved from','<a>View build</a> · depot build --save'],['Built in','38s'],['Retention','Project setting · keep 14 days']]},
+    {n:'base/node',e:'Cache',m:'6 tags',z:'980 MB',tags:[['22','4 hours'],['22-slim','1 day'],['20','5 days']],
+      d:[['Digest','sha256:c2e8b1…9f36'],['Upstream','docker.io/library/node:22'],['Repository','Pull-through cache · Docker Hub'],['Platforms','linux/amd64 · 412 MB<br>linux/arm64 · 405 MB'],['Layers','Cached, refetched after 6 hours unused']]},
+    {n:'charts/platform',m:'8 tags',z:'96 KB',tags:[['2.6.1','1 day'],['2.6.0','9 days'],['2.5.4','3 weeks']],
+      d:[['Digest','sha256:71a3f0…0c5d'],['Type','Helm chart'],['Config type','application/vnd.cncf.helm.config.v1+json'],['Size','12 KB'],['Retention','Keep last 20 tagged']]},
+    {n:'models/embeddings',e:'Artifact',m:'5 tags',z:'4.20 GB'}   /* an AI model stored as an OCI artifact (docs: up to 50 GB) */];
+  const TURN=[0,2,3,4];
+  rl.innerHTML=REPOS.map(r=>'<li><i class="sq"></i><b>'+r.n+'</b>'+(r.e?'<em>'+r.e+'</em>':'')+'<small>'+r.m+' · '+r.z+'</small></li>').join('');
+  const rows=[...rl.children];
+  let tm=[], vis=false, running=false, idx=0; const at=(t,f)=>tm.push(setTimeout(f,t));
+  function render(r,anim){ const R=REPOS[r]; rows.forEach((li,i)=>li.classList.toggle('on',i===r)); cr.textContent=' / '+R.n;
+    /* old rows fade out as the new ones come in, so the panes never sit empty: tags swap first, details when the new tag is picked */
+    const swap=(box)=>{ const old=[...box.children]; if(!anim){ old.forEach(n=>n.remove()); return } old.forEach(n=>n.style.top=n.offsetTop+'px'); old.forEach(n=>n.classList.add('rx-out')); at(300,()=>old.forEach(n=>n.remove())) };   /* old rows lift out of the flow and fade on top of the incoming ones */
+    swap(tl);
+    R.tags.forEach((t,i)=>{ const li=document.createElement('li'); li.innerHTML='<i class="sq"></i><b>'+t[0]+'</b><small>'+t[1]+'</small>';
+      if(anim){ li.style.visibility='hidden'; at(90+i*110,()=>{ li.style.visibility=''; li.classList.add('rx-in') }) } tl.appendChild(li) });
+    const pick=()=>{ swap(dl); tl.querySelector('li:not(.rx-out)').classList.add('on'); cr.textContent=' / '+R.n+':'+R.tags[0][0];
+      R.d.forEach(([k,v],i)=>{ const d=document.createElement('div'); d.innerHTML='<dt>'+k+'</dt><dd>'+v+'</dd>';
+        if(anim){ d.style.visibility='hidden'; at(90+i*130,()=>{ d.style.visibility=''; d.classList.add('rx-in') }) } dl.appendChild(d) }) };
+    if(anim) at(260+R.tags.length*110+600,pick); else pick() }
+  function run(){ running=true; tm.forEach(clearTimeout); tm=[]; render(TURN[idx],true);
+    at(6200,()=>{ idx=(idx+1)%TURN.length; running=false; if(vis) run() }) }
+  if(still){ render(TURN[0],false); return }
+  render(TURN[0],false); rows.forEach(r=>r.classList.remove('on')); tl.innerHTML=''; dl.innerHTML=''; cr.textContent='';
+  new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
+})();
+</script>
+<script src="phone-menu.js"></script>
+<script src="docs.js?v=0620b173"></script>
+</body>
+</html>

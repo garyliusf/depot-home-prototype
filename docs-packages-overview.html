@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en" data-stage="text">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packages · Depot Docs (prototype)</title>
+<meta name="description" content="Publish private packages and cache upstream dependencies with Depot Packages.">
+<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
+<link rel="stylesheet" href="docs.css?v=cdd2dd9a">
+</head>
+<body>
+<div class="notice mono"><a href="https://depot.dev/blog/now-available-review-agents">Depot Review Agents are now available &nbsp;→</a></div>
+
+<nav>
+  <div class="wrap">
+    <a href="./" aria-label="Depot home"><img src="depot-logo-horizontal-on-dark.svg" alt="Depot"></a>
+    <ul>
+      <li class="hasmega">
+        <button class="megabtn" type="button" aria-expanded="false" aria-controls="mega-products">Products<svg class="chev" viewBox="0 0 8 5" aria-hidden="true"><path d="M.6.6 4 4 7.4.6"/></svg></button>
+        <div class="mega" id="mega-products">
+          <div class="wrap">
+            <div class="loop">
+              <span class="rail" aria-hidden="true"><i></i></span>
+              <div class="stg" style="--i:0"><i aria-hidden="true"></i><p class="mono sh">Write</p>
+                <a class="mi" href="https://depot.dev/docs/sandboxes/overview"><b>Sandboxes</b><span>Isolated machines for agents and engineers, from the Sandbox SDK.</span></a>
+                <a class="mi" href="managed-agents.html"><b>Managed Agents</b><span>Run Claude Code, OpenAI, Devin and Amp sessions in Depot sandboxes.</span></a>
+              </div>
+              <div class="stg" style="--i:1"><i aria-hidden="true"></i><p class="mono sh">Commit</p>
+                <a class="mi" href="code.html"><b>Depot Code <em>Beta</em></b><span>Git-backed source control built for agent throughput.</span></a>
+              </div>
+              <div class="stg" style="--i:2"><i aria-hidden="true"></i><p class="mono sh">Review</p>
+                <a class="mi" href="https://depot.dev/docs/review-agents/overview"><b>Review Agents <em class="new">New</em></b><span>Review every change against rules you write.</span></a>
+              </div>
+              <div class="stg" style="--i:3"><i aria-hidden="true"></i><p class="mono sh">CI</p>
+                <a class="mi" href="ci.html"><b>Depot CI</b><span>Programmable CI engine. Bring your GitHub Actions workflows, run them 10× faster.</span></a>
+                <a class="mi" href="container-builds.html"><b>Container Builds</b><span>Remote container builds, for CI and local development.</span></a>
+                <a class="mi" href="cache.html"><b>Depot Cache</b><span>Remote caching for Bazel, Go, Gradle, Turborepo, Sccache and Pants.</span></a>
+                <a class="mi" href="actions.html"><b>GitHub Actions Runners</b><span>Fully managed runners for GitHub Actions.</span></a>
+              </div>
+              <div class="stg lit" style="--i:4"><i aria-hidden="true"></i><p class="mono sh">Deploy</p>
+                <a class="mi" href="registry.html" aria-current="page"><b>Depot Registry</b><span>Store, cache and distribute container images and OCI artifacts.</span></a>
+                <a class="mi" href="packages.html"><b>Depot Packages</b><span>Publish private packages and cache upstream dependencies.</span></a>
+              </div>
+              <span class="back mono" aria-hidden="true">↺ &nbsp;Use one stage, or run the whole loop</span>
+            </div>
+            <div class="mbase"><a class="link" href="pricing.html">See pricing</a></div>
+          </div>
+        </div>
+      </li>
+      <li class="hasmega">
+        <button class="megabtn" type="button" aria-expanded="false" aria-controls="mega-resources">Resources<svg class="chev" viewBox="0 0 8 5" aria-hidden="true"><path d="M.6.6 4 4 7.4.6"/></svg></button>
+        <div class="mega" id="mega-resources">
+          <div class="wrap">
+            <div class="rloop"><span class="rail" aria-hidden="true"><i></i></span><div class="stg" style="--i:0"><i aria-hidden="true"></i><p class="mono sh">Learn</p><a class="mi" href="resources.html"><b>Resources Hub</b><span>Guides, tools, and everything to get the most out of Depot.</span></a><a class="mi" href="changelog.html"><b>Changelog</b><span>Updates and new features.</span></a><a class="mi" href="https://depot.dev/dockerfile-explorer"><b>Dockerfile Explorer</b><span>Visualize and understand the Dockerfile build graph.</span></a></div><div class="stg" style="--i:1"><i aria-hidden="true"></i><p class="mono sh">Platform</p><a class="mi" href="integrations.html"><b>Integrations</b><span>Third-party integrations.</span></a><a class="mi" href="security.html"><b>Security</b><span>Security features.</span></a></div><div class="stg" style="--i:2"><i aria-hidden="true"></i><p class="mono sh">Community</p><a class="mi" href="help.html"><b>Help</b><span>Help and support.</span></a><a class="mi" href="events.html"><b>Events</b><span>Conferences, meetups, and podcasts.</span></a><a class="mi" href="merch.html"><b>Merch</b><span>Depot store and apparel.</span></a></div></div>
+          </div>
+        </div>
+      </li>
+      <li><a href="customers.html">Customers</a></li>
+      <li><a href="https://depot.dev/blog">Blog</a></li>
+      <li><a href="docs.html">Docs</a></li>
+      <li><a href="about.html">Company</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+    </ul>
+    <div class="right">
+      <a href="https://depot.dev/sign-in">Log in</a>
+      <a class="btn btn-primary" href="https://depot.dev/sign-up">Get started</a>
+    </div>
+  </div>
+</nav>
+
+<main class="docs">
+<div class="dbar"><button type="button" class="dmenu" aria-expanded="false" aria-controls="dside"><i></i><span>Depot Packages</span><span class="grey">/ Overview</span></button><button type="button" class="dfind" data-find aria-label="Search the docs"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 11l3.5 3.5M12.2 7.1a5.1 5.1 0 1 1-10.2 0 5.1 5.1 0 0 1 10.2 0Z"/></svg></button></div>
+<div class="wrap dgrid">
+  <div class="dside" id="dside" role="navigation" aria-label="Docs">
+    <button type="button" class="dsearch" data-find><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 11l3.5 3.5M12.2 7.1a5.1 5.1 0 1 1-10.2 0 5.1 5.1 0 0 1 10.2 0Z"/></svg><span>Search docs</span><kbd class="mono">⌘K</kbd></button>
+    <div class="dscroll"><div class="dtree"><details class="g"><summary>Get Started<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs.html">Get Started</a></li><li><a href="docs-account.html">Manage Accounts</a></li></ul></div></details><details class="g"><summary>Using Depot<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-observability.html">Observability</a></li><li><a href="docs-troubleshooting.html">Troubleshooting</a></li><li><a href="docs-environment-variables.html">Environment variables</a></li><li><a href="docs-ai-at-depot.html">AI and agent resources</a></li><li><a href="https://depot.dev/docs/mcp">Depot MCP</a></li><li><a href="docs-network-policies.html">Network policies</a></li><li><a href="docs-security.html">Security</a></li><li><a href="changelog.html">Changelog</a></li></ul></div></details><details class="g"><summary>Depot CI<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-ci-overview.html">Overview</a></li><li><a href="docs-ci-quickstart.html">Quickstart</a></li></ul><details class="sg"><summary>Observability<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-ci-observability-depot-ci-metrics.html">Depot CI metrics</a></li><li><a href="docs-ci-observability-depot-ci-logs.html">Depot CI logs</a></li><li><a href="docs-ci-observability-depot-ci-test-results.html">Depot CI test results</a></li><li><a href="docs-ci-observability-github-checks.html">GitHub checks</a></li><li><a href="docs-ci-observability-datadog-ci-visibility.html">Datadog CI Visibility</a></li></ul></div></details><details class="sg"><summary>How-To Guides<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-ci-how-to-guides-manage-workflow-runs.html">Manage workflow runs</a></li><li><a href="docs-ci-how-to-guides-manage-secrets-and-variables.html">Manage secrets</a></li><li><a href="docs-ci-oidc.html">Configure OIDC</a></li><li><a href="docs-ci-how-to-guides-custom-images.html">Build custom images</a></li><li><a href="docs-ci-how-to-guides-debug-with-ssh.html">Debug jobs with SSH</a></li><li><a href="docs-ci-how-to-guides-parallel-steps.html">Run steps in parallel</a></li><li><a href="docs-ci-how-to-guides-split-tests.html">Split tests by timing</a></li><li><a href="docs-ci-how-to-guides-cache-disks.html">Mount a durable cache disk</a></li><li><a href="docs-ci-how-to-guides-retry-steps.html">Retry failed steps</a></li><li><a href="docs-ci-how-to-guides-coding-agents.html">Coding agent loops</a></li></ul></div></details><details class="sg"><summary>Integrations<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-ci-integrations-origin.html">Origin</a></li><li><a href="docs-ci-integrations-entire.html">Entire</a></li><li><a href="docs-integrations-tailscale.html">Tailscale</a></li></ul></div></details><details class="sg"><summary>Reference<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-ci-compatibility.html">Compatibility</a></li><li><a href="https://depot.dev/docs/api/ci/reference">API Reference</a></li><li><a href="docs-cli-reference-depot-ci.html">CLI Reference</a></li></ul></div></details></div></details><details class="g"><summary>Container Builds<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-container-builds-overview.html">Overview</a></li><li><a href="docs-container-builds-quickstart.html">Quickstart</a></li><li><a href="docs-container-builds-troubleshooting.html">Troubleshooting</a></li><li><a href="docs-container-builds-build-parallelism.html">Build Parallelism</a></li></ul><details class="sg"><summary>Observability<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-container-builds-observability-container-build-metrics.html">Container build metrics</a></li><li><a href="docs-container-builds-observability-container-build-logs.html">Container build logs</a></li></ul></div></details><details class="sg"><summary>How-To Guides<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-container-builds-how-to-guides-local-development.html">Local Development</a></li><li><a href="docs-container-builds-how-to-guides-continuous-integration.html">Continuous Integration</a></li><li><a href="docs-container-builds-how-to-guides-autoscaling.html">Build Autoscaling</a></li><li><a href="docs-container-builds-how-to-guides-devcontainers.html">Dev Containers</a></li><li><a href="docs-container-builds-how-to-guides-docker-bake.html">Docker Bake</a></li><li><a href="docs-container-builds-how-to-guides-docker-build.html">Docker Build</a></li><li><a href="docs-container-builds-how-to-guides-docker-compose.html">Docker Compose</a></li><li><a href="docs-container-builds-how-to-guides-arm-containers.html">Arm Containers</a></li><li><a href="docs-container-builds-how-to-guides-private-registries.html">Private Registries</a></li></ul></div></details><details class="sg"><summary>Integrations<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-container-builds-integrations-aws-codebuild.html">AWS CodeBuild</a></li><li><a href="docs-container-builds-integrations-bitbucket-pipelines.html">Bitbucket Pipelines</a></li><li><a href="docs-container-builds-integrations-buildkite.html">Buildkite</a></li><li><a href="docs-container-builds-integrations-circleci.html">CircleCI</a></li><li><a href="docs-container-builds-integrations-depot-ci.html">Depot CI</a></li><li><a href="docs-container-builds-integrations-fly.html">Fly.io</a></li><li><a href="docs-container-builds-integrations-github-actions.html">GitHub Actions</a></li><li><a href="docs-container-builds-integrations-gitlab-ci.html">GitLab CI</a></li><li><a href="docs-container-builds-integrations-google-cloud-build.html">Google Cloud Build</a></li><li><a href="docs-container-builds-integrations-jenkins.html">Jenkins</a></li><li><a href="docs-integrations-tailscale.html">Tailscale</a></li><li><a href="docs-container-builds-integrations-travis-ci.html">Travis CI</a></li></ul></div></details><details class="sg"><summary>Optimal Dockerfiles<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-container-builds-optimal-dockerfiles-overview.html">Overview</a></li><li><a href="docs-container-builds-optimal-dockerfiles-dotnet.html">.NET</a></li><li><a href="docs-container-builds-optimal-dockerfiles-go-dockerfile.html">Go</a></li><li><a href="docs-container-builds-optimal-dockerfiles-java.html">Java</a></li><li><a href="docs-container-builds-optimal-dockerfiles-node.html">Node.js</a></li><li><a href="docs-container-builds-optimal-dockerfiles-php-composer-dockerfile.html">PHP</a></li><li><a href="docs-container-builds-optimal-dockerfiles-python.html">Python</a></li><li><a href="docs-container-builds-optimal-dockerfiles-ruby-bundler-dockerfile.html">Ruby</a></li><li><a href="docs-container-builds-optimal-dockerfiles-rust-dockerfile.html">Rust</a></li></ul></div></details></div></details><details class="g"><summary>GitHub Actions Runners<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-github-actions-overview.html">Overview</a></li><li><a href="docs-github-actions-quickstart.html">Quickstart</a></li><li><a href="docs-github-actions-troubleshooting.html">Troubleshooting</a></li><li><a href="docs-github-actions-runner-types.html">Runner Types</a></li></ul><details class="sg"><summary>Observability<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-github-actions-observability-github-actions-metrics.html">GitHub Actions metrics</a></li><li><a href="docs-github-actions-observability-github-actions-logs.html">GitHub Actions logs</a></li><li><a href="docs-github-actions-observability-github-actions-test-results.html">GitHub Actions test results</a></li></ul></div></details><details class="sg"><summary>How-To Guides<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-github-actions-how-to-guides-access-private-resources.html">Access Private Resources</a></li></ul></div></details><details class="sg"><summary>Integrations<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-github-actions-integrations-dependabot.html">Dependabot</a></li><li><a href="docs-integrations-tailscale.html">Tailscale</a></li></ul></div></details></div></details><details class="g"><summary>Managed Agents<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-managed-agents-overview.html">Overview</a></li><li><a href="docs-managed-agents-amp.html">Amp</a></li><li><a href="docs-managed-agents-claude-code-self-hosted.html">Claude Code</a></li><li><a href="docs-managed-agents-claude-managed-agents.html">Claude Managed Agents</a></li><li><a href="docs-managed-agents-devin.html">Devin</a></li><li><a href="docs-managed-agents-openai.html">OpenAI</a></li></ul></div></details><details class="g"><summary>Depot Sandboxes<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-sandboxes-overview.html">Overview</a></li><li><a href="docs-api-sandbox-sdk-reference.html">Sandbox SDK</a></li></ul></div></details><details class="g"><summary>Depot Cache<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-cache-overview.html">Overview</a></li><li><a href="docs-cache-authentication.html">Authentication</a></li></ul><details class="sg"><summary>Integrations<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-cache-integrations-github-actions.html">GitHub Actions</a></li><li><a href="docs-cache-integrations-bazel.html">Bazel</a></li><li><a href="docs-cache-integrations-gocache.html">Go</a></li><li><a href="docs-cache-integrations-gradle.html">Gradle</a></li><li><a href="docs-cache-integrations-maven.html">Maven</a></li><li><a href="docs-cache-integrations-moonrepo.html">moonrepo</a></li><li><a href="docs-cache-integrations-nx.html">Nx</a></li><li><a href="docs-cache-integrations-pants.html">Pants</a></li><li><a href="docs-cache-integrations-sccache.html">sccache</a></li><li><a href="docs-cache-integrations-turbo.html">Turborepo</a></li><li><a href="docs-cache-integrations-xcode.html">Xcode</a></li></ul></div></details></div></details><details class="g" open><summary>Depot Packages<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-packages-overview.html" aria-current="page">Overview</a></li><li><a href="docs-packages-quickstart.html">Quickstart</a></li><li><a href="docs-packages-authentication.html">Authentication and CI</a></li><li><a href="docs-packages-trusted-publishing.html">Trusted publishing</a></li><li><a href="docs-packages-repositories.html">Manage repositories</a></li><li><a href="docs-packages-troubleshooting.html">Troubleshooting</a></li></ul><details class="sg"><summary>Package managers<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-packages-npm.html">npm, pnpm, Yarn, and Bun</a></li><li><a href="docs-packages-python.html">Python</a></li><li><a href="docs-packages-maven.html">Maven, Gradle, and sbt</a></li><li><a href="docs-packages-nuget.html">NuGet</a></li><li><a href="docs-packages-rubygems.html">RubyGems and Bundler</a></li><li><a href="docs-packages-cargo.html">Cargo</a></li><li><a href="docs-packages-helm.html">Helm</a></li><li><a href="docs-packages-apt.html">APT</a></li><li><a href="docs-packages-rpm.html">RPM</a></li><li><a href="docs-packages-alpine.html">Alpine</a></li><li><a href="docs-packages-terraform.html">Terraform and OpenTofu</a></li><li><a href="docs-packages-composer.html">Composer</a></li><li><a href="docs-packages-conda.html">Conda, mamba, and Pixi</a></li></ul></div></details></div></details><details class="g"><summary>Depot Registry<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-registry-overview.html">Overview</a></li><li><a href="docs-registry-quickstart.html">Quickstart</a></li><li><a href="docs-registry-pull-through-cache.html">Pull-through cache</a></li><li><a href="docs-cli-reference-registry.html">CLI Reference</a></li></ul></div></details><details class="g"><summary>Depot Code<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-code-overview.html">Overview</a></li><li><a href="docs-code-quickstart.html">Quickstart</a></li></ul></div></details><details class="g"><summary>Review Agents<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-review-agents-overview.html">Overview</a></li><li><a href="docs-review-agents-quickstart.html">Quickstart</a></li></ul><details class="sg"><summary>How-To Guides<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-review-agents-create-agents.html">Create a review agent</a></li><li><a href="docs-review-agents-review-results.html">Run reviews and read results</a></li></ul></div></details><details class="sg"><summary>Reference<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-review-agents-models-and-pricing.html">Models and pricing</a></li><li><a href="docs-cli-reference-agent-checks.html">CLI reference</a></li></ul></div></details></div></details><details class="g"><summary>Depot CLI<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-cli-installation.html">Installation</a></li><li><a href="docs-cli-authentication.html">Authentication</a></li></ul><details class="sg"><summary>Reference<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-cli-reference-overview.html">Overview</a></li><li><a href="docs-cli-reference-depot-ci.html">Depot CI</a></li><li><a href="docs-cli-reference-container-builds.html">Container Builds</a></li><li><a href="docs-cli-reference-github-actions.html">GitHub Actions</a></li><li><a href="docs-cli-reference-agent-checks.html">Review Agents</a></li><li><a href="docs-cli-reference-registry.html">Registry</a></li><li><a href="docs-cli-reference-compute.html">Compute</a></li></ul></div></details></div></details><details class="g"><summary>Depot API<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-api-overview.html">Overview</a></li><li><a href="docs-api-authentication.html">Authentication</a></li></ul><details class="sg"><summary>Depot CI API<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="https://depot.dev/docs/api/ci/reference">CI API Reference</a></li></ul></div></details><details class="sg"><summary>GitHub Actions API<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-api-github-actions-api.html">GitHub Actions API</a></li></ul></div></details><details class="sg"><summary>Container Builds API<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-api-sdk-reference.html">Container Builds SDK</a></li><li><a href="docs-api-api-container-builds-tutorial.html">Container Builds Tutorial</a></li></ul></div></details><details class="sg"><summary>Depot Code API<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-api-code-reference.html">Repository API</a></li></ul></div></details><details class="sg"><summary>Sandbox API<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-api-sandbox-sdk-reference.html">Sandbox SDK</a></li></ul></div></details></div></details><details class="g"><summary>Depot Managed<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><div class="gi"><ul><li><a href="docs-managed-overview.html">Overview</a></li><li><a href="docs-managed-on-aws.html">Depot Managed on AWS</a></li><li><a href="docs-managed-using-gpus.html">Using GPUs</a></li></ul></div></details><span class="dlight" aria-hidden="true"></span></div></div>
+  </div>
+  <article class="dart">
+    <p class="crumb mono">Depot Packages</p>
+    <h1>Packages</h1>
+    <details class="otpm"><summary>On this page<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><ul><li class="d2"><a href="#choose-where-packages-come-from">Choose where packages come from</a></li><li class="d3"><a href="#private-repositories">Private repositories</a></li><li class="d3"><a href="#cache-repositories">Cache repositories</a></li><li class="d3"><a href="#built-in-repositories">Built-in repositories</a></li><li class="d3"><a href="#virtual-repositories">Virtual repositories</a></li><li class="d2"><a href="#security-advisories">Security advisories</a></li><li class="d2"><a href="#share-a-repository-with-your-team">Share a repository with your team</a></li></ul></details>
+    <div class="prose"><p>Depot Packages gives your team a place to publish private packages and install dependencies through Depot with your existing package managers.</p>
+<p>Follow the <a class="tl" href="docs-packages-quickstart.html">quickstart</a> to create a private repository and publish a package, or use one of the <a class="tl" href="docs-packages-overview.html#built-in-repositories">built-in repositories</a>.</p>
+<div class="cells three" id="use-your-package-manager"><a href="docs-packages-npm.html"><span class="own lg"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z"></path></svg></span><span><b>npm</b><em>npm, pnpm, Yarn, Bun</em></span></a><a href="docs-packages-python.html"><span class="own lg"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.922 13.58v3.912L20.55 18.72l-.078.055.052.037 3.45-1.256.026-.036v-3.997l-.053-.036-.025.092z M23.621 5.618l-3.04 1.107v3.912l3.339-1.215V5.509zM23.92 13.457V9.544l-3.336 1.215v3.913zM20.47 14.71V10.8L17.17 12v3.913zM17.034 19.996v-3.912l-3.313 1.206v3.912zM17.17 16.057v3.868l3.314-1.206V14.85l-3.314 1.206zm2.093 1.882c-.367.134-.663-.074-.663-.463s.296-.814.663-.947c.365-.133.662.075.662.464s-.297.814-.662.946z M13.225 9.315l.365-.132-3.285-1.197-3.323 1.21.102.037 3.184 1.16zM20.507 10.664V6.751L17.17 7.965v3.913zM17.058 11.918V8.005l-3.302 1.202v3.912zM13.643 9.246l-3.336 1.215v3.913l3.336-1.215zM6.907 13.165l3.322 1.209v-3.913L6.907 9.252z M10.34 7.873l3.281 1.193V5.198l-3.28-1.193zM20.507 2.715L17.19 3.922v3.913l3.317-1.207zM16.95 3.903L13.724 2.73l-3.269 1.19 3.225 1.174zM15.365 4.606l-1.624.592v3.868l3.317-1.207V3.991l-1.693.615zm-.391 2.778c-.367.134-.662-.074-.662-.464s.295-.813.662-.946c.366-.133.663.074.663.464s-.297.813-.663.946z M10.229 18.41v-3.914l-3.322-1.209V17.2zM13.678 17.182v-3.913l-3.371 1.227v3.913z M13.756 17.154l3.3-1.2V12.04l-3.3 1.2zM13.678 21.217l-3.371 1.227v-3.912h-.078v3.912l-3.322-1.209v-3.913l-.053-.058-.025-.06-3.336-1.21v-3.948l.034.013 3.287 1.196.015-.078-3.261-1.187 3.26-1.187v-.109L3.876 9.62l-.307-.112 3.26-1.188v.877l.079-.055V6.769l3.257 1.185.058-.061L7.084 6.75l-.102-.037 3.24-1.179v-.083L6.854 6.677v.018l-.025.018v1.523L3.44 9.47v.02l-.025.017v4.007l-3.39 1.233v.019L0 14.784v3.995l.025.037 3.4 1.237.008-.006.007.01 3.4 1.238.008-.006.006.01 3.4 1.237.014-.009.012.01 3.45-1.256.026-.037-.078-.027zM3.493 9.563l3.257 1.185-3.257 1.187V9.562zM3.4 19.96L.078 18.752v-3.913l2.361.86.96.349v3.913zm.015-3.99L.335 14.85l-.182-.066 3.262-1.187v2.374zm3.399 5.231l-3.321-1.209v-3.912l3.321 1.209v3.912zM23.791 5.434l-3.21-1.17v2.338zM20.387 2.643l-3.24-1.18-3.27 1.19 3.247 1.182z"></path></svg></span><span><b>PyPI</b><em>pip, uv, Poetry, twine</em></span></a><a href="docs-packages-maven.html"><span class="own lg"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.237.001c-.312-.013-.665.072-.828.457-.158.374-.283 1.188-.34 2.276l1.223.591c-.02-.737.007-1.43.076-2.066-.026.299-.056.96.006 2.039.019.342.049.725.088 1.15.002.024.002.047.007.069a45.485 45.485 0 0 0 .309 2.412c.057.368.126.752.195 1.16l-.01.01c.014.01.015.018.014.023l.03.16c.03.162.06.328.093.494l.108.553.056.289a61.72 61.72 0 0 0 .457 2.068c.09.382.186.78.287 1.186.098.386.199.783.309 1.193.096.362.199.735.303 1.117.003.018.012.036.015.055a145.826 145.826 0 0 0 .34 1.185l.049.174c.078.261.158.533.242.805a4.2 4.2 0 0 1-.293-.135l-.19-.654c-.02-.077-.042-.148-.062-.225l-.002-.004-.004-.002c-.087-.3-.17-.607-.257-.916-.023-.087-.044-.173-.069-.263l-.314-1.178c-.1-.381-.194-.765-.29-1.154-.094-.39-.185-.78-.277-1.172-.093-.401-.181-.8-.265-1.203-.085-.396-.161-.798-.24-1.193a50.315 50.315 0 0 1-.211-1.17c-.004-.013-.006-.03-.01-.041l.004-.002c-.057-.386-.116-.77-.174-1.15a60.905 60.905 0 0 1-.154-1.204 27.447 27.447 0 0 1-.172-2.41l-1.22-.59c-.004.074-.01.15-.013.23-.012.294-.02.605-.023.93a45.3 45.3 0 0 0 .006 1.157c.009.37.025.755.045 1.148.02.336.042.675.07 1.022l.002.039.006.004c.003.023.007.05.006.076.033.368.064.739.107 1.115a34.493 34.493 0 0 0 .303 2.125c.01.064.024.131.035.195a23.418 23.418 0 0 0 .547 2.32c.07.237.14.464.21.68.063.182.13.365.194.545.155.422.327.832.512 1.232l.006.004a.318.318 0 0 0 .02.05c.225.485.475.95.755 1.395.01.013.02.033.03.047-.455-.183-1.259-.098-1.253-.097.83.288 1.557.64 2.016 1.175-.183.2-.523.352-.953.477.594.064.924-.039 1.045-.092-.31.26-.483.732-.635 1.24.35-.57.696-.949 1.033-1.094.078.258.162.524.244.788A147.532 147.532 0 0 0 5.157 24a.56.56 0 0 0 .43-.312c.13-.282.83-1.775 1.908-3.875.413 1.303.88 2.679 1.386 4.109a.494.494 0 0 0 .076-.465 103.735 103.735 0 0 1-1.308-3.945c.154-.299.316-.612.484-.932.125.04.255.094.389.155.203.186.352.491.482.84a1.515 1.515 0 0 0-.334-1.098c1.335.258 2.547.09 3.287-.81a3.97 3.97 0 0 0 .192-.258c-.325.304-.682.404-1.313.273.996-.281 1.523-.617 2.035-1.22.12-.145.244-.303.371-.48-.943.722-1.927.822-2.9.493l-.045-.018c.914.02 2.203-.474 3.092-1.189.41-.33.796-.73 1.17-1.21.28-.359.55-.76.82-1.216.234-.393.468-.824.7-1.293a2.83 2.83 0 0 1-.74.137l-.144.008c-.048.002-.093 0-.146.002.885-.198 1.5-.74 1.994-1.447-.24.117-.628.262-1.07.297-.058.006-.12.006-.182.006-.013-.002-.028 0-.047-.002.306-.078.574-.178.81-.309a3.363 3.363 0 0 0 .358-.236c.044-.037.088-.07.13-.106.099-.086.193-.18.28-.287.028-.034.056-.063.08-.098.036-.05.073-.098.104-.146a8.388 8.388 0 0 0 .51-.828c.015-.031.032-.057.046-.088.04-.084.08-.16.11-.227.042-.099.074-.179.092-.238a.515.515 0 0 1-.108.051c-.273.112-.727.187-1.086.201-.004 0-.008 0-.013.004h-.067c.72-.214 1.067-.45 1.422-.818a13.883 13.883 0 0 0 1.154-1.428c.264-.37.505-.738.692-1.072a6.5 6.5 0 0 0 .298-.592c.066-.157.122-.305.172-.45-.466.01-.986.011-1.48 0 .495.01 1.015.007 1.484-.005.5-1.485.063-2.262.063-2.262s-.526-1.212-1.4-.851c-.426.175-1.172.73-2.083 1.56l.514 1.45a17.561 17.561 0 0 1 1.703-1.602c-.257.22-.807.726-1.615 1.644-.256.29-.537.624-.844.997-.017.02-.035.038-.047.06a51.435 51.435 0 0 0-1.666 2.187c-.248.34-.498.704-.765 1.088h-.016c.002.02-.004.028-.01.032l-.101.152c-.104.155-.213.31-.318.47l-.352.534c-.061.09-.124.181-.186.277-.184.282-.367.573-.558.873a97.351 97.351 0 0 0-1.428 2.338 96.866 96.866 0 0 0-1.341 2.343c-.012.017-.02.04-.034.057a197.256 197.256 0 0 0-.668 1.223l-.097.181c-.17.318-.346.642-.52.979 0 .004-.005.008-.006.013-.026.048-.05.093-.072.141-.117.222-.218.424-.45.87a1.352 1.352 0 0 0-.233-.182l.345-.65c.047-.089.096-.177.143-.27l.04-.077.546-1.001.13-.233v-.006l-.001-.006c.169-.31.345-.62.52-.94.051-.087.102-.173.153-.265.224-.395.454-.794.684-1.197a91.685 91.685 0 0 1 2.135-3.504c.247-.386.503-.77.754-1.152.092-.138.182-.272.279-.41a72.9 72.9 0 0 1 .48-.701c.007-.012.019-.024.026-.037h.006c.26-.356.517-.713.773-1.065.278-.373.554-.735.83-1.09a31.075 31.075 0 0 1 1.777-2.075l-.515-1.446c-.06.057-.126.116-.192.178a32.37 32.37 0 0 0-.758.729c-.295.294-.597.606-.912.935a46.032 46.032 0 0 0-1.632 1.838l-.03.033.002.008c-.017.02-.033.044-.054.064-.266.323-.538.649-.801.985a39.105 39.105 0 0 0-1.445 1.95c-.043.06-.085.126-.127.186a26.458 26.458 0 0 0-1.403 2.303c-.13.247-.256.485-.37.715-.096.195-.187.395-.278.591-.21.463-.398.93-.566 1.399l.002.006a.36.36 0 0 0-.026.058c-.108.303-.203.608-.29.914-.14.174-.302.325-.483.46a3.505 3.505 0 0 0-.131-.153 5.148 5.148 0 0 0 .824-2.211 6.4 6.4 0 0 0-.016-1.488c-.046-.4-.126-.82-.238-1.274-.097-.393-.217-.81-.363-1.248-.091.185-.22.367-.379.545l-.086.094c-.029.032-.06.06-.092.094.434-.674.486-1.397.358-2.148a2.722 2.722 0 0 1-.49.85c-.033.038-.072.077-.11.116-.01.007-.019.018-.033.028.144-.24.25-.467.318-.698a1.29 1.29 0 0 0 .04-.146 2.85 2.85 0 0 0 .038-.225l.018-.146a2.11 2.11 0 0 0-.002-.354c-.003-.04-.004-.076-.01-.113-.01-.055-.016-.105-.027-.154a7.416 7.416 0 0 0-.193-.84c-.01-.028-.015-.056-.026-.084-.027-.079-.048-.149-.072-.209a2.1 2.1 0 0 0-.09-.209.455.455 0 0 1-.035.1c-.102.24-.34.57-.557.8-.003.003-.007.005-.007.01l-.04.043c.318-.58.39-.946.385-1.398a12.274 12.274 0 0 0-.16-1.615 10.68 10.68 0 0 0-.232-1.104 5.853 5.853 0 0 0-.18-.558 6.337 6.337 0 0 0-.172-.391 26.18 26.18 0 0 0 .002-.004C5.576.341 4.82.124 4.82.124s-.27-.11-.582-.123zm3.38 15.783l.032.082v.002c-.06.033-.116.067-.178.097-.012.004-.024.012-.039.018a2.41 2.41 0 0 0 .186-.2zm-.603 1.626c.13.136.25.242.354.32l.07.227a1.866 1.866 0 0 0-.246.053l-.03-.098c-.024-.084-.048-.17-.076-.257l-.021-.073zm.26.875a2.34 2.34 0 0 1 .271.01l.07.229a.778.778 0 0 1 .247-.004l-.326.627a127.643 127.643 0 0 1-.262-.862z"></path></svg></span><span><b>Maven</b><em>Maven, Gradle, sbt</em></span></a><a href="docs-packages-nuget.html"><span class="own lg"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.998.342a1.997 1.997 0 1 0 0 3.995 1.997 1.997 0 0 0 0-3.995zm9.18 4.34a6.156 6.156 0 0 0-6.153 6.155v6.667c0 3.4 2.756 6.154 6.154 6.154h6.667c3.4 0 6.154-2.755 6.154-6.154v-6.667a6.154 6.154 0 0 0-6.154-6.155zm-1.477 2.8a2.496 2.496 0 1 1 0 4.993 2.496 2.496 0 0 1 0-4.993zm7.968 6.16a3.996 3.996 0 1 1-.002 7.992 3.996 3.996 0 0 1 .002-7.992z"></path></svg></span><span><b>NuGet</b><em>dotnet, nuget.exe</em></span></a><a href="docs-packages-rubygems.html"><span class="own lg"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.81 7.9l-2.97 2.95 7.19 7.18 2.96-2.95 4.22-4.23-2.96-2.96v-.01H7.8zM12 0L1.53 6v12L12 24l10.47-6V6L12 0zm8.47 16.85L12 21.73l-8.47-4.88V7.12L12 2.24l8.47 4.88v9.73z"></path></svg></span><span><b>RubyGems</b><em>gem, Bundler</em></span></a><a href="docs-packages-cargo.html"><span class="own lg"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.8346 11.7033l-1.0073-.6236a13.7268 13.7268 0 00-.0283-.2936l.8656-.8069a.3483.3483 0 00-.1154-.578l-1.1066-.414a8.4958 8.4958 0 00-.087-.2856l.6904-.9587a.3462.3462 0 00-.2257-.5446l-1.1663-.1894a9.3574 9.3574 0 00-.1407-.2622l.49-1.0761a.3437.3437 0 00-.0274-.3361.3486.3486 0 00-.3006-.154l-1.1845.0416a6.7444 6.7444 0 00-.1873-.2268l.2723-1.153a.3472.3472 0 00-.417-.4172l-1.1532.2724a14.0183 14.0183 0 00-.2278-.1873l.0415-1.1845a.3442.3442 0 00-.49-.328l-1.076.491c-.0872-.0476-.1742-.0952-.2623-.1407l-.1903-1.1673A.3483.3483 0 0016.256.955l-.9597.6905a8.4867 8.4867 0 00-.2855-.086l-.414-1.1066a.3483.3483 0 00-.5781-.1154l-.8069.8666a9.2936 9.2936 0 00-.2936-.0284L12.2946.1683a.3462.3462 0 00-.5892 0l-.6236 1.0073a13.7383 13.7383 0 00-.2936.0284L9.9803.3374a.3462.3462 0 00-.578.1154l-.4141 1.1065c-.0962.0274-.1903.0567-.2855.086L7.744.955a.3483.3483 0 00-.5447.2258L7.009 2.348a9.3574 9.3574 0 00-.2622.1407l-1.0762-.491a.3462.3462 0 00-.49.328l.0416 1.1845a7.9826 7.9826 0 00-.2278.1873L3.8413 3.425a.3472.3472 0 00-.4171.4171l.2713 1.1531c-.0628.075-.1255.1509-.1863.2268l-1.1845-.0415a.3462.3462 0 00-.328.49l.491 1.0761a9.167 9.167 0 00-.1407.2622l-1.1662.1894a.3483.3483 0 00-.2258.5446l.6904.9587a13.303 13.303 0 00-.087.2855l-1.1065.414a.3483.3483 0 00-.1155.5781l.8656.807a9.2936 9.2936 0 00-.0283.2935l-1.0073.6236a.3442.3442 0 000 .5892l1.0073.6236c.008.0982.0182.1964.0283.2936l-.8656.8079a.3462.3462 0 00.1155.578l1.1065.4141c.0273.0962.0567.1914.087.2855l-.6904.9587a.3452.3452 0 00.2268.5447l1.1662.1893c.0456.088.0922.1751.1408.2622l-.491 1.0762a.3462.3462 0 00.328.49l1.1834-.0415c.0618.0769.1235.1528.1873.2277l-.2713 1.1541a.3462.3462 0 00.4171.4161l1.153-.2713c.075.0638.151.1255.2279.1863l-.0415 1.1845a.3442.3442 0 00.49.327l1.0761-.49c.087.0486.1741.0951.2622.1407l.1903 1.1662a.3483.3483 0 00.5447.2268l.9587-.6904a9.299 9.299 0 00.2855.087l.414 1.1066a.3452.3452 0 00.5781.1154l.8079-.8656c.0972.0111.1954.0203.2936.0294l.6236 1.0073a.3472.3472 0 00.5892 0l.6236-1.0073c.0982-.0091.1964-.0183.2936-.0294l.8069.8656a.3483.3483 0 00.578-.1154l.4141-1.1066a8.4626 8.4626 0 00.2855-.087l.9587.6904a.3452.3452 0 00.5447-.2268l.1903-1.1662c.088-.0456.1751-.0931.2622-.1407l1.0762.49a.3472.3472 0 00.49-.327l-.0415-1.1845a6.7267 6.7267 0 00.2267-.1863l1.1531.2713a.3472.3472 0 00.4171-.416l-.2713-1.1542c.0628-.0749.1255-.1508.1863-.2278l1.1845.0415a.3442.3442 0 00.328-.49l-.49-1.076c.0475-.0872.0951-.1742.1407-.2623l1.1662-.1893a.3483.3483 0 00.2258-.5447l-.6904-.9587.087-.2855 1.1066-.414a.3462.3462 0 00.1154-.5781l-.8656-.8079c.0101-.0972.0202-.1954.0283-.2936l1.0073-.6236a.3442.3442 0 000-.5892zm-6.7413 8.3551a.7138.7138 0 01.2986-1.396.714.714 0 11-.2997 1.396zm-.3422-2.3142a.649.649 0 00-.7715.5l-.3573 1.6685c-1.1035.501-2.3285.7795-3.6193.7795a8.7368 8.7368 0 01-3.6951-.814l-.3574-1.6684a.648.648 0 00-.7714-.499l-1.473.3158a8.7216 8.7216 0 01-.7613-.898h7.1676c.081 0 .1356-.0141.1356-.088v-2.536c0-.074-.0536-.0881-.1356-.0881h-2.0966v-1.6077h2.2677c.2065 0 1.1065.0587 1.394 1.2088.0901.3533.2875 1.5044.4232 1.8729.1346.413.6833 1.2381 1.2685 1.2381h3.5716a.7492.7492 0 00.1296-.0131 8.7874 8.7874 0 01-.8119.9526zM6.8369 20.024a.714.714 0 11-.2997-1.396.714.714 0 01.2997 1.396zM4.1177 8.9972a.7137.7137 0 11-1.304.5791.7137.7137 0 011.304-.579zm-.8352 1.9813l1.5347-.6824a.65.65 0 00.33-.8585l-.3158-.7147h1.2432v5.6025H3.5669a8.7753 8.7753 0 01-.2834-3.348zm6.7343-.5437V8.7836h2.9601c.153 0 1.0792.1772 1.0792.8697 0 .575-.7107.7815-1.2948.7815zm10.7574 1.4862c0 .2187-.008.4363-.0243.651h-.9c-.09 0-.1265.0586-.1265.1477v.413c0 .973-.5487 1.1846-1.0296 1.2382-.4576.0517-.9648-.1913-1.0275-.4717-.2704-1.5186-.7198-1.8436-1.4305-2.4034.8817-.5599 1.799-1.386 1.799-2.4915 0-1.1936-.819-1.9458-1.3769-2.3153-.7825-.5163-1.6491-.6195-1.883-.6195H5.4682a8.7651 8.7651 0 014.907-2.7699l1.0974 1.151a.648.648 0 00.9182.0213l1.227-1.1743a8.7753 8.7753 0 016.0044 4.2762l-.8403 1.8982a.652.652 0 00.33.8585l1.6178.7188c.0283.2875.0425.577.0425.8717zm-9.3006-9.5993a.7128.7128 0 11.984 1.0316.7137.7137 0 01-.984-1.0316zm8.3389 6.71a.7107.7107 0 01.9395-.3625.7137.7137 0 11-.9405.3635z"></path></svg></span><span><b>Cargo</b><em>Rust crates</em></span></a><a href="docs-packages-helm.html"><span class="own lg"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.337 0c-.475 0-.861 1.016-.861 2.269 0 .527.069 1.011.183 1.396a8.514 8.514 0 0 0-3.961 1.22 5.229 5.229 0 0 0-.595-1.093c-.606-.866-1.34-1.436-1.79-1.43a.381.381 0 0 0-.217.066c-.39.273-.123 1.326.596 2.353.267.381.559.705.84.948a8.683 8.683 0 0 0-1.528 1.716h1.734a7.179 7.179 0 0 1 5.381-2.421 7.18 7.18 0 0 1 5.382 2.42h1.733a8.687 8.687 0 0 0-1.32-1.53c.35-.249.735-.643 1.078-1.133.719-1.027.986-2.08.596-2.353a.382.382 0 0 0-.217-.065c-.45-.007-1.184.563-1.79 1.43a4.897 4.897 0 0 0-.676 1.325 8.52 8.52 0 0 0-3.899-1.42c.12-.39.193-.887.193-1.429 0-1.253-.386-2.269-.862-2.269zM1.624 9.443v5.162h1.358v-1.968h1.64v1.968h1.357V9.443H4.62v1.838H2.98V9.443zm5.912 0v5.162h3.21v-1.108H8.893v-.95h1.64v-1.142h-1.64v-.84h1.853V9.443zm4.698 0v5.162h3.218v-1.362h-1.86v-3.8zm4.706 0v5.162h1.364v-2.643l1.357 1.225 1.35-1.232v2.65h1.365V9.443h-.614l-2.1 1.914-2.109-1.914zm-11.82 7.28a8.688 8.688 0 0 0 1.412 1.548 5.206 5.206 0 0 0-.841.948c-.719 1.027-.985 2.08-.596 2.353.39.273 1.289-.338 2.007-1.364a5.23 5.23 0 0 0 .595-1.092 8.514 8.514 0 0 0 3.961 1.219 5.01 5.01 0 0 0-.183 1.396c0 1.253.386 2.269.861 2.269.476 0 .862-1.016.862-2.269 0-.542-.072-1.04-.193-1.43a8.52 8.52 0 0 0 3.9-1.42c.121.4.352.865.675 1.327.719 1.026 1.617 1.637 2.007 1.364.39-.273.123-1.326-.596-2.353-.343-.49-.727-.885-1.077-1.135a8.69 8.69 0 0 0 1.202-1.36h-1.771a7.174 7.174 0 0 1-5.227 2.252 7.174 7.174 0 0 1-5.226-2.252z"></path></svg></span><span><b>Helm</b><em>HTTP chart repositories</em></span></a><a href="docs-packages-apt.html"><span class="own lg"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.88 12.685c-.4 0 .08.2.601.28.14-.1.27-.22.39-.33a3.001 3.001 0 01-.99.05m2.14-.53c.23-.33.4-.69.47-1.06-.06.27-.2.5-.33.73-.75.47-.07-.27 0-.56-.8 1.01-.11.6-.14.89m.781-2.05c.05-.721-.14-.501-.2-.221.07.04.13.5.2.22M12.38.31c.2.04.45.07.42.12.23-.05.28-.1-.43-.12m.43.12l-.15.03.14-.01V.43m6.633 9.944c.02.64-.2.95-.38 1.5l-.35.181c-.28.54.03.35-.17.78-.44.39-1.34 1.22-1.62 1.301-.201 0 .14-.25.19-.34-.591.4-.481.6-1.371.85l-.03-.06c-2.221 1.04-5.303-1.02-5.253-3.842-.03.17-.07.13-.12.2a3.551 3.552 0 012.001-3.501 3.361 3.362 0 013.732.48 3.341 3.342 0 00-2.721-1.3c-1.18.01-2.281.76-2.651 1.57-.6.38-.67 1.47-.93 1.661-.361 2.601.66 3.722 2.38 5.042.27.19.08.21.12.35a4.702 4.702 0 01-1.53-1.16c.23.33.47.66.8.91-.55-.18-1.27-1.3-1.48-1.35.93 1.66 3.78 2.921 5.261 2.3a6.203 6.203 0 01-2.33-.28c-.33-.16-.77-.51-.7-.57a5.802 5.803 0 005.902-.84c.44-.35.93-.94 1.07-.95-.2.32.04.16-.12.44.44-.72-.2-.3.46-1.24l.24.33c-.09-.6.74-1.321.66-2.262.19-.3.2.3 0 .97.29-.74.08-.85.15-1.46.08.2.18.42.23.63-.18-.7.2-1.2.28-1.6-.09-.05-.28.3-.32-.53 0-.37.1-.2.14-.28-.08-.05-.26-.32-.38-.861.08-.13.22.33.34.34-.08-.42-.2-.75-.2-1.08-.34-.68-.12.1-.4-.3-.34-1.091.3-.25.34-.74.54.77.84 1.96.981 2.46-.1-.6-.28-1.2-.49-1.76.16.07-.26-1.241.21-.37A7.823 7.824 0 0017.702 1.6c.18.17.42.39.33.42-.75-.45-.62-.48-.73-.67-.61-.25-.65.02-1.06 0C15.082.73 14.862.8 13.8.4l.05.23c-.77-.25-.9.1-1.73 0-.05-.04.27-.14.53-.18-.741.1-.701-.14-1.431.03.17-.13.36-.21.55-.32-.6.04-1.44.35-1.18.07C9.6.68 7.847 1.3 6.867 2.22L6.838 2c-.45.54-1.96 1.611-2.08 2.311l-.131.03c-.23.4-.38.85-.57 1.261-.3.52-.45.2-.4.28-.6 1.22-.9 2.251-1.16 3.102.18.27 0 1.65.07 2.76-.3 5.463 3.84 10.776 8.363 12.006.67.23 1.65.23 2.49.25-.99-.28-1.12-.15-2.08-.49-.7-.32-.85-.7-1.34-1.13l.2.35c-.971-.34-.57-.42-1.361-.67l.21-.27c-.31-.03-.83-.53-.97-.81l-.34.01c-.41-.501-.63-.871-.61-1.161l-.111.2c-.13-.21-1.52-1.901-.8-1.511-.13-.12-.31-.2-.5-.55l.14-.17c-.35-.44-.64-1.02-.62-1.2.2.24.32.3.45.33-.88-2.172-.93-.12-1.601-2.202l.15-.02c-.1-.16-.18-.34-.26-.51l.06-.6c-.63-.74-.18-3.102-.09-4.402.07-.54.53-1.1.88-1.981l-.21-.04c.4-.71 2.341-2.872 3.241-2.761.43-.55-.09 0-.18-.14.96-.991 1.26-.7 1.901-.88.7-.401-.6.16-.27-.151 1.2-.3.85-.7 2.421-.85.16.1-.39.14-.52.26 1-.49 3.151-.37 4.562.27 1.63.77 3.461 3.011 3.531 5.132l.08.02c-.04.85.13 1.821-.17 2.711l.2-.42M9.54 13.236l-.05.28c.26.35.47.73.8 1.01-.24-.47-.42-.66-.75-1.3m.62-.02c-.14-.15-.22-.34-.31-.52.08.32.26.6.43.88l-.12-.36m10.945-2.382l-.07.15c-.1.76-.34 1.511-.69 2.212.4-.73.65-1.541.75-2.362M12.45.12c.27-.1.66-.05.95-.12-.37.03-.74.05-1.1.1l.15.02M3.006 5.142c.07.57-.43.8.11.42.3-.66-.11-.18-.1-.42m-.64 2.661c.12-.39.15-.62.2-.84-.35.44-.17.53-.2.83"></path></svg></span><span><b>APT</b><em>Debian, Ubuntu</em></span></a><a href="docs-packages-rpm.html"><span class="own lg"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.009 13.386c1.577 0 3.86-.326 3.86-2.202a1.765 1.765 0 0 0-.04-.431l-.94-4.08c-.216-.898-.406-1.305-1.982-2.093-1.223-.625-3.888-1.658-4.676-1.658-.733 0-.947.946-1.822.946-.842 0-1.467-.706-2.255-.706-.757 0-1.25.515-1.63 1.576 0 0-1.06 2.99-1.197 3.424a.81.81 0 0 0-.028.245c0 1.162 4.577 4.974 10.71 4.974m4.101-1.435c.218 1.032.218 1.14.218 1.277 0 1.765-1.984 2.745-4.593 2.745-5.895.004-11.06-3.451-11.06-5.734a2.326 2.326 0 0 1 .19-.925C2.746 9.415 0 9.794 0 12.217c0 3.969 9.405 8.861 16.851 8.861 5.71 0 7.149-2.582 7.149-4.62 0-1.605-1.387-3.425-3.887-4.512"></path></svg></span><span><b>RPM</b><em>dnf, yum, zypper</em></span></a><a href="docs-packages-alpine.html"><span class="own lg"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.998 1.607L0 12l5.998 10.393h12.004L24 12 18.002 1.607H5.998zM9.965 7.12L12.66 9.9l1.598 1.595.002-.002 2.41 2.363c-.2.14-.386.252-.563.344a3.756 3.756 0 01-.496.217 2.702 2.702 0 01-.425.111c-.131.023-.25.034-.358.034-.13 0-.242-.014-.338-.034a1.317 1.317 0 01-.24-.072.95.95 0 01-.2-.113l-1.062-1.092-3.039-3.041-1.1 1.053-3.07 3.072a.974.974 0 01-.2.111 1.274 1.274 0 01-.237.073c-.096.02-.209.033-.338.033-.108 0-.227-.009-.358-.031a2.7 2.7 0 01-.425-.114 3.748 3.748 0 01-.496-.217 5.228 5.228 0 01-.563-.343l6.803-6.727zm4.72.785l4.579 4.598 1.382 1.353a5.24 5.24 0 01-.564.344 3.73 3.73 0 01-.494.217 2.697 2.697 0 01-.426.111c-.13.023-.251.034-.36.034-.129 0-.241-.014-.337-.034a1.285 1.285 0 01-.385-.146c-.033-.02-.05-.036-.053-.04l-1.232-1.218-2.111-2.111-.334.334L12.79 9.8l1.896-1.897zm-5.966 4.12v2.529a2.128 2.128 0 01-.356-.035 2.765 2.765 0 01-.422-.116 3.708 3.708 0 01-.488-.214 5.217 5.217 0 01-.555-.34l1.82-1.825Z"></path></svg></span><span><b>Alpine</b><em>apk</em></span></a><a href="docs-packages-terraform.html"><span class="own lg"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.44 0v7.575l6.561 3.79V3.787zm21.12 4.227l-6.561 3.791v7.574l6.56-3.787zM8.72 4.23v7.575l6.561 3.787V8.018zm0 8.405v7.575L15.28 24v-7.578z"></path></svg></span><span><b>Terraform</b><em>Terraform, OpenTofu</em></span></a><a href="docs-packages-composer.html"><span class="own lg"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.01 10.207h-.944l-.515 2.648h.838c.556 0 .97-.105 1.242-.314.272-.21.455-.559.55-1.049.092-.47.05-.802-.124-.995-.175-.193-.523-.29-1.047-.29zM12 5.688C5.373 5.688 0 8.514 0 12s5.373 6.313 12 6.313S24 15.486 24 12c0-3.486-5.373-6.312-12-6.312zm-3.26 7.451c-.261.25-.575.438-.917.551-.336.108-.765.164-1.285.164H5.357l-.327 1.681H3.652l1.23-6.326h2.65c.797 0 1.378.209 1.744.628.366.418.476 1.002.33 1.752a2.836 2.836 0 0 1-.305.847c-.143.255-.33.49-.561.703zm4.024.715l.543-2.799c.063-.318.039-.536-.068-.651-.107-.116-.336-.174-.687-.174H11.46l-.704 3.625H9.388l1.23-6.327h1.367l-.327 1.682h1.218c.767 0 1.295.134 1.586.401s.378.7.263 1.299l-.572 2.944h-1.389zm7.597-2.265a2.782 2.782 0 0 1-.305.847c-.143.255-.33.49-.561.703a2.44 2.44 0 0 1-.917.551c-.336.108-.765.164-1.286.164h-1.18l-.327 1.682h-1.378l1.23-6.326h2.649c.797 0 1.378.209 1.744.628.366.417.477 1.001.331 1.751zM17.766 10.207h-.943l-.516 2.648h.838c.557 0 .971-.105 1.242-.314.272-.21.455-.559.551-1.049.092-.47.049-.802-.125-.995s-.524-.29-1.047-.29z"></path></svg></span><span><b>Composer</b><em>PHP packages</em></span></a><a href="docs-packages-conda.html"><span class="own lg"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.045.033a12.181 12.182 0 00-1.361.078 17.512 17.513 0 011.813 1.433l.48.438-.465.45a15.047 15.048 0 00-1.126 1.205l-.178.215a8.527 8.527 0 01.86-.05 8.154 8.155 0 11-4.286 15.149 15.764 15.765 0 01-1.841.106h-.86a21.847 21.848 0 00.264 2.866 11.966 11.967 0 106.7-21.89zM8.17.678a12.181 12.182 0 00-2.624 1.275 15.506 15.507 0 011.813.43A18.551 18.552 0 018.17.678zM9.423.75a16.237 16.238 0 00-.995 1.998 16.15 16.152 0 011.605.66 6.98 6.98 0 01.43-.509c.234-.286.472-.559.716-.817A15.047 15.048 0 009.423.75zM4.68 2.949a14.969 14.97 0 000 2.336c.587-.065 1.196-.1 1.812-.107a16.617 16.617 0 01.48-1.748 16.48 16.481 0 00-2.292-.481zM3.62 3.5A11.938 11.938 0 001.762 5.88a17.004 17.004 0 011.877-.444A17.39 17.391 0 013.62 3.5zm4.406.287c-.143.437-.265.888-.38 1.347a8.255 8.255 0 011.67-.803c-.423-.2-.845-.38-1.29-.544zM6.3 6.216a14.051 14.052 0 00-1.555.108c.064.523.157 1.038.272 1.554a8.39 8.391 0 011.283-1.662zm-2.55.137a15.313 15.313 0 00-2.602.716h-.078v.079a17.104 17.105 0 001.267 2.544l.043.071.072-.049a16.309 16.31 0 011.734-1.083l.057-.035V8.54a16.867 16.868 0 01-.408-2.094v-.092zM.644 8.095l-.063.2A11.844 11.845 0 000 11.655v.209l.143-.152a17.706 17.707 0 011.584-1.447l.057-.043-.043-.064a16.18 16.18 0 01-1.025-1.87zm3.77 1.253l-.18.1c-.465.273-.93.573-1.375.889l-.065.05.05.064c.309.437.645.867.996 1.276l.137.165v-.208a8.176 8.176 0 01.364-2.15zM2.2 10.853l-.072.05a16.574 16.574 0 00-1.813 1.734l-.058.058.066.057a15.449 15.45 0 001.991 1.483l.072.05.043-.08a16.738 16.74 0 011.053-1.64v-.05l-.043-.05a16.99 16.99 0 01-1.19-1.54zm1.855 2.071l-.121.172a15.363 15.363 0 00-.917 1.433l-.043.072.071.043a16.61 16.61 0 001.562.766l.193.086-.086-.193a8.04 8.04 0 01-.66-2.172zm-3.976.48v.2a11.758 11.759 0 00.946 3.326l.078.186.072-.194a16.215 16.216 0 01.845-2l.057-.063-.064-.043a17.197 17.198 0 01-1.776-1.284zm2.543 1.805l-.035.08a15.764 15.765 0 00-.983 2.479v.08h.086a16.15 16.152 0 002.688.5l.072.007v-.086a17.562 17.563 0 01.164-2.056v-.065H4.55a16.266 16.266 0 01-1.849-.896zm2.544 1.169v.114a17.254 17.255 0 00-.151 1.828v.078h.931c.287 0 .624.014.946 0h.209l-.166-.129a8.011 8.011 0 01-1.64-1.834zm-3.29 2.1l.115.172a11.988 11.988 0 002.502 2.737l.157.129v-.201a22.578 22.58 0 01-.2-2.336v-.071h-.072a16.23 16.23 0 01-2.3-.387z"></path></svg></span><span><b>Conda</b><em>conda, mamba, micromamba, Pixi</em></span></a></div>
+
+
+
+<h2 id="choose-where-packages-come-from">Choose where packages come from<a class="ha" href="#choose-where-packages-come-from" aria-label="Link to this section">#</a></h2><p>Each repository belongs to your organization and contains one package format. Choose a repository based on what you need:</p>
+<div class="tw"><table><thead><tr><th>Repository type</th><th>Use it to</th><th>Publishing</th></tr></thead><tbody><tr><td>Private</td><td>Store packages your team publishes</td><td>Yes</td></tr><tr><td>Cache</td><td>Fetch dependencies from an upstream registry and reuse cached downloads</td><td>No</td></tr><tr><td>Virtual</td><td>Install private packages and upstream dependencies through one endpoint</td><td>When publishing to a Private source is enabled</td></tr></tbody></table></div><p>To create a repository, see <a class="tl" href="docs-packages-repositories.html#create-a-repository">manage repositories</a>.</p>
+<h3 id="private-repositories">Private repositories<a class="ha" href="#private-repositories" aria-label="Link to this section">#</a></h3><p>Publish your team’s internal packages to a Private repository. Install those packages with your existing package manager.</p>
+<h3 id="cache-repositories">Cache repositories<a class="ha" href="#cache-repositories" aria-label="Link to this section">#</a></h3><p>Use a Cache repository to install dependencies from an upstream registry. Depot stores downloaded files and reuses them for later requests. Create a repository for a custom upstream, or use one of the built-in repositories below.</p>
+<h3 id="built-in-repositories">Built-in repositories<a class="ha" href="#built-in-repositories" aria-label="Link to this section">#</a></h3><p>Depot provides built-in Cache repositories for common public registries, such as npm and PyPI. You can use a built-in cache repo without creating it. Configure your package manager to use it with the <a class="tl" href="#use-your-package-manager">guide for your package manager</a>.</p>
+<p>Administrators can change the policies and retention of a built-in cache repo. They can&#39;t change its upstream URL or delete it.</p>
+<h3 id="virtual-repositories">Virtual repositories<a class="ha" href="#virtual-repositories" aria-label="Link to this section">#</a></h3><p>A Virtual repository combines Private and Cache repositories of the same format behind one endpoint. Your team can install private packages and upstream dependencies from a single registry URL.</p>
+<p>You can also publish through a Virtual repository. Depot stores published packages in a Private source that you choose. To set one up, see <a class="tl" href="docs-packages-repositories.html#combine-private-and-upstream-packages">combine private and upstream packages</a>.</p>
+<h2 id="security-advisories">Security advisories<a class="ha" href="#security-advisories" aria-label="Link to this section">#</a></h2><p>Depot Packages checks upstream package names and versions against security advisories from <a class="tl" href="https://osv.dev">OSV.dev</a>. You can view malicious-package warnings, vulnerability severity, and fixed versions in the Depot dashboard without configuring a policy. Checks cover Cargo, Composer, Maven, npm, NuGet, PyPI, and RubyGems packages supplied by Cache repositories. Private packages aren&#39;t included.</p>
+<p>Advisory findings don&#39;t block downloads by default. Add a policy at the organization, format, or repository level to block malicious packages or vulnerabilities at a chosen severity threshold. See <a class="tl" href="docs-packages-repositories.html#view-advisory-findings">view advisory findings</a> and <a class="tl" href="docs-packages-repositories.html#block-versions-with-security-advisories">block versions with security advisories</a>.</p>
+<h2 id="share-a-repository-with-your-team">Share a repository with your team<a class="ha" href="#share-a-repository-with-your-team" aria-label="Link to this section">#</a></h2><p>Every package request requires authentication, including requests to built-in caches. Use your personal Depot login for local development. Your organization role determines what you can do. Members can install and publish; readers can install. Creating repositories and changing their configuration requires owner or administrator access. Every member can use repository setup instructions.</p>
+<p>For automation, use an existing Depot job or runner token when available. See <a class="tl" href="docs-packages-authentication.html">authentication and CI</a> before adding credentials to a workflow. To publish from another CI system without a stored token, use <a class="tl" href="docs-packages-trusted-publishing.html">trusted publishing</a>.</p>
+<p>To combine private and upstream packages, control dependency policies, or manage retention, see <a class="tl" href="docs-packages-repositories.html">manage repositories</a>.</p>
+</div>
+    <div class="steps"><a class="pv" href="docs-cache-integrations-xcode.html"><span class="mono">Previous</span><b>Xcode</b><em>Depot Cache</em><svg class="arr" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a><a class="nx" href="docs-packages-quickstart.html"><span class="mono">Next</span><b>Quickstart</b><svg class="arr" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div>
+  </article>
+  <aside class="drail"><p class="mono">On this page</p><div class="otp"><ul><li class="d2"><a href="#choose-where-packages-come-from">Choose where packages come from</a></li><li class="d3"><a href="#private-repositories">Private repositories</a></li><li class="d3"><a href="#cache-repositories">Cache repositories</a></li><li class="d3"><a href="#built-in-repositories">Built-in repositories</a></li><li class="d3"><a href="#virtual-repositories">Virtual repositories</a></li><li class="d2"><a href="#security-advisories">Security advisories</a></li><li class="d2"><a href="#share-a-repository-with-your-team">Share a repository with your team</a></li></ul><span class="tmark" aria-hidden="true"></span></div>
+    <div class="acts"><button type="button" class="cmd"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/></svg><span>Copy markdown</span></button><a href="https://github.com/depot/docs/edit/main/content/docs/packages/overview.mdx" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10.5 2.5 3 3-8 8h-3v-3zM8.5 4.5l3 3"/></svg><span>Edit on GitHub</span></a></div>
+  </aside>
+</div>
+<dialog class="dfd" aria-label="Search the docs"><div class="fb"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 11l3.5 3.5M12.2 7.1a5.1 5.1 0 1 1-10.2 0 5.1 5.1 0 0 1 10.2 0Z"/></svg><input type="text" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false"><kbd class="mono">Esc</kbd></div><div class="fc" hidden></div><div class="fr"></div><button type="button" class="fask"><img src="docs-sherlock.png" alt="" width="40" height="40"><span></span><svg class="arr" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button><p class="sr" role="status"></p></dialog>
+<button type="button" class="askb" aria-haspopup="dialog" aria-expanded="false"><img src="docs-sherlock.png" alt="" width="40" height="40"><span class="mono">Ask AI</span></button>
+<div class="ask" role="dialog" aria-label="Sherlock" hidden><div class="ah"><img src="docs-sherlock.png" alt="" width="40" height="40"><b>Sherlock</b><button type="button" class="ac" aria-label="Copy conversation" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/></svg></button><button type="button" class="ae" aria-label="Expand chat" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5l-5 5M6.5 13.5h-4v-4M2.5 13.5l5-5"/></svg></button><button type="button" class="ax" aria-label="Close chat"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 3.5 9 9M12.5 3.5l-9 9"/></svg></button></div>
+<div class="am" aria-live="polite"><p class="ai">Hi! I'm Sherlock. <br>I can fetch answers for you from Depot's documentation. <br>I don't have access to your builds or account details.</p></div>
+<form class="af"><input type="text" placeholder="Ask a question..." aria-label="Ask a question" autocomplete="off"><button type="submit" class="mono" disabled>Send</button></form><p class="an mono">Sherlock is AI-powered and can make mistakes. Please double-check responses.</p></div>
+<template id="mdsrc"><pre># Packages
+
+import {PackageManagerGrid} from '~/components/marketing/docs/common/PackageManagerGrid'
+
+Depot Packages gives your team a place to publish private packages and install dependencies through Depot with your existing package managers.
+
+Follow the [quickstart](/docs/packages/quickstart) to create a private repository and publish a package, or use one of the [built-in repositories](/docs/packages/overview#built-in-repositories).
+
+&lt;PackageManagerGrid /&gt;
+
+## Choose where packages come from
+
+Each repository belongs to your organization and contains one package format. Choose a repository based on what you need:
+
+| Repository type | Use it to                                                               | Publishing                                     |
+| --------------- | ----------------------------------------------------------------------- | ---------------------------------------------- |
+| Private         | Store packages your team publishes                                      | Yes                                            |
+| Cache           | Fetch dependencies from an upstream registry and reuse cached downloads | No                                             |
+| Virtual         | Install private packages and upstream dependencies through one endpoint | When publishing to a Private source is enabled |
+
+To create a repository, see [manage repositories](/docs/packages/repositories#create-a-repository).
+
+### Private repositories
+
+Publish your team’s internal packages to a Private repository. Install those packages with your existing package manager.
+
+### Cache repositories
+
+Use a Cache repository to install dependencies from an upstream registry. Depot stores downloaded files and reuses them for later requests. Create a repository for a custom upstream, or use one of the built-in repositories below.
+
+### Built-in repositories
+
+Depot provides built-in Cache repositories for common public registries, such as npm and PyPI. You can use a built-in cache repo without creating it. Configure your package manager to use it with the [guide for your package manager](#use-your-package-manager).
+
+Administrators can change the policies and retention of a built-in cache repo. They can't change its upstream URL or delete it.
+
+### Virtual repositories
+
+A Virtual repository combines Private and Cache repositories of the same format behind one endpoint. Your team can install private packages and upstream dependencies from a single registry URL.
+
+You can also publish through a Virtual repository. Depot stores published packages in a Private source that you choose. To set one up, see [combine private and upstream packages](/docs/packages/repositories#combine-private-and-upstream-packages).
+
+## Security advisories
+
+Depot Packages checks upstream package names and versions against security advisories from [OSV.dev](https://osv.dev). You can view malicious-package warnings, vulnerability severity, and fixed versions in the Depot dashboard without configuring a policy. Checks cover Cargo, Composer, Maven, npm, NuGet, PyPI, and RubyGems packages supplied by Cache repositories. Private packages aren't included.
+
+Advisory findings don't block downloads by default. Add a policy at the organization, format, or repository level to block malicious packages or vulnerabilities at a chosen severity threshold. See [view advisory findings](/docs/packages/repositories#view-advisory-findings) and [block versions with security advisories](/docs/packages/repositories#block-versions-with-security-advisories).
+
+## Share a repository with your team
+
+Every package request requires authentication, including requests to built-in caches. Use your personal Depot login for local development. Your organization role determines what you can do. Members can install and publish; readers can install. Creating repositories and changing their configuration requires owner or administrator access. Every member can use repository setup instructions.
+
+For automation, use an existing Depot job or runner token when available. See [authentication and CI](/docs/packages/authentication) before adding credentials to a workflow. To publish from another CI system without a stored token, use [trusted publishing](/docs/packages/trusted-publishing).
+
+To combine private and upstream packages, control dependency policies, or manage retention, see [manage repositories](/docs/packages/repositories).
+</pre></template>
+</main>
+
+<script>
+/* FAQ light: follows the hovered or focused question, and settles on the open one (full height, no grow) */
+(function(){ const qa=document.querySelector('#faq .qa'), g=qa&&qa.querySelector('.qglow'); if(!g) return;
+  const sums=[...qa.querySelectorAll('summary')];
+  const to=(el)=>{ const o=qa.querySelector('details[open]'); if(!el) el=o; else if(el.parentElement.open) el=el.parentElement;   /* the light rests on the open question, like a selected tab */
+    if(!el){ g.style.opacity=0; return }
+    const r=el.getBoundingClientRect(), q=qa.getBoundingClientRect(), jump=g.style.opacity!=='1';
+    g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-q.top)+'px)'; g.style.height=r.height+'px';
+    if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
+  const home=()=>to(null);
+  let hov=null;
+  sums.forEach(s=>{ s.addEventListener('mouseenter',()=>{ hov=s; to(s) }); s.addEventListener('focus',()=>to(s)) });
+  qa.addEventListener('mouseleave',()=>{ hov=null; home() });
+  /* while an answer opens or closes, keep the light on its row */
+  qa.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{ const t0=performance.now();
+    (function f(){ to(hov); if(performance.now()-t0<500) requestAnimationFrame(f) })() }));
+  addEventListener('resize',()=>to(hov));
+  addEventListener('load',home); home() })();
+</script>
+
+
+<footer>
+  <div class="wrap">
+    <i class="fline" aria-hidden="true"></i>
+    <div class="fgrid">
+      <div class="fbrand"><div class="flogow"><div class="flogo" role="img" aria-label="Depot"><i></i></div></div><p class="ftag">Software delivery<br><span>built for machine scale.</span></p></div>
+      <nav aria-label="Products"><p class="mono fh">Products</p><ul><li><a href="registry.html">Depot Registry</a></li><li><a href="packages.html">Depot Packages</a></li><li><a href="code.html">Depot Code</a></li><li><a href="managed-agents.html">Managed Agents</a></li><li><a href="https://depot.dev/docs/sandboxes/overview">Sandboxes</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="customers.html">Customers</a></li><li><a href="security.html">Security</a></li><li><a href="https://depot.dev/dockerfile-explorer">Dockerfile Explorer</a></li></ul></nav>
+      <nav aria-label="Support"><p class="mono fh">Support</p><ul><li><a href="docs.html">Documentation</a></li><li><a href="help.html">Help</a></li><li><a href="https://discord.gg/depot">Discord <em>[105 online]</em></a></li><li><a href="https://status.depot.dev">System status</a></li></ul></nav>
+      <nav aria-label="Company"><p class="mono fh">Company</p><ul><li><a href="about.html">About</a></li><li><a href="careers.html">Careers</a></li><li><a href="https://depot.dev/blog">Blog</a></li><li><a href="https://depot.dev/newsletter">Newsletter</a></li><li><a href="events.html">Events</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="merch.html">Merch</a></li><li><a href="https://depot.dev/about/brand-assets">Brand assets</a></li></ul></nav>
+      <nav aria-label="Social media"><p class="mono fh">Social media</p><ul><li><a href="https://discord.gg/depot">Discord</a></li><li><a href="https://github.com/depot">GitHub</a></li><li><a href="https://x.com/depotdev">X</a></li><li><a href="https://www.youtube.com/@depotdev">YouTube</a></li><li><a href="https://www.linkedin.com/company/depot-technologies">LinkedIn</a></li></ul></nav>
+    </div>
+    <div class="fbase mono">
+      <span>© 2026 Depot Technologies Inc.</span>
+      <ul><li><a href="https://depot.dev/terms-of-service">Terms of Service</a></li><li><a href="https://depot.dev/privacy-policy">Privacy Policy</a></li><li><a href="https://depot.dev/cookies">Cookies</a></li></ul>
+      <a class="fstat" href="https://status.depot.dev"><i aria-hidden="true"></i>All systems operational</a>
+      <div class="ftheme" role="group" aria-label="Theme"><button type="button" class="on">Dark</button><button type="button">Light</button><button type="button">System</button></div>
+    </div>
+  </div>
+</footer>
+
+<div class="pick" aria-label="Design options (temporary)">
+  <div class="pickbar mono"><span>Options</span><button type="button" class="pickmin" aria-label="Minimise options" aria-expanded="true"><i></i></button></div>
+  <details name="pick"><summary class="mono">Color<span class="dots" aria-hidden="true"><u style="background:var(--btn)"></u><u style="background:var(--violet)"></u></span><i></i></summary>
+    <div class="row" data-k="cta"><span class="mono"></span></div>
+    <div class="row" data-k="rest"><span class="mono"></span></div>
+  </details>
+</div>
+
+<script>
+// Products menu: opens on hover (with a short grace period on the way out), on click, and from the keyboard; Escape closes it
+(function(){
+  document.querySelectorAll('.hasmega').forEach(li=>{
+    const btn=li.querySelector('.megabtn'); let t=0;
+    const set=o=>{ clearTimeout(t); li.classList.toggle('mopen',o); btn.setAttribute('aria-expanded',o) };
+    const fine=matchMedia('(hover:hover)');
+    li.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse'&&fine.matches) set(true) });
+    li.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') t=setTimeout(()=>set(false),140) });
+    /* the menu's backdrop spans the whole width, so leaving the content itself (the loop and the line under it) counts as leaving the menu */
+    const mega=li.querySelector('.mega'), inner=mega&&mega.querySelector('.wrap');
+    if(mega&&inner) mega.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse'||!li.classList.contains('mopen')) return;
+      const kids=[...inner.children].map(k=>k.getBoundingClientRect()).filter(r=>r.width); if(!kids.length) return;
+      const L=Math.min(...kids.map(r=>r.left))-24, R=Math.max(...kids.map(r=>r.right))+24, B=Math.max(...kids.map(r=>r.bottom))+24;
+      const out=e.clientX<L||e.clientX>R||e.clientY>B;
+      if(out){ if(!ot) ot=setTimeout(()=>{ ot=0; set(false) },140) } else { clearTimeout(ot); ot=0 } }); let ot=0;
+    btn.addEventListener('click',()=>set(!li.classList.contains('mopen')));
+    li.addEventListener('focusout',e=>{ if(!li.contains(e.relatedTarget)) set(false) });
+    addEventListener('keydown',e=>{ if(e.key==='Escape'&&li.classList.contains('mopen')){ set(false); btn.focus() } });
+  });
+})();
+</script>
+<script>
+/* Hero variant: the galloping cheetah or the cube, both drawn in Script. */
+(function(){ const btns=[...document.querySelectorAll('.pick button[data-ho]')], el=document.querySelector('#advantages'); if(!btns.length||!el) return;
+  function set(v){ el.dataset.obj=v; btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.ho===v)); try{localStorage.setItem('pick-ci-hero',v)}catch(e){} }
+  btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.ho)));
+  let saved=null; try{saved=localStorage.getItem('pick-ci-hero')}catch(e){} set(saved==='cube'?'cube':'cheetah') })();
+/* Product name variant: a plain eyebrow, the scan-line chip, or nothing above the headline. */
+(function(){ const btns=[...document.querySelectorAll('.pick button[data-pn]')], el=document.querySelector('.pname'); if(!btns.length||!el) return;
+  function set(v){ el.classList.toggle('chip',v==='chip'); el.classList.toggle('edge',v==='chip'); el.hidden=v==='none'; btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.pn===v)); try{localStorage.setItem('pick-pname',v)}catch(e){} }
+  btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.pn)));
+  let saved=null; try{saved=localStorage.getItem('pick-pname')}catch(e){} set(['chip','none'].includes(saved)?saved:'eyebrow') })();
+/* Options panel: drag it by its top bar; the button tucks it into the bottom-right corner, and clicking the bar there opens it again where it was. */
+(function(){ const el=document.querySelector('.pick'), bar=el&&el.querySelector('.pickbar'), btn=bar&&bar.querySelector('.pickmin'); if(!bar) return;
+  let pos=null, min=false; try{ pos=JSON.parse(localStorage.getItem('pick-pos')||'null'); min=localStorage.getItem('pick-min')==='1' }catch(e){}
+  const save=()=>{ try{ localStorage.setItem('pick-pos',JSON.stringify(pos)); localStorage.setItem('pick-min',min?'1':'0') }catch(e){} };
+  const clamp=()=>{ if(!pos) return; const r=el.getBoundingClientRect(); pos.x=Math.max(8,Math.min(innerWidth-r.width-8,pos.x)); pos.y=Math.max(8,Math.min(innerHeight-40,pos.y)) };
+  const place=()=>{ el.classList.toggle('min',min); btn.setAttribute('aria-expanded',!min); btn.setAttribute('aria-label',min?'Open options':'Minimise options');
+    if(min||!pos){ el.style.left=el.style.top=''; el.style.right=el.style.bottom='' } else { clamp(); el.style.right=el.style.bottom='auto'; el.style.left=pos.x+'px'; el.style.top=pos.y+'px' } };
+  let d=null, moved=false;
+  bar.addEventListener('pointerdown',e=>{ if(min||e.button!==0||e.target.closest('.pickmin')) return; const r=el.getBoundingClientRect(); d={dx:e.clientX-r.left,dy:e.clientY-r.top}; moved=false; bar.setPointerCapture(e.pointerId); el.classList.add('drag') });
+  bar.addEventListener('pointermove',e=>{ if(!d) return; moved=true; pos={x:e.clientX-d.dx,y:e.clientY-d.dy}; place() });
+  const end=()=>{ if(!d) return; d=null; el.classList.remove('drag'); if(moved) save() };
+  bar.addEventListener('pointerup',end); bar.addEventListener('pointercancel',end);
+  btn.addEventListener('click',e=>{ e.stopPropagation(); min=!min; place(); save() });
+  bar.addEventListener('click',e=>{ if(min&&!e.target.closest('.pickmin')){ min=false; place(); save() } });
+  addEventListener('resize',place); place() })();
+/* Each closed group shows its current choice beside its name. */
+(function(){ const groups=[...document.querySelectorAll('.pick details')];
+  const sync=()=>groups.forEach(d=>{ const out=d.querySelector('summary b'), on=d.querySelector('.herorow button[aria-pressed=true]'); if(out) out.textContent=on?on.textContent:'' });
+  document.querySelector('.pick').addEventListener('click',()=>setTimeout(sync,0)); addEventListener('load',sync); setTimeout(sync,0) })();
+</script>
+<script>
+(function(){
+  const root=document.documentElement;
+  const lum=c=>{const v=[1,3,5].map(i=>{const x=parseInt(c.substr(i,2),16)/255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*v[0]+.7152*v[1]+.0722*v[2]};   // button text is whichever of near-black or white contrasts more with the purple (they tie at a luminance of about .187)
+  /* five per row, each measured. CTA: text on the button is 5.7:1 or better (dark text on the three light ones, white on the two deep ones).
+     Rest: the accent against the black page. Both rows end with the two colours in use now, #6e3ff2 and #a033ff, so either can be tried in either role;
+     those two are the weaker ones: white text on #a033ff is 4.8:1, and #6e3ff2 against the black page is 3.5:1. */
+  const rows={cta:{name:'CTA',key:'pick3-cta',def:'#6e3ff2',opts:['#b9aeff','#a89bff','#9a88ff','#6e3ff2','#a033ff','#00aaff'],apply(c){const dark=lum(c)>.187; root.style.setProperty('--btn',c);root.style.setProperty('--on-violet',dark?'#0b0b10':'#fff');root.style.setProperty('--btn-hover',dark?'color-mix(in srgb,'+c+' 80%,#fff)':'color-mix(in srgb,'+c+' 58%,#080808)')}},   /* hover goes lighter under dark text and darker under white text, so contrast only ever rises */
+              rest:{name:'Rest',def:'#a033ff',opts:['#b07cff','#a56bff','#9a5cff','#6e3ff2','#a033ff','#00aaff'],apply(c){root.style.setProperty('--violet',c)}}};
+  document.querySelectorAll('.pick .row').forEach(row=>{ const k=row.dataset.k, r=rows[k], label=row.querySelector('span');
+    function set(c){ r.apply(c); label.textContent=r.name+' '+c; row.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c)); try{localStorage.setItem(r.key||'pick-'+k,c)}catch(e){} }
+    const opts=r.opts; opts.forEach(c=>{const b=document.createElement('button');b.dataset.c=c;b.style.background=c;b.title=c;b.setAttribute('aria-label',r.name+' colour '+c);b.onclick=()=>set(c);row.appendChild(b)});
+    let saved=null; try{saved=localStorage.getItem(r.key||'pick-'+k)}catch(e){} set(opts.includes(saved)?saved:r.def); });
+})();
+</script>
+<script>
+/* Bottleneck cards: each gets a small scan-line icon (same method as the home page security deck):
+   the shape is rasterised into horizontal lines, bright edges, a violet face and a dim side face swept below */
+(function(){
+  const cvs=[...document.querySelectorAll('#why .ficon')]; if(!cvs.length) return;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const PATHS={
+    jobs:['M4 7 L12 3 L20 7 V17 L12 21 L4 17 Z','M4 7 L12 11 L20 7 M12 11 V21'],
+    billing:['M12 21.5 A8 8 0 1 0 12 5.5 A8 8 0 1 0 12 21.5 Z','M12 9.5 V13.5 L14.8 15.5 M9.5 2.5 H14.5 M12 2.5 V5.5'],
+    debug:['M3 4.5 H21 V19.5 H3 Z','M6.5 9 L9.5 12 L6.5 15 M11.5 15 H16.5'],
+    images:['M12 3 L21 8 L12 13 L3 8 Z','M3 12 L12 17 L21 12 M3 16 L12 21 L21 16'],
+    parallel:['M2.5 10 H7.5 V14 H2.5 Z M16.5 3 H21.5 V7 H16.5 Z M16.5 10 H21.5 V14 H16.5 Z M16.5 17 H21.5 V21 H16.5 Z','M7.5 12 H16.5 M12 5 V19 M12 5 H16.5 M12 19 H16.5'],
+    agents:['','M8 6 L2.5 12 L8 18 M16 6 L21.5 12 L16 18 M13.5 4 L10.5 20'],
+    git:['M3 4.5 H21 V19.5 H3 Z','M6.5 9 L9.5 12 L6.5 15 M11.5 15 H16.5'],
+    store:['M7 18 H17.5 A4 4 0 0 0 18 10 A6 6 0 0 0 6.5 9 A4.5 4.5 0 0 0 7 18 Z',''],
+    scale:['M2.5 10 H7.5 V14 H2.5 Z M16.5 3 H21.5 V7 H16.5 Z M16.5 10 H21.5 V14 H16.5 Z M16.5 17 H21.5 V21 H16.5 Z','M7.5 12 H16.5 M12 5 V19 M12 5 H16.5 M12 19 H16.5']};
+  const PITCH=3, SAMPLE=2, EXTRUDE=14, EDGE=4;
+  function build(icon,w,h){
+    const rows=Math.floor(h/PITCH), cols=Math.ceil(w/SAMPLE), c=document.createElement('canvas'); c.width=w|0; c.height=h|0;
+    const x=c.getContext('2d',{willReadFrequently:true}), sc=Math.min(h*.86,w*.7)*.92/24, def=PATHS[icon], body=def[0]?new Path2D(def[0]):null, extra=new Path2D(def[1]);
+    const place=(dx,dy)=>{x.setTransform(1,0,0,1,0,0);x.translate(w*.54+dx,h*.44+dy);x.transform(1,0,-.32,.78,0,0);x.scale(sc,sc);x.translate(-12,-12)};
+    x.lineCap=x.lineJoin='round'; x.strokeStyle=x.fillStyle='#fff';
+    const cells=new Uint8Array(cols*rows);
+    const read=level=>{const d=x.getImageData(0,0,c.width,c.height).data;
+      for(let r=0;r<rows;r++){const y=Math.min(c.height-1,r*PITCH+2);for(let q=0;q<cols;q++){const px=Math.min(c.width-1,q*SAMPLE);if(d[(y*c.width+px)*4+3]>110)cells[r*cols+q]=level}}
+      x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height)};
+    const solid=()=>{ if(body){x.fill(body);x.lineWidth=2.6;x.stroke(body)} x.lineWidth=body?2.6:3.4; x.stroke(extra) };
+    for(let d=1;d<=EXTRUDE;d++){place(d*.35,d);solid()} read(1);
+    place(0,0);solid();read(2);
+    place(0,0);x.lineWidth=EDGE/sc;if(body)x.stroke(body);x.stroke(extra);read(3);
+    const lines=[];let top=rows,bottom=0;
+    for(let r=0;r<rows;r++){const runs=[];let start=0,level=0;
+      for(let q=0;q<=cols;q++){const nx=q<cols?cells[r*cols+q]:0;if(nx===level)continue;if(level){runs.push([start*SAMPLE,(q-start)*SAMPLE,level]);top=Math.min(top,r);bottom=Math.max(bottom,r)}start=q;level=nx}
+      lines.push(runs)}
+    return {lines,top,bottom};
+  }
+  let V=[160,51,255]; const m=/^#([0-9a-f]{6})$/i.exec(getComputedStyle(document.documentElement).getPropertyValue('--violet').trim()); if(m){const n=parseInt(m[1],16);V=[n>>16,(n>>8)&255,n&255]}
+  const F=cvs.map((cv,i)=>({cv,icon:cv.dataset.icon,ph:i*1.3,w:0}));
+  function paint(f,now){
+    const dpr=Math.min(2,devicePixelRatio||1), w=f.cv.clientWidth, h=f.cv.clientHeight; if(!w||!h) return;
+    if(w!==f.w){f.w=w;f.h=h;f.cv.width=Math.round(w*dpr);f.cv.height=Math.round(h*dpr);f.ctx=f.cv.getContext('2d');f.ctx.setTransform(dpr,0,0,dpr,0,0);f.mask=build(f.icon,w,h)}
+    const {ctx,mask}=f, [R,G,B]=V; ctx.clearRect(0,0,w,h);
+    const float=still?2:(Math.sin(now/1500+f.ph)+1)*2, hot=f.cv.parentElement.matches(':hover')?1:0;
+    for(let r=mask.top;r<=mask.bottom;r++){ const runs=mask.lines[r]; if(!runs.length) continue;
+      const jolt=!still&&Math.random()<.02, sh=jolt?(Math.random()-.5)*8:0, y=r*PITCH+2-float;
+      for(const [rx,rw,lv] of runs){
+        ctx.fillStyle=lv===3?'rgba('+(R+(255-R)*.42|0)+','+(G+(255-G)*.42|0)+','+(B+(255-B)*.42|0)+','+(.8+.15*hot)+')':lv===2?'rgba('+R+','+G+','+B+','+(.5+.15*hot)+')':'rgba('+(R*.5|0)+','+(G*.5|0)+','+(B*.5|0)+',.5)';
+        const hh=lv===3?2:1; ctx.fillRect(rx+sh,y-(hh-1)/2,rw,hh) } } }
+  let on=false;
+  function tick(now){ F.forEach(f=>paint(f,now)); if(on&&!still) requestAnimationFrame(tick) }
+  new IntersectionObserver(es=>{ const v=es.some(e=>e.isIntersecting); if(v&&!on){on=true;requestAnimationFrame(tick)} else if(!v) on=false }).observe(document.querySelector('#why .feats'));
+  requestAnimationFrame(t=>F.forEach(f=>paint(f,t)));
+})();
+</script>
+<script>
+/* Strand accents: every line gets its own phase and pace, so the strands never move in step */
+(function(){
+  const sel=['.stg>i', '.mi[aria-current] b', '.mi', 'footer .fline', '.fmark i', 'footer nav li a', '.fstat i', '.vs', '.edge', '.where span.on', '.badge', '.lane.dp .step .bar i', '.caps span', '.feat', '.link', '.mrun', '.loop .rail i', '.cmds button', '.lsteps button'];
+  const tag=()=>sel.forEach(q=>{ try{ document.querySelectorAll(q).forEach(e=>{ if(e.style.getPropertyValue('--sd')) return; e.style.setProperty('--sd',(Math.random()*30).toFixed(2)); e.style.setProperty('--sk',(.75+Math.random()*.7).toFixed(2)) }) }catch(_){} });
+  tag(); addEventListener('load',tag); new MutationObserver(tag).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<script>
+window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHeight; if(!w||!h){ done&&done(); return }
+  /* Scan-line entrance (Kyle preferred the footer hover to the old line build): the logo draws in as the same 3px scan lines the hover opens into,
+     rows sliding in from the left top to bottom, brightest and thickest around a focus that sweeps down; then the lines close up into the solid logo */
+  const dpr=Math.min(2,devicePixelRatio||1), cv=document.createElement('canvas'); cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+  Object.assign(cv.style,{position:'absolute',inset:'0',width:'100%',height:'100%',pointerEvents:'none'}); host.appendChild(cv);
+  const x=cv.getContext('2d'); x.scale(dpr,dpr);
+  let bg=getComputedStyle(document.body).backgroundColor; if(!bg||bg==='rgba(0, 0, 0, 0)') bg='#0a0a0a';
+  const P=3, n=Math.ceil(h/P), t0=performance.now(), D=1500, cl=v=>Math.max(0,Math.min(1,v)), eo=v=>1-Math.pow(1-v,3), sm=v=>v*v*(3-2*v);
+  (function f(now){ const T=(now-t0)/D; x.fillStyle=bg; x.fillRect(0,0,w,h);
+    const d=cl(T/.55), fy=sm(cl(T/.8))*h, a=1-sm(cl((T-.55)/.45));   // draw-in, focus sweep, then the lines close
+    x.fillStyle='#f2f2f5';
+    for(let y=0,i=0;y<h;y+=P,i++){ const k=Math.max(0,1-Math.abs(y-fy)/(h*.95)), th=P-a*(P-Math.max(1,Math.round(P*Math.pow(k,1.15)))), o=1-a*(1-(.06+.94*Math.pow(k,1.45))), ww=w*eo(cl(d*1.7-.7*i/n));
+      if(ww<=0) continue; x.globalAlpha=o; x.fillRect(0,y,ww,th) }
+    x.globalAlpha=1;
+    if(T<1) requestAnimationFrame(f); else { cv.remove(); done&&done() } })(t0) };
+
+(()=>{ const fw=document.querySelector('.flogow'), fl=fw&&fw.querySelector('.flogo'); if(!fl||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  fl.style.opacity='0';
+  function tune(){ const SX=document.body.classList.contains('hero-exp'); if(SX&&window.logoTravel){ fl.style.opacity=''; return logoTravel(fl) } const t0=performance.now(), D=SX?900:450; fl.classList.add('tune');   /* under Strands it glides in: no flicker, no jitter */
+    (function f(now){ const t=Math.min(1,(now-t0)/D), lock=t>=1, fl_=SX?1:t<.5?(Math.random()<.35+.6*t?1:.15):1, sp=1.5+6*(1-t*t);
+      fl.style.opacity=lock?'':(SX?(t*t*(3-2*t)):fl_*Math.min(1,t*3)).toFixed(2); fw.style.filter=lock?'':SX?'drop-shadow(-'+sp.toFixed(2)+'px 0 0 rgba(160,51,255,.55)) drop-shadow('+sp.toFixed(2)+'px 0 0 rgba(0,170,255,.5))':'drop-shadow(-'+sp.toFixed(2)+'px 0 0 rgba(255,70,110,.6)) drop-shadow('+sp.toFixed(2)+'px 0 0 rgba(90,214,245,.6))';
+      fl.style.transform=lock||SX?'':'translate3d('+(((Math.floor(now/50)*7919)%9)-4)*(1-t)+'px,0,0)';
+      if(lock){ fl.classList.remove('tune') } else requestAnimationFrame(f) })(t0) }
+  new IntersectionObserver((es,io)=>{ if(es[0].isIntersecting){ io.disconnect(); setTimeout(tune,150) } },{rootMargin:'0px 0px -10% 0px'}).observe(fw);
+})();
+</script>
+<script>
+/* Footer logo hover, as on the home page: the logo opens into scan lines, thickest near the cursor */
+(()=>{const m=document.querySelector('.flogo'); if(!m) return; const el=m.firstElementChild, P=3, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let t=0,f=0,raf=0,h=0,d=1,a=0,ta=0;   // a: how far the scan lines have opened (0 at rest = solid logo, 1 while hovered)
+  const cl=v=>Math.min(1,Math.max(0,v)), ease=v=>1-Math.pow(1-v,3);
+  const draw=()=>{h=Math.round(m.clientHeight); if(!h) return; let r=''; const fy=f*h, n=Math.ceil(h/P);
+    for(let y=0,i=0;y<h;y+=P,i++){const k=Math.max(0,1-Math.abs(y-fy)/(h*.95)), th=P-a*(P-Math.max(1.5,P*Math.pow(k,1.15))), o=(1-a*(1-(.62+.38*Math.pow(k,1.45)))).toFixed(3), w=Math.round(1000*ease(cl(d*1.7-.7*i/n)));
+      if(w) r+="<rect y='"+y+"' width='"+w+"' height='"+th+"' fill-opacity='"+o+"'/>"}
+    const u='url("data:image/svg+xml,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='"+h+"' preserveAspectRatio='none' viewBox='0 0 1000 "+h+"'>"+r+"</svg>")+'")';
+    el.style.webkitMaskImage=u; el.style.maskImage=u};
+  const tick=()=>{f+=(t-f)*.07; a+=(ta-a)*.07; draw(); raf=Math.abs(t-f)>.003||Math.abs(ta-a)>.003?requestAnimationFrame(tick):0};
+  const go=v=>{t=v; if(!raf) raf=requestAnimationFrame(tick)};
+  m.addEventListener('pointermove',e=>{const b=m.getBoundingClientRect(); ta=1; go(cl((e.clientY-b.top)/b.height))});
+  m.addEventListener('pointerleave',()=>{ta=0; go(t)});
+  addEventListener('resize',draw); draw();
+  if(!still&&!document.body.classList.contains('hero-exp')&&'IntersectionObserver' in window) new IntersectionObserver((es,io)=>{if(es[0].isIntersecting){io.disconnect(); m.classList.add('live'); setTimeout(()=>m.classList.remove('live'),1500)}},{rootMargin:'0px 0px -10% 0px'}).observe(m);
+})();
+</script>
+
+
+
+<script>
+/* Right-hand subtitles: shrink each one to its longest wrapped line, so it ends exactly on the right edge of the box below (no forced line breaks) */
+(function(){
+  const ps=[...document.querySelectorAll('.sh2 .body')].filter(p=>getComputedStyle(p).justifySelf==='end'); if(!ps.length) return;
+  const fit=()=>ps.forEach(p=>{ p.style.width=''; const r=document.createRange(); r.selectNodeContents(p); const L=p.getBoundingClientRect().left;
+    const w=Math.max(...[...r.getClientRects()].map(x=>x.right-L)); if(w>0) p.style.width=Math.ceil(w+1)+'px' });
+  fit(); addEventListener('resize',fit); if(document.fonts) document.fonts.ready.then(fit);
+})();
+</script>
+
+<script>
+/* Page-wide momentum scrolling: each wheel movement sets a target and the page eases towards it */
+(()=>{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(pointer: coarse)').matches) return;
+  const root=document.documentElement; root.style.scrollBehavior='auto';
+  let cur=scrollY, tgt=scrollY, raf=0, mine=false;
+  const max=()=>root.scrollHeight-innerHeight;
+  const inner=el=>{ for(;el instanceof Element&&el!==document.body;el=el.parentElement){ const o=getComputedStyle(el).overflowY; if((o==='auto'||o==='scroll')&&el.scrollHeight>el.clientHeight+1) return true } return false };
+  function step(){
+    cur+=(tgt-cur)*.1;
+    if(Math.abs(tgt-cur)<.4){ cur=tgt; raf=0 } else raf=requestAnimationFrame(step);
+    mine=true; scrollTo(0,cur);
+  }
+  addEventListener('wheel',e=>{
+    if(e.ctrlKey||e.metaKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||inner(e.target)) return;
+    e.preventDefault();
+    const d=e.deltaMode===1?e.deltaY*32:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY;
+    tgt=Math.max(0,Math.min(max(),tgt+d)); if(!raf) raf=requestAnimationFrame(step);
+  },{passive:false});
+  // Keys, the scrollbar and in-page links still scroll natively; pick up from wherever they leave the page
+  addEventListener('scroll',()=>{ if(mine){ mine=false; return } if(!raf){ cur=tgt=scrollY } },{passive:true});
+  addEventListener('click',e=>{ const l=e.target.closest&&e.target.closest('a[href^="#"]'); if(!l||l.getAttribute('href').length<2) return; const to=document.querySelector(l.getAttribute('href')); if(!to) return;
+    e.preventDefault(); let y=0; for(let n=to;n;n=n.offsetParent) y+=n.offsetTop; tgt=Math.max(0,Math.min(max(),y-(parseFloat(getComputedStyle(to).scrollMarginTop)||0))); if(!raf) raf=requestAnimationFrame(step) });
+  addEventListener('resize',()=>{ tgt=Math.min(tgt,max()) });
+})();
+</script>
+<script>
+/* command tabs light: follows the hovered or focused tab, skips the selected one, fades when the cursor leaves */
+(function(){ document.querySelectorAll('.cmds').forEach(ul=>{
+  const g=document.createElement('li'); g.className='cglow'; g.setAttribute('aria-hidden','true'); g.setAttribute('role','presentation'); ul.appendChild(g);
+  const bs=[...ul.querySelectorAll('button')]; let hov=null;
+  const sel=()=>bs.find(x=>x.getAttribute('aria-selected')==='true');
+  const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
+    const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
+    const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
+    if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
+  bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
+  ul.addEventListener('mouseleave',()=>{ hov=null; to(null) });
+  ul.classList.add('lit'); to(null); addEventListener('load',()=>to(hov)); addEventListener('resize',()=>to(hov)) }) })();
+</script>
+<script>
+/* Command tabs rotate on their own, so every tab's terminal gets played: a thin line along the tab's bottom edge fills while the terminal types, then for a short read,
+   then the next tab starts. Hovering the slider pauses it; a click stops the rotation and the light settles on that tab. Only runs while on screen */
+(function(){ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cli').forEach(cli=>{ const ul=cli.querySelector('.cmds'), pre=cli.querySelector('pre'); if(!ul||!pre) return;
+    const bs=[...ul.querySelectorAll('button')]; if(bs.length<2) return;
+    bs.forEach(b=>{ const i=document.createElement('i'); i.className='sbar'; i.setAttribute('aria-hidden','true'); b.parentElement.appendChild(i) });
+    const bar=b=>b.parentElement.querySelector('.sbar'), sel=()=>Math.max(0,bs.findIndex(b=>b.getAttribute('aria-selected')==='true'));
+    const READ=3200, fixed=ul.hasAttribute('data-noauto'); let auto=false,   /* no auto-advance on any slider: tabs change only when clicked */ vis=false, hover=false, last=performance.now(), t=0, tDone=0, pDone=0, cur=sel(), prev=0, raf=0;
+    new MutationObserver(()=>{ last=performance.now() }).observe(pre,{childList:true,subtree:true,characterData:true});
+    const zero=()=>bs.forEach(b=>{ const s=bar(b); s.style.transition='none'; s.style.transform='scaleX(0)' });
+    const reset=()=>{ cur=sel(); t=0; tDone=0; pDone=0; zero() };
+    bs.forEach(b=>b.addEventListener('click',e=>{ if(!e.isTrusted) return; auto=false; requestAnimationFrame(()=>{ zero(); cur=sel() })   /* a click just settles the light on the row: no bar grows in */ }));
+    /* fixed lists show no timer bar: the travelling light marks the selected tab */   /* data-noauto: this slider never rotates by itself; the selected tab simply shows its full bar */
+    cli.addEventListener('mouseenter',()=>hover=true); cli.addEventListener('mouseleave',()=>hover=false);
+    const g=()=>ul.querySelector('.cglow');
+    const step=now=>{ raf=0; const dt=Math.min(64,now-(prev||now)); prev=now;
+      const gl=g(); if(gl){ const li=bs[sel()].parentElement, m=/translateY\(([-\d.]+)px\)/.exec(gl.style.transform||''); gl.classList.toggle('onsel',!!m&&Math.abs(parseFloat(m[1])-li.offsetTop)<4) }
+      if(auto){ if(sel()!==cur) reset();
+        if(!hover) t+=dt;
+        let p;
+        if(!tDone){ p=.72*(1-Math.exp(-t/5000)); if(t>1200&&now-last>900){ tDone=t; pDone=p } }
+        else { p=pDone+(1-pDone)*Math.min(1,(t-tDone)/READ); if(p>=1){ bs[(cur+1)%bs.length].click(); reset(); p=0 } }
+        const s=bar(bs[cur]); s.style.transition='none'; s.style.transform='scaleX('+p+')' }
+      if(vis) raf=requestAnimationFrame(step) };
+    new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!raf){ prev=0; raf=requestAnimationFrame(step) } },{threshold:.3}).observe(cli);
+  });
+})();
+</script>
+
+<script src="subnav.js" defer></script>
+<script src="cta-waves.js"></script>
+<script src="cta-tool.js"></script>
+
+
+<script>
+/* Migrate step cards: travelling light follows the hovered step and settles on the current one */
+(function(){ const ol=document.querySelector('#migrate .mphases'); if(!ol) return;
+  const g=document.createElement('li'); g.className='mglow'; g.setAttribute('aria-hidden','true'); g.setAttribute('role','presentation'); ol.appendChild(g);
+  const bs=[...ol.querySelectorAll('button')]; let hov=null;
+  const to=b=>{ b=b||bs.find(x=>x.getAttribute('aria-selected')==='true'); if(!b) return; const i=bs.indexOf(b), col=getComputedStyle(ol).gridTemplateColumns.split(' ').length>1;
+    const r=b.parentElement.getBoundingClientRect(), u=ol.getBoundingClientRect(), jump=g.style.opacity!=='1';
+    g.classList.toggle('now',jump); g.className=g.className.replace(/\bc\d\b/g,'').trim()+' c'+i;
+    if(col){ g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px' }
+    else { g.style.transform='translateY('+(r.top-u.top)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px' }
+    if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
+  bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)) });
+  ol.addEventListener('mouseleave',()=>{ hov=null; to(null) });
+  new MutationObserver(()=>{ if(!hov) to(null) }).observe(ol,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
+  ol.classList.add('lit'); to(null); addEventListener('load',()=>to(hov)); addEventListener('resize',()=>to(hov)) })();
+</script>
+
+<script>
+/* One artifact, every environment: one image per pass. It arrives from one source (grey streak), the registry stores it and shows
+   its tag and digest, then three violet streaks leave together and each environment lands the same digest. Then the next source.
+   Tails are filled with the site's animated static, as on the Packages migrate canvas. Tags and digests are sample */
+(function(){ const sec=document.getElementById('flow'); if(!sec) return;
+  const box=sec.querySelector('.fcanvas'), cv=box.querySelector('canvas'), ctx=cv.getContext('2d');
+  const ins=[...box.querySelectorAll('.fl-in')], outs=[...box.querySelectorAll('.fl-out')], kk=box.querySelector('.fl-k'), kt=kk.querySelector('.fk-t'), kd=kk.querySelector('.fk-d'), node=box.querySelector('.fnode');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const IMG=[['apps/api:v1.42.0','sha256:4b1c9e…a07e'],['acme-web:v1','sha256:9e02d7…41bc'],['base/node:22','sha256:c2e8b1…9f36']];   /* same names and digests as the registry explorer below */
+  const T_IN=1.3, T_STORE=1.42, T_OUT=1.4, T_END=4.05, T_GAP=.45;   /* the beams leave as the mark lights up;    /* about 1.2s to read the landed digest, then the next image */   /* seconds within a pass */
+  let W=0,H=0,DPR=1,pin=[],pout=[],last=0,vis=false,raf=0,t=0,src=0,ui=-1,hov=-1;
+  const cl=(x,a,b)=>Math.max(a,Math.min(b,x)), ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
+  function bez(p0,p1,p2,p3,n){ const o=[]; for(let i=0;i<=n;i++){ const u=i/n,v=1-u; o.push([v*v*v*p0[0]+3*v*v*u*p1[0]+3*v*u*u*p2[0]+u*u*u*p3[0], v*v*v*p0[1]+3*v*v*u*p1[1]+3*v*u*u*p2[1]+u*u*u*p3[1]]) } return o }
+  function poly(pts){ const L=[0]; for(let i=1;i<pts.length;i++) L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])); return {pts,L,len:L[L.length-1]} }
+  function at(p,s){ if(s<=0) return p.pts[0]; if(s>=p.len) return p.pts[p.pts.length-1]; let i=1; while(p.L[i]<s) i++; const f=(s-p.L[i-1])/(p.L[i]-p.L[i-1]||1), a=p.pts[i-1], b=p.pts[i]; return [a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f] }
+  function size(){ const r=box.getBoundingClientRect(); W=r.width; H=r.height; DPR=Math.min(2,devicePixelRatio||1); cv.width=W*DPR; cv.height=H*DPR;
+    /* each lane plugs into its own bar of the Depot mark (42px node): in on the left to the three full bars, out on the right from its three bar ends */
+    const cx=W/2, cy=H/2, g=21, MS=42/102.37, IN=[7.19,36.56,95.18].map(v=>(v-51.18)*MS), OUT=[21.8,51.19,80.56].map(v=>(v-51.18)*MS);
+    pin=ins.map((l,i)=>{ const q=l.getBoundingClientRect(), x=q.right-r.left+18, y=q.top-r.top+q.height/2, ey=cy+IN[i]; return poly(bez([x,y],[x+(cx-x)*.55,y],[cx-(cx-x)*.35,ey],[cx-g,ey],50)) });
+    pout=outs.map((l,i)=>{ const q=l.getBoundingClientRect(), x=q.left-r.left-18, y=q.top-r.top+q.height/2, sy=cy+OUT[i]; return poly(bez([cx+g,sy],[cx+(x-cx)*.35,sy],[x-(x-cx)*.55,y],[x,y],50)) }) }
+  const off={}; function layer(key){ let o=off[key]; if(!o){ o=off[key]=document.createElement('canvas'); o.c=o.getContext('2d') } if(o.width!==cv.width||o.height!==cv.height){ o.width=cv.width; o.height=cv.height } o.c.setTransform(DPR,0,0,DPR,0,0); o.c.clearRect(0,0,W,H); return o }
+  const tex=[]; { const cs=getComputedStyle(document.documentElement); ['--streak','--grain'].forEach(v=>{ const s=cs.getPropertyValue(v), i=s.indexOf('url('); if(i<0) return; let u=s.slice(i+4,s.lastIndexOf(')')).trim(); if(/^["']/.test(u)) u=u.slice(1,-1); const im=new Image(); im.src=u; tex.push(im) }) }
+  let pat={}, patT=-1;
+  function pattern(base){ const step=Math.floor(performance.now()/100); if(patT!==step){ patT=step; pat={} } if(pat[base]) return pat[base];
+    const pc=document.createElement('canvas'); pc.width=pc.height=360; const g=pc.getContext('2d'); g.fillStyle=base; g.fillRect(0,0,360,360);
+    const [st,gr]=tex, sx=Math.random()*320|0, sy=Math.random()*320|0, gx=Math.random()*180|0, gy=Math.random()*180|0;
+    if(st&&st.complete) for(let x=-320;x<360;x+=320) for(let y=-320;y<360;y+=320) g.drawImage(st,x+sx,y+sy,320,320);
+    if(gr&&gr.complete) for(let x=-180;x<360;x+=180) for(let y=-180;y<360;y+=180) g.drawImage(gr,x+gx,y+gy,180,180);
+    return pat[base]=ctx.createPattern(pc,'repeat') }
+  function lane(p,a,col,upto){ if(a<.005) return; ctx.strokeStyle='rgba('+col+','+a+')'; ctx.lineWidth=1; ctx.beginPath(); let n=0;
+    for(let i=0;i<p.pts.length;i++){ if(upto!=null&&p.L[i]>upto) break; const q=p.pts[i]; i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]); n++ }
+    if(upto!=null&&n<p.pts.length){ const q=at(p,upto); ctx.lineTo(q[0],q[1]) } ctx.stroke() }
+  /* one streak at position s along p: white head, tapered tail filled with static on layer L */
+  function streak(p,s,tail,L,heads){ const n=Math.ceil(tail/5);
+    for(let i=0;i<n;i++){ const s1=s-i*5, s0=s1-3.4; if(s1<0||s0>p.len) continue; const a=at(p,cl(s0,0,p.len)), b=at(p,cl(s1,0,p.len)), f=1-i/n;
+      if(i===0){ heads.push([a,b]); continue }
+      L.strokeStyle='rgba(255,255,255,'+(f*f*.95)+')'; L.lineWidth=2*f+.5; L.lineCap='butt'; L.beginPath(); L.moveTo(a[0],a[1]); L.lineTo(b[0],b[1]); L.stroke() } }
+  function state(t){ const pin_=ease(t/T_IN), pout_=ease((t-T_STORE)/T_OUT), fade=t>T_END?cl((t-T_END)/T_GAP,0,1):0;
+    return {pin:pin_, stored:t>=T_IN, pout:t<T_STORE?0:pout_, landed:t>=T_STORE+T_OUT, fade} }
+  /* tracks as in the home hero, only thinner: soft bands of the animated static with a gentle bloom */
+  function trace(L,p,w,upto){ L.lineWidth=w; L.lineCap='butt'; L.lineJoin='round'; L.strokeStyle='#fff'; L.beginPath(); let n=0;
+    for(let i=0;i<p.pts.length;i++){ if(upto!=null&&p.L[i]>upto) break; const q=p.pts[i]; i?L.lineTo(q[0],q[1]):L.moveTo(q[0],q[1]); n++ }
+    if(upto!=null&&n<p.pts.length&&upto>0){ const q=at(p,upto); L.lineTo(q[0],q[1]) } L.stroke() }
+  function put(o,base,alpha,blur){ if(alpha<.005) return; o.c.globalCompositeOperation='source-in'; o.c.fillStyle=pattern(base); o.c.fillRect(0,0,W,H); o.c.globalCompositeOperation='source-over';
+    ctx.save(); ctx.setTransform(1,0,0,1,0,0); if(blur){ ctx.filter='blur('+Math.round(blur*DPR)+'px)'; ctx.globalCompositeOperation='lighter' } ctx.globalAlpha=alpha; ctx.drawImage(o,0,0); ctx.restore() }
+  function draw(S){ ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H); const k=1-S.fade, P=pin[src];
+    const tg=layer('tg'), tv=layer('tv'); pin.forEach((p,i)=>{ if(i!==hov) trace(tg.c,p,3) }); pout.forEach(p=>trace(tv.c,p,3)); put(tg,'#8a8a92',.16); put(tv,'#a033ff',.22);
+    if(hov>=0&&hov!==src){ const th=layer('th'); trace(th.c,pin[hov],3); put(th,'#b4b4bc',.5) }   /* the hovered source's lane brightens */
+    /* the image's route stays lit once it has passed: in from its source, out to all three */
+    const rg=layer('rg'), rv=layer('rv'); trace(rg.c,P,3.5,P.len*S.pin); if(S.pout>0) pout.forEach(p=>trace(rv.c,p,3.5,p.len*S.pout));
+    put(rg,'#b4b4bc',.75*k); put(rg,'#8a8a92',.35*k,7); put(rv,'#a033ff',.95*k); put(rv,'#a033ff',.55*k,7)   /* the beams leave in the mark's violet, so mark and beams read as one */;
+    const lv=layer('v'), lg=layer('g'), heads=[];
+    if(S.pin<1) streak(P,P.len*S.pin,120,lg.c,heads);
+    if(S.pout>0&&S.pout<1) pout.forEach(p=>streak(p,p.len*S.pout,120,lv.c,heads));
+    [[lv,'#a033ff'],[lg,'#8a8a92']].forEach(([o,c])=>{ o.c.globalCompositeOperation='source-in'; o.c.fillStyle=pattern(c); o.c.fillRect(0,0,W,H); o.c.globalCompositeOperation='source-over';
+      ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(o,0,0); ctx.restore() });
+    ctx.strokeStyle='rgba(255,255,255,.95)'; ctx.lineWidth=2; ctx.lineCap='butt'; heads.forEach(([a,b])=>{ ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke() });
+    pin.forEach((p,i)=>{ const q=p.pts[0]; ctx.fillStyle='rgba(237,237,240,'+(i===src?.95:i===hov?.75:.35)+')'; ctx.fillRect(q[0]-3,q[1]-3,6,6) });
+    ctx.save(); ctx.fillStyle=pattern('#00aaff'); ctx.globalAlpha=S.landed?.95*k+.4*(1-k):.4; pout.forEach(p=>{ const q=p.pts[p.pts.length-1]; ctx.fillRect(q[0]-3.5,q[1]-3.5,7,7) }); ctx.restore()   /* each environment's end point: Depot blue static with violet flecks */ }
+  function setUI(S){ const st=(S.stored&&S.fade<.5?1:0)+(S.landed&&S.fade<.5?2:0)+src*4; if(st===ui) return; ui=st;
+    ins.forEach((l,i)=>l.classList.toggle('act',i===src));
+    kt.textContent=IMG[src][0]; kd.textContent=IMG[src][1]; kk.classList.toggle('on',S.stored&&S.fade<.5);
+    outs.forEach(l=>{ l.querySelector('.fl-got').textContent=IMG[src][1]; l.classList.toggle('got',S.landed&&S.fade<.5) });
+    node.classList.toggle('on',S.stored&&S.fade<.5) }
+  function frame(now){ raf=0; const dt=Math.min(.05,(now-(last||now))/1000); last=now; t+=dt;
+    if(t>=T_END+T_GAP){ t=0; src=(src+1)%ins.length }
+    const S=state(t); draw(S); setUI(S); if(vis) raf=requestAnimationFrame(frame) }
+  const still_=()=>{ t=T_STORE+T_OUT+.1; const S=state(t); draw(S); setUI(S) };
+  addEventListener('resize',()=>{ size(); if(still) still_() }); if(document.fonts) document.fonts.ready.then(()=>{ size(); if(still) still_() });
+  /* hover a source, or its lane, to light it; click (or Enter) to play that image from the start */
+  const go=i=>{ src=i; t=0; ui=-1; if(still) t=T_STORE+T_OUT+.1; const S=state(t); draw(S); setUI(S) };
+  const setHov=i=>{ if(i===hov) return; hov=i; ins.forEach((l,k)=>l.classList.toggle('hov',k===i)); box.style.cursor=i>=0?'pointer':''; if(!raf) draw(state(t)) };
+  function laneAt(e){ const r=box.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top; let best=-1, bd=12;
+    pin.forEach((p,i)=>{ for(let k=1;k<p.pts.length;k++){ const a=p.pts[k-1], b=p.pts[k], dx=b[0]-a[0], dy=b[1]-a[1], u=cl(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1),0,1), d=Math.hypot(x-a[0]-u*dx,y-a[1]-u*dy); if(d<bd){ bd=d; best=i } } });
+    return best }
+  box.addEventListener('mousemove',e=>{ const l=e.target.closest&&e.target.closest('.fl-in'); setHov(l?ins.indexOf(l):laneAt(e)) });
+  box.addEventListener('mouseleave',()=>setHov(-1));
+  box.addEventListener('click',e=>{ const l=e.target.closest&&e.target.closest('.fl-in'), i=l?ins.indexOf(l):laneAt(e); if(i>=0) go(i) });
+  ins.forEach((l,i)=>l.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(i) } }));
+  size();
+  if(still){ still_(); return }
+  setUI(state(0)); draw(state(0));
+  new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!raf){ last=0; raf=requestAnimationFrame(frame) } },{threshold:.3}).observe(box);
+})();
+
+/* Three ways in: each tab types its session. Commands from the Depot Registry docs; output is sample */
+(function(){ const sec=document.getElementById('ways'); if(!sec) return;
+  const O='<span class="url">&lt;org-id&gt;</span>', R=O+'.registry.depot.dev', P='<span class="url">&lt;project-id&gt;</span>', B='<span class="url">&lt;build-id&gt;</span>';
+  const S={
+    push:[['cm','# log in with a registry access token that can push'],['c','printf \'%s\' "$DEPOT_REGISTRY_TOKEN" | docker login '+R+' \\'],['y','    --username x-token --password-stdin'],['ok','Login Succeeded'],['c','docker tag api:v1.42.0 '+R+'/apps/api:v1.42.0'],['c','docker push '+R+'/apps/api:v1.42.0'],['o','The push refers to repository ['+R+'/apps/api]'],['o','5f70bf18a086: Pushed'],['o','v1.42.0: digest: sha256:4b1c9e…a07e size: 1784']],
+    save:[['cm','# build, then store the result in Depot Registry'],['c','depot build --save --save-tag v1 .'],['o','[+] Building 38.4s (12/12) FINISHED'],['cm','# pull it into a test environment'],['c','depot pull --project '+P+' -t acme-web:v1 '+B],['cm','# or copy it to another registry, straight from Depot'],['c','depot push --project '+P+' -t ghcr.io/acme/web:v1 '+B]],
+    cache:[['cm','# Registry settings: add Docker Hub as an upstream,'],['cm','# then create a pull-through repository called base/node that mirrors library/node'],['c','docker pull '+R+'/base/node:22'],['o','22: Pulling from base/node'],['o','Status: Downloaded newer image for '+R+'/base/node:22'],['cm','# first pull: Depot fetched the manifest and layers from Docker Hub'],['cm','# next pulls, from any machine, reuse cached layers while they stay cached']]};
+  const F={push:'~/acme/api',save:'~/acme/web',cache:'~/acme/ci'};
+  const pre=sec.querySelector('.term pre'), hd=sec.querySelector('.term header span'), btns=[...sec.querySelectorAll('.cmds button')], still=matchMedia('(prefers-reduced-motion: reduce)').matches; let tm=[];
+  const lines=k=>S[k].map(([t,x])=>t==='c'?'<span class="p">$ </span><span class="c">'+x+'</span>':t==='cm'?'<span class="cm">'+x+'</span>':t==='ok'?'<span class="ok">'+x+'</span>':x);
+  function lock(){ const keep=pre.innerHTML; pre.style.minHeight=''; let m=0; Object.keys(S).forEach(k=>{ pre.innerHTML=lines(k).join('\n'); m=Math.max(m,pre.offsetHeight) }); pre.innerHTML=keep; pre.style.minHeight=m+'px' }
+  lock(); addEventListener('resize',lock); if(document.fonts) document.fonts.ready.then(lock);
+  function show(k){ tm.forEach(clearTimeout); tm=[]; btns.forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k)); hd.textContent=F[k];
+    const L=lines(k); if(still){ pre.innerHTML=L.join('\n'); return }
+    pre.innerHTML=''; let i=0;
+    const next=()=>{ if(i>=L.length){ pre.innerHTML=L.join('\n'); return }
+      pre.innerHTML=L.slice(0,i+1).join('\n')+'<span class="cur"></span>'; const t=S[k][i][0]; i++; tm.push(setTimeout(next,t==='c'?460:t==='cm'?320:t==='y'?60:130)) };
+    next() }
+  btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)));
+  let started=false; new IntersectionObserver(es=>{ if(es[0].isIntersecting&&!started){ started=true; show('push') } },{threshold:.3}).observe(sec.querySelector('.cli'));
+  hd.textContent=F.push;
+})();
+
+/* Registry explorer: picks a repository, lists its tags, picks the newest, then shows what's inside. Four repositories take turns:
+   a pushed multi-platform image, a saved Depot build (links back to its build), a pull-through cached image, and a Helm chart; an AI model sits in the list. Sample data */
+(function(){ const sec=document.getElementById('explore'); if(!sec) return;
+  const rx=sec.querySelector('.rx'), rl=rx.querySelector('.rx-repos ul'), tl=rx.querySelector('.rx-tags ul'), dl=rx.querySelector('.rx-det dl'), cr=rx.querySelector('.rx-crumb');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const REPOS=[
+    {n:'apps/api',m:'24 tags',z:'3.13 GB',tags:[['v1.42.0','2 min'],['v1.41.3','1 day'],['v1.41.2','3 days'],['v1.41.1','6 days']],
+      d:[['Digest','sha256:4b1c9e…a07e'],['Type','OCI image index'],['Platforms','linux/amd64 · 182 MB<br>linux/arm64 · 176 MB'],['Attestations','2 attached'],['Source','docker push'],['Retention','Keep tagged 30 days · untagged 3 days']]},
+    {n:'apps/web',m:'18 tags',z:'2.05 GB'},
+    {n:'acme-web',e:'Project',m:'16 tags',z:'1.37 GB',tags:[['v1','12 min'],['main','1 hour'],['pr-418','3 hours']],
+      d:[['Digest','sha256:9e02d7…41bc'],['Type','OCI image index'],['Platforms','linux/amd64 · 96 MB<br>linux/arm64 · 91 MB'],['Saved from','<a>View build</a> · depot build --save'],['Built in','38s'],['Retention','Project setting · keep 14 days']]},
+    {n:'base/node',e:'Cache',m:'6 tags',z:'980 MB',tags:[['22','4 hours'],['22-slim','1 day'],['20','5 days']],
+      d:[['Digest','sha256:c2e8b1…9f36'],['Upstream','docker.io/library/node:22'],['Repository','Pull-through cache · Docker Hub'],['Platforms','linux/amd64 · 412 MB<br>linux/arm64 · 405 MB'],['Layers','Cached, refetched after 6 hours unused']]},
+    {n:'charts/platform',m:'8 tags',z:'96 KB',tags:[['2.6.1','1 day'],['2.6.0','9 days'],['2.5.4','3 weeks']],
+      d:[['Digest','sha256:71a3f0…0c5d'],['Type','Helm chart'],['Config type','application/vnd.cncf.helm.config.v1+json'],['Size','12 KB'],['Retention','Keep last 20 tagged']]},
+    {n:'models/embeddings',e:'Artifact',m:'5 tags',z:'4.20 GB'}   /* an AI model stored as an OCI artifact (docs: up to 50 GB) */];
+  const TURN=[0,2,3,4];
+  rl.innerHTML=REPOS.map(r=>'<li><i class="sq"></i><b>'+r.n+'</b>'+(r.e?'<em>'+r.e+'</em>':'')+'<small>'+r.m+' · '+r.z+'</small></li>').join('');
+  const rows=[...rl.children];
+  let tm=[], vis=false, running=false, idx=0; const at=(t,f)=>tm.push(setTimeout(f,t));
+  function render(r,anim){ const R=REPOS[r]; rows.forEach((li,i)=>li.classList.toggle('on',i===r)); cr.textContent=' / '+R.n;
+    /* old rows fade out as the new ones come in, so the panes never sit empty: tags swap first, details when the new tag is picked */
+    const swap=(box)=>{ const old=[...box.children]; if(!anim){ old.forEach(n=>n.remove()); return } old.forEach(n=>n.style.top=n.offsetTop+'px'); old.forEach(n=>n.classList.add('rx-out')); at(300,()=>old.forEach(n=>n.remove())) };   /* old rows lift out of the flow and fade on top of the incoming ones */
+    swap(tl);
+    R.tags.forEach((t,i)=>{ const li=document.createElement('li'); li.innerHTML='<i class="sq"></i><b>'+t[0]+'</b><small>'+t[1]+'</small>';
+      if(anim){ li.style.visibility='hidden'; at(90+i*110,()=>{ li.style.visibility=''; li.classList.add('rx-in') }) } tl.appendChild(li) });
+    const pick=()=>{ swap(dl); tl.querySelector('li:not(.rx-out)').classList.add('on'); cr.textContent=' / '+R.n+':'+R.tags[0][0];
+      R.d.forEach(([k,v],i)=>{ const d=document.createElement('div'); d.innerHTML='<dt>'+k+'</dt><dd>'+v+'</dd>';
+        if(anim){ d.style.visibility='hidden'; at(90+i*130,()=>{ d.style.visibility=''; d.classList.add('rx-in') }) } dl.appendChild(d) }) };
+    if(anim) at(260+R.tags.length*110+600,pick); else pick() }
+  function run(){ running=true; tm.forEach(clearTimeout); tm=[]; render(TURN[idx],true);
+    at(6200,()=>{ idx=(idx+1)%TURN.length; running=false; if(vis) run() }) }
+  if(still){ render(TURN[0],false); return }
+  render(TURN[0],false); rows.forEach(r=>r.classList.remove('on')); tl.innerHTML=''; dl.innerHTML=''; cr.textContent='';
+  new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
+})();
+</script>
+<script src="phone-menu.js"></script>
+<script src="docs.js?v=0620b173"></script>
+</body>
+</html>
