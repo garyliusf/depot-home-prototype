@@ -2149,6 +2149,19 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 #runs .mr-f button.on::before{top:-16px;opacity:.42;-webkit-mask-image:linear-gradient(0deg,#000,rgba(0,0,0,.3) 45%,transparent 95%);mask-image:linear-gradient(0deg,#000,rgba(0,0,0,.3) 45%,transparent 95%)}
 #runs .mr-f button.on::after{height:2px}
 @media (prefers-reduced-motion:reduce){#runs .mr-f button.on::before,#runs .mr-f button.on::after{animation:none}}
+/* provider tabs: one travelling light instead of a glow per tab; only the lit tab is bright */
+#runs .mr-f{position:relative}
+#runs .mr-f button.on::before,#runs .mr-f button.on::after{content:none}
+#runs .mr-f button,#runs .mr-f button:hover,#runs .mr-f button.on{color:var(--grey)}
+#runs .mr-f button.lit{color:var(--ink)}
+#runs .mr-f button:focus-visible{text-decoration:none}
+#runs .mrlight{position:absolute;z-index:0;left:0;top:-16px;bottom:-16px;width:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1)}
+#runs .mrlight::before,#runs .mrlight::after{content:"";position:absolute;left:0;right:0;bottom:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+#runs .mrlight::before{top:0;opacity:.42;-webkit-mask-image:linear-gradient(0deg,#000,rgba(0,0,0,.3) 45%,transparent 95%);mask-image:linear-gradient(0deg,#000,rgba(0,0,0,.3) 45%,transparent 95%)}
+#runs .mrlight::after{height:2px}
+@media (prefers-reduced-motion:reduce){#runs .mrlight{transition:none}#runs .mrlight::before,#runs .mrlight::after{animation:none}}
+/* tabs touch each other and fill the bar's height, so the light never crosses a dead gap and runs back */
+#runs .mr-f{gap:0;margin:0 -11px}#runs .mr-f button{padding:20px 11px;margin:-16px 0}
 
 /* You / Depot switch: one light slides between the two, as on the benchmark tabs. Grey static on You, violet on Depot; it follows the pointer and settles on the selected one */
 #ops .otog{position:relative;background:#0e0e11;isolation:isolate}
@@ -2243,6 +2256,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 </script>
 
 
+<script src="phone-menu.js"></script>
 <script>
 /* Bottleneck cards: each gets a small scan-line icon (same method as the home page security deck):
    the shape is rasterised into horizontal lines, bright edges, a violet face and a dim side face swept below */
@@ -2438,6 +2452,12 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const fmt=s=>s<60?s+'s':Math.floor(s/60)+'m '+String(s%60).padStart(2,'0')+'s';
   function row(p,stp,d,st,isNew){ const li=document.createElement('li'); li.dataset.s=st; li.dataset.p=p; li.innerHTML='<b>'+p+'</b><span class="stp">'+stp+'</span><span class="dur">'+fmt(d)+'</span><span class="st"><i></i>'+st+'</span>'; if(isNew) li.classList.add('in'); return li }
   /* provider filters: click to show only that provider's runs */
+  { /* one light for the provider tabs: follows the hovered or focused tab, settles on the chosen one */
+    const row=sec.querySelector('.mr-f'), light=document.createElement('span'); light.className='mrlight'; light.setAttribute('aria-hidden','true'); row.prepend(light);
+    const lit=()=>row.querySelector('button:hover')||row.querySelector('button:focus-visible')||row.querySelector('button.on');
+    const glide=()=>{ const b=lit(); if(!b||!b.offsetWidth) return; row.querySelectorAll('button').forEach(x=>x.classList.toggle('lit',x===b)); light.style.width=b.offsetWidth+'px'; light.style.transform='translateX('+b.offsetLeft+'px)' };
+    ['mouseover','mouseleave','focusin','focusout','click'].forEach(n=>row.addEventListener(n,()=>requestAnimationFrame(glide)));
+    addEventListener('resize',glide); glide(); if(document.fonts) document.fonts.ready.then(glide); }
   const fb=[...sec.querySelectorAll('.mr-f button')], empty=document.createElement('p'); empty.className='mr-none'; empty.textContent='No runs for this provider right now'; sec.querySelector('.mr-b').appendChild(empty);
   /* show the newest 7 rows that match the filter; older ones stay in the buffer for other filters */
   const check=()=>{ const f=ul.dataset.f||''; let n=0; [...ul.children].forEach(li=>{ const m=!f||li.dataset.p===f; li.classList.toggle('cut',!m||++n>7) }); empty.classList.toggle('on',n===0) };
@@ -2556,6 +2576,5 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const peek=()=>{ if(!seen||n>=2||p.classList.contains('tried')) return; if(idle()){ n++; to(d); setTimeout(()=>{ if(idle()) home() },1100) } tm=setTimeout(peek,7000) };
   new IntersectionObserver(es=>{ seen=es[es.length-1].isIntersecting; clearTimeout(tm); if(seen) tm=setTimeout(peek,1500) },{threshold:.7}).observe(p) })();
 </script>
-<script src="phone-menu.js"></script>
 </body>
 </html>
