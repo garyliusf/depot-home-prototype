@@ -1724,6 +1724,8 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 @media (max-width:900px){.ftabs{flex:none}.ftab{flex:none;padding:18px 20px}}
 /* softer scan lines: barely lighter than the page, and they fade in more gently */
 .igrid::before{background:repeating-linear-gradient(180deg,#18181c 0 1px,#0a0a0b 1px 4px);transition:opacity .3s ease}
+/* tabs join the panel: the line under them is the panel's own top edge */
+.ebar{margin-bottom:-1px;position:relative;z-index:3}
 </style>
 <script>
 /* Command tabs rotate on their own, so every tab's terminal gets played: a thin line along the tab's bottom edge fills while the terminal types, then for a short read,
@@ -1922,6 +1924,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
+<script src="phone-menu.js"></script>
 <script>
 /* Integrations: category tabs (settled light under the chosen tab), cards filter with a short fade,
    blank cells pad each category's last row, travelling light on hovered cards */
@@ -1975,6 +1978,5 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   show(); settle(); if(document.fonts) document.fonts.ready.then(settle);
 })();
 </script>
-<script src="phone-menu.js"></script>
 </body>
 </html>
