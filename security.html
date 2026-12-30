@@ -1071,9 +1071,11 @@ a.tl i.tlx{font-size:11px}
 <section class="siso">
   <div class="wrap">
     <div class="sh2"><p class="mono">Security features</p><h2>Built for <span class="grey">isolation.</span></h2></div>
-    <div class="spanel">
-      <p class="isoc"><b>Every build runs in its own VM.</b> Nothing is shared.</p>
-      <div class="isov" aria-hidden="true"><div class="isom" style="--d:0.00s;--t:2.2s"><span class="mono isoo">VM-01</span><span class="isol"><i></i></span></div><div class="isom" style="--d:0.53s;--t:2.7s"><span class="mono isoo">VM-02</span><span class="isol"><i></i></span></div><div class="isom" style="--d:1.06s;--t:3.2s"><span class="mono isoo">VM-03</span><span class="isol"><i></i></span></div><div class="isom" style="--d:1.59s;--t:2.2s"><span class="mono isoo">VM-04</span><span class="isol"><i></i></span></div><div class="isom" style="--d:2.12s;--t:2.7s"><span class="mono isoo">VM-05</span><span class="isol"><i></i></span></div><div class="isom" style="--d:0.25s;--t:3.2s"><span class="mono isoo">VM-06</span><span class="isol"><i></i></span></div></div>
+    <div class="isog">
+      <div class="spanel">
+        <p class="isoc">Every build runs in its own VM. Nothing is shared.</p>
+        <div class="isov" aria-hidden="true"><div class="isom" style="--d:0.00s;--t:2.2s"><span class="mono isoo">VM-01</span><span class="isol"><i></i></span></div><div class="isom" style="--d:0.53s;--t:2.7s"><span class="mono isoo">VM-02</span><span class="isol"><i></i></span></div><div class="isom" style="--d:1.06s;--t:3.2s"><span class="mono isoo">VM-03</span><span class="isol"><i></i></span></div><div class="isom" style="--d:1.59s;--t:2.2s"><span class="mono isoo">VM-04</span><span class="isol"><i></i></span></div><div class="isom" style="--d:2.12s;--t:2.7s"><span class="mono isoo">VM-05</span><span class="isol"><i></i></span></div><div class="isom" style="--d:0.25s;--t:3.2s"><span class="mono isoo">VM-06</span><span class="isol"><i></i></span></div></div>
+      </div>
       <div class="sfeat"><div class="sf"><p class="mono k">Compute</p><h3>Single-tenant compute</h3><p>Each build and CI run is fully isolated from all other compute in a dedicated VM.</p></div><div class="sf"><p class="mono k">In transit</p><h3>Encrypted communication</h3><p>All communication between clients, APIs and builders is protected with TLS encryption.</p></div><div class="sf"><p class="mono k">At rest</p><h3>Secure storage</h3><p>Ephemeral and durable data storage is encrypted at rest using cloud-provider encryption services.</p></div></div>
     </div>
   </div>
@@ -1098,7 +1100,7 @@ a.tl i.tlx{font-size:11px}
 <section class="spriv">
   <div class="wrap">
     <div class="sh2"><p class="mono">Data privacy</p><h2>Your code <span class="grey">stays yours.</span></h2></div>
-    <div class="prs lgrid"><a class="pr" href="https://depot.dev/docs/security#overview"><b>Your code stays yours</b><span>Depot does not access your builders or cache volumes unless you grant explicit, time-bound permission for debugging.</span><i><svg class="arr" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a><a class="pr" href="https://depot.dev/docs/security#data-privacy"><b>Customer-controlled access</b><span>Manage organization members, projects and trust relationships directly from the Depot dashboard.</span><i><svg class="arr" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a><a class="pr" href="https://depot.dev/docs/managed/overview"><b>Bring your own cloud</b><span>Deploy the compute and data planes into your own AWS account.</span><i><svg class="arr" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a><span class="lglow" aria-hidden="true"></span></div>
+    <div class="prs lgrid"><a class="pr" href="https://depot.dev/docs/security#overview"><canvas class="picon" data-icon="lock" aria-hidden="true"></canvas><b>No access without permission</b><span class="prd">Depot does not access your builders or cache volumes unless you grant explicit, time-bound permission for debugging.</span><i><svg class="arr" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a><a class="pr" href="https://depot.dev/docs/security#data-privacy"><canvas class="picon" data-icon="key" aria-hidden="true"></canvas><b>Customer-controlled access</b><span class="prd">Manage organization members, projects and trust relationships directly from the Depot dashboard.</span><i><svg class="arr" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a><a class="pr" href="https://depot.dev/docs/managed/overview"><canvas class="picon" data-icon="cloud" aria-hidden="true"></canvas><b>Bring your own cloud</b><span class="prd">Deploy the compute and data planes into your own AWS account.</span><i><svg class="arr" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a><span class="lglow" aria-hidden="true"></span></div>
   </div>
 </section>
 
@@ -1775,6 +1777,64 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 #sechero{position:relative;align-self:stretch;min-height:440px}
 #sechero canvas{position:absolute;inset:-40px -60px -40px -20px;width:calc(100% + 80px);height:calc(100% + 80px);display:block}
 @media (max-width:900px){.shgrid{grid-template-columns:1fr}#sechero{min-height:300px}}
+/* compliance header centred over its panel */
+.ssoc .sh2{display:block;text-align:center}
+.ssoc .sh2 h2{margin-left:auto;margin-right:auto}
+.ssoc .sh2>p{margin-bottom:28px}   /* same label-to-heading gap as the other sections */
+/* isolation: the VM panel stands alone on the left as a 2x3 grid; the three features sit beside it as open text rows */
+.isog{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(40px,5vw,80px);align-items:center}
+.isog .isov{grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:0}
+.isog .isom{padding:28px 32px 30px;border-left:0!important;border-top:0!important}
+.isog .isom:not(:nth-child(3n+1)){border-left:1px solid var(--line)!important}
+.isog .isom:nth-child(n+4){border-top:1px solid var(--line)!important}
+.isog .sfeat{display:flex;flex-direction:column;border:0}
+.isog .sf{padding:28px 0;border:0!important}
+.isog .sf+.sf{border-top:1px solid var(--line)!important}
+.isog .sf:first-child{padding-top:0}.isog .sf:last-child{padding-bottom:0}
+@media (max-width:900px){.isog{grid-template-columns:1fr}.isog .isov{grid-template-columns:repeat(2,minmax(0,1fr))}.isog .isom{padding:20px 24px}.isog .isom:not(:nth-child(3n+1)){border-left:0!important}.isog .isom:nth-child(2n){border-left:1px solid var(--line)!important}.isog .isom:nth-child(n+3){border-top:1px solid var(--line)!important}}
+/* the VM panel runs the full height of the feature list; its six VMs share the space */
+.isog{align-items:stretch}
+.isog .spanel{display:flex;flex-direction:column}
+.isog .isov{flex:1;grid-template-rows:1fr 1fr}
+.isog .isom{justify-content:center}
+@media (max-width:900px){.isog .isov{grid-template-rows:none}}
+/* feature rows: label sits tight on its title, title in white, description in the body grey */
+.isog .sf .k{margin:0 0 12px}
+.isog .sf h3{margin:0 0 10px}
+.isog .sf p:last-child{color:var(--body);font-size:16px}
+/* feature rows use the site's standard feature text (as on Registry, Actions, Cache): no mono label, 22-28px title, 16px grey description */
+.isog .sf .k{display:none}
+.isog .sf h3{font-size:clamp(22px,1.9vw,28px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}
+.isog .sf p:last-child{font-size:16px;line-height:1.45;color:var(--grey);max-width:24em}
+.isog .sf{padding:34px 0}
+.isoc{color:var(--ink)}   /* the caption in one colour */
+/* privacy: three cards side by side in one panel, standard feature text, arrow in the corner, travelling light across */
+.prs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pr{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:34px 32px 64px}
+.pr+.pr{border-top:0;border-left:1px solid var(--line)}
+.pr b{font-size:clamp(22px,1.9vw,28px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}
+.pr span{font-size:16px;line-height:1.45;color:var(--grey);max-width:24em}
+.pr i{position:absolute;right:24px;bottom:24px}
+.prs .lglow{right:auto}
+@media (max-width:900px){.prs{grid-template-columns:1fr}.pr+.pr{border-left:0;border-top:1px solid var(--line)}.pr{padding:28px 24px 56px}.pr i{display:flex}}
+.prs .lglow{transition:transform .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1),height .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
+/* privacy cards: a scan-line icon above each title */
+.prs .picon{display:block;width:168px;height:112px;margin:-8px 0 14px -20px}
+.prs .picon{margin:0}
+/* privacy cards centred: icon, title and description on the card's centre line */
+.pr{align-items:center;text-align:center}
+.prs .picon{margin-left:auto;margin-right:auto}
+.pr span.prd{margin:0 auto}
+/* privacy header centred, like Compliance */
+.spriv .sh2{display:block;text-align:center}
+.spriv .sh2>p{margin-bottom:28px}
+/* hero centred (text-only now) */
+.shero .shgrid{display:block;text-align:center}
+.shero h1,.shero .body{margin-left:auto;margin-right:auto}
+.shero .cta{justify-content:center}
+/* "Built for isolation" header centred, like Compliance and privacy */
+.siso .sh2{display:block;text-align:center}
+.siso .sh2>p{margin-bottom:28px}
 </style>
 <script>
 /* Command tabs rotate on their own, so every tab's terminal gets played: a thin line along the tab's bottom edge fills while the terminal types, then for a short read,
@@ -1974,12 +2034,61 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 })();
 </script>
 <script>
-/* Security: travelling light on the privacy rows */
+/* Security: travelling light across the privacy cards */
 (function(){
   const g=document.querySelector('.prs'); if(!g) return;
   const L=g.querySelector('.lglow');
-  g.querySelectorAll('.pr').forEach(r=>{ const go=()=>{ L.style.height=r.offsetHeight+'px'; L.style.transform='translateY('+r.offsetTop+'px)'; L.style.opacity=1 }; r.addEventListener('mouseenter',go); r.addEventListener('focus',go) });
+  g.querySelectorAll('.pr').forEach(r=>{ const go=()=>{ L.style.width=r.offsetWidth+'px'; L.style.height=r.offsetHeight+'px'; L.style.transform='translate('+r.offsetLeft+'px,'+r.offsetTop+'px)'; L.style.opacity=1 }; r.addEventListener('mouseenter',go); r.addEventListener('focus',go) });
   g.addEventListener('mouseleave',()=>{ L.style.opacity=0 });
+})();
+</script>
+
+<script>
+/* Security privacy cards (copied from the Code page's cards): each gets a small scan-line icon (same method as the home page security deck):
+   the shape is rasterised into horizontal lines, bright edges, a violet face and a dim side face swept below */
+(function(){
+  const cvs=[...document.querySelectorAll('.prs .picon')]; if(!cvs.length) return;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const PATHS={
+    lock:['M5 11 H19 V21 H5 Z','M8 11 V7.5 A4 4 0 0 1 16 7.5 V11'],
+    key:['M7 17.5 A5.5 5.5 0 1 0 7 6.5 A5.5 5.5 0 1 0 7 17.5 Z M12 10.4 H22.5 V13.6 H12 Z','M18.5 13.6 V17.5 M21.5 13.6 V16.8'],
+    cloud:['M7 18 H17.5 A4 4 0 0 0 18 10 A6 6 0 0 0 6.5 9 A4.5 4.5 0 0 0 7 18 Z','']};
+  const PITCH=3, SAMPLE=2, EXTRUDE=14, EDGE=4;
+  function build(icon,w,h){
+    const rows=Math.floor(h/PITCH), cols=Math.ceil(w/SAMPLE), c=document.createElement('canvas'); c.width=w|0; c.height=h|0;
+    const x=c.getContext('2d',{willReadFrequently:true}), sc=Math.min(h*.86,w*.7)*.92/24, def=PATHS[icon], body=def[0]?new Path2D(def[0]):null, extra=new Path2D(def[1]);
+    const place=(dx,dy)=>{x.setTransform(1,0,0,1,0,0);x.translate(w*.54+dx,h*.44+dy);x.transform(1,0,-.32,.78,0,0);x.scale(sc,sc);x.translate(-12,-12)};
+    x.lineCap=x.lineJoin='round'; x.strokeStyle=x.fillStyle='#fff';
+    const cells=new Uint8Array(cols*rows);
+    const read=level=>{const d=x.getImageData(0,0,c.width,c.height).data;
+      for(let r=0;r<rows;r++){const y=Math.min(c.height-1,r*PITCH+2);for(let q=0;q<cols;q++){const px=Math.min(c.width-1,q*SAMPLE);if(d[(y*c.width+px)*4+3]>110)cells[r*cols+q]=level}}
+      x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height)};
+    const solid=()=>{ if(body){x.fill(body);x.lineWidth=2.6;x.stroke(body)} x.lineWidth=body?2.6:3.4; x.stroke(extra) };
+    for(let d=1;d<=EXTRUDE;d++){place(d*.35,d);solid()} read(1);
+    place(0,0);solid();read(2);
+    place(0,0);x.lineWidth=EDGE/sc;if(body)x.stroke(body);x.stroke(extra);read(3);
+    const lines=[];let top=rows,bottom=0;
+    for(let r=0;r<rows;r++){const runs=[];let start=0,level=0;
+      for(let q=0;q<=cols;q++){const nx=q<cols?cells[r*cols+q]:0;if(nx===level)continue;if(level){runs.push([start*SAMPLE,(q-start)*SAMPLE,level]);top=Math.min(top,r);bottom=Math.max(bottom,r)}start=q;level=nx}
+      lines.push(runs)}
+    return {lines,top,bottom};
+  }
+  let V=[160,51,255]; const m=/^#([0-9a-f]{6})$/i.exec(getComputedStyle(document.documentElement).getPropertyValue('--violet').trim()); if(m){const n=parseInt(m[1],16);V=[n>>16,(n>>8)&255,n&255]}
+  const F=cvs.map((cv,i)=>({cv,icon:cv.dataset.icon,ph:i*1.3,w:0}));
+  function paint(f,now){
+    const dpr=Math.min(2,devicePixelRatio||1), w=f.cv.clientWidth, h=f.cv.clientHeight; if(!w||!h) return;
+    if(w!==f.w){f.w=w;f.h=h;f.cv.width=Math.round(w*dpr);f.cv.height=Math.round(h*dpr);f.ctx=f.cv.getContext('2d');f.ctx.setTransform(dpr,0,0,dpr,0,0);f.mask=build(f.icon,w,h); let mx=w,Mx=0; f.mask.lines.forEach(rs=>rs.forEach(([rx,rw])=>{ if(rx<mx) mx=rx; if(rx+rw>Mx) Mx=rx+rw })); f.cv.style.transform='translateX('+(w/2-(mx+Mx)/2)+'px)';   /* centre the drawn shape, not the canvas */ if(F.every(g=>g.mask)){ const t=Math.min(...F.map(g=>g.mask.top)), b=Math.max(...F.map(g=>g.mask.bottom)); F.forEach(g=>{ g.cv.style.marginTop=(-(t*PITCH-4))+'px'; g.cv.style.marginBottom=(-(h-(b*PITCH+6))+28)+'px' }) } }   /* one shared vertical box, so the three titles stay level */   /* the icon's own left edge lines up with the text; 28px from its lowest line to the title */
+    const {ctx,mask}=f, [R,G,B]=V; ctx.clearRect(0,0,w,h);
+    const float=still?2:(Math.sin(now/1500+f.ph)+1)*2, hot=f.cv.parentElement.matches(':hover')?1:0;
+    for(let r=mask.top;r<=mask.bottom;r++){ const runs=mask.lines[r]; if(!runs.length) continue;
+      const jolt=!still&&Math.random()<.02, sh=jolt?(Math.random()-.5)*8:0, y=r*PITCH+2-float;
+      for(const [rx,rw,lv] of runs){
+        ctx.fillStyle=lv===3?'rgba('+(R+(255-R)*.42|0)+','+(G+(255-G)*.42|0)+','+(B+(255-B)*.42|0)+','+(.8+.15*hot)+')':lv===2?'rgba('+R+','+G+','+B+','+(.5+.15*hot)+')':'rgba('+(R*.5|0)+','+(G*.5|0)+','+(B*.5|0)+',.5)';
+        const hh=lv===3?2:1; ctx.fillRect(rx+sh,y-(hh-1)/2,rw,hh) } } }
+  let on=false;
+  function tick(now){ F.forEach(f=>paint(f,now)); if(on&&!still) requestAnimationFrame(tick) }
+  new IntersectionObserver(es=>{ const v=es.some(e=>e.isIntersecting); if(v&&!on){on=true;requestAnimationFrame(tick)} else if(!v) on=false }).observe(document.querySelector('.prs'));
+  requestAnimationFrame(t=>F.forEach(f=>paint(f,t)));
 })();
 </script>
 </body>
