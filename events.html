@@ -1056,7 +1056,6 @@ a.tl i.tlx{font-size:11px}
 <main>
 <section class="ehero">
   <div class="wrap">
-    <p class="pname mono">Events</p>
     <h1>Community <span class="grey">highlights.</span></h1>
     <p class="body">Product launches, community sessions, talks and podcasts <br>from the Depot team.</p>
   </div>
@@ -1702,6 +1701,10 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   .ehero .body br{display:none}
 }
 @media (prefers-reduced-motion:reduce){.tglow,.rglow,.er{transition:none}.tglow::before,.tglow::after,.rglow::after{animation:none}}
+/* hero text centred */
+.ehero .wrap>:is(.pname,h1,.body){text-align:center;margin-left:auto;margin-right:auto}
+.ehero .body{text-wrap:balance}
+@media (min-width:901px){.ehero .body{text-wrap:wrap}}
 </style>
 <script>
 /* Command tabs rotate on their own, so every tab's terminal gets played: a thin line along the tab's bottom edge fills while the terminal types, then for a short read,
@@ -1900,6 +1903,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
+<script src="phone-menu.js"></script>
 <script>
 /* Events: type and year filters (settled light under the chosen type), travelling light on hovered rows */
 (function(){
@@ -1932,6 +1936,5 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   addEventListener('resize',place); place(); if(document.fonts) document.fonts.ready.then(place);
 })();
 </script>
-<script src="phone-menu.js"></script>
 </body>
 </html>

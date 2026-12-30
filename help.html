@@ -1056,9 +1056,8 @@ a.tl i.tlx{font-size:11px}
 <main>
 <section class="hhero">
   <div class="wrap">
-    <p class="pname mono">Help</p>
     <h1>Help and <span class="grey">support.</span></h1>
-    <p class="body">Find an answer in the docs, ask the team directly,<br>or check how Depot is running right now.</p>
+    <p class="body">Find an answer in the docs, ask the team directly, <br>or check how Depot is running right now.</p>
   </div>
 </section>
 
@@ -1710,6 +1709,11 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 .slist.odd li:last-child{grid-column:1/-1;border-right:0}
 .slist.odd li:nth-last-child(2){border-bottom:1px solid #1c1c20}
 .hstat .sh2 h2 .grey{display:inline}   /* one line: "System status." is too short to stack */
+/* both headings centred over their panels */
+.hhero .wrap>:is(.pname,h1,.body){text-align:center;margin-left:auto;margin-right:auto}
+.hhero .body{text-wrap:balance}
+.hstat .sh2{display:block;text-align:center}
+.hstat .sh2 h2{margin-left:auto;margin-right:auto}
 </style>
 <script>
 /* Command tabs rotate on their own, so every tab's terminal gets played: a thin line along the tab's bottom edge fills while the terminal types, then for a short read,
@@ -1908,6 +1912,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
+<script src="phone-menu.js"></script>
 <script>
 /* Help: travelling light across the channel panel */
 (function(){
@@ -1936,6 +1941,5 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   }).catch(()=>{ dot.dataset.s='none'; dot.style.background='#3a3a40'; ovr.textContent='Status unavailable here. Open the status page.' });
 })();
 </script>
-<script src="phone-menu.js"></script>
 </body>
 </html>

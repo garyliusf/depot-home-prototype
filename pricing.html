@@ -1057,7 +1057,6 @@ a.tl i.tlx{font-size:11px}
 <!-- 1. Hero + the three plans -->
 <section class="prhero">
   <div class="wrap">
-    <p class="pname mono">Pricing</p>
     <h1>Simple pricing<br><span class="grey">for any team.</span></h1>
     <p class="body">Start for free, scale to any size, and pay per second for what you use.</p>
     <div class="plansw collapsed" id="plansw"><div class="plans lgrid"><div class="plan">
@@ -1970,6 +1969,9 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   .chead b{font-size:13px;letter-spacing:-.01em}.chead>.mono{letter-spacing:.06em;font-size:11px}
 }
 #compare .sh2.csh{grid-template-columns:minmax(0,1fr)}   /* no second column here, so the heading gets the full width */
+/* the subtitle stays narrower than the heading: its width follows the heading's size */
+@media (min-width:901px){.prhero .wrap>.body{max-width:calc(clamp(40px,6.05vw,84px)*4.75)}}
+@media (max-width:900px){.prhero .wrap>.body{max-width:24em}}
 </style>
 <script>
 /* Command tabs rotate on their own, so every tab's terminal gets played: a thin line along the tab's bottom edge fills while the terminal types, then for a short read,
