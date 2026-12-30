@@ -1706,6 +1706,14 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 .ehero .body{text-wrap:balance}
 @media (min-width:901px){.ehero .body{text-wrap:wrap}}
 .ehero{padding-bottom:64px}   /* a little more room under the centred hero */
+
+/* tab switch: the approved Integrations scan-line wipe */
+.rows::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;background:repeating-linear-gradient(180deg,#18181c 0 1px,#0a0a0b 1px 4px);transition:opacity .3s ease}
+.rows.sw{overflow:hidden}.rows.sw::before{opacity:1}
+.rows.wipe::before{-webkit-mask:linear-gradient(180deg,transparent 0 40%,#000 60%) 0 100%/100% 250% no-repeat;mask:linear-gradient(180deg,transparent 0 40%,#000 60%) 0 100%/100% 250% no-repeat;animation:iwipe .6s cubic-bezier(.3,.6,.2,1) forwards}
+@keyframes iwipe{to{-webkit-mask-position:0 0;mask-position:0 0}}
+.rows.easing{transition:height .35s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.rows::before{display:none}.rows.easing{transition:none}}
 </style>
 <script>
 /* Command tabs rotate on their own, so every tab's terminal gets played: a thin line along the tab's bottom edge fills while the terminal types, then for a short read,
@@ -1920,17 +1928,37 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
     row.addEventListener('pointerleave',()=>{ over=null; to() });
     return to });
   const settle=()=>lights.forEach(to=>to()), place=()=>lights.forEach(to=>to(true));
+  /* same switch as Integrations: rows fade to faint scan lines, the panel eases to its new height,
+     then the lines clear from the top and the rows come back in behind them */
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches; let T=[];
+  const later=(f,ms)=>T.push(setTimeout(f,reduce?0:ms));
+  const show=()=>{ let first=true, n=0;
+    rows.forEach(r=>{ const on=(type==='all'||r.dataset.k===type)&&(year==='all'||r.dataset.y===year); r.classList.toggle('out',!on); r.classList.toggle('first',on&&first); if(on){first=false;n++} });
+    sec.classList.toggle('empty',n===0); return n };
+  // no page jump: a spacer keeps the page long enough when the new list is shorter, and goes as the reader scrolls up
+  let spacer=0; const base=parseFloat(getComputedStyle(sec).paddingBottom);
+  const setSp=v=>{ spacer=Math.max(0,Math.round(v)); sec.style.paddingBottom=spacer?(base+spacer)+'px':'' };
+  const below=()=>document.documentElement.scrollHeight-(scrollY+innerHeight);
+  const hold=shrink=>{ if(shrink>0) setSp(spacer+Math.max(0,shrink-below())) };
+  addEventListener('scroll',()=>{ if(spacer&&!rowsEl.classList.contains('sw')){ const b=below(); if(b>0) setSp(spacer-b) } },{passive:true});
   const apply=()=>{
-    rg.style.opacity=0; rows.forEach(r=>r.classList.add('fade'));
-    setTimeout(()=>{
-      let first=true, n=0;
-      rows.forEach(r=>{ const on=(type==='all'||r.dataset.k===type)&&(year==='all'||r.dataset.y===year); r.classList.toggle('out',!on); r.classList.toggle('first',on&&first); if(on){first=false;n++} });
-      sec.classList.toggle('empty',n===0);
-      requestAnimationFrame(()=>rows.forEach((r,i)=>setTimeout(()=>r.classList.remove('fade'),i*25)));
+    T.forEach(clearTimeout); T=[]; rg.style.opacity=0;
+    rowsEl.classList.remove('wipe','easing'); rowsEl.classList.add('sw'); rows.forEach(r=>r.classList.add('fade'));
+    later(()=>{
+      const h0=rowsEl.offsetHeight, y0=scrollY; rowsEl.style.height='';
+      if(!show()){ hold(h0-sec.querySelector('.enone').offsetHeight); rowsEl.classList.remove('sw'); rows.forEach(r=>r.classList.remove('fade')); return }
+      const h1=rowsEl.offsetHeight; hold(h0-h1); if(scrollY!==y0) scrollTo({top:y0,behavior:'instant'});
+      rowsEl.style.height=(h0||h1)+'px'; void rowsEl.offsetHeight; rowsEl.classList.add('easing'); rowsEl.style.height=h1+'px';
+      const vis=rows.filter(r=>!r.classList.contains('out')); rows.filter(r=>r.classList.contains('out')).forEach(r=>r.classList.remove('fade'));
+      later(()=>{
+        rowsEl.classList.add('wipe');
+        vis.forEach(r=>later(()=>r.classList.remove('fade'),60+Math.round(r.offsetTop/(h1||1)*480)));
+        later(()=>{ rowsEl.classList.remove('sw','wipe','easing'); rowsEl.style.height='' },700);
+      },260);
     },200);
   };
-  sec.querySelectorAll('.ftab').forEach(b=>b.addEventListener('click',()=>{ sec.querySelectorAll('.ftab').forEach(x=>x.setAttribute('aria-pressed',x===b)); type=b.dataset.f; settle(); apply() }));
-  sec.querySelectorAll('.ytab').forEach(b=>b.addEventListener('click',()=>{ sec.querySelectorAll('.ytab').forEach(x=>x.setAttribute('aria-pressed',x===b)); year=b.dataset.y; settle(); apply() }));
+  sec.querySelectorAll('.ftab').forEach(b=>b.addEventListener('click',()=>{ if(b.getAttribute('aria-pressed')==='true') return; sec.querySelectorAll('.ftab').forEach(x=>x.setAttribute('aria-pressed',x===b)); type=b.dataset.f; settle(); apply() }));
+  sec.querySelectorAll('.ytab').forEach(b=>b.addEventListener('click',()=>{ if(b.getAttribute('aria-pressed')==='true') return; sec.querySelectorAll('.ytab').forEach(x=>x.setAttribute('aria-pressed',x===b)); year=b.dataset.y; settle(); apply() }));
   rows.forEach(r=>{ const go=()=>{ rg.style.height=r.offsetHeight+'px'; rg.style.transform='translateY('+r.offsetTop+'px)'; rg.style.opacity=1 }; r.addEventListener('mouseenter',go); r.addEventListener('focus',go) });
   rowsEl.addEventListener('mouseleave',()=>{ rg.style.opacity=0 });
   rows[0].classList.add('first');
