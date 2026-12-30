@@ -3,7 +3,16 @@
 <head>
 <meta name="robots" content="noindex,nofollow">
 <script>/* decided options: forget any old choices so every visitor gets the defaults */["pick-hero","pick-acc","pick-stage2","pick-morph","pick-copyh","pick-copys","pick-logo","pick-ci-hero","pick-pname"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}})</script>
-<style>.pick details.decided{display:none!important}</style>
+<style>.pick details.decided{display:none!important}
+/* Resources menu: the Products menu's parts (drawn rail, column markers, scan-line hover), three plain columns, no loop */
+.rloop{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.rloop .rail{position:absolute;left:0;right:0;top:0;height:1px;background:#2c2c31}
+.rloop .rail i{position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;transform:scaleX(0);transform-origin:0 50%;transition:transform .2s ease}
+.hasmega.mopen .rloop .rail i{transform:none;transition:transform .7s cubic-bezier(.5,0,.2,1) .05s}
+#mega-resources>.wrap{padding-bottom:40px}
+@media(max-width:900px){.rloop{grid-template-columns:1fr}.rloop .stg+.stg{border-left:0}}
+@media(prefers-reduced-motion:reduce){.rloop .rail i{transition:none!important;animation:none!important}}
+</style>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1311,10 +1320,18 @@ body.hero-exp .flogo i{background-color:#6f8bff!important;background-image:var(-
           </div>
         </div>
       </li>
-      <li><a href="#">Resources</a></li>
+      <li class="hasmega">
+        <button class="megabtn" type="button" aria-expanded="false" aria-controls="mega-resources">Resources<svg class="chev" viewBox="0 0 8 5" aria-hidden="true"><path d="M.6.6 4 4 7.4.6"/></svg></button>
+        <div class="mega" id="mega-resources">
+          <div class="wrap">
+            <div class="rloop"><span class="rail" aria-hidden="true"><i></i></span><div class="stg" style="--i:0"><i aria-hidden="true"></i><p class="mono sh">Learn</p><a class="mi" href="https://depot.dev/resources"><b>Resources Hub</b><span>Guides, tools, and everything to get the most out of Depot.</span></a><a class="mi" href="https://depot.dev/changelog"><b>Changelog</b><span>Updates and new features.</span></a><a class="mi" href="https://depot.dev/dockerfile-explorer"><b>Dockerfile Explorer</b><span>Visualize and understand the Dockerfile build graph.</span></a></div><div class="stg" style="--i:1"><i aria-hidden="true"></i><p class="mono sh">Platform</p><a class="mi" href="https://depot.dev/integrations"><b>Integrations</b><span>Third-party integrations.</span></a><a class="mi" href="https://depot.dev/security"><b>Security</b><span>Security features.</span></a></div><div class="stg" style="--i:2"><i aria-hidden="true"></i><p class="mono sh">Community</p><a class="mi" href="help.html"><b>Help</b><span>Help and support.</span></a><a class="mi" href="events.html"><b>Events</b><span>Conferences, meetups, and podcasts.</span></a><a class="mi" href="merch.html"><b>Merch</b><span>Depot store and apparel.</span></a></div></div>
+          </div>
+        </div>
+      </li>
       <li><a href="#cases">Customers</a></li>
       <li><a href="#">Blog</a></li>
       <li><a href="#">Docs</a></li>
+      <li><a href="https://depot.dev/about">Company</a></li>
       <li><a href="pricing.html">Pricing</a></li>
     </ul>
     <div class="right">
