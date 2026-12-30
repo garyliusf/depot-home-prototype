@@ -1561,6 +1561,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
     const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
     const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    if(getComputedStyle(ul).display==='grid'){ g.classList.toggle('now',jump); g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px'; if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1; return }   /* a row of tabs: the light slides sideways */
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
   bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
@@ -1731,6 +1732,10 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 #publish .cmds .cglow.gr::before,#publish .cmds .cglow.gr::after{background-color:#8a8a92;filter:grayscale(1)}
 #publish .cmds.lit button::after{display:none}
 #publish .cmds button{z-index:1}
+/* same light as the other tab rows: thin line, and only the lit tab is bright */
+#publish .cmds .cglow::before{opacity:.2}
+#publish .cmds .cglow::after{height:2px}
+#publish .cmds:has(button:hover) button[aria-selected=true]:not(:hover) code{color:var(--grey)}
 
 /* type scale for small blocks: label 11px mono uppercase .14em; title 17px medium; description 15px/1.5 */
 .cmds button span,#policy ul[role=tablist] button p{font-size:15px!important;line-height:1.5!important}
@@ -1784,6 +1789,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 <script>
 /* Hero: a request log. Sample requests across the thirteen formats; a new one arrives every second or so.
    Cached = fetched from the upstream once, now stored in Depot; Cache hit = already stored; Private = your own package */
@@ -2053,6 +2059,5 @@ function pkgTerm(id,S,F,first,onShow){ const sec=document.getElementById(id); if
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!raf){ t0=0; reset(); raf=requestAnimationFrame(frame) } },{threshold:.3}).observe(sec.querySelector('.otg'));
 })();
 </script>
-<script src="phone-menu.js"></script>
 </body>
 </html>

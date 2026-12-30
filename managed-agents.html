@@ -2162,6 +2162,9 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 @media (prefers-reduced-motion:reduce){#runs .mrlight{transition:none}#runs .mrlight::before,#runs .mrlight::after{animation:none}}
 /* tabs touch each other and fill the bar's height, so the light never crosses a dead gap and runs back */
 #runs .mr-f{gap:0;margin:0 -11px}#runs .mr-f button{padding:20px 11px;margin:-16px 0}
+/* the hero closes with the same full-width hairline as every other product page; the logo row sits inside the hero, above it */
+#ops{border-top:1px solid var(--line)}
+.cihero{padding-bottom:clamp(56px,6vw,88px)!important}
 
 /* You / Depot switch: one light slides between the two, as on the benchmark tabs. Grey static on You, violet on Depot; it follows the pointer and settles on the selected one */
 #ops .otog{position:relative;background:#0e0e11;isolation:isolate}
