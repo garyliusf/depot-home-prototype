@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 680" role="img" aria-labelledby="title description">
+  <title id="title">Ubuntu mirror slowdowns before the Depot fix</title>
+  <desc id="description">
+    Median apt duration from July 14 through August 21 shows five slowdown periods before the Depot mirror went live.
+  </desc>
+
+  <rect x="0.5" y="0.5" width="1599" height="679" fill="#080808" stroke="#1e1f1f" />
+
+  <g fill="#eaecf0" font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+    <text x="800" y="70" text-anchor="middle" fill="#8f9193" font-size="24" font-weight="600">
+      Ubuntu mirror slowdowns
+    </text>
+
+    <g fill="#1b1b1b">
+      <rect x="126" y="92" width="8" height="448" />
+      <rect x="415" y="92" width="12" height="448" />
+      <rect x="588" y="92" width="78" height="448" />
+      <rect x="875" y="92" width="112" height="448" />
+      <rect x="1388" y="92" width="122" height="448" />
+    </g>
+
+    <g fill="#8f9193" font-size="18">
+      <text x="36" y="305" font-size="21" font-weight="600">median apt</text>
+      <text x="36" y="331" font-size="21" font-weight="600">duration</text>
+      <text x="36" y="357" font-size="21" font-weight="600">over time</text>
+      <text x="90" y="545" text-anchor="end">0s</text>
+      <text x="1522" y="545">0s</text>
+      <line x1="102" y1="540" x2="1510" y2="540" stroke="#1e1f1f" />
+    </g>
+
+    <path
+      d="M102 539 L112 537 L120 540 L126 535 L130 462 L134 536 L146 538 L160 534 L176 540 L194 537 L212 539 L230 533 L248 538 L266 539 L284 536 L302 540 L320 537 L338 539 L356 535 L374 539 L392 538 L410 520 L421 468 L428 536 L446 539 L464 534 L482 539 L500 536 L518 540 L536 537 L554 539 L574 472 L586 438 L592 505 L602 312 L610 494 L618 405 L626 450 L636 526 L646 476 L658 535 L676 539 L694 536 L712 540 L730 537 L748 539 L766 535 L784 540 L802 537 L820 538 L838 535 L856 540 L874 438 L884 486 L893 289 L902 470 L912 417 L924 504 L936 475 L948 532 L960 507 L974 538 L992 536 L1010 539 L1028 535 L1046 540 L1064 537 L1082 539 L1100 535 L1118 539 L1136 537 L1154 540 L1172 536 L1190 539 L1208 535 L1226 538 L1244 540 L1262 536 L1280 538 L1298 533 L1316 539 L1334 536 L1352 539 L1370 535 L1388 410 L1394 255 L1401 125 L1408 390 L1416 315 L1426 448 L1438 370 L1450 478 L1462 426 L1474 488 L1486 438 L1498 515 L1510 536"
+      fill="none"
+      stroke="#e9684a"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <g fill="#e9684a" color="#e9684a">
+      <g>
+        <line x1="130" y1="540" x2="130" y2="462" stroke="currentColor" stroke-width="1.25" />
+        <circle cx="130" cy="462" r="4" />
+        <text x="141" y="452" font-size="20" font-weight="600">455s</text>
+        <text x="130" y="590" text-anchor="middle" fill="#eaecf0" font-size="20" font-weight="600">3h</text>
+        <text x="130" y="634" text-anchor="middle" font-size="22" font-weight="600">Jul 14</text>
+      </g>
+      <g>
+        <line x1="421" y1="540" x2="421" y2="468" stroke="currentColor" stroke-width="1.25" />
+        <circle cx="421" cy="468" r="4" />
+        <text x="432" y="458" font-size="20" font-weight="600">412s</text>
+        <text x="421" y="590" text-anchor="middle" fill="#eaecf0" font-size="20" font-weight="600">4h</text>
+        <text x="421" y="634" text-anchor="middle" font-size="22" font-weight="600">Jul 22</text>
+      </g>
+      <g>
+        <line x1="602" y1="540" x2="602" y2="312" stroke="currentColor" stroke-width="1.25" />
+        <circle cx="602" cy="312" r="4" />
+        <text x="613" y="302" font-size="20" font-weight="600">1309s</text>
+        <text x="627" y="590" text-anchor="middle" fill="#eaecf0" font-size="20" font-weight="600">26h</text>
+        <text x="627" y="634" text-anchor="middle" font-size="22" font-weight="600">Jul 27–28</text>
+      </g>
+      <g>
+        <line x1="893" y1="540" x2="893" y2="289" stroke="currentColor" stroke-width="1.25" />
+        <circle cx="893" cy="289" r="4" />
+        <text x="904" y="279" font-size="20" font-weight="600">1442s</text>
+        <text x="931" y="590" text-anchor="middle" fill="#eaecf0" font-size="20" font-weight="600">45h</text>
+        <text x="931" y="634" text-anchor="middle" font-size="22" font-weight="600">Aug 4–6</text>
+      </g>
+      <g>
+        <line x1="1401" y1="540" x2="1401" y2="125" stroke="currentColor" stroke-width="1.25" />
+        <circle cx="1401" cy="125" r="4" />
+        <text x="1412" y="115" font-size="20" font-weight="600">2464s</text>
+        <text x="1449" y="590" text-anchor="middle" fill="#eaecf0" font-size="20" font-weight="600">57h</text>
+        <text x="1449" y="634" text-anchor="middle" font-size="22" font-weight="600">Aug 18–21</text>
+      </g>
+    </g>
+  </g>
+</svg>

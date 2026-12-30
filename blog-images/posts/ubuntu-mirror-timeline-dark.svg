@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 680" role="img" aria-labelledby="title description">
+  <title id="title">Ubuntu mirror slowdowns</title>
+  <desc id="description">
+    Median apt duration shows repeated slowdowns through August 21, then becomes low and stable after the Depot mirror
+    goes live on August 22.
+  </desc>
+
+  <rect x="0.5" y="0.5" width="1599" height="679" fill="#080808" stroke="#1e1f1f" />
+
+  <g fill="#eaecf0" font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+    <text x="800" y="70" text-anchor="middle" fill="#8f9193" font-size="24" font-weight="600">
+      Ubuntu mirror slowdowns
+    </text>
+
+    <g fill="#1b1b1b">
+      <rect x="126" y="92" width="8" height="448" />
+      <rect x="300" y="92" width="10" height="448" />
+      <rect x="402" y="92" width="48" height="448" />
+      <rect x="578" y="92" width="68" height="448" />
+      <rect x="884" y="92" width="88" height="448" />
+    </g>
+
+    <g fill="#8f9193" font-size="18">
+      <text x="36" y="305" font-size="21" font-weight="600">median apt</text>
+      <text x="36" y="331" font-size="21" font-weight="600">duration</text>
+      <text x="36" y="357" font-size="21" font-weight="600">over time</text>
+      <text x="90" y="545" text-anchor="end">0s</text>
+      <text x="1522" y="545">0s</text>
+      <line x1="102" y1="540" x2="1510" y2="540" stroke="#1e1f1f" />
+    </g>
+
+    <path
+      d="M102 539 L112 537 L120 540 L126 535 L130 462 L134 536 L144 538 L154 534 L164 540 L175 537 L185 539 L196 533 L207 538 L218 539 L229 536 L240 540 L252 537 L264 539 L276 535 L288 539 L300 538 L305 468 L310 536 L322 539 L334 534 L346 539 L358 536 L370 540 L382 537 L394 539 L403 460 L408 505 L412 438 L415 312 L419 494 L423 405 L428 450 L432 526 L440 476 L445 535 L455 539 L468 536 L480 540 L492 537 L504 539 L516 535 L528 540 L540 537 L552 538 L564 535 L578 438 L584 486 L590 289 L595 470 L601 417 L608 504 L616 475 L624 532 L634 507 L644 538 L656 536 L668 539 L680 535 L692 540 L704 537 L716 539 L728 535 L740 539 L752 537 L764 540 L776 536 L788 539 L800 535 L812 538 L824 540 L836 536 L848 538 L860 533 L872 539 L884 410 L890 255 L897 125 L902 390 L909 315 L916 448 L924 370 L930 478 L938 426 L946 488 L954 438 L962 515 L972 536 L984 539"
+      fill="none"
+      stroke="#e9684a"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M984 539 L998 537 L1012 540 L1026 538 L1040 539 L1054 536 L1068 540 L1082 538 L1096 539 L1110 537 L1124 540 L1138 538 L1152 539 L1166 537 L1180 540 L1194 538 L1208 539 L1222 537 L1236 540 L1250 538 L1264 539 L1278 537 L1292 540 L1306 538 L1320 539 L1334 537 L1348 540 L1362 538 L1376 539 L1390 537 L1404 540 L1418 538 L1432 539 L1446 537 L1460 540 L1474 538 L1488 539 L1510 538"
+      fill="none"
+      stroke="#00aaff"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <g fill="#e9684a" color="#e9684a">
+      <g>
+        <line x1="130" y1="540" x2="130" y2="462" stroke="currentColor" stroke-width="1.25" />
+        <circle cx="130" cy="462" r="4" />
+        <text x="141" y="452" font-size="20" font-weight="600">455s</text>
+        <text x="130" y="590" text-anchor="middle" fill="#eaecf0" font-size="20" font-weight="600">3h</text>
+        <text x="130" y="634" text-anchor="middle" font-size="22" font-weight="600">Jul 14</text>
+      </g>
+      <g>
+        <line x1="305" y1="540" x2="305" y2="468" stroke="currentColor" stroke-width="1.25" />
+        <circle cx="305" cy="468" r="4" />
+        <text x="316" y="458" font-size="20" font-weight="600">412s</text>
+        <text x="305" y="590" text-anchor="middle" fill="#eaecf0" font-size="20" font-weight="600">4h</text>
+        <text x="305" y="634" text-anchor="middle" font-size="22" font-weight="600">Jul 22</text>
+      </g>
+      <g>
+        <line x1="415" y1="540" x2="415" y2="312" stroke="currentColor" stroke-width="1.25" />
+        <circle cx="415" cy="312" r="4" />
+        <text x="426" y="302" font-size="20" font-weight="600">1309s</text>
+        <text x="426" y="590" text-anchor="middle" fill="#eaecf0" font-size="20" font-weight="600">26h</text>
+        <text x="415" y="634" text-anchor="middle" font-size="22" font-weight="600">Jul 27–28</text>
+      </g>
+      <g>
+        <line x1="590" y1="540" x2="590" y2="289" stroke="currentColor" stroke-width="1.25" />
+        <circle cx="590" cy="289" r="4" />
+        <text x="601" y="279" font-size="20" font-weight="600">1442s</text>
+        <text x="612" y="590" text-anchor="middle" fill="#eaecf0" font-size="20" font-weight="600">45h</text>
+        <text x="590" y="634" text-anchor="middle" font-size="22" font-weight="600">Aug 4–6</text>
+      </g>
+      <g>
+        <line x1="897" y1="540" x2="897" y2="125" stroke="currentColor" stroke-width="1.25" />
+        <circle cx="897" cy="125" r="4" />
+        <text x="908" y="115" font-size="20" font-weight="600">2464s</text>
+        <text x="928" y="590" text-anchor="middle" fill="#eaecf0" font-size="20" font-weight="600">57h</text>
+        <text x="928" y="634" text-anchor="middle" font-size="22" font-weight="600">Aug 18–21</text>
+      </g>
+    </g>
+
+    <g fill="#00aaff">
+      <path d="M 984 500 V 596 H 1035 V 611" fill="none" stroke="#00aaff" stroke-width="1.5" stroke-dasharray="5 6" stroke-linecap="round" />
+      <text x="995" y="570" font-size="21" font-weight="600">Depot mirror live</text>
+      <text x="1035" y="634" text-anchor="middle" font-size="22" font-weight="600">Aug 22</text>
+    </g>
+    <text x="1510" y="634" text-anchor="middle" fill="#8f9193" font-size="22" font-weight="600">Sep 15</text>
+  </g>
+</svg>

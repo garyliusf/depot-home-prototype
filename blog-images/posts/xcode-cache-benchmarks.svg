@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Xcode build times: cold vs. Depot Cache</title>
+
+  <!-- Legend -->
+  <rect x="80" y="26" width="14" height="14" rx="3" fill="#00AAFF"/>
+  <text x="101" y="38" font-size="14" fill="#8A8F99">Cold (no cache)</text>
+  <rect x="236" y="26" width="14" height="14" rx="3" fill="#A033FF"/>
+  <text x="257" y="38" font-size="14" fill="#8A8F99">Cached (Depot Cache)</text>
+  <text x="860" y="38" font-size="13" fill="#8A8F99" text-anchor="end">Build time · lower is better</text>
+
+  <!-- Grid lines (1 minute steps, 0–6 min) -->
+  <g stroke="#8A8F99" stroke-opacity="0.25" stroke-dasharray="3 4">
+    <line x1="80" y1="346.7" x2="860" y2="346.7"/>
+    <line x1="80" y1="293.3" x2="860" y2="293.3"/>
+    <line x1="80" y1="240" x2="860" y2="240"/>
+    <line x1="80" y1="186.7" x2="860" y2="186.7"/>
+    <line x1="80" y1="133.3" x2="860" y2="133.3"/>
+    <line x1="80" y1="80" x2="860" y2="80"/>
+  </g>
+
+  <!-- Y axis labels -->
+  <g font-size="12" fill="#8A8F99" text-anchor="end">
+    <text x="70" y="404">0m</text>
+    <text x="70" y="350.7">1m</text>
+    <text x="70" y="297.3">2m</text>
+    <text x="70" y="244">3m</text>
+    <text x="70" y="190.7">4m</text>
+    <text x="70" y="137.3">5m</text>
+    <text x="70" y="84">6m</text>
+  </g>
+
+  <!-- Bars -->
+  <!-- Customer Project: 311s / 129s -->
+  <path d="M134,400 V128.6 Q134,123.6 139,123.6 H199 Q204,123.6 204,128.6 V400 Z" fill="#00AAFF"/>
+  <path d="M216,400 V290.3 Q216,285.3 221,285.3 H281 Q286,285.3 286,290.3 V400 Z" fill="#A033FF"/>
+  <!-- Nextcloud (macOS 15): 299s / 223s -->
+  <path d="M394,400 V139.2 Q394,134.2 399,134.2 H459 Q464,134.2 464,139.2 V400 Z" fill="#00AAFF"/>
+  <path d="M476,400 V206.8 Q476,201.8 481,201.8 H541 Q546,201.8 546,206.8 V400 Z" fill="#A033FF"/>
+  <!-- Nextcloud (macOS 26): 254s / 192s -->
+  <path d="M654,400 V179.2 Q654,174.2 659,174.2 H719 Q724,174.2 724,179.2 V400 Z" fill="#00AAFF"/>
+  <path d="M736,400 V234.3 Q736,229.3 741,229.3 H801 Q806,229.3 806,234.3 V400 Z" fill="#A033FF"/>
+
+  <!-- Baseline -->
+  <line x1="80" y1="400" x2="860" y2="400" stroke="#8A8F99" stroke-opacity="0.6"/>
+
+  <!-- Value labels -->
+  <g font-size="13" font-weight="600" fill="#8A8F99" text-anchor="middle">
+    <text x="169" y="115.6">5m 11s</text>
+    <text x="251" y="277.3">2m 9s</text>
+    <text x="429" y="126.2">4m 59s</text>
+    <text x="511" y="193.8">3m 43s</text>
+    <text x="689" y="166.2">4m 14s</text>
+    <text x="771" y="221.3">3m 12s</text>
+  </g>
+
+  <!-- Speedup pills -->
+  <g font-size="12" font-weight="700" fill="#D6ADFF" text-anchor="middle">
+    <rect x="206" y="239" width="90" height="24" rx="12" fill="#311743" stroke="#A033FF"/>
+    <text x="251" y="255.5">2.4× faster</text>
+    <rect x="466" y="156" width="90" height="24" rx="12" fill="#311743" stroke="#A033FF"/>
+    <text x="511" y="172.5">1.3× faster</text>
+    <rect x="726" y="183" width="90" height="24" rx="12" fill="#311743" stroke="#A033FF"/>
+    <text x="771" y="199.5">1.3× faster</text>
+  </g>
+
+  <!-- Group labels -->
+  <g text-anchor="middle" fill="#8A8F99">
+    <text x="210" y="428" font-size="15" font-weight="600">Customer Project</text>
+    <text x="210" y="447" font-size="12">macOS 26 · Xcode 26.3</text>
+    <text x="470" y="428" font-size="15" font-weight="600">Nextcloud</text>
+    <text x="470" y="447" font-size="12">macOS 15 · Xcode 26.3 · iOS 18.6</text>
+    <text x="730" y="428" font-size="15" font-weight="600">Nextcloud</text>
+    <text x="730" y="447" font-size="12">macOS 26 · Xcode 26.3 · iOS 26.4.1</text>
+  </g>
+</svg>

@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="docs.css?v=cdd2dd9a">
 </head>
 <body>
-<div class="notice mono"><a href="https://depot.dev/blog/now-available-review-agents">Depot Review Agents are now available &nbsp;→</a></div>
+<div class="notice mono"><a href="blog-now-available-review-agents.html">Depot Review Agents are now available &nbsp;→</a></div>
 
 <nav>
   <div class="wrap">
@@ -57,7 +57,7 @@
         </div>
       </li>
       <li><a href="customers.html">Customers</a></li>
-      <li><a href="https://depot.dev/blog">Blog</a></li>
+      <li><a href="blog.html">Blog</a></li>
       <li><a href="docs.html">Docs</a></li>
       <li><a href="about.html">Company</a></li>
       <li><a href="pricing.html">Pricing</a></li>
@@ -112,7 +112,7 @@
 <p>To change a token&#39;s scopes or replace a lost token, create a new token, update the clients that use it, and revoke the old token.</p>
 <h2 id="copy-images-to-another-registry">Copy images to another registry<a class="ha" href="#copy-images-to-another-registry" aria-label="Link to this section">#</a></h2><p>Use <code class="nb">depot push</code> to copy a saved build from Depot Registry to another registry. Authenticate to the target registry with <code class="nb">docker login</code> first, then run:</p>
 <div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> push</span><span style="color:#A89BFF"> --project</span><span style="color:#8E8E97"> &#x3C;your-project-id></span><span style="color:#A89BFF"> -t</span><span style="color:#8E8E97"> &#x3C;your-image-registry></span><span style="color:#B9B9C1">:</span><span style="color:#8E8E97">&#x3C;tag></span><span style="color:#8E8E97"> &#x3C;build-id></span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>The transfer happens directly from Depot infrastructure to your target registry, skipping your local machine.</p>
-<h2 id="backward-compatibility">Backward compatibility<a class="ha" href="#backward-compatibility" aria-label="Link to this section">#</a></h2><p><a class="tl" href="https://depot.dev/blog/now-available-depot-registry-v2">Depot Registry v2</a> is backward compatible with v1. If you&#39;re already using the Depot Registry, you don&#39;t need to change anything. Existing project-scoped URLs and build tags continue to work:</p>
+<h2 id="backward-compatibility">Backward compatibility<a class="ha" href="#backward-compatibility" aria-label="Link to this section">#</a></h2><p><a class="tl" href="blog-now-available-depot-registry-v2.html">Depot Registry v2</a> is backward compatible with v1. If you&#39;re already using the Depot Registry, you don&#39;t need to change anything. Existing project-scoped URLs and build tags continue to work:</p>
 <div class="code"><pre tabindex="0"><code><span class="line"><span>registry.depot.dev/&#x3C;project-id>:&#x3C;build-id></span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>Use the org-subdomain format (<code class="nb">{orgId}.registry.depot.dev</code>) for new repositories and for using the registry as a primary registry with custom names.</p>
 </div>
     <div class="steps"><a class="pv" href="docs-registry-overview.html"><span class="mono">Previous</span><b>Overview</b><svg class="arr" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a><a class="nx" href="docs-registry-pull-through-cache.html"><span class="mono">Next</span><b>Pull-through cache</b><svg class="arr" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div>
@@ -319,7 +319,7 @@ Use the org-subdomain format (`{orgId}.registry.depot.dev`) for new repositories
       <div class="fbrand"><div class="flogow"><div class="flogo" role="img" aria-label="Depot"><i></i></div></div><p class="ftag">Software delivery<br><span>built for machine scale.</span></p></div>
       <nav aria-label="Products"><p class="mono fh">Products</p><ul><li><a href="registry.html">Depot Registry</a></li><li><a href="packages.html">Depot Packages</a></li><li><a href="code.html">Depot Code</a></li><li><a href="managed-agents.html">Managed Agents</a></li><li><a href="docs-sandboxes-overview.html">Sandboxes</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="customers.html">Customers</a></li><li><a href="security.html">Security</a></li><li><a href="https://depot.dev/dockerfile-explorer">Dockerfile Explorer</a></li></ul></nav>
       <nav aria-label="Support"><p class="mono fh">Support</p><ul><li><a href="docs.html">Documentation</a></li><li><a href="help.html">Help</a></li><li><a href="https://discord.gg/depot">Discord <em>[105 online]</em></a></li><li><a href="https://status.depot.dev">System status</a></li></ul></nav>
-      <nav aria-label="Company"><p class="mono fh">Company</p><ul><li><a href="about.html">About</a></li><li><a href="careers.html">Careers</a></li><li><a href="https://depot.dev/blog">Blog</a></li><li><a href="https://depot.dev/newsletter">Newsletter</a></li><li><a href="events.html">Events</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="merch.html">Merch</a></li><li><a href="https://depot.dev/about/brand-assets">Brand assets</a></li></ul></nav>
+      <nav aria-label="Company"><p class="mono fh">Company</p><ul><li><a href="about.html">About</a></li><li><a href="careers.html">Careers</a></li><li><a href="blog.html">Blog</a></li><li><a href="https://depot.dev/newsletter">Newsletter</a></li><li><a href="events.html">Events</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="merch.html">Merch</a></li><li><a href="https://depot.dev/about/brand-assets">Brand assets</a></li></ul></nav>
       <nav aria-label="Social media"><p class="mono fh">Social media</p><ul><li><a href="https://discord.gg/depot">Discord</a></li><li><a href="https://github.com/depot">GitHub</a></li><li><a href="https://x.com/depotdev">X</a></li><li><a href="https://www.youtube.com/@depotdev">YouTube</a></li><li><a href="https://www.linkedin.com/company/depot-technologies">LinkedIn</a></li></ul></nav>
     </div>
     <div class="fbase mono">

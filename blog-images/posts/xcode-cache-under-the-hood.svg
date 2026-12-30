@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 680" width="1240" height="680" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Xcode compilation cache on Depot runners</title>
+  <style>
+    .title { fill: #FFFFFF; font-size: 24px; font-weight: 700; }
+    .subtitle { fill: #A9A9B8; font-size: 14px; }
+    .box-title { fill: #FFFFFF; font-size: 22px; font-weight: 700; }
+    .box-sub { fill: #D6D6E0; font-size: 16px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; fill: #C4C4D0; }
+    .inner-title { fill: #FFFFFF; font-size: 17px; font-weight: 600; }
+    .inner-sub { fill: #D6D6E0; font-size: 15px; }
+    .lane-label { fill: #FFFFFF; font-size: 16px; font-weight: 700; letter-spacing: 0.5px; }
+    .lane-sub { fill: #A9A9B8; font-size: 15px; }
+    .legend { fill: #A9A9B8; font-size: 13px; }
+    .flow { fill: none; stroke-width: 2.5; stroke-dasharray: 8 7; animation: flow 0.9s linear infinite; }
+    .flow.slow { animation-duration: 1.6s; }
+    .blue { stroke: #00AAFF; }
+    .purple { stroke: #A033FF; }
+    @keyframes flow { to { stroke-dashoffset: -15; } }
+    @media (prefers-reduced-motion: reduce) { .flow { animation: none; } }
+  </style>
+
+  <defs>
+    <marker id="head-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#00AAFF"/>
+    </marker>
+    <marker id="head-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#A033FF"/>
+    </marker>
+  </defs>
+
+  <rect width="1240" height="680" rx="16" fill="#0E0E14"/>
+
+  <!-- xcconfig (setup) -->
+  <rect x="270" y="98" width="260" height="46" rx="10" fill="#1A1A24" stroke="#5A5A6E" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text class="inner-title" x="400" y="118" text-anchor="middle">depot-xcode-cache.xcconfig</text>
+  <text class="mono" x="400" y="135" text-anchor="middle">via XCODE_XCCONFIG_FILE</text>
+
+  <path class="flow slow purple" d="M650,198 L650,121 L540,121" marker-end="url(#head-purple)"/>
+  <text class="lane-sub" x="662" y="160">writes at job start</text>
+  <path class="flow slow purple" d="M270,121 L170,121 L170,192" marker-end="url(#head-purple)"/>
+  <text class="lane-sub" x="158" y="160" text-anchor="end">enables caching</text>
+
+  <!-- Xcode -->
+  <rect x="40" y="200" width="260" height="360" rx="16" fill="#00AAFF" fill-opacity="0.12" stroke="#00AAFF" stroke-width="2"/>
+  <text class="box-title" x="170" y="244" text-anchor="middle">Xcode</text>
+  <text class="box-sub" x="170" y="266" text-anchor="middle">xcodebuild on the runner</text>
+
+  <rect x="66" y="296" width="208" height="56" rx="10" fill="#00AAFF" fill-opacity="0.22"/>
+  <text class="inner-title" x="170" y="320" text-anchor="middle">swift-frontend</text>
+  <text class="inner-sub" x="170" y="339" text-anchor="middle">Swift compile jobs</text>
+
+  <rect x="66" y="366" width="208" height="56" rx="10" fill="#00AAFF" fill-opacity="0.22"/>
+  <text class="inner-title" x="170" y="390" text-anchor="middle">clang</text>
+  <text class="inner-sub" x="170" y="409" text-anchor="middle">C / C++ / Objective-C</text>
+
+  <text class="inner-sub" x="170" y="458" text-anchor="middle">Asks the cache</text>
+  <text class="inner-sub" x="170" y="478" text-anchor="middle">before compiling.</text>
+  <text class="inner-sub" x="170" y="506" text-anchor="middle">On a miss, compiles and</text>
+  <text class="inner-sub" x="170" y="526" text-anchor="middle">uploads the outputs.</text>
+
+  <rect x="500" y="200" width="300" height="360" rx="16" fill="#A033FF" fill-opacity="0.12" stroke="#A033FF" stroke-width="2"/>
+  <text class="box-title" x="650" y="244" text-anchor="middle">Proxy</text>
+  <text class="box-sub" x="650" y="266" text-anchor="middle">Xcode cache frontend</text>
+
+  <rect x="524" y="300" width="252" height="56" rx="10" fill="#A033FF" fill-opacity="0.24"/>
+  <text class="inner-title" x="650" y="324" text-anchor="middle">KV service</text>
+  <text class="inner-sub" x="650" y="343" text-anchor="middle">compile key → output CAS IDs</text>
+
+  <rect x="524" y="370" width="252" height="56" rx="10" fill="#A033FF" fill-opacity="0.24"/>
+  <text class="inner-title" x="650" y="394" text-anchor="middle">CAS service</text>
+  <text class="inner-sub" x="650" y="413" text-anchor="middle">objects addressed by SHA-256</text>
+
+  <rect x="980" y="200" width="220" height="360" rx="16" fill="#00AAFF" fill-opacity="0.12" stroke="#00AAFF" stroke-width="2"/>
+  <text class="box-title" x="1090" y="244" text-anchor="middle">Depot Cache</text>
+
+  <rect x="1002" y="300" width="176" height="100" rx="10" fill="#00AAFF" fill-opacity="0.22"/>
+  <text class="inner-title" x="1090" y="328" text-anchor="middle">Cache service</text>
+  <text class="inner-sub" x="1090" y="348" text-anchor="middle">entries of type xcode</text>
+  <text class="mono" x="1090" y="370" text-anchor="middle">xcode-kv-* /</text>
+  <text class="mono" x="1090" y="388" text-anchor="middle">xcode-cas-*</text>
+
+  <rect x="1002" y="422" width="176" height="76" rx="10" fill="#00AAFF" fill-opacity="0.22"/>
+  <text class="inner-title" x="1090" y="452" text-anchor="middle">Object storage</text>
+  <text class="inner-sub" x="1090" y="472" text-anchor="middle">entry contents</text>
+
+  <text class="lane-label" x="400" y="306" text-anchor="middle">KV</text>
+  <path class="flow blue" d="M302,318 L492,318" marker-end="url(#head-blue)"/>
+  <path class="flow purple" d="M498,338 L308,338" marker-end="url(#head-purple)"/>
+  <text class="lane-sub" x="400" y="356" text-anchor="middle">get / put value</text>
+
+  <text class="lane-label" x="400" y="376" text-anchor="middle">CAS</text>
+  <path class="flow blue" d="M302,388 L492,388" marker-end="url(#head-blue)"/>
+  <path class="flow purple" d="M498,408 L308,408" marker-end="url(#head-purple)"/>
+  <text class="lane-sub" x="400" y="426" text-anchor="middle">load / save objects</text>
+
+  <text class="mono" x="400" y="458" text-anchor="middle">gRPC</text>
+
+  <text class="lane-label" x="890" y="316" text-anchor="middle">lookup</text>
+  <path class="flow purple" d="M802,328 L994,328" marker-end="url(#head-purple)"/>
+  <path class="flow blue" d="M1000,348 L808,348" marker-end="url(#head-blue)"/>
+  <text class="lane-sub" x="890" y="366" text-anchor="middle">get · create · finalize</text>
+
+  <text class="lane-label" x="890" y="438" text-anchor="middle">transfer</text>
+  <path class="flow purple" d="M802,450 L994,450" marker-end="url(#head-purple)"/>
+  <path class="flow blue" d="M1000,470 L808,470" marker-end="url(#head-blue)"/>
+  <text class="lane-sub" x="890" y="488" text-anchor="middle">upload / download</text>
+</svg>

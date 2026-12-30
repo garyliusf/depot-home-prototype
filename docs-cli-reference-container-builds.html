@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="docs.css?v=cdd2dd9a">
 </head>
 <body>
-<div class="notice mono"><a href="https://depot.dev/blog/now-available-review-agents">Depot Review Agents are now available &nbsp;→</a></div>
+<div class="notice mono"><a href="blog-now-available-review-agents.html">Depot Review Agents are now available &nbsp;→</a></div>
 
 <nav>
   <div class="wrap">
@@ -57,7 +57,7 @@
         </div>
       </li>
       <li><a href="customers.html">Customers</a></li>
-      <li><a href="https://depot.dev/blog">Blog</a></li>
+      <li><a href="blog.html">Blog</a></li>
       <li><a href="docs.html">Docs</a></li>
       <li><a href="about.html">Company</a></li>
       <li><a href="pricing.html">Pricing</a></li>
@@ -137,7 +137,7 @@
 <div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> bake</span><span style="color:#A89BFF"> -f</span><span style="color:#B9B9C1"> docker-bake.hcl</span><span style="color:#B9B9C1"> app</span><span style="color:#A89BFF"> --save</span><span style="color:#A89BFF"> --push</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>To build and save every target in the <code class="nb">default</code> group, run the command without a target name. For example:</p>
 <div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> bake</span><span style="color:#A89BFF"> -f</span><span style="color:#B9B9C1"> docker-bake.hcl</span><span style="color:#A89BFF"> --save</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>For the preceding example, Depot builds <code class="nb">app</code> and <code class="nb">db</code> and saves their images with <code class="nb">&lt;build-id&gt;-app</code> and <code class="nb">&lt;build-id&gt;-db</code> tags.</p>
 <p>For details about configured tags and output settings, see <a class="tl" href="docs-container-builds-how-to-guides-docker-bake.html#using-the-depot-registry-with-bake">Using the Depot Registry with bake</a>.</p>
-<h3 id="docker-compose-support">Docker Compose support<a class="ha" href="#docker-compose-support" aria-label="Link to this section">#</a></h3><p>Depot supports using bake to build <a class="tl" href="https://depot.dev/blog/depot-with-docker-compose">Docker Compose</a> files.</p>
+<h3 id="docker-compose-support">Docker Compose support<a class="ha" href="#docker-compose-support" aria-label="Link to this section">#</a></h3><p>Depot supports using bake to build <a class="tl" href="blog-depot-with-docker-compose.html">Docker Compose</a> files.</p>
 <p>To use <code class="nb">depot bake</code> with a Docker Compose file, you can specify the file with the <code class="nb">-f</code> flag:</p>
 <div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> bake</span><span style="color:#A89BFF"> -f</span><span style="color:#B9B9C1"> docker-compose.yml</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>Compose files have special extensions prefixed with <code class="nb">x-</code> to give additional information to the build process.</p>
 <p>In this example, the <code class="nb">x-bake</code> extension is used to specify the tags for each service and the <code class="nb">x-depot</code> extension is used to specify different project IDs for each.</p>
@@ -1114,7 +1114,7 @@ Additional flags that can be used with this command.
       <div class="fbrand"><div class="flogow"><div class="flogo" role="img" aria-label="Depot"><i></i></div></div><p class="ftag">Software delivery<br><span>built for machine scale.</span></p></div>
       <nav aria-label="Products"><p class="mono fh">Products</p><ul><li><a href="registry.html">Depot Registry</a></li><li><a href="packages.html">Depot Packages</a></li><li><a href="code.html">Depot Code</a></li><li><a href="managed-agents.html">Managed Agents</a></li><li><a href="docs-sandboxes-overview.html">Sandboxes</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="customers.html">Customers</a></li><li><a href="security.html">Security</a></li><li><a href="https://depot.dev/dockerfile-explorer">Dockerfile Explorer</a></li></ul></nav>
       <nav aria-label="Support"><p class="mono fh">Support</p><ul><li><a href="docs.html">Documentation</a></li><li><a href="help.html">Help</a></li><li><a href="https://discord.gg/depot">Discord <em>[105 online]</em></a></li><li><a href="https://status.depot.dev">System status</a></li></ul></nav>
-      <nav aria-label="Company"><p class="mono fh">Company</p><ul><li><a href="about.html">About</a></li><li><a href="careers.html">Careers</a></li><li><a href="https://depot.dev/blog">Blog</a></li><li><a href="https://depot.dev/newsletter">Newsletter</a></li><li><a href="events.html">Events</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="merch.html">Merch</a></li><li><a href="https://depot.dev/about/brand-assets">Brand assets</a></li></ul></nav>
+      <nav aria-label="Company"><p class="mono fh">Company</p><ul><li><a href="about.html">About</a></li><li><a href="careers.html">Careers</a></li><li><a href="blog.html">Blog</a></li><li><a href="https://depot.dev/newsletter">Newsletter</a></li><li><a href="events.html">Events</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="merch.html">Merch</a></li><li><a href="https://depot.dev/about/brand-assets">Brand assets</a></li></ul></nav>
       <nav aria-label="Social media"><p class="mono fh">Social media</p><ul><li><a href="https://discord.gg/depot">Discord</a></li><li><a href="https://github.com/depot">GitHub</a></li><li><a href="https://x.com/depotdev">X</a></li><li><a href="https://www.youtube.com/@depotdev">YouTube</a></li><li><a href="https://www.linkedin.com/company/depot-technologies">LinkedIn</a></li></ul></nav>
     </div>
     <div class="fbase mono">
