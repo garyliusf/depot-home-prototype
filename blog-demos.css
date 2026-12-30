@@ -2250,7 +2250,7 @@
 .isl :where(*){border:0 solid #2c2c31}
 .isl>figure,.isl>div,.isl .v-framed{margin:0!important;border:1px solid var(--line)!important;border-radius:0!important;background:#0b0b0d!important;box-shadow:none!important}
 .isl[data-c="McpHubAnimation"]>figure{border:0!important}.isl[data-c="McpHubAnimation"]>figure>div{border:1px solid var(--line);border-radius:0;background:#0b0b0d}
-.isl button:not(.lw-profileFrame),.isl rect{border-radius:0!important;rx:0;ry:0}
+.isl rect{border-radius:0!important;rx:0;ry:0}
 .isl svg text{letter-spacing:0}.isl svg [font-weight="600"]{font-weight:400}
 .isl .a{filter:drop-shadow(0 0 4px #00aaff)}   /* the travelling requests' glow */
 .isl p{font-size:15px;line-height:1.55;color:#b4b4bc;margin:12px 0 0}.isl ul>li{padding:0;margin:4px 0 0}.isl ul>li::before{display:none}
@@ -2258,3 +2258,10 @@
 .lw .lw-profileFrame{cursor:default;border-radius:0;box-shadow:inset 0 0 0 1px var(--frame-color)}.lw .lw-warning{border-radius:0}.lw .lw-wide,.lw .lw-compactSvg{fill:var(--diagram-text)}
 .isl :is(h2,h3,h4){font-family:inherit!important;text-transform:none!important;letter-spacing:-.01em!important;font-weight:400!important;color:#fff}
 .lw-journalIterations{background:none!important}
+.isl button.border{min-height:44px;padding:0 16px;border:1px solid #2c2c31;border-radius:6px;background:none;color:var(--ink);font-family:var(--mono);font-size:12px;font-weight:400;line-height:1.35;letter-spacing:.1em;text-transform:uppercase;transition:background .18s,border-color .18s}   /* the site's secondary button */
+.isl button.border:is(:hover,:focus-visible):not(:disabled){background:#1a1a1d;border-color:#3a3a40}
+/* bandit demo: play controls on one row, the rest below, so the wider labels fit */
+.isl .grid:has(>div>.grid>[aria-label="Request playback"]){grid-template-columns:minmax(0,1fr) auto;gap:16px}.isl .grid:has(>div>.grid>[aria-label="Request playback"])>:first-child{grid-column:1/-1}.isl .grid:has(>div>.grid>[aria-label="Request playback"])>div::before{display:none}
+.isl .grid-cols-3 button.border{padding:8px 10px;font-size:11px;letter-spacing:.04em}
+@media (max-width:700px){.isl button.border{padding:0 10px;letter-spacing:.04em}.isl .grid:has(>div>.grid>[aria-label="Request playback"]){grid-template-columns:minmax(0,1fr)}}
+.isl button.border{text-align:center;align-content:center}.isl button.border.grid{justify-content:center}

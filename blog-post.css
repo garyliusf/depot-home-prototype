@@ -1877,7 +1877,7 @@ footer .fline{-webkit-mask-image:none!important;mask-image:none!important;backgr
 .pk [aria-pressed=true]::after{opacity:1}.pk [aria-pressed=true]::before{opacity:.28}.pk figcaption{text-align:center}
 .simu{display:grid;grid-template-columns:1fr 1fr;gap:20px}.simu label{display:grid;gap:10px}.simu select{width:100%;height:46px;padding:0 12px;border:1px solid #2c2c31;border-radius:0;background:#121215;color:var(--ink);font:inherit;font-size:15px}.simu select:focus-visible{outline:1px solid #8b8b94}.simu p{grid-column:1/-1;display:grid;gap:8px;padding-top:20px;border-top:1px solid var(--line)}.simu output{font-size:34px;line-height:1.1;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
 .prose .dock p{font-family:var(--mono);font-size:13px;color:#77777f}.prose .dock .dc{color:var(--ink);margin-bottom:20px}.dock .dc i{font-style:normal;color:#77777f}.prose .dock ol{margin:8px 0 20px}.prose .dock ol:last-child{margin-bottom:0}
-.dock .vh button{padding:6px 10px;border:1px solid #2c2c31;transition:color .2s}.dock .vh button:hover{color:var(--ink)}
+.dock .vh{align-items:center}
 .prose .dock li{display:flex;justify-content:space-between;gap:20px;padding:3px 0;font-family:var(--mono);font-size:13px;line-height:1.6;color:#dcdce2;transition:color .2s}.prose .dock li::before,.prose .dock li::after{display:none}
 .dock li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dock li em{flex:none;font-style:normal;color:#7cc7f2}.prose .dock.run li:not(.go,.ok){color:#5a5a62}.dock li.go em{color:#8b8b94}
 .pan{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;margin:4px 0 32px;padding:16px 20px;border:1px solid var(--line);background:#0d0d0f;font-size:16px;line-height:1.4;color:#c4c4cb;transition:color .2s}.pan:hover{color:var(--ink)}
@@ -1901,3 +1901,4 @@ footer .fline{-webkit-mask-image:none!important;mask-image:none!important;backgr
 :is(.bar,.lnk,.lny,.vax,.simu) .mono,.vax,.lny,.vh .mono{text-transform:none!important}
 @media (max-width:700px){.dcta .btn{max-width:100%;height:auto;min-height:44px;padding-top:12px;padding-bottom:12px;white-space:normal;line-height:1.5;text-align:center}}
 .dif pre code{display:inline-block;min-width:100%}
+.dock .vh .btn{min-width:0}

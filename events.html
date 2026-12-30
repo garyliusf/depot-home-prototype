@@ -1716,6 +1716,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 @media (prefers-reduced-motion:reduce){.rows::before{display:none}.rows.easing{transition:none}}
 /* tabs join the panel: the line under them is the panel's own top edge */
 .ebar{margin-bottom:-1px;position:relative;z-index:3}
+.rows:not(.sw)::before{transition:none}   /* once wiped, the scan lines are gone at once, with no second flash */
 </style>
 <script>
 /* Command tabs rotate on their own, so every tab's terminal gets played: a thin line along the tab's bottom edge fills while the terminal types, then for a short read,
