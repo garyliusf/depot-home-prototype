@@ -1277,9 +1277,15 @@ body.hero-exp .whyturn .wmw{filter:none!important}
 body.hero-exp .flogo i{background-color:#6f8bff!important;background-image:var(--grain),var(--streak),linear-gradient(90deg,var(--violet),var(--blue))!important;background-size:180px 180px,320px 320px,100% 100%!important;background-repeat:repeat!important;animation:vstatic .5s steps(1,end) infinite paused!important}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){body.hero-exp .flogo:hover i{animation-play-state:running!important}}
 
-/* customer tabs: the active one glows from its line, like the other tabs */
-.cstab[aria-selected="true"]::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.2;background-color:#a033ff;background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask-image:linear-gradient(0deg,#000,rgba(0,0,0,.25) 45%,transparent 90%);mask-image:linear-gradient(0deg,#000,rgba(0,0,0,.25) 45%,transparent 90%)}
-@media (prefers-reduced-motion:reduce){.cstab[aria-selected="true"]::before{animation:none}}
+/* customer tabs: one light (soft wash + static line) follows the hovered logo and settles on the chosen one, like the other sliders */
+.cstabs{position:relative;isolation:isolate}
+.cstab::after{display:none}
+.cstab{z-index:1}
+.cstab:focus{outline:none}.cstab:focus-visible{outline:1px solid var(--grey);outline-offset:-1px}
+.cslight{position:absolute;z-index:0;top:0;left:0;height:100%;width:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1)}
+.cslight::before{content:"";position:absolute;inset:0;background:var(--violet);opacity:.16;-webkit-mask:linear-gradient(0deg,#000 0,rgba(0,0,0,.4) 30%,rgba(0,0,0,.06) 75%,transparent 100%);mask:linear-gradient(0deg,#000 0,rgba(0,0,0,.4) 30%,rgba(0,0,0,.06) 75%,transparent 100%)}
+.cslight::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+@media (prefers-reduced-motion:reduce){.cslight{transition:none}.cslight::after{animation:none}}
 </style>
 </head>
 <body>
@@ -1802,6 +1808,9 @@ body.hero-exp .flogo i{background-color:#6f8bff!important;background-image:var(-
     const T=(f.blue?[0,170,255]:V).join(',');
     g.addColorStop(0,'rgba('+T+',.08)');g.addColorStop(.45,'rgba('+T+',.03)');g.addColorStop(1,'rgba('+T+',0)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
     ctx.fillStyle='rgba('+T+',.1)'; for(let y=2;y<h;y+=PITCH) ctx.fillRect(0,y,w,1);
+    // fade the screen out in a wide, eased oval that reaches nothing before the canvas edge, so no square shows (the icon is drawn after, untouched)
+    ctx.save(); ctx.globalCompositeOperation='destination-in'; ctx.translate(w/2,h*.48); ctx.scale(w*.49,h*.47); g=ctx.createRadialGradient(0,0,0,0,0,1);
+    for(let k=0;k<=10;k++){ const u=k/10; g.addColorStop(u,'rgba(0,0,0,'+Math.pow(Math.cos(u*Math.PI/2),2).toFixed(3)+')') } ctx.fillStyle=g; ctx.fillRect(-2,-2,4,4); ctx.restore();
     const arrive=still?1:Math.min(1,(now-f.t0)/MORPH), float=still?2.5:(Math.sin(now/1500)+1)/2*5, drift=still?0:Math.sin(now/2300)*3, rock=still?0:Math.sin(now/1900+1.2)*4;
     const breathe=still?1:.88+.12*((Math.sin(now/1700+.6)+1)/2), sweep=still?-1:(1-Math.cos(now/1100))/2, span=Math.max(1,mask.bottom-mask.top);
     for(let r=mask.top;r<=mask.bottom;r++){const runs=mask.lines[r]; if(!runs.length) continue;
@@ -2405,9 +2414,12 @@ window.StrandFibres=(function(){
 (function(){
   const tabs=[...document.querySelectorAll('.cstab')]; if(!tabs.length) return;
   tabs.forEach(t=>{const src=document.querySelector('.marq svg[aria-label="'+t.dataset.logo+'"]'); if(src){const g=src.cloneNode(true); g.removeAttribute('id'); g.setAttribute('aria-hidden','true'); g.removeAttribute('role'); g.removeAttribute('aria-label'); t.prepend(g)} else t.querySelector('.sr').className=''});
-  const show=i=>tabs.forEach((t,j)=>{const on=j===i; t.classList.toggle('on',on); t.setAttribute('aria-selected',on); t.tabIndex=on?0:-1; document.getElementById(t.getAttribute('aria-controls')).classList.toggle('on',on)});
-  tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(i));
+  const row=tabs[0].parentElement, light=document.createElement('span'); light.className='cslight'; light.setAttribute('aria-hidden','true'); row.appendChild(light);
+  const glide=t=>{ light.style.width=t.offsetWidth+'px'; light.style.transform='translateX('+t.offsetLeft+'px)' }, settle=()=>glide(tabs.find(t=>t.classList.contains('on')));
+  const show=i=>{ tabs.forEach((t,j)=>{const on=j===i; t.classList.toggle('on',on); t.setAttribute('aria-selected',on); t.tabIndex=on?0:-1; document.getElementById(t.getAttribute('aria-controls')).classList.toggle('on',on)}); settle() };
+  tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(i)); t.addEventListener('mouseenter',()=>glide(t));
     t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(!d) return; e.preventDefault(); const n=(i+d+tabs.length)%tabs.length; show(n); tabs[n].focus()})});
+  row.addEventListener('mouseleave',settle); addEventListener('resize',settle);
   show(0);
 })();
 </script>
