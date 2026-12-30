@@ -875,7 +875,14 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 .vbar .mono{color:var(--grey)} .vbar .vnum{color:var(--ink)}
 .tnav{display:flex;gap:8px}
 .tnav button{width:40px;height:40px;border-radius:4px;background:transparent;color:var(--ink);font-size:22px;line-height:1;cursor:pointer;border:1px solid var(--line)}
-.tnav button:hover{border-color:var(--grey)}
+/* arrows: on hover a violet wash rises from an animated static line, like the tabs */
+.tnav button{position:relative;overflow:hidden;isolation:isolate}
+.tnav button::before,.tnav button::after{content:"";position:absolute;left:0;right:0;bottom:0;pointer-events:none;opacity:0;transition:opacity .3s ease}
+.tnav button::before{top:0;z-index:-1;background:var(--violet);-webkit-mask:linear-gradient(0deg,#000 0,rgba(0,0,0,.4) 30%,rgba(0,0,0,.06) 75%,transparent 100%);mask:linear-gradient(0deg,#000 0,rgba(0,0,0,.4) 30%,rgba(0,0,0,.06) 75%,transparent 100%)}
+.tnav button::after{height:2px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.tnav button:is(:hover,:focus-visible)::before{opacity:.42}.tnav button:is(:hover,:focus-visible)::after{opacity:1}
+.tnav button:focus{outline:none}.tnav button:focus-visible{outline:1px solid var(--grey);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.tnav button::after{animation:none}}
 /* photo tabs: one joined row; one light follows the hovered person and settles on the chosen one, like the other sliders */
 .vstops{position:relative;isolation:isolate;display:flex;border:1px solid var(--line);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.vstops::-webkit-scrollbar{display:none}
 .vstop{position:relative;z-index:1;flex:1 0 64px;display:flex;justify-content:center;padding:20px 0;border:0;background:none;cursor:pointer}
