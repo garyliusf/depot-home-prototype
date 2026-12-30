@@ -860,14 +860,14 @@ a.tl i.tlx{font-size:11px}
             <div class="loop">
               <span class="rail" aria-hidden="true"><i></i></span>
               <div class="stg" style="--i:0"><i aria-hidden="true"></i><p class="mono sh">Write</p>
-                <a class="mi" href="https://depot.dev/docs/sandboxes/overview"><b>Sandboxes</b><span>Isolated machines for agents and engineers, from the Sandbox SDK.</span></a>
+                <a class="mi" href="docs-sandboxes-overview.html"><b>Sandboxes</b><span>Isolated machines for agents and engineers, from the Sandbox SDK.</span></a>
                 <a class="mi" href="managed-agents.html"><b>Managed Agents</b><span>Run Claude Code, OpenAI, Devin and Amp sessions in Depot sandboxes.</span></a>
               </div>
               <div class="stg" style="--i:1"><i aria-hidden="true"></i><p class="mono sh">Commit</p>
                 <a class="mi" href="code.html"><b>Depot Code <em>Beta</em></b><span>Git-backed source control built for agent throughput.</span></a>
               </div>
               <div class="stg" style="--i:2"><i aria-hidden="true"></i><p class="mono sh">Review</p>
-                <a class="mi" href="https://depot.dev/docs/review-agents/overview"><b>Review Agents <em class="new">New</em></b><span>Review every change against rules you write.</span></a>
+                <a class="mi" href="docs-review-agents-overview.html"><b>Review Agents <em class="new">New</em></b><span>Review every change against rules you write.</span></a>
               </div>
               <div class="stg lit" style="--i:3"><i aria-hidden="true"></i><p class="mono sh">CI</p>
                 <a class="mi" href="ci.html"><b>Depot CI</b><span>Programmable CI engine. Bring your GitHub Actions workflows, run them 10× faster.</span></a>
@@ -916,7 +916,7 @@ a.tl i.tlx{font-size:11px}
       <p class="body" style="max-width:720px">Drop-in runners for GitHub Actions, on single-tenant machines with fast disks and caching up to 10x faster. Switch with a one-line change.</p>
       <div class="cta">
         <a class="btn btn-primary" href="https://depot.dev/sign-up" data-lk>Get started</a>
-        <a class="btn btn-ghost" href="https://depot.dev/docs/github-actions/overview" data-lk>Read the docs</a>
+        <a class="btn btn-ghost" href="docs-github-actions-overview.html" data-lk>Read the docs</a>
       </div>
       <p class="mono fine">No credit card required · 7-day free trial</p>
     </div>
@@ -961,7 +961,7 @@ a.tl i.tlx{font-size:11px}
         <pre aria-live="polite"></pre>
       </div>
     </div>
-    <p class="aftl"><a class="link" href="https://depot.dev/docs/github-actions/quickstart" data-lk>Quickstart</a><a class="link" href="https://depot.dev/docs/github-actions/runner-types" data-lk>Runner types</a></p>
+    <p class="aftl"><a class="link" href="docs-github-actions-quickstart.html" data-lk>Quickstart</a><a class="link" href="docs-github-actions-runner-types.html" data-lk>Runner types</a></p>
   </div>
 </section>
 
@@ -1011,7 +1011,7 @@ a.tl i.tlx{font-size:11px}
 <section id="faq">
   <div class="wrap">
     <div class="fh2"><p class="mono">The details</p><h2>Good to know.</h2>
-      <div class="fmore"><div class="fml"><a class="link" href="https://depot.dev/docs/github-actions/overview" data-lk>Read the docs</a><a class="link" href="https://discord.gg/depot" data-lk>Join Discord</a></div></div></div>
+      <div class="fmore"><div class="fml"><a class="link" href="docs-github-actions-overview.html" data-lk>Read the docs</a><a class="link" href="https://discord.gg/depot" data-lk>Join Discord</a></div></div></div>
     <div class="qa"><span class="qglow" aria-hidden="true"></span>
       <details name="faq" open><summary><span class="qn">01</span><span class="qt">How is Depot different from GitHub-hosted runners?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Each job gets a single-tenant machine wired into Depot's cache, with RAM&#8209;disk I/O on Linux and macOS 15, caching up to 10x faster, and no cache limits. GitHub still orchestrates your workflows, so nothing else changes.</p></div></details>
       <details name="faq"><summary><span class="qn">02</span><span class="qt">Do you round up to the closest minute?</span><i aria-hidden="true"></i></summary><div class="ans"><p>No. That's an annoying pricing trick from GitHub-hosted runners and others. We track by the second and bill by the minute: a 15-second job counts as a full minute on GitHub, but on Depot you'd run four of them before you're charged for one minute.</p></div></details>
@@ -1030,8 +1030,8 @@ a.tl i.tlx{font-size:11px}
   <div class="wrap">
     <div class="thead"><h2>Learn more about GitHub Actions runners</h2></div>
     <div class="res">
-      <a class="rc edge" href="https://depot.dev/docs/github-actions/quickstart" data-lk><p class="mono">Quickstart</p><code class="rcmd"><i>+</i> runs-on: depot-ubuntu-24.04</code><b>Switch your first job</b><p>Connect GitHub, then change one label in your workflow.</p><span class="link">Read the docs</span></a>
-      <a class="rc edge" href="https://depot.dev/docs/github-actions/runner-types" data-lk><p class="mono">Runner types</p><code class="rcmd"><i>+</i> runs-on: depot-ubuntu-24.04-64</code><b>Pick a runner size</b><p>Every label from 2 to 64 CPUs, with its price per minute.</p><span class="link">Read the docs</span></a>
+      <a class="rc edge" href="docs-github-actions-quickstart.html" data-lk><p class="mono">Quickstart</p><code class="rcmd"><i>+</i> runs-on: depot-ubuntu-24.04</code><b>Switch your first job</b><p>Connect GitHub, then change one label in your workflow.</p><span class="link">Read the docs</span></a>
+      <a class="rc edge" href="docs-github-actions-runner-types.html" data-lk><p class="mono">Runner types</p><code class="rcmd"><i>+</i> runs-on: depot-ubuntu-24.04-64</code><b>Pick a runner size</b><p>Every label from 2 to 64 CPUs, with its price per minute.</p><span class="link">Read the docs</span></a>
       <a class="rc edge" href="ci.html"><p class="mono">Depot CI</p><code class="rcmd"><i>$</i> depot ci run</code><b>Compare with Depot CI</b><p>Keep GitHub orchestrating, or run workflows on Depot's own engine.</p><span class="link">Explore Depot CI</span></a>
     </div>
   </div>
@@ -1075,7 +1075,7 @@ a.tl i.tlx{font-size:11px}
     <i class="fline" aria-hidden="true"></i>
     <div class="fgrid">
       <div class="fbrand"><div class="flogow"><div class="flogo" role="img" aria-label="Depot"><i></i></div></div><p class="ftag">Software delivery<br><span>built for machine scale.</span></p></div>
-      <nav aria-label="Products"><p class="mono fh">Products</p><ul><li><a href="registry.html">Depot Registry</a></li><li><a href="packages.html">Depot Packages</a></li><li><a href="code.html">Depot Code</a></li><li><a href="managed-agents.html">Managed Agents</a></li><li><a href="https://depot.dev/docs/sandboxes/overview">Sandboxes</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="customers.html">Customers</a></li><li><a href="security.html">Security</a></li><li><a href="https://depot.dev/dockerfile-explorer">Dockerfile Explorer</a></li></ul></nav>
+      <nav aria-label="Products"><p class="mono fh">Products</p><ul><li><a href="registry.html">Depot Registry</a></li><li><a href="packages.html">Depot Packages</a></li><li><a href="code.html">Depot Code</a></li><li><a href="managed-agents.html">Managed Agents</a></li><li><a href="docs-sandboxes-overview.html">Sandboxes</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="customers.html">Customers</a></li><li><a href="security.html">Security</a></li><li><a href="https://depot.dev/dockerfile-explorer">Dockerfile Explorer</a></li></ul></nav>
       <nav aria-label="Support"><p class="mono fh">Support</p><ul><li><a href="docs.html">Documentation</a></li><li><a href="help.html">Help</a></li><li><a href="https://discord.gg/depot">Discord <em>[105 online]</em></a></li><li><a href="https://status.depot.dev">System status</a></li></ul></nav>
       <nav aria-label="Company"><p class="mono fh">Company</p><ul><li><a href="about.html">About</a></li><li><a href="careers.html">Careers</a></li><li><a href="https://depot.dev/blog">Blog</a></li><li><a href="https://depot.dev/newsletter">Newsletter</a></li><li><a href="events.html">Events</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="merch.html">Merch</a></li><li><a href="https://depot.dev/about/brand-assets">Brand assets</a></li></ul></nav>
       <nav aria-label="Social media"><p class="mono fh">Social media</p><ul><li><a href="https://discord.gg/depot">Discord</a></li><li><a href="https://github.com/depot">GitHub</a></li><li><a href="https://x.com/depotdev">X</a></li><li><a href="https://www.youtube.com/@depotdev">YouTube</a></li><li><a href="https://www.linkedin.com/company/depot-technologies">LinkedIn</a></li></ul></nav>

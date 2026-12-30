@@ -769,14 +769,14 @@ a.tl i.tlx{font-size:11px}
             <div class="loop">
               <span class="rail" aria-hidden="true"><i></i></span>
               <div class="stg" style="--i:0"><i aria-hidden="true"></i><p class="mono sh">Write</p>
-                <a class="mi" href="https://depot.dev/docs/sandboxes/overview"><b>Sandboxes</b><span>Isolated machines for agents and engineers, from the Sandbox SDK.</span></a>
+                <a class="mi" href="docs-sandboxes-overview.html"><b>Sandboxes</b><span>Isolated machines for agents and engineers, from the Sandbox SDK.</span></a>
                 <a class="mi" href="managed-agents.html"><b>Managed Agents</b><span>Run Claude Code, OpenAI, Devin and Amp sessions in Depot sandboxes.</span></a>
               </div>
               <div class="stg lit" style="--i:1"><i aria-hidden="true"></i><p class="mono sh">Commit</p>
                 <a class="mi" href="code.html" aria-current="page"><b>Depot Code <em>Beta</em></b><span>Git-backed source control built for agent throughput.</span></a>
               </div>
               <div class="stg" style="--i:2"><i aria-hidden="true"></i><p class="mono sh">Review</p>
-                <a class="mi" href="https://depot.dev/docs/review-agents/overview"><b>Review Agents <em class="new">New</em></b><span>Review every change against rules you write.</span></a>
+                <a class="mi" href="docs-review-agents-overview.html"><b>Review Agents <em class="new">New</em></b><span>Review every change against rules you write.</span></a>
               </div>
               <div class="stg" style="--i:3"><i aria-hidden="true"></i><p class="mono sh">CI</p>
                 <a class="mi" href="ci.html"><b>Depot CI</b><span>Programmable CI engine. Bring your GitHub Actions workflows, run them 10× faster.</span></a>
@@ -872,7 +872,7 @@ a.tl i.tlx{font-size:11px}
 
       </div>
     </div>
-    <p class="aftl"><a class="link" href="https://depot.dev/docs/code/quickstart" data-lk>Quickstart</a><a class="link" href="https://depot.dev/docs/api/code-reference" data-lk>Code API</a></p>
+    <p class="aftl"><a class="link" href="docs-code-quickstart.html" data-lk>Quickstart</a><a class="link" href="docs-api-code-reference.html" data-lk>Code API</a></p>
   </div>
 </section>
 
@@ -933,7 +933,7 @@ a.tl i.tlx{font-size:11px}
       <h2>Push code. <span class="grey">CI starts.</span></h2>
       <p class="body">Keep source control and CI on the same infrastructure. Depot CI clones from Depot Code, with no round-trip to GitHub.</p>
       <ul class="engpts"><li><b>Push triggers</b> for mirrors and standalone repos</li><li><b>GitHub Actions syntax</b> in your workflow files<span class="ninfo" tabindex="0" aria-describedby="optip"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 7.2V11.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="4.9" r=".85" fill="currentColor"/></svg><span class="tip" role="tooltip" id="optip">Depot CI reads GitHub Actions syntax, but workflows that depend on GitHub-specific features may need small changes. The compatibility reference lists them.</span></span></li><li><b>No push needed</b> to test, straight from the terminal</li></ul>
-      <div class="oplinks"><a class="link" href="ci.html">Explore Depot CI</a><a class="link" href="https://depot.dev/docs/ci/compatibility" data-lk>See compatibility</a></div>
+      <div class="oplinks"><a class="link" href="ci.html">Explore Depot CI</a><a class="link" href="docs-ci-compatibility.html" data-lk>See compatibility</a></div>
     </div>
   </div>
 </section>
@@ -942,7 +942,7 @@ a.tl i.tlx{font-size:11px}
 <section id="faq">
   <div class="wrap">
     <div class="fh2"><p class="mono">The details</p><h2>Good to know.</h2>
-      <div class="fmore"><div class="fml"><a class="link" href="https://depot.dev/docs/code/overview" data-lk>Read the docs</a><a class="link" href="https://discord.gg/depot" data-lk>Join Discord</a></div></div></div>
+      <div class="fmore"><div class="fml"><a class="link" href="docs-code-overview.html" data-lk>Read the docs</a><a class="link" href="https://discord.gg/depot" data-lk>Join Discord</a></div></div></div>
     <div class="qa"><span class="qglow" aria-hidden="true"></span>
       <details name="faq" open><summary><span class="qn">01</span><span class="qt">Is Depot Code available today?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Yes. Depot Code is in public beta and free while in beta. It's changing quickly, with a code review UI and full API coverage on the way.</p></div></details>
       <details name="faq"><summary><span class="qn">02</span><span class="qt">Do I have to move off GitHub?</span><i aria-hidden="true"></i></summary><div class="ans"><p>No. Mirror a GitHub repository and GitHub stays the source of truth: Depot serves clones and fetches, and pushes through Depot are forwarded to GitHub. Or host a standalone repository on Depot.</p></div></details>
@@ -958,7 +958,7 @@ a.tl i.tlx{font-size:11px}
   <div class="wrap">
     <div class="thead"><h2>Learn more about Depot Code</h2></div>
     <div class="res">
-      <a class="rc edge" href="https://depot.dev/docs/code/quickstart" data-lk><p class="mono">Quickstart</p><code class="rcmd"><i>$</i> git push -u depot main</code><b>Make your first push</b><p>Create a repository, authenticate and add your remote.</p><span class="link">Read the docs</span></a>
+      <a class="rc edge" href="docs-code-quickstart.html" data-lk><p class="mono">Quickstart</p><code class="rcmd"><i>$</i> git push -u depot main</code><b>Make your first push</b><p>Create a repository, authenticate and add your remote.</p><span class="link">Read the docs</span></a>
       <a class="rc edge" href="ci.html" data-lk><p class="mono">Depot CI</p><code class="rcmd"><i>$</i> depot ci run --forge depot</code><b>Run CI on your code</b><p>Trigger workflows from Depot Code, or run them before you push.</p><span class="link">Read the docs</span></a>
       <a class="rc edge" href="https://depot.dev/blog/now-available-depot-code-beta" data-lk><p class="mono">The story</p><code class="rcmd"><i>$</i> git fetch depot<em>done</em></code><b>Why we built Git hosting</b><p>The source control bottleneck, and the infrastructure underneath it.</p><span class="link">Read the story</span></a>
     </div>
@@ -1003,7 +1003,7 @@ a.tl i.tlx{font-size:11px}
     <i class="fline" aria-hidden="true"></i>
     <div class="fgrid">
       <div class="fbrand"><div class="flogow"><div class="flogo" role="img" aria-label="Depot"><i></i></div></div><p class="ftag">Software delivery<br><span>built for machine scale.</span></p></div>
-      <nav aria-label="Products"><p class="mono fh">Products</p><ul><li><a href="registry.html">Depot Registry</a></li><li><a href="packages.html">Depot Packages</a></li><li><a href="code.html">Depot Code</a></li><li><a href="managed-agents.html">Managed Agents</a></li><li><a href="https://depot.dev/docs/sandboxes/overview">Sandboxes</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="customers.html">Customers</a></li><li><a href="security.html">Security</a></li><li><a href="https://depot.dev/dockerfile-explorer">Dockerfile Explorer</a></li></ul></nav>
+      <nav aria-label="Products"><p class="mono fh">Products</p><ul><li><a href="registry.html">Depot Registry</a></li><li><a href="packages.html">Depot Packages</a></li><li><a href="code.html">Depot Code</a></li><li><a href="managed-agents.html">Managed Agents</a></li><li><a href="docs-sandboxes-overview.html">Sandboxes</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="customers.html">Customers</a></li><li><a href="security.html">Security</a></li><li><a href="https://depot.dev/dockerfile-explorer">Dockerfile Explorer</a></li></ul></nav>
       <nav aria-label="Support"><p class="mono fh">Support</p><ul><li><a href="docs.html">Documentation</a></li><li><a href="help.html">Help</a></li><li><a href="https://discord.gg/depot">Discord <em>[105 online]</em></a></li><li><a href="https://status.depot.dev">System status</a></li></ul></nav>
       <nav aria-label="Company"><p class="mono fh">Company</p><ul><li><a href="about.html">About</a></li><li><a href="careers.html">Careers</a></li><li><a href="https://depot.dev/blog">Blog</a></li><li><a href="https://depot.dev/newsletter">Newsletter</a></li><li><a href="events.html">Events</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="merch.html">Merch</a></li><li><a href="https://depot.dev/about/brand-assets">Brand assets</a></li></ul></nav>
       <nav aria-label="Social media"><p class="mono fh">Social media</p><ul><li><a href="https://discord.gg/depot">Discord</a></li><li><a href="https://github.com/depot">GitHub</a></li><li><a href="https://x.com/depotdev">X</a></li><li><a href="https://www.youtube.com/@depotdev">YouTube</a></li><li><a href="https://www.linkedin.com/company/depot-technologies">LinkedIn</a></li></ul></nav>
