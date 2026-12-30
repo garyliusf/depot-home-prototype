@@ -24,7 +24,7 @@ window.CTAFLOW=(function(){
 
     function size(){ const h0=host.getBoundingClientRect(), a=cards.getBoundingClientRect(), b=cta.getBoundingClientRect(); let low=0; if(kind==='scan'){ const fl=document.querySelector('footer .fline'), lg=document.querySelector('footer .flogo'); if(lg&&(!fl||getComputedStyle(fl).visibility==='hidden')) low=Math.max(0,lg.getBoundingClientRect().top-b.bottom-26) }   // with no divider, the lines run on into the space above the footer
       stage.style.top=(a.top-h0.top)+'px'; stage.style.height=(b.bottom-a.top+low)+'px';
-      W=stage.clientWidth; H=b.bottom-a.top+low; D=Math.min(W>1000?1.5:2,devicePixelRatio||1); cv.width=Math.round(W*D); cv.height=Math.round(H*D); pat=null;
+      W=stage.clientWidth; H=b.bottom-a.top+low; D=kind==='tracks'?Math.min(2,devicePixelRatio||1,Math.max(1,Math.sqrt(7e6/(W*H)))):Math.min(W>1000?1.5:2,devicePixelRatio||1); cv.width=Math.round(W*D); cv.height=Math.round(H*D); pat=null;
       const L=h0.left, Y=a.top, rc=[...cards.querySelectorAll('.rc')].map(e=>e.getBoundingClientRect()), w=cards.querySelector('.wrap'), ws=getComputedStyle(w), wb=w.getBoundingClientRect(); wr={l:wb.left-L+parseFloat(ws.paddingLeft),r:wb.right-L-parseFloat(ws.paddingRight)}; ct=Math.min(...rc.map(r=>r.top))-Y; cb=Math.max(...rc.map(r=>r.bottom))-Y; cr=rc.map(r=>[r.left-L,r.right-L]);
       if(cr.length<3||cr.some(r=>Math.abs(r[0]-cr[0][0])<4&&r!==cr[0])){ const w3=(wr.r-wr.l)/3; cr=[0,1,2].map(i=>[wr.l+i*w3+3,wr.l+(i+1)*w3-3]) }   // stacked cards: share the width between the three lanes
       const lb=cards.querySelector('h2').getBoundingClientRect(); lab=[lb.left-L,lb.top-Y,Math.min(lb.width,420),lb.height];
@@ -93,20 +93,21 @@ window.CTAFLOW=(function(){
       for(let i=0;i<54;i++){ const u=(i+r())/54, o=-70+270*u, v=r(), far=Math.max(0,Math.max(-o,o-122))/80; fine.push({o,sky:r()<.1,a:(.07+.3*v*v*v)*(1-.72*cl(far)),am:3+16*cl(far),ph:r()*6.28,f:.6+.8*r()}) }
       for(const l of L) if(l.pk>.5) for(let o=-l.w/2-.5;o<l.w/2+.5;o+=.8){ const d=[]; for(let j=0;j<30;j++) d.push(.8+11*Math.pow(r(),2.2),.8+7*r()*r()); cut.push({o:l.o+o,d,v:7+14*r(),a:.3+.6*r(),ph:r()*900}) }
       return {L,bands,cre,fine,cut} })();
+    const SPK=document.createElement('canvas'); SPK.width=SPK.height=256; { const g=SPK.getContext('2d'); let q=41; const R=()=>(q=(q*16807)%2147483647)/2147483647; for(let i=0;i<9000;i++){ g.globalAlpha=.35+.65*R()*R(); g.fillStyle=R()<.3?'#c9dcff':'#f3e8ff'; const x=Math.floor(256*R()), y=Math.floor(256*R()); g.fillRect(x,y,R()<.25?2:1,1) } }
     let TP=null; DRAW.tracks=t=>{ const big=W>1000, k=big?.86:W>600?.62:.44, bw=122*k, key=[W,H,cb,ct,tx,ty].join();
       if(!TP||TP.key!==key){ /* two gentle steps down: behind the cards, along above the words, then down beside them */
         const top=ty-ry, y1=cb+Math.max(8,(top-cb-bw)*(big?.36:.4))+6*k, y0=big?ct+(cb-ct)*.3:y1, x1=big?W*.1:0, clear=tx+rx+(big?64:26)+bw, run=big?W*.4:W*.9, y2=big?H-ry*.16-bw:H+60;
         let x2=tx-rx*.6; const f=x=>{ const a=ease(x/(W*.27)), b=ease((x-x2)/run); return mix(y0,y1,big?a:1)+(y2-y1)*b }, P=[], room=big?44:16;   // the second step starts only as far right as it must for every lane to stay clear of the words
         const hits=()=>{ for(let x=tx-rx;x<=W+60;x+=8){ const d=(f(x+1)-f(x-1))/2, l=Math.hypot(1,d), X=x-d/l*128*k, Y=f(x)+128*k/l; if(X>tx-rx&&X<tx+rx+room&&Y>top-room*.4) return true } return false }; if(W<=600) x2=W*3; else while(x2<W&&hits()) x2+=8;   // phones have no room beside the words: the lanes run level between the cards and the headline
         for(let x=-60;x<=W+60;x+=big?12:7){ const d=(f(x+1)-f(x-1))/2, l=Math.hypot(1,d); P.push([x,f(x),-d/l,1/l]) } TP={key,P} }
-      const P=TP.P, sway=P.map(q=>(big?5:2.5)*Math.sin(q[0]*.0042-t*.32)+(big?3:1.5)*Math.sin(q[0]*.0091+t*.21)), path=(o,fn)=>{ const g=new Path2D(); for(let i=0;i<P.length;i++){ const q=P[i], d=o*k+sway[i]+(fn?fn(q[0]):0); g[i?'lineTo':'moveTo'](q[0]+q[2]*d,q[1]+q[3]*d) } return g }, ga=c.globalAlpha, V='rgb(160,51,255)', SK='rgb(0,170,255)', PK='rgb(206,140,255)', PL='rgb(238,228,255)';
+      const P=TP.P, sway=P.map(q=>(big?5:2.5)*Math.sin(q[0]*.0042-t*.32)+(big?3:1.5)*Math.sin(q[0]*.0091+t*.21)), path=(o,fn)=>{ const g=new Path2D(); for(let i=0;i<P.length;i++){ const q=P[i], d=o*k+sway[i]+(fn?fn(q[0]):0); g[i?'lineTo':'moveTo'](q[0]+q[2]*d,q[1]+q[3]*d) } return g }, ga=c.globalAlpha, V='rgb(160,51,255)', SK='rgb(0,170,255)', PL='rgb(238,228,255)';
       c.save(); c.globalCompositeOperation='lighter'; c.lineJoin='round';
       const br=opt.bright; for(const F of TRK.fine){ c.strokeStyle=F.sky?SK:V; c.lineWidth=.8; c.globalAlpha=cl(F.a*br*(.8+.2*Math.sin(t*.35+F.ph))); c.stroke(path(F.o,x=>F.am*k*Math.sin(x*.0055*F.f+t*.3*F.f+F.ph))) }
-      for(const B of TRK.bands){ c.strokeStyle=B.sky?SK:B.pk?PK:V; c.lineWidth=B.w*k; c.globalAlpha=cl(B.a*1.5*br*(.86+.14*Math.sin(B.ph-t*.3))); c.stroke(path(B.o)) }
-      c.strokeStyle=PL; c.lineWidth=.8*Math.max(.7,k); for(const C of TRK.cre){ c.globalAlpha=cl(C.a*1.1*br); c.stroke(path(C.o)) }
+      for(const B of TRK.bands){ c.strokeStyle=B.sky?SK:V; c.lineWidth=B.w*k; c.globalAlpha=cl(B.a*2.1*br*(.86+.14*Math.sin(B.ph-t*.3))); c.stroke(path(B.o)) }
+      c.strokeStyle=PL; c.lineWidth=.8*Math.max(.7,k); for(const C of TRK.cre){ c.globalAlpha=cl(C.a*.5*br); c.stroke(path(C.o)) }
       /* now and then a soft light runs down one track */
       for(const [o,w,sky,d] of [[0,13,0,0],[22,11,1,2.3],[88,12,0,4.6]]){ const u=((t+d)%7.5)/4.2; if(u>1) continue; const sx=-160+(W+320)*u, a=.75*Math.sin(Math.PI*u), g=c.createLinearGradient(sx-150,0,sx+150,0), K=sky?'150,215,255':'244,205,255'; g.addColorStop(0,`rgba(${K},0)`); g.addColorStop(.5,`rgba(${K},${a})`); g.addColorStop(1,`rgba(${K},0)`); c.strokeStyle=g; c.lineWidth=w*k; c.globalAlpha=1; c.stroke(path(o)) }
-      c.globalCompositeOperation='destination-out'; c.strokeStyle='#000'; c.lineWidth=.85; for(const G of TRK.cut){ c.setLineDash(G.d); c.lineDashOffset=G.ph-t*G.v; c.globalAlpha=G.a*.62; c.stroke(path(G.o)) } c.setLineDash([]);
+      c.globalCompositeOperation='destination-out'; c.strokeStyle='#000'; c.lineWidth=.85; for(const G of TRK.cut){ c.setLineDash(G.d2||(G.d2=G.d.map((v,i)=>i%2?v*2.2+3:v*4.5+6))); c.lineDashOffset=G.ph-t*G.v*2.2; c.globalAlpha=G.a*.2; c.stroke(path(G.o)) } c.setLineDash([]);
       c.globalCompositeOperation='destination-in'; c.globalAlpha=1; const m=c.createLinearGradient(0,0,W,0), e=still||hold?2:ease(age/2.8)*1.25; m.addColorStop(0,'rgba(0,0,0,0)'); m.addColorStop(.1,'#000'); m.addColorStop(.9,'#000'); m.addColorStop(1,'rgba(0,0,0,0)'); c.fillStyle=m; c.fillRect(0,0,W,H);
       if(e<1.2){ const r=c.createLinearGradient(W*(e-.2),0,W*e,0); r.addColorStop(0,'#000'); r.addColorStop(1,'rgba(0,0,0,0)'); c.fillStyle=r; c.fillRect(0,0,W,H) } c.restore(); pocket(1.0,1.0,.7); c.globalAlpha=ga };
 
@@ -138,6 +139,7 @@ window.CTAFLOW=(function(){
     function draw(now){ if(!W) return; const t=still?4:hold?+hold:clock; if(now-gT>90){ gT=now; gx=Math.random()*128; gy=Math.random()*128 }
       c.setTransform(1,0,0,1,0,0); c.globalCompositeOperation='source-over'; c.globalAlpha=1; c.clearRect(0,0,cv.width,cv.height); c.setTransform(D,0,0,D,0,0); c.globalAlpha=still||hold?1:ease(age/1.2); DRAW[kind](t+3); c.globalAlpha=1;
       c.save(); c.globalCompositeOperation='destination-out'; c.filter='blur(14px)'; c.fillStyle='rgba(0,0,0,.92)'; c.fillRect(lab[0]-14,lab[1]-8,lab[2]+28,lab[3]+16); c.restore();
+      if(kind==='tracks'){ c.save(); c.setTransform(1,0,0,1,-Math.floor(gx*2),-Math.floor(gy*2)); c.globalCompositeOperation='source-atop'; c.globalAlpha=.85; c.fillStyle=pat||(pat=c.createPattern(SPK,'repeat')); c.fillRect(0,0,cv.width+256,cv.height+256); c.restore(); return }   // the home hero's fill: solid colour with fine bright specks, one or two screen pixels each
       c.save(); c.translate(-gx,-gy); c.globalCompositeOperation='source-atop'; c.globalAlpha=.4; c.fillStyle=pat||(pat=c.createPattern(grain,'repeat')); c.fillRect(0,0,W+128,H+128); c.restore() }
     const frame=now=>{ raf=0; if(!vis) return; raf=requestAnimationFrame(frame); if(now-last<30) return; const dt=Math.min(.1,(now-last)/1000); last=now; age+=dt; clock+=dt*opt.speed; draw(now) };
     redraw=()=>{ size(); draw(0) };
