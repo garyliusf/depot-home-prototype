@@ -1,7 +1,8 @@
 /* Cache page hero object, kept in its own file so the hero can be worked on apart from the rest of cache.html (which Home 1's build generates).
    cache.html only holds <div id="cachehero" class="cicube portal"> and the <script src> that loads this.
    The renderer below is the CI page's Script renderer (the cheetah's), printing the home page's cube. */
-(function(){ const st=document.createElement('style'); st.textContent=`#cachehero .pstage{position:absolute;inset:-170px -70px -90px -120px;pointer-events:none}
+(function(){ const st=document.createElement('style'); st.textContent=`@media(max-width:980px){.cihero{overflow-x:clip}}   /* phones: trim the graphic at the screen edge, so the page cannot slide sideways */
+#cachehero .pstage{position:absolute;inset:-170px -70px -90px -120px;pointer-events:none}
 #cachehero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #cachehero .chcap{position:absolute;left:0;right:0;top:0;display:flex;justify-content:flex-end;gap:14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin:0}
 #cachehero .chcap b{font-weight:400;color:var(--body);transition:color .3s}

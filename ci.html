@@ -12,6 +12,7 @@
 #mega-resources>.wrap{padding-bottom:40px}
 @media(max-width:900px){.rloop{grid-template-columns:1fr}.rloop .stg+.stg{border-left:0}}
 @media(prefers-reduced-motion:reduce){.rloop .rail i{transition:none!important;animation:none!important}}
+@media(max-width:860px){.dkbr{display:none}}
 </style>
 
 <meta charset="utf-8">
@@ -227,6 +228,7 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 .cihero p.body{font-size:clamp(18px,1.5vw,22px);margin:32px 0 36px;max-width:30em}   /* same as the home hero */   /* the home hero's rhythm: a tight heading, then 32-36px to what follows */
 /* hero visual: the Script cube from the home page, turning its layers */
 .cicube{position:relative;align-self:stretch;min-height:440px}
+@media(max-width:980px){.cihero{overflow-x:clip}}   /* phones: trim the graphic at the screen edge, so the page cannot slide sideways */
 .cicube .advstage{position:absolute;inset:-90px -70px -90px -170px}   /* a big stage, spilling past the column, so the cheetah runs large */
 .cicube canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media(max-width:960px){.cihero .wrap{grid-template-columns:minmax(0,1fr)}}
@@ -672,7 +674,7 @@ a.tl i.tlx{font-size:11px}
     <div>
       <p class="pname mono">Depot CI</p>
       <h1><span class="nw">Fast CI.</span> <span class="grey nw">Before you commit.</span></h1>
-      <p class="body" style="max-width:720px">Bring your existing GitHub Actions workflows to Depot, then<br>test uncommitted changes from the terminal or an agent.</p>
+      <p class="body" style="max-width:720px">Bring your existing GitHub Actions workflows to Depot, then<br class="dkbr"> test uncommitted changes from the terminal or an agent.</p>
       <div class="cta">
         <a class="btn btn-primary" href="https://depot.dev/start" data-lk>Get started</a>
       </div>

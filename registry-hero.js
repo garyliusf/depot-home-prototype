@@ -5,7 +5,8 @@
    registry.html only holds <div id="reghero" class="cicube portal"> and the <script src> that loads this.
    The previous hero (a stack of layer plates) is saved as registry-hero-layers.js. */
 (function(){
-  const st=document.createElement('style'); st.textContent=`#reghero .pstage{position:absolute;inset:-140px -70px -110px -120px;pointer-events:none}
+  const st=document.createElement('style'); st.textContent=`@media(max-width:980px){.cihero{overflow-x:clip}}   /* phones: trim the graphic at the screen edge, so the page cannot slide sideways */
+#reghero .pstage{position:absolute;inset:-140px -70px -110px -120px;pointer-events:none}
 #reghero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}`; document.head.appendChild(st);
   const sec=document.querySelector('#reghero'); if(!sec) return;
   const cv=sec.querySelector('canvas'), ctx=cv.getContext('2d'), still=matchMedia('(prefers-reduced-motion: reduce)').matches;

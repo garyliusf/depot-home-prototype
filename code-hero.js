@@ -5,6 +5,7 @@
    code.html holds <div id="codehero" class="cicube portal"> and the <script src> that loads this; the old push-traffic panel is hidden here. */
 (function(){
   const st=document.createElement('style'); st.textContent=`.cihero .ptraffic{display:none}
+@media(max-width:980px){.cihero{overflow-x:clip}}   /* phones: trim the graphic at the screen edge, so the page cannot slide sideways */
 #codehero .pstage{position:absolute;inset:-140px -70px -110px -120px;pointer-events:none}
 #codehero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}`; document.head.appendChild(st);
   const sec=document.querySelector('#codehero'); if(!sec) return;
