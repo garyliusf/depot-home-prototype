@@ -979,7 +979,7 @@ a.tl i.tlx{font-size:11px}
 <span class="o">    steps:</span>
 <span class="o">      - uses: actions/checkout@v4</span>
 <span class="o">      - run: turbo run build</span>
-<span class="cm"># Turborepo, Nx, Bazel, Go and Pants come pre-configured</span>
+<span class="cm"># Every supported tool comes pre-configured</span>
 <span class="cm"># for Depot Cache on this runner</span>
 <span class="o"> </span>
 <span class="o">$ turbo run build</span>
@@ -1016,7 +1016,7 @@ a.tl i.tlx{font-size:11px}
   <div class="wrap">
     <div class="sh2">
       <h2>One endpoint. <span class="grey">One token.</span></h2>
-      <p class="body">Point your build tool at cache.depot.dev with a Depot token. On Depot runners, most tools are set up for you.</p>
+      <p class="body">Point your build tool at cache.depot.dev with a Depot token. On Depot runners, every supported tool is set up for you.</p>
     </div>
     <div class="cli">
       <ul class="cmds" role="tablist" aria-label="Build tools">
@@ -1049,7 +1049,7 @@ a.tl i.tlx{font-size:11px}
       <details name="faq" open><summary><span class="qn">01</span><span class="qt">Which build tools work with Depot Cache?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Bazel, Go, Gradle, Turborepo, Nx, sccache, Pants, moonrepo and Maven. Xcode 26 compilation caching also works on Depot's macOS runners.</p></div></details>
       <details name="faq"><summary><span class="qn">02</span><span class="qt">Do I need Depot&#39;s runners to use it?</span><i aria-hidden="true"></i></summary><div class="ans"><p>No. Depot Cache works from your laptop and from any CI provider with a Depot token. On Depot's GitHub Actions runners, supported tools are pre-configured, and an organization setting turns that off.</p></div></details>
       <details name="faq"><summary><span class="qn">03</span><span class="qt">How long are cache entries kept?</span><i aria-hidden="true"></i></summary><div class="ans"><p>14 days by default, with no size limit. You can choose 7, 14 or 30 days, and cap the total size from 25 GB up to 500 GB.</p></div></details>
-      <details name="faq"><summary><span class="qn">04</span><span class="qt">How is Depot Cache billed?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Each plan includes a block of storage: 25 GB on Developer and 250 GB on Startup. Storage beyond that is $0.20 per GB per month, measured from hourly snapshots.</p></div></details>
+      <details name="faq"><summary><span class="qn">04</span><span class="qt">How is Depot Cache billed?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Each plan includes a block of storage: 25 GB on Developer and 250 GB on Startup, shared with Depot Registry and Depot Packages. Storage beyond that is $0.20 per GB per month, measured from hourly snapshots.</p></div></details>
       <details name="faq"><summary><span class="qn">05</span><span class="qt">Does it work inside Docker builds?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Yes, but credentials aren't passed into a container build automatically. Pass your Depot token as a build secret, for example --secret id=DEPOT_TOKEN,env=DEPOT_TOKEN.</p></div></details>
       <details name="faq"><summary><span class="qn">06</span><span class="qt">Can I use Xcode caching on my own Mac?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Not yet. Xcode compilation caching runs on Depot's macOS runners, with no configuration. For local workstations, reach out to support.</p></div></details>
     </div>
@@ -1063,7 +1063,7 @@ a.tl i.tlx{font-size:11px}
     <div class="res">
       <a class="rc edge" href="https://depot.dev/docs/cache/overview" data-lk><p class="mono">Quickstart</p><code class="rcmd"><i>+</i> build --remote_cache=https://cache.depot.dev</code><b>Connect your first build</b><p>Create a token, set the endpoint, and run your next build against the cache.</p><span class="link">Read the guide</span></a>
       <a class="rc edge" href="https://depot.dev/docs/cache/overview" data-lk><p class="mono">Retention</p><code class="rcmd"><i>#</i> 7 · 14 · 30 days</code><b>Set retention policies</b><p>Choose how long entries are kept and cap the total size for your organization.</p><span class="link">Read the guide</span></a>
-      <a class="rc edge" href="actions.html"><p class="mono">GitHub Actions runners</p><code class="rcmd"><i>+</i> runs-on: depot-ubuntu-24.04</code><b>Get the cache for free</b><p>Depot runners connect supported tools to Depot Cache automatically.</p><span class="link">Explore runners</span></a>
+      <a class="rc edge" href="actions.html"><p class="mono">GitHub Actions runners</p><code class="rcmd"><i>+</i> runs-on: depot-ubuntu-24.04</code><b>Get the cache automatically</b><p>Depot runners connect every supported tool to Depot Cache for you.</p><span class="link">Explore runners</span></a>
     </div>
   </div>
 </section>

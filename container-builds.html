@@ -918,7 +918,7 @@ a.tl i.tlx{font-size:11px}
     <div class="txt">
       <h2>Your Dockerfile. <span class="grey">A faster builder.</span></h2>
       <p class="body">Depot runs an optimized BuildKit on its own builders, with your layer cache kept right beside them.</p>
-      <ul class="engpts"><li><b>Trigger builds</b> from the CLI, Docker, any CI or the API</li><li><b>Builders start on demand</b> for each build</li><li><b>One cache</b> shared by the whole project</li></ul>
+      <ul class="engpts"><li><b>Trigger builds</b> from the CLI, Docker, any CI or the API</li><li><b>Builders start on demand</b> for each architecture</li><li><b>One cache</b> shared by the whole project</li></ul>
       <a class="link" href="https://depot.dev/docs/container-builds/overview" data-lk>See how it works</a>
     </div>
     <div class="dia" role="img" aria-label="Four ways in: the Depot CLI, Docker, any CI provider and the Build API, all feeding Depot builders, which run on ephemeral machines with a persistent NVMe cache">
@@ -996,7 +996,7 @@ a.tl i.tlx{font-size:11px}
     <div class="res">
       <a class="rc edge" href="https://depot.dev/docs/container-builds/quickstart" data-lk><p class="mono">Quickstart</p><code class="rcmd"><i>$</i> depot build -t acme/api .</code><b>Run your first build</b><p>Install the CLI, create a project and build in minutes.</p><span class="link">Read the docs</span></a>
       <a class="rc edge" href="https://depot.dev/docs/container-builds/how-to-guides/arm-containers" data-lk><p class="mono">Multi-platform</p><code class="rcmd"><i>$</i> depot build --platform linux/arm64 .</code><b>Build for Intel and Arm</b><p>Native Intel and Arm builders, with no QEMU emulation.</p><span class="link">Read the Arm guide</span></a>
-      <a class="rc edge" href="registry.html" data-lk><p class="mono">Depot Registry</p><code class="rcmd"><i>$</i> depot pull 7f3c2a</code><b>Pull a saved build</b><p>Save an image with the build, then pull it by ID or tag.</p><span class="link">Read the registry docs</span></a>
+      <a class="rc edge" href="registry.html" data-lk><p class="mono">Depot Registry</p><code class="rcmd"><i>$</i> depot pull --project &lt;id&gt; 7f3c2a</code><b>Pull a saved build</b><p>Save an image with the build, then pull it by ID or tag.</p><span class="link">Read the registry docs</span></a>
     </div>
   </div>
 </section>

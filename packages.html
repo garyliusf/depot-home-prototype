@@ -991,6 +991,7 @@ a.tl i.tlx{font-size:11px}
 #mega-resources>.wrap{padding-bottom:40px}
 @media(max-width:900px){.rloop{grid-template-columns:1fr}.rloop .stg+.stg{border-left:0}}
 @media(prefers-reduced-motion:reduce){.rloop .rail i{transition:none!important;animation:none!important}}
+@media(max-width:860px){.dkbr{display:none}}
 </style>
 </head>
 <body>
@@ -1129,7 +1130,7 @@ a.tl i.tlx{font-size:11px}
   <div class="wrap">
     <div class="sh2">
       <h2><span class="nw">npm goes down.</span> <span class="grey nw">Your builds don’t.</span></h2>
-      <p class="body">Everything Depot has cached keeps installing while an upstream registry is unavailable. Only packages you’ve never installed still need it.</p>
+      <p class="body">Everything Depot has cached keeps installing while an upstream registry<br class="dkbr"> is unavailable. Only uncached files still need it.</p>
     </div>
     <div class="otg">
       <div class="otracks">
@@ -1788,7 +1789,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
    Cached = fetched from the upstream once, now stored in Depot; Cache hit = already stored; Private = your own package */
 (function(){ const box=document.querySelector('.preq'); if(!box) return;
   const list=box.querySelector('.pq-rows'), still=matchMedia('(prefers-reduced-motion: reduce)').matches, N=8, H=38;
-  const R=[['npm','react','19.2.0','hit'],['PyPI','requests','2.32.3','hit'],['npm','@acme/ui','2.4.0','priv'],['Cargo','serde','1.0.217','hit'],['Maven','com.google.guava:guava','33.4.0-jre','new'],['Debian','curl','7.88.1','hit'],['Helm','ingress-nginx','4.12.0','hit'],['NuGet','Newtonsoft.Json','13.0.3','new'],['PyPI','acme-auth','1.3.0','priv'],['RubyGems','rails','8.0.1','hit'],['Terraform','hashicorp/aws','5.82.0','hit'],['Alpine','musl','1.2.5','hit'],['Composer','laravel/framework','11.38.2','new'],['RPM','openssl','3.2.2','hit'],['Conda','numpy','2.2.1','hit']];
+  const R=[['npm','react','19.2.0','hit'],['PyPI','requests','2.32.3','hit'],['npm','@acme/ui','2.4.0','priv'],['Cargo','serde','1.0.230','hit'],['Maven','com.google.guava:guava','33.4.0-jre','new'],['Debian','curl','7.88.1','hit'],['Helm','ingress-nginx','4.12.0','hit'],['NuGet','Newtonsoft.Json','13.0.3','new'],['PyPI','acme-auth','1.3.0','priv'],['RubyGems','rails','8.0.1','hit'],['Terraform','hashicorp/aws','5.82.0','hit'],['Alpine','musl','1.2.5','hit'],['Composer','laravel/framework','11.38.2','new'],['RPM','openssl','3.2.2','hit'],['Conda','numpy','2.2.1','hit']];
   const L={hit:'Cache hit',new:'Cached',priv:'Private'};
   const row=(r,wait)=>{ const d=document.createElement('div'); d.className='pq-r '+(wait?'wait':r[3]); d.innerHTML='<span class="pq-f">'+r[0]+'</span><span class="pq-p">'+r[1]+'<i>'+r[2]+'</i></span><b class="pq-s">'+(wait?'Fetching':L[r[3]])+'</b>'; return d };
   for(let k=0;k<N+1;k++) list.prepend(row(R[k],false));
@@ -1866,7 +1867,7 @@ function pkgTerm(id,S,F,first,onShow){ const sec=document.getElementById(id); if
     npm:[['cm','# log in once, then point npm at your team repository'],['c','depot login'],['c','depot packages configure npm --org '+O+' --repository team'],['c','npm install lodash'],['o','added 1 package in 640ms'],['ok','found 0 vulnerabilities'],['cm','# pnpm, Yarn Classic or Bun: swap npm for your client']],
     python:[['cm','# pyproject.toml'],['y','[[tool.uv.index]]'],['y','name = "depot"'],['y','url = "'+P+'/pypi/team/simple/"'],['y','default = true'],['c','export UV_INDEX_DEPOT_USERNAME=__token__'],['c','export UV_INDEX_DEPOT_PASSWORD="$DEPOT_TOKEN"'],['c','uv sync'],['o','Resolved 24 packages in 312ms'],['ok','Installed 24 packages in 41ms']],
     cargo:[['cm','# Cargo 1.79+: routes crates.io through Depot'],['c','depot packages configure cargo --org '+O+' --repository crates-io'],['c','cargo add serde'],['o','    Updating `depot` index'],['o','      Adding serde v1.0.230 to dependencies'],['c','cargo build'],['ok','    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.12s']],
-    apt:[['cm','# writes the apt source and credentials for you'],['c','depot packages configure apt --org '+O+' --repository debian --suite bookworm'],['c','sudo apt-get update'],['o','Get:1 '+P+'/debian/debian bookworm InRelease [151 kB]'],['c','sudo apt-get install -y curl'],['ok','Setting up curl (7.88.1-10+deb12u8) ...']]
+    apt:[['cm','# writes the apt source and credentials for you'],['c','depot packages configure apt --org '+O+' --repository debian --suite bookworm'],['c','sudo apt-get update'],['o','Get:1 '+P+'/debian/debian bookworm InRelease [151 kB]'],['c','sudo apt-get install -y curl'],['ok','Setting up curl (7.88.1-10+deb12u15) ...']]
   },{npm:'~/acme/web',python:'~/acme/api',cargo:'~/acme/engine',apt:'~/acme/infra'},'npm');
   const flow=document.querySelector('#publish .pflow');
   if(flow){ const ft=flow.closest('footer'), ln=document.createElement('i'); ln.className='pfline'; ln.setAttribute('aria-hidden','true'); ft.appendChild(ln);
