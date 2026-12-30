@@ -1048,7 +1048,7 @@ a.tl i.tlx{font-size:11px}
     </ul>
     <div class="right">
       <a href="https://depot.dev/sign-in">Log in</a>
-      <a class="btn btn-ghost" href="https://depot.dev/sign-up">Get started</a>
+      <a class="btn btn-primary" href="https://depot.dev/sign-up">Get started</a>
     </div>
   </div>
 </nav>
@@ -2157,6 +2157,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
+<script src="phone-menu.js"></script>
 <script>
 (function(){
 /* ---------- the maths (matches depot.dev/pricing/calculator) ----------
@@ -2306,6 +2307,5 @@ $$('.lgrid').forEach(g=>{ const l=document.createElement('i'); l.className='lglo
   g.addEventListener('pointerleave',()=>l.classList.remove('on')); });
 })();
 </script>
-<script src="phone-menu.js"></script>
 </body>
 </html>

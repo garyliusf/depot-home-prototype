@@ -1048,7 +1048,7 @@ a.tl i.tlx{font-size:11px}
     </ul>
     <div class="right">
       <a href="https://depot.dev/sign-in">Log in</a>
-      <a class="btn btn-ghost" href="https://depot.dev/sign-up">Get started</a>
+      <a class="btn btn-primary" href="https://depot.dev/sign-up">Get started</a>
     </div>
   </div>
 </nav>
@@ -1971,6 +1971,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
+<script src="phone-menu.js"></script>
 <script>
 /* contents: one light glides along the rail to the hovered item, and settles on the section you're reading */
 (()=>{ const ul=document.querySelector('.story .toc ul'); if(!ul) return; const L=[...ul.querySelectorAll('a')];
@@ -1983,6 +1984,5 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   ul.addEventListener('pointerleave',()=>{ hov=null; show() });
   addEventListener('scroll',spy,{passive:true}); addEventListener('resize',show); spy(); show(); })();
 </script>
-<script src="phone-menu.js"></script>
 </body>
 </html>
