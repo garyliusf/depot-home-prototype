@@ -1077,7 +1077,7 @@ a.tl i.tlx{font-size:11px}
   <a class="bf" href="blog-introducing-network-policies.html">
     <img class="bfi" src="https://depot.dev/images/banner/network-policies.webp" width="1506" height="848" alt="">
     <span class="bft"><span class="mono bk"><b>Latest</b>17 Dec 2026<span>product</span></span>
-      <span class="bh" role="heading" aria-level="2">Introducing network policies for CI, container builds, and agents</span><span class="bl">Network policies control outbound access from CI jobs, container builds, and agents. Keep workloads connected to required services while blocking untrusted destinations.</span><span class="au"><span class="av"><img src="blog-images/authors/jacob.webp" width="36" height="36" alt=""><img src="blog-images/authors/jacob-v.webp" width="36" height="36" alt=""></span><span>Jacob Gillespie<i>CTO &amp; Co-founder of Depot</i></span></span></span>
+      <span class="bh" role="heading" aria-level="2">Introducing network policies for CI, container builds, and agents</span><span class="bl">Network policies control outbound access from CI jobs, container builds, and agents. Keep workloads connected to required services while blocking untrusted destinations.</span><span class="au"><span class="av"><img src="blog-images/authors/jacob.webp?v=2" width="36" height="36" alt=""><img src="blog-images/authors/jacob-v.webp?v=2" width="36" height="36" alt=""></span><span>Jacob Gillespie<i>CTO &amp; Co-founder of Depot</i></span></span></span>
   </a>
 </div></section>
 
@@ -1830,16 +1830,18 @@ mark{background:none;color:var(--ink);box-shadow:inset 0 -2px 0 rgba(160,51,255,
 /* author pictures, as on the Company page: grey with scan lines, turning violet with the light */
 .av{position:relative;display:block;flex:none;overflow:hidden}
 .av img+img{position:absolute;inset:0;opacity:0;transition:opacity .3s ease}
-.av::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 2px,rgba(9,6,18,.5) 2px 3px)}
+.av::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 2px,rgba(9,6,18,.16) 2px 3px)}
 :is(.pc,.pr2,.bf):is(:hover,:focus-visible) .av img+img{opacity:1}
 @media (prefers-reduced-motion:reduce){.av img+img{transition:none}}
-.av img{filter:brightness(1.3)}
+
 /* three cards across */
 @media (min-width:901px){.bin{grid-template-columns:repeat(3,minmax(0,1fr))}.pc>img{aspect-ratio:2/1}.pc .in{padding:22px 22px 24px}.pc h3{font-size:21px;line-height:1.25}.pc .bl{font-size:15px;-webkit-line-clamp:3}}
 /* label over the older posts */
 .pmh{grid-column:1/-1;margin:40px 0 -4px;font-size:12px;font-weight:400;line-height:1;color:var(--ink);transition:opacity .35s ease}.pmh.fade{opacity:0}
 @media (max-width:900px){.pmh{margin:28px 0 4px}}
 .blist .rows:not(.sw)::before{transition:none}   /* once wiped, the lines are gone at once: fading them out flashed the whole pattern behind the see-through cards */
+/* author pictures large enough to recognise a face */
+:is(.pc,.pr2) .av,:is(.pc,.pr2) .av img{width:32px;height:32px}:is(.pc,.pr2) .au{gap:12px}
 </style>
 <script>
 /* Command tabs rotate on their own, so every tab's terminal gets played: a thin line along the tab's bottom edge fills while the terminal types, then for a short read,
@@ -2054,7 +2056,7 @@ mark{background:none;color:var(--ink);box-shadow:inset 0 -2px 0 rgba(160,51,255,
   const toks=()=>term.split(/\s+/).filter(Boolean).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
   const mark=t=>{ if(!term) return esc(t); const R=new RegExp('(^|[^A-Za-z0-9])('+toks().join('|')+')','gi'); let o='',i=0,m; while((m=R.exec(t))){ const a=m.index+m[1].length; o+=esc(t.slice(i,a))+'<mark>'+esc(m[2])+'</mark>'; i=a+m[2].length } return o+esc(t.slice(i)) };
   const list=()=>{ const R=toks().map(w=>new RegExp('(^|[^a-z0-9])'+w,'i')); return P.filter((p,i)=>(cat==='all'?(term||i>0):p[4]===cat)&&R.every(r=>r.test(p[1]+' '+p[2]+' '+p[5].map(a=>A[a]).join(' ')))) };
-  const au=p=>'<span class="aus">'+p[5].map(a=>'<span class="au"><span class="av"><img src="blog-images/authors/'+a+'.webp" width="24" height="24" alt="" loading="lazy"><img src="blog-images/authors/'+a+'-v.webp" width="24" height="24" alt="" loading="lazy"></span><span>'+mark(A[a])+'</span></span>').join('')+'</span>';
+  const au=p=>'<span class="aus">'+p[5].map(a=>'<span class="au"><span class="av"><img src="blog-images/authors/'+a+'.webp?v=2" width="24" height="24" alt="" loading="lazy"><img src="blog-images/authors/'+a+'-v.webp?v=2" width="24" height="24" alt="" loading="lazy"></span><span>'+mark(A[a])+'</span></span>').join('')+'</span>';
   const card=(p,i)=>'<a class="pc fade" href="'+L(p[0])+'"><img src="'+p[6]+'" width="1280" height="488" alt=""'+(i>1?' loading="lazy"':'')+'><span class="in"><span class="mono bk">'+nice(p[3])+'<span>'+p[4]+'</span></span><h3>'+mark(p[1])+'</h3><span class="bl">'+mark(p[2])+'</span>'+au(p)+'</span></a>';
   const row=p=>'<a class="pr2 fade" href="'+L(p[0])+'"><span class="mono d">'+nice(p[3])+'</span><h3>'+mark(p[1])+(term&&mark(p[1])===esc(p[1])?'<span class="why">'+mark(p[2])+'</span>':'')+'</h3><span class="mono c">'+p[4]+'</span>'+au(p)+'<svg class="arr" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>';
   const render=()=>{ const S=list(), cards=term?0:CARDS; const V=S.slice(0,limit), R=V.slice(cards); bin.innerHTML=V.slice(0,cards).map(card).join('')+(R.length&&cards?'<h2 class="mono pmh fade">More posts</h2>':'')+(R.length?'<div class="prows">'+R.map(row).join('')+'</div>':''); const left=S.length-limit; mw.hidden=left<=0; mb.textContent='Show '+Math.min(STEP,left)+' more \u00b7 '+left+' left';
