@@ -372,6 +372,7 @@ canvas.fold{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% + 140
 .logos svg{display:block;width:auto;max-width:150px}
 @keyframes marq{to{transform:translateX(-50%)}}
 /* The logo train arrives after a beat: it waits 0.4s once in view, then glides in from the right */
+.logos,section.hero{overflow-x:clip}   /* the strip waits 120px to the right before it slides in, and hidden hero labels sit past the edge; without this, phones and tablets can scroll sideways */
 .logos.arm .marq{opacity:0;transform:translate3d(120px,0,0)}
 .logos.arm.in .marq{opacity:1;transform:none;transition:opacity .9s .4s ease,transform 1.4s .4s cubic-bezier(.16,.84,.3,1)}
 @media(max-width:860px){.logos .wrap{grid-template-columns:1fr}.marq ul{gap:44px;padding-right:44px}}
@@ -652,7 +653,7 @@ footer nav li a:hover::before,footer nav li a:focus-visible::before{opacity:1;tr
 @media(prefers-reduced-motion:reduce){.rails .pulse{display:none}.rails .draw,.rails .stops,.rails .stops>g,.hero h1 .grey{animation:none;stroke-dashoffset:0;opacity:1}html{scroll-behavior:auto}}
 
 /* Temporary: violet picker for review. Remove before handoff. */
-.pick{position:fixed;right:16px;bottom:16px;z-index:50;display:grid;gap:0;padding:2px 12px;width:356px;box-sizing:border-box;overflow-x:hidden;max-height:calc(100vh - 32px);overflow:auto;background:#111;border:1px solid #2c2c31;border-radius:8px}
+.pick{position:fixed;right:16px;bottom:16px;z-index:50;display:grid;gap:0;padding:2px 12px;width:min(356px,calc(100vw - 32px));box-sizing:border-box;overflow-x:hidden;max-height:calc(100vh - 32px);overflow:auto;background:#111;border:1px solid #2c2c31;border-radius:8px}
 .pick details+details{border-top:1px solid #232327}
 .pick .pickbar{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;margin:0 -12px;padding:7px 8px 7px 12px;background:#111;border-bottom:1px solid #232327;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);cursor:grab;user-select:none;touch-action:none}   /* drag the panel by this bar */
 .pick.drag .pickbar{cursor:grabbing}
@@ -1275,6 +1276,10 @@ body.hero-exp .whyturn .wmw{filter:none!important}
 .flogow:has(.live){filter:drop-shadow(-1.5px 0 0 rgba(255,70,110,.6)) drop-shadow(1.5px 0 0 rgba(90,214,245,.6));transition:none}
 body.hero-exp .flogo i{background-color:#6f8bff!important;background-image:var(--grain),var(--streak),linear-gradient(90deg,var(--violet),var(--blue))!important;background-size:180px 180px,320px 320px,100% 100%!important;background-repeat:repeat!important;animation:vstatic .5s steps(1,end) infinite paused!important}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){body.hero-exp .flogo:hover i{animation-play-state:running!important}}
+
+/* customer tabs: the active one glows from its line, like the other tabs */
+.cstab[aria-selected="true"]::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.2;background-color:#a033ff;background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask-image:linear-gradient(0deg,#000,rgba(0,0,0,.25) 45%,transparent 90%);mask-image:linear-gradient(0deg,#000,rgba(0,0,0,.25) 45%,transparent 90%)}
+@media (prefers-reduced-motion:reduce){.cstab[aria-selected="true"]::before{animation:none}}
 </style>
 </head>
 <body>

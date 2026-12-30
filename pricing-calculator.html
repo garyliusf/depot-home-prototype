@@ -1924,6 +1924,41 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 .opts.two:not(:has(.on)) .who[data-w="team"]::after{opacity:.4;animation:vstatic .5s steps(1,end) infinite,whohint 2.8s ease-in-out infinite}
 @keyframes whohint{0%,100%{filter:brightness(.7)}50%{filter:brightness(1.3)}}
 @media (prefers-reduced-motion:reduce){.opts.two:not(:has(.on)) .who[data-w="team"]::before,.opts.two:not(:has(.on)) .who[data-w="team"]::after{animation:none}}
+
+/* active tabs: the glow is strong enough to read on small tabs too */
+.seg button[aria-pressed="true"]::before{opacity:.42!important}
+.opt.on::before{opacity:.24!important}
+/* cards: a small gap between them, each with its own outline */
+.opts,.opts.two{gap:4px;border:0}
+.opts.opts .opt.opt.opt{border:1px solid var(--line)!important}
+.opts.opts .opt.opt.opt.on{border-color:#3a3a40!important}
+/* slider: the thin white bar, with a grab cursor */
+.slt input::-webkit-slider-thumb{cursor:grab}
+.slt input::-moz-range-thumb{cursor:grab}
+.slt input{cursor:grab}
+.slt input:active{cursor:grabbing}
+.slt input:active::-webkit-slider-thumb{cursor:grabbing}
+/* while a slider is still at 0, a soft light runs along the track, away from the handle, three times */
+.slt::after{content:"";position:absolute;left:4px;top:0;bottom:0;width:120px;pointer-events:none;opacity:0;background-color:#a033ff;background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%,transparent);mask-image:linear-gradient(90deg,transparent,#000 60%,transparent)}
+.slt:has(.slf[style*="width: 0%"])::after{animation:slhint 2.6s ease-out .8s 3}
+@keyframes slhint{0%{opacity:0;transform:none}20%{opacity:.7}70%,100%{opacity:0;transform:translateX(160px)}}
+@media (prefers-reduced-motion:reduce){.slt::after{animation:none!important}}
+@media (max-width:700px){.seg.sz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.seg.sz button{white-space:nowrap;padding:10px 4px}.seg.sz button:nth-child(3n+1){border-left:0}.seg.sz button:nth-child(n+4){border-top:1px solid var(--line)}}   /* phones: sizes in rows of three, inside the card */
+
+/* tall lane: the whole track is the control. The fill is dim, its static drifts slowly, and it brightens towards the white bar */
+.slt{height:36px;margin-top:4px}
+.slt input{inset:0;height:36px}
+.slt input::-webkit-slider-runnable-track{height:36px}
+.slt input::-webkit-slider-thumb{height:36px;margin-top:0}
+.slt input::-moz-range-thumb{height:36px}
+.slf{opacity:.34;animation-duration:6s;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,.6) 55%,#000);mask-image:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,.6) 55%,#000)}
+.slt::after{filter:opacity(.45)}
+.slk{top:46px}.sl{padding-bottom:26px}
+/* the amount sits on the lane's middle, and its underline on the lane's bottom edge */
+.slv{box-sizing:border-box;height:36px;margin-top:4px;padding:0}
+.slv input{height:35px;line-height:35px}
+.slv .mono{margin-right:-.1em}
+@media (max-width:700px){.slv{margin-top:14px}}
 </style>
 <script>
 /* Command tabs rotate on their own, so every tab's terminal gets played: a thin line along the tab's bottom edge fills while the terminal types, then for a short read,
@@ -2172,14 +2207,23 @@ function rowEl(p,row){
   const sizeH=d.stepper?'<div class="step"><button type="button" data-d="-1" aria-label="Fewer vCPUs">−</button><b>'+row.size+' vCPU</b><button type="button" data-d="1" aria-label="More vCPUs">+</button></div>'
      :'<div class="seg sz">'+o.sizes.map(n=>'<button type="button" data-s="'+n+'" aria-pressed="'+(n===row.size)+'">'+n+' vCPU</button>').join('')+'</div>';
   el.innerHTML='<div class="uctl">'+osH+sizeH+(row.extra?'<button type="button" class="rm mono">Remove</button>':'')+'</div>';
-  el.appendChild(slider(d.stops||'big',row.min,v=>{row.min=v;calc()},'min',d.label+', '+(row.os?row.os+' ':'')+row.size+' vCPU'));
+  el.appendChild(slider(d.stops||'big',row.min,v=>{row.min=v;row.own=true;calc()},'min',d.label+', '+(row.os?row.os+' ':'')+row.size+' vCPU'));
   $$('.os button',el).forEach(b=>b.onclick=()=>{ row.os=b.dataset.os; row.size=d.os[row.os].def; renderUsage(); calc() });
   $$('.sz button',el).forEach(b=>b.onclick=()=>{ row.size=+b.dataset.s; renderUsage(); calc() });
-  $$('.step button',el).forEach(b=>b.onclick=()=>{ row.size=Math.max(2,Math.min(64,row.size+(+b.dataset.d))); $('.step b',el).textContent=row.size+' vCPU'; calc() });
+  $$('.step button',el).forEach(b=>b.onclick=()=>{ row.size=Math.max(2,Math.min(64,row.size+(+b.dataset.d))); if(!row.own){ const i=$$('.step').indexOf($('.step',el)); renderUsage(); const s=$$('.step')[i]; if(s) $('[data-d="'+b.dataset.d+'"]',s).focus() } else $('.step b',el).textContent=row.size+' vCPU'; calc() });
   const rm=$('.rm',el); if(rm) rm.onclick=()=>{ S.rows[p]=S.rows[p].filter(x=>x!==row); renderUsage(); calc() };
   return el;
 }
+/* sliders start at what the plan includes, so the estimate starts with no extra cost. A pool (such as sandbox minutes) is
+   shared, so only its first slider gets it, scaled to the machine size. Anything the visitor has moved stays theirs. */
+function startAtIncluded(){
+  const inc=incFor();
+  ['sb','cb','gha'].forEach(pool=>{ const ps=ORDER.filter(p=>S.prods.has(p)&&P[p].pool===pool); let given=ps.some(p=>S.rows[p].some(r=>r.own));
+    ps.forEach(p=>S.rows[p].forEach(r=>{ if(r.own) return; r.min=given?0:Math.floor(inc[pool]/P[p].os[r.os].sku(r.size).mult); given=true })) });
+  if(!S.gbOwn) S.gb=inc.gb;
+}
 function renderUsage(){
+  startAtIncluded();
   const box=$('.ublocks'); box.innerHTML=''; $('.uempty').hidden=S.prods.size>0;
   const inc=incFor();
   ORDER.filter(p=>S.prods.has(p)).forEach(p=>{
@@ -2193,7 +2237,7 @@ function renderUsage(){
   });
   if(S.prods.size){ const b=document.createElement('div'); b.className='ublock';
     b.innerHTML='<p class="ut"><b>Cache, registry, and package storage</b><span>'+inc.gb+' GB included</span></p>';
-    b.appendChild(slider('gb',S.gb,v=>{S.gb=v;calc()},'GB','Cache, registry, and package storage')); box.appendChild(b); }
+    b.appendChild(slider('gb',S.gb,v=>{S.gb=v;S.gbOwn=true;calc()},'GB','Cache, registry, and package storage')); box.appendChild(b); }
 }
 
 /* ---------- plan + cost ---------- */

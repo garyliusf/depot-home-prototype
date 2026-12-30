@@ -2143,6 +2143,13 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 /* lit vCPU cells: the blue bullet colour, #00aaff with only the fine grain (no streak bands) */
 #settings .bm-cpu i.on{background-color:#00aaff!important;background-image:var(--grain)!important;background-size:180px 180px!important}
 
+/* provider filter: the active one gets the same glow as the other tabs */
+#runs .mr-f button{position:relative;isolation:isolate}
+#runs .mr-f button.on::before,#runs .mr-f button.on::after{content:"";position:absolute;z-index:-1;left:-11px;right:-11px;bottom:-16px;pointer-events:none;background-color:#a033ff;background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+#runs .mr-f button.on::before{top:-16px;opacity:.42;-webkit-mask-image:linear-gradient(0deg,#000,rgba(0,0,0,.3) 45%,transparent 95%);mask-image:linear-gradient(0deg,#000,rgba(0,0,0,.3) 45%,transparent 95%)}
+#runs .mr-f button.on::after{height:2px}
+@media (prefers-reduced-motion:reduce){#runs .mr-f button.on::before,#runs .mr-f button.on::after{animation:none}}
+
 /* You / Depot switch: one light slides between the two, as on the benchmark tabs. Grey static on You, violet on Depot; it follows the pointer and settles on the selected one */
 #ops .otog{position:relative;background:#0e0e11;isolation:isolate}
 #ops#ops .opsp .otog button[data-w]{position:relative;z-index:1;min-width:84px;padding:10px 18px 9px;background:none!important;box-shadow:none!important;filter:none!important;animation:none!important;color:var(--body)!important;transition:color .3s ease}
