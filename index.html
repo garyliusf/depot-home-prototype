@@ -2291,7 +2291,7 @@ window.StrandFibres=(function(){
   function frame(now){
     if(!W) return; const asc=document.body.classList.contains('hero-ascii'); if(asc&&!still&&now-la<55) return; la=now;
     const t=still?9:(now-t0)/1000; if(!still){ rvT+=Math.min(50,Math.max(0,now-(rvL||now)))/1000; rvL=now }   // the reveal's own clock only moves while frames are drawn, so a busy page load can't make it jump
-    const q0=still?1:cl((t-.6)/2.8), draw=q0*q0*(3-2*q0), ha=still?1:(u=>u*u*(3-2*u))(cl(t/1.1));   // the logo hint glows up in place over ~1s, then the energy sets off and takes 2.8s to cross
+    const q0=still?1:cl(t/2.1), draw=q0*q0*(3-2*q0), ha=still?1:(u=>u*u*(3-2*u))(cl(t/.45));   // one continuous move: the lanes glide in from the left edge and cross in 2.1s, with no hold at the start
     if(!litDone&&(still||q0>=.64))   /* pins start 1s before the energy settles */{ litDone=true; const rl=svg.closest('.rails'); if(rl) rl.classList.add('lit') }   // lanes fully in: now the pins appear one by one   // the original speed, entrance and momentum: 2.4s across
     const VI=hex(getComputedStyle(document.documentElement).getPropertyValue('--violet'))||[160,51,255], c='rgb('+VI.join(',')+')', s='rgb(0,170,255)', p='rgb(238,228,255)';
     ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.setTransform(dpr*k,0,0,dpr*k,dpr*ox,dpr*oy); ctx.globalCompositeOperation='lighter';
@@ -2332,13 +2332,13 @@ window.StrandFibres=(function(){
     const EXP=document.body.classList.contains('hero-streak');
     if(EXP){
       // a soft band of light runs along each marked track every few seconds; the grain below still eats into it, so it reads as the static lighting up
-      const vx0=-ox/k, vx1=(W-ox)/k, PER=7.5;
-      for(const S of sheensE){ const u=(((still?3:t)+S.d)%PER)/4.2; if(u>1) continue; const sx=vx0-160+(vx1-vx0+320)*u, a=Math.sin(Math.PI*u);
+      const vx0=-ox/k, vx1=(W-ox)/k, PER=5;
+      for(const S of sheensE){ const u=(((still?3:t)+S.d*PER/7.5)%PER)/2.8; if(u>1) continue; const sx=vx0-160+(vx1-vx0+320)*u, a=Math.sin(Math.PI*u);
         const g=ctx.createLinearGradient(sx-150,0,sx+150,0); g.addColorStop(0,'rgba(238,228,255,0)'); g.addColorStop(.5,S.sky?'rgba(150,215,255,'+(.75*a)+')':'rgba(244,205,255,'+(.75*a)+')'); g.addColorStop(1,'rgba(238,228,255,0)');
         ctx.save(); ctx.clip(S.p); ctx.globalAlpha=1; ctx.fillStyle=g; ctx.fillRect(sx-160,-200,320,1200); ctx.restore() }
       // grain as streaks along the track, drifting slowly instead of reshuffling
       ctx.globalCompositeOperation='destination-out'; ctx.lineWidth=.85; ctx.strokeStyle='#000';
-      for(const G of streaksE){ ctx.setLineDash(G.d); ctx.lineDashOffset=G.ph-(still?0:t*G.v); ctx.globalAlpha=G.a*.62; ctx.stroke(G.p) } ctx.setLineDash([]);
+      for(const G of streaksE){ ctx.setLineDash(G.d); ctx.lineDashOffset=G.ph-(still?0:t*G.v*1.6); ctx.globalAlpha=G.a*.62; ctx.stroke(G.p) } ctx.setLineDash([]);
       if(!still&&now-gt>70){gt=now; gx=Math.floor(rnd()*256); gy=Math.floor(rnd()*256)}
       ctx.save(); ctx.setTransform(1.5,0,0,1.5,0,0); ctx.translate(-gx,-gy); ctx.globalAlpha=.42; ctx.fillStyle=grain; ctx.fillRect(0,0,cv.width+256,cv.height+256); ctx.restore();   // a light layer of the original flickering static on top of the streaks
     } else {
@@ -2352,7 +2352,7 @@ window.StrandFibres=(function(){
     }
     // fade at both ends, and draw in from the left on load
     ctx.setTransform(dpr,0,0,dpr,0,0); ctx.globalCompositeOperation='destination-in'; ctx.globalAlpha=1;
-    const m=ctx.createLinearGradient(0,0,W,0), e=.07+draw*1.08;   // a hint of the logo shape eases in at the left edge over ~1s, then the energy carries on m.addColorStop(0,'rgba(0,0,0,0)'); m.addColorStop(.09,'#000'); m.addColorStop(.9,'#000'); m.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=m; ctx.fillRect(0,0,W,H);   // soft fade at both ends
+    const m=ctx.createLinearGradient(0,0,W,0), e=draw*1.15;   // a hint of the logo shape eases in at the left edge over ~1s, then the energy carries on m.addColorStop(0,'rgba(0,0,0,0)'); m.addColorStop(.09,'#000'); m.addColorStop(.9,'#000'); m.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=m; ctx.fillRect(0,0,W,H);   // soft fade at both ends
     if(e<1.02){ const fr=ctx.createLinearGradient(0,0,W,0), a0=e-.14;   // then the energy front: nothing to its right, so the hero starts blank and fills from the left
       const hk='rgba(0,0,0,'+ha.toFixed(3)+')'; fr.addColorStop(0,hk); if(a0>0) fr.addColorStop(Math.min(a0,1),hk); fr.addColorStop(Math.max(0,Math.min(e,1)),'rgba(0,0,0,0)'); fr.addColorStop(1,'rgba(0,0,0,0)'); if(e<=0){ ctx.clearRect(0,0,W,H) } else { ctx.fillStyle=fr; ctx.fillRect(0,0,W,H) } }
     ctx.globalCompositeOperation='source-over';
@@ -2366,7 +2366,7 @@ window.StrandFibres=(function(){
       [c,s,p].forEach((col,i)=>{ ctx.fillStyle=col; const B=bk[i]; for(let u=0;u<B.length;u+=3) ctx.fillText(B[u],B[u+1],B[u+2]) }) } }
   // one loop that never stops: it just skips drawing while the hero is hidden or off screen
   function tick(now){ raf=requestAnimationFrame(tick); if(!W||!cv.getClientRects().length) return; const r=cv.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return; if(!t0){ if(document.readyState!=='complete') return; t0=now }   // wait until the page has finished loading, so the intro runs smoothly instead of jumping ahead
-    if(tkL&&now-tkL>60&&now-t0<3600) t0+=now-tkL-60;   // (at most 60ms of progress per frame) tkL=now;   // during the intro, a stalled frame pauses the energy instead of letting it jump ahead
+    if(tkL&&now-tkL>34&&now-t0<2600) t0+=now-tkL-34; tkL=now;   // (at most 34ms of progress per frame) during the intro, a stalled frame pauses the energy instead of letting it jump ahead
     frame(now) }
   if(!still) raf=requestAnimationFrame(tick);
   layout(); addEventListener('resize',layout); addEventListener('load',layout); addEventListener('hero:change',layout);
