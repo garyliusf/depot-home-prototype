@@ -5,9 +5,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Now available: Remote agent sandboxes on Depot · Depot (prototype)</title>
+<!-- page details -->
 <meta name="description" content="We've brought remote agent sandboxes to Depot, starting with remote Claude Code agents. Run AI coding sessions in persistent cloud sandboxes with full filesystem context, Git integration, and session sharing across your entire team. No more starting from scratch in async environments.">
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
-<link rel="stylesheet" href="blog-post.css?v=a2b94939">
+<meta property="og:title" content="Now available: Remote agent sandboxes on Depot · Depot">
+<meta property="og:description" content="We've brought remote agent sandboxes to Depot, starting with remote Claude Code agents. Run AI coding sessions in persistent cloud sandboxes with full filesystem context, Git integration, and session sharing across your entire team. No more starting from scratch in async environments.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="We've brought remote agent sandboxes to Depot, starting with remote Claude Code agents. Run AI coding sessions in persistent cloud sandboxes with full filesystem context, Git integration, and session sharing across your entire team. No more starting from scratch in async environments.">
+<link rel="stylesheet" href="blog-post.css?v=f11a99f7">
 </head>
 <body>
 <div class="notice mono"><a href="blog-now-available-review-agents.html">Depot Review Agents are now available &nbsp;→</a></div>
@@ -84,7 +94,7 @@
   </aside>
   <article class="pbody">
     <details class="otpm"><summary>Contents<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><ul><li><a href="#what-we-were-still-missing">What we were still missing</a></li><li><a href="#introducing-remote-claude-code-sandboxes">Introducing remote Claude Code sandboxes</a></li><li><a href="#getting-started-with-remote-claude-code">Getting started with remote Claude Code</a></li><li><a href="#getting-started-with-remote-claude-code-sandboxes">Getting started with remote Claude Code sandboxes</a></li><li><a href="#advanced-usage">Advanced usage</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#what-could-be-better">What could be better?</a></li><li><a href="#conclusion">Conclusion</a></li></ul></details>
-    <div class="prose"><p><strong>Update 31 Oct 2026: Remote agent sandboxes have been replaced by <a class="tl" href="https://depot.dev/products/managed-agents">Managed Agents</a>, and the $0.01/minute pricing below no longer applies. Managed Agents runs Claude Code, Claude Managed Agents, OpenAI, and Devin sessions in Depot sandboxes, billed per vCPU-second. See the <a class="tl" href="blog-now-available-managed-agents-and-depot-sandboxes.html">launch post</a> and <a class="tl" href="pricing.html">pricing</a>.</strong></p>
+    <div class="prose"><p><strong>Update 31 Oct 2026: Remote agent sandboxes have been replaced by <a class="tl" href="managed-agents.html">Managed Agents</a>, and the $0.01/minute pricing below no longer applies. Managed Agents runs Claude Code, Claude Managed Agents, OpenAI, and Devin sessions in Depot sandboxes, billed per vCPU-second. See the <a class="tl" href="blog-now-available-managed-agents-and-depot-sandboxes.html">launch post</a> and <a class="tl" href="pricing.html">pricing</a>.</strong></p>
 <p>Just last month, we launched the ability for Depot to persist your Claude Code sessions, allowing you to share and resume them across machines and environments. This has been a game changer for our team, enabling us to collaborate more effectively with AI coding agents.</p>
 <p>After heavy use, it became increasingly obvious that we needed to take the next step: to equip our AI agents with a persistent, remote sandbox, with full access to a filesystem and project context. This would help us leverage the power of AI coding agents in a way that feels natural and seamlessly embedded into our existing workflows.</p>
 <p>So, today, we&#39;re rolling out remote agent sandboxes on Depot, starting with remote Claude Code.</p>
@@ -97,7 +107,7 @@
 <h2 id="getting-started-with-remote-claude-code">Getting started with remote Claude Code<a class="ha" href="#getting-started-with-remote-claude-code" aria-label="Link to this section">#</a></h2><p>To get started with remote Claude Code, you first need to connect Depot agent sandboxes to your Anthropic account &amp; grant sandboxes access to your code in GitHub (or other Git providers).</p>
 <h3 id="configuring-your-anthropic-account">Configuring your Anthropic account<a class="ha" href="#configuring-your-anthropic-account" aria-label="Link to this section">#</a></h3><p>Depot agent sandboxes don&#39;t come pre-configured with their own Claude credentials, so you will need to provide your own.</p>
 <p>There are two potential keys you can use:</p>
-<ol><li><div><strong>Claude Code token for Max plan:</strong> If you&#39;re on a Max plan with Anthropic, you can generate a Claude Code token by running <code class="nb">claude setup-token</code>.</div></li><li><div><strong>Anthropic API key:</strong> If you want to make use of an API key in your Anthropic account, you can generate one by following <a class="tl" href="https://platform.claude.com/docs/en/api/overview">this guide</a> from Anthropic.</div></li></ol><h3 id="set-your-anthropic-credentials">Set your Anthropic credentials<a class="ha" href="#set-your-anthropic-credentials" aria-label="Link to this section">#</a></h3><p>In the latest version of the <a class="tl" href="https://depot.dev/docs/cli/reference">Depot CLI</a>, you can add secrets to your Depot organization that allow you to define environment variables that will be passed through to sandboxes.</p>
+<ol><li><div><strong>Claude Code token for Max plan:</strong> If you&#39;re on a Max plan with Anthropic, you can generate a Claude Code token by running <code class="nb">claude setup-token</code>.</div></li><li><div><strong>Anthropic API key:</strong> If you want to make use of an API key in your Anthropic account, you can generate one by following <a class="tl" href="https://platform.claude.com/docs/en/api/overview">this guide</a> from Anthropic.</div></li></ol><h3 id="set-your-anthropic-credentials">Set your Anthropic credentials<a class="ha" href="#set-your-anthropic-credentials" aria-label="Link to this section">#</a></h3><p>In the latest version of the <a class="tl" href="docs-cli-reference-overview.html">Depot CLI</a>, you can add secrets to your Depot organization that allow you to define environment variables that will be passed through to sandboxes.</p>
 <p>Add your Anthropic credentials to your Depot organization:</p>
 <h4 id="max-plan-subscribers">Max plan subscribers<a class="ha" href="#max-plan-subscribers" aria-label="Link to this section">#</a></h4><p>For Max plan subscribers who have run the <code class="nb">claude setup-token</code> command, you can add your Claude Code token to your Depot organization by running:</p>
 <div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> claude</span><span style="color:#B9B9C1"> secrets</span><span style="color:#B9B9C1"> add</span><span style="color:#B9B9C1"> CLAUDE_CODE_OAUTH_TOKEN</span><span style="color:#A89BFF"> --value</span><span style="color:#8E8E97"> &#x3C;your-token></span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><h4 id="anthropic-api-key-users">Anthropic API key users<a class="ha" href="#anthropic-api-key-users" aria-label="Link to this section">#</a></h4><p>If you are using an Anthropic API key, you can add it to your Depot organization by running:</p>
@@ -439,6 +449,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
     const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
     const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    if(getComputedStyle(ul).display==='grid'){ g.classList.toggle('now',jump); g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px'; if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1; return }   /* a row of tabs: the light slides sideways */
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
   bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
@@ -478,6 +489,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 
 
 <script>
@@ -642,7 +654,6 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
-<script src="phone-menu.js"></script>
 <script src="blog-post.js?v=d83def89"></script>
 </body>
 </html>

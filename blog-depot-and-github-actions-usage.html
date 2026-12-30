@@ -5,9 +5,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Now available: Detailed Depot usage and GitHub Actions analytics · Depot (prototype)</title>
+<!-- page details -->
 <meta name="description" content="Our latest iteration on Depot organization usage introduces new stats and better visibility across your organization, including analytics for GitHub Actions and storage usage.">
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
-<link rel="stylesheet" href="blog-post.css?v=a2b94939">
+<meta property="og:title" content="Now available: Detailed Depot usage and GitHub Actions analytics · Depot">
+<meta property="og:description" content="Our latest iteration on Depot organization usage introduces new stats and better visibility across your organization, including analytics for GitHub Actions and storage usage.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="Our latest iteration on Depot organization usage introduces new stats and better visibility across your organization, including analytics for GitHub Actions and storage usage.">
+<link rel="stylesheet" href="blog-post.css?v=f11a99f7">
 </head>
 <body>
 <div class="notice mono"><a href="blog-now-available-review-agents.html">Depot Review Agents are now available &nbsp;→</a></div>
@@ -88,7 +98,7 @@
 <h2 id="container-builds-usage-and-analytics">Container builds usage and analytics<a class="ha" href="#container-builds-usage-and-analytics" aria-label="Link to this section">#</a></h2><figure class="im"><button type="button" class="zm" aria-label="Enlarge image"><img src="blog-images/posts/depot-usage-2.webp" alt="Depot usage page for an organization" width="2305" height="1552" loading="lazy" decoding="async"></button></figure><p>There is now an updated <strong>Container builds</strong> section inside of your Organization Usage page. This section provides a detailed breakdown of each project&#39;s container-related usage for the selected billing period. For each project, we surface:</p>
 <ul><li><div><strong>Build health:</strong> see the success/error rate over the last 30 builds.</div></li><li><div><strong>Number of builds:</strong> see how many builds have run.</div></li><li><div><strong>Billable minutes:</strong> get an idea of how much build time you&#39;re being billed for a project.</div></li><li><div><strong>Minutes saved:</strong> see how much time you save using Depot to build that Docker image.</div></li><li><div><strong>Cache hit rate:</strong> see how often Depot was able to use the cache to speed up a build.</div></li></ul><h2 id="github-actions-analytics-and-runner-breakdowns">GitHub Actions analytics and runner breakdowns<a class="ha" href="#github-actions-analytics-and-runner-breakdowns" aria-label="Link to this section">#</a></h2><figure class="im"><button type="button" class="zm" aria-label="Enlarge image"><img src="blog-images/posts/depot-usage-2-gha.webp" alt="Depot workflow analytics for GitHub Actions" width="2318" height="1837" loading="lazy" decoding="async"></button></figure><p>We&#39;ve added a new <strong>GitHub Actions</strong> section to the Organization Usage page. This section provides a detailed breakdown of your organization&#39;s GitHub Actions usage and workflow analytics for the selected billing period. For each repository and workflow, we surface the following:</p>
 <ul><li><div><strong>Job health:</strong> see the success/error rate over the last 30 jobs.</div></li><li><div><strong>Number of jobs:</strong> see how many jobs have run for a workflow.</div></li><li><div><strong>Minutes elapsed:</strong> see total elapsed time for a workflow.</div></li><li><div><strong>Error rate:</strong> see the overall error rate for a workflow.</div></li></ul><p>We also added another section that allows you to see a breakdown of build minutes by runner type for your GitHub Actions workflows. This can help you identify which runners are used the most and how much time is spent on each. For each runner type, we surface the following:</p>
-<ul><li><div><strong>CPUs:</strong> see the number of CPUs available for a runner label.</div></li><li><div><strong>Memory:</strong> see the amount of memory available for a runner label.</div></li><li><div><strong>Minute multiple:</strong> used to calculate the billable minutes.</div></li><li><div><strong>Job count:</strong> see how many jobs have run for a runner label.</div></li><li><div><strong>Billable minutes:</strong> see how much time you&#39;re being billed for a runner label.</div></li><li><div><strong>Minutes elapsed:</strong> see total elapsed time for a runner label.</div></li></ul><h2 id="storage-usage">Storage usage<a class="ha" href="#storage-usage" aria-label="Link to this section">#</a></h2><figure class="im"><button type="button" class="zm" aria-label="Enlarge image"><img src="blog-images/posts/depot-usage-2-storage.webp" alt="Depot storage usage" width="2072" height="910" loading="lazy" decoding="async"></button></figure><p>Finally, we&#39;ve added a better visualization of three flavors of cache storage in Depot. You can now see your total usage for <strong>Container Layer cache</strong>, <strong>GitHub Actions cache</strong>, and our <a class="tl" href="https://depot.dev/docs/container-builds/how-to-guides/ephemeral-registry"><strong>Ephemeral Registry</strong></a>.</p>
+<ul><li><div><strong>CPUs:</strong> see the number of CPUs available for a runner label.</div></li><li><div><strong>Memory:</strong> see the amount of memory available for a runner label.</div></li><li><div><strong>Minute multiple:</strong> used to calculate the billable minutes.</div></li><li><div><strong>Job count:</strong> see how many jobs have run for a runner label.</div></li><li><div><strong>Billable minutes:</strong> see how much time you&#39;re being billed for a runner label.</div></li><li><div><strong>Minutes elapsed:</strong> see total elapsed time for a runner label.</div></li></ul><h2 id="storage-usage">Storage usage<a class="ha" href="#storage-usage" aria-label="Link to this section">#</a></h2><figure class="im"><button type="button" class="zm" aria-label="Enlarge image"><img src="blog-images/posts/depot-usage-2-storage.webp" alt="Depot storage usage" width="2072" height="910" loading="lazy" decoding="async"></button></figure><p>Finally, we&#39;ve added a better visualization of three flavors of cache storage in Depot. You can now see your total usage for <strong>Container Layer cache</strong>, <strong>GitHub Actions cache</strong>, and our <a class="tl" href="docs-registry-overview.html"><strong>Ephemeral Registry</strong></a>.</p>
 <p>The container layer cache and ephemeral registry storage are both tied to Container Build projects, so we also surface a project-level breakdown of your cache usage:</p>
 <ul><li><div><strong>Storage policy:</strong> tells you the maximum layer cache to store for each architecture in a project.</div></li><li><div><strong>Retention period:</strong> tells you how long the layer cache is stored before being deleted.</div></li><li><div><strong>Container layer cache:</strong> see how much storage is being used for the container layer cache.</div></li><li><div><strong>Ephemeral registry:</strong> see how much storage is being used for the ephemeral registry.</div></li></ul><h2 id="try-it-out-today">Try it out today<a class="ha" href="#try-it-out-today" aria-label="Link to this section">#</a></h2><p>We&#39;re working on some additional insights across your organization and projects, so stay tuned for more updates. If you have thoughts on the most important or your favorite stat to watch over time, let us know in our <a class="tl" href="https://discord.gg/depot">Discord Community</a>.</p>
 <p>If you have yet to try out Depot, we&#39;re making builds up to 40x faster! You can <a class="tl" href="https://depot.dev/start">sign up for a free trial</a> without a credit card and try it out for yourself.</p>
@@ -379,6 +389,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
     const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
     const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    if(getComputedStyle(ul).display==='grid'){ g.classList.toggle('now',jump); g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px'; if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1; return }   /* a row of tabs: the light slides sideways */
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
   bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
@@ -418,6 +429,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 
 
 <script>
@@ -582,7 +594,6 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
-<script src="phone-menu.js"></script>
 <script src="blog-post.js?v=d83def89"></script>
 </body>
 </html>

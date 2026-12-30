@@ -5,9 +5,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BuildKit in depth: Docker's build engine explained · Depot (prototype)</title>
+<!-- page details -->
 <meta name="description" content="This article explains how BuildKit works in depth, why it's faster than Docker's previous build engine, and what it looks like under the hood.">
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
-<link rel="stylesheet" href="blog-post.css?v=a2b94939">
+<meta property="og:title" content="BuildKit in depth: Docker&#x27;s build engine explained · Depot">
+<meta property="og:description" content="This article explains how BuildKit works in depth, why it's faster than Docker's previous build engine, and what it looks like under the hood.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="This article explains how BuildKit works in depth, why it's faster than Docker's previous build engine, and what it looks like under the hood.">
+<link rel="stylesheet" href="blog-post.css?v=f11a99f7">
 </head>
 <body>
 <div class="notice mono"><a href="blog-now-available-review-agents.html">Depot Review Agents are now available &nbsp;→</a></div>
@@ -87,7 +97,7 @@
     <div class="prose"><p>This article explains how BuildKit works in depth, why it&#39;s faster than Docker&#39;s previous build engine, and what it looks like under the hood.</p>
 <p><a class="dcta" href="https://depot.dev/start"><span>At Depot, we&#39;ve taken what was already great about BuildKit and further optimized it to build Docker images up to 40x faster on cloud builders with persistent caching.</span><b class="btn btn-primary">Sign up for our 7-day free trial</b></a></p>
 <p>BuildKit is Docker&#39;s new default build engine <a class="tl" href="https://docs.docker.com/engine/release-notes/23.0/#2300">as of Docker Engine v23.0</a>.</p>
-<p>Despite BuildKit being used by millions of developers, the documentation out there is relatively sparse. This has led to it being seen as a bit of a black box. At <a class="tl" href="https://depot.dev/">Depot</a>, we&#39;ve been working with (and reverse engineering) BuildKit for years and have developed a deep understanding of it throughout this process. Now we understand the inner workings, we have a better appreciation for it and want to share that knowledge with you.</p>
+<p>Despite BuildKit being used by millions of developers, the documentation out there is relatively sparse. This has led to it being seen as a bit of a black box. At <a class="tl" href="./">Depot</a>, we&#39;ve been working with (and reverse engineering) BuildKit for years and have developed a deep understanding of it throughout this process. Now we understand the inner workings, we have a better appreciation for it and want to share that knowledge with you.</p>
 <p>In this article, we explain how BuildKit works under the hood, covering everything from frontends and backends to LLB (low-level build) and DAGs (directed acyclic graphs). We help to demystify BuildKit and explain why it&#39;s such an improvement over Docker&#39;s original build engine.</p>
 <h2 id="what-is-buildkit">What is BuildKit?<a class="ha" href="#what-is-buildkit" aria-label="Link to this section">#</a></h2><p>BuildKit is a build engine that takes a configuration file (such as a Dockerfile) and converts it into a built artifact (such as a Docker image). It&#39;s faster than Docker&#39;s original build engine due to its ability to optimize your build by parallelizing build steps whenever possible and through more advanced <a class="tl" href="https://docs.docker.com/build/cache/">layer caching</a> capabilities.</p>
 <h2 id="buildkit-speeds-up-docker-builds-with-parallelization">BuildKit speeds up Docker builds with parallelization<a class="ha" href="#buildkit-speeds-up-docker-builds-with-parallelization" aria-label="Link to this section">#</a></h2><p>A Dockerfile can consist of build <em>stages</em>, each of which can contain one or more <em>steps</em>. BuildKit can determine the dependencies between each stage in the build process. If two stages can be run in parallel, they will be. Stages are a great way to break your Docker image build up into parallelizable steps — for example, you could install your dependencies, build your application at the same time, and then combine the two to form your final image.</p>
@@ -501,6 +511,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
     const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
     const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    if(getComputedStyle(ul).display==='grid'){ g.classList.toggle('now',jump); g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px'; if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1; return }   /* a row of tabs: the light slides sideways */
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
   bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
@@ -540,6 +551,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 
 
 <script>
@@ -704,7 +716,6 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
-<script src="phone-menu.js"></script>
 <script src="blog-post.js?v=d83def89"></script>
 </body>
 </html>

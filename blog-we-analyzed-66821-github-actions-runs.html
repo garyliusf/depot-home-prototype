@@ -5,9 +5,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>We analyzed 66,821 GitHub Actions runs: 9 hidden gems you're missing · Depot (prototype)</title>
+<!-- page details -->
 <meta name="description" content="We analyzed 66,821 GitHub Actions workflow runs to uncover valuable third-party actions that teams are using to speed up CI pipelines and improve developer productivity. The data reveals hidden gems in the Actions marketplace that could transform your workflows.">
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
-<link rel="stylesheet" href="blog-post.css?v=a2b94939">
+<meta property="og:title" content="We analyzed 66,821 GitHub Actions runs: 9 hidden gems you&#x27;re missing · Depot">
+<meta property="og:description" content="We analyzed 66,821 GitHub Actions workflow runs to uncover valuable third-party actions that teams are using to speed up CI pipelines and improve developer productivity. The data reveals hidden gems in the Actions marketplace that could transform your workflows.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="We analyzed 66,821 GitHub Actions workflow runs to uncover valuable third-party actions that teams are using to speed up CI pipelines and improve developer productivity. The data reveals hidden gems in the Actions marketplace that could transform your workflows.">
+<link rel="stylesheet" href="blog-post.css?v=f11a99f7">
 </head>
 <body>
 <div class="notice mono"><a href="blog-now-available-review-agents.html">Depot Review Agents are now available &nbsp;→</a></div>
@@ -88,7 +98,7 @@
 <p>Turns out, the biggest CI wins could be hiding in the actions marketplace, where other developers have solved the exact problems you&#39;re facing.</p>
 <p>We analyzed 66,821 workflow runs across all organizations using <a class="tl" href="docs-github-actions-runner-types.html">Depot&#39;s runners</a> to uncover the third-party GitHub Actions ecosystem. The results revealed some hidden gems that could transform your workflows.</p>
 <h2 id="scope-of-third-party-adoption">Scope of third-party adoption<a class="ha" href="#scope-of-third-party-adoption" aria-label="Link to this section">#</a></h2><ul><li><div><strong>189</strong> third-party actions with multi-organization adoption (we filtered out single-organization actions to focus on broadly useful tools)</div></li><li><div><strong>63</strong> authors/organizations</div></li></ul><p>As you’d expect, the actions run the gamut from specialized tools for specific languages to general productivity enhancers.</p>
-<h2 id="9-third-party-actions-that-are-worth-your-time">9 third-party actions that are worth your time<a class="ha" href="#9-third-party-actions-that-are-worth-your-time" aria-label="Link to this section">#</a></h2><p><a class="tl" href="https://depot.dev/customers">Depot customers</a> are concerned about CI speed and naturally have adopted actions to speed up performance. Here are 9 actions with relatively low adoption that deliver significant value.</p>
+<h2 id="9-third-party-actions-that-are-worth-your-time">9 third-party actions that are worth your time<a class="ha" href="#9-third-party-actions-that-are-worth-your-time" aria-label="Link to this section">#</a></h2><p><a class="tl" href="customers.html">Depot customers</a> are concerned about CI speed and naturally have adopted actions to speed up performance. Here are 9 actions with relatively low adoption that deliver significant value.</p>
 <h3 id="1-build-step-optimization">1. Build step optimization<a class="ha" href="#1-build-step-optimization" aria-label="Link to this section">#</a></h3><p><a class="tl" href="https://github.com/dorny/paths-filter">dorny/paths-filter</a> - <em>Used by 11% of organizations</em></p>
 <p>I think this is super cool. This action detects which files changed in a PR and sets outputs you can use to conditionally run jobs. It’s great when you want to control running individual jobs or steps only when certain file changes happen.</p>
 <div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#B9B9C1">- </span><span style="color:#ECECEF">uses</span><span style="color:#B9B9C1">: </span><span style="color:#B9B9C1">dorny/paths-filter@v3</span></span>
@@ -442,6 +452,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
     const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
     const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    if(getComputedStyle(ul).display==='grid'){ g.classList.toggle('now',jump); g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px'; if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1; return }   /* a row of tabs: the light slides sideways */
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
   bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
@@ -481,6 +492,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 
 
 <script>
@@ -645,7 +657,6 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
-<script src="phone-menu.js"></script>
 <script src="blog-post.js?v=d83def89"></script>
 </body>
 </html>

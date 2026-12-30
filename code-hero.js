@@ -10,7 +10,7 @@
 #codehero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}`; document.head.appendChild(st);
   const sec=document.querySelector('#codehero'); if(!sec) return;
   const cv=sec.querySelector('canvas'), ctx=cv.getContext('2d'), still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const TXT='git push origin main. teams and agents shipping more code. no push queue. diskless git servers right next to depot ci. clone fetch push merge. ';
+  const TXT='git push origin main. teams and agents shipping more code. diskless git servers right next to depot ci. clone fetch push merge. ';
   const MONO=getComputedStyle(document.documentElement).getPropertyValue('--mono').trim()||'ui-monospace,SFMono-Regular,Menlo,monospace';
   const CW=3.5, RS=9, F=5.6, NB=16;   // Script grid as on the other heroes
   const ramp=t=>{ const s=[[0,[124,66,226]],[.45,[158,92,240]],[.75,[190,160,232]],[1,[206,204,216]]]; let k=0; while(k<s.length-2&&t>s[k+1][0]) k++; const [t0,c0]=s[k],[t1,c1]=s[k+1], u=Math.max(0,Math.min(1,(t-t0)/(t1-t0))); return c0.map((v,j)=>Math.round(v+(c1[j]-v)*u)) };

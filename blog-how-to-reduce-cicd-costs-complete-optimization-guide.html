@@ -5,9 +5,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to reduce CI/CD costs: Complete optimization checklist · Depot (prototype)</title>
+<!-- page details -->
 <meta name="description" content="Most engineering teams overspend on CI/CD by 50% or more. Here's how to cut your build costs in half without slowing down deployments.">
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
-<link rel="stylesheet" href="blog-post.css?v=a2b94939">
+<meta property="og:title" content="How to reduce CI/CD costs: Complete optimization checklist · Depot">
+<meta property="og:description" content="Most engineering teams overspend on CI/CD by 50% or more. Here's how to cut your build costs in half without slowing down deployments.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="Most engineering teams overspend on CI/CD by 50% or more. Here's how to cut your build costs in half without slowing down deployments.">
+<link rel="stylesheet" href="blog-post.css?v=f11a99f7">
 </head>
 <body>
 <div class="notice mono"><a href="blog-now-available-review-agents.html">Depot Review Agents are now available &nbsp;→</a></div>
@@ -86,7 +96,7 @@
     <details class="otpm"><summary>Contents<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><ul><li><a href="#speed-up-your-builds-and-tests">Speed up your builds and tests</a></li><li><a href="#use-the-right-infrastructure-for-the-job">Use the right infrastructure for the job</a></li><li><a href="#keep-storage-and-transfer-under-control">Keep storage and transfer under control</a></li><li><a href="#fix-the-way-your-pipelines-are-built">Fix the way your pipelines are built</a></li><li><a href="#know-when-your-ci-is-slowing-you-down">Know when your CI is slowing you down</a></li><li><a href="#review-your-usage-before-someone-else-does">Review your usage before someone else does</a></li><li><a href="#investigate-3rd-party-build-accelerators">Investigate 3rd party build accelerators</a></li><li><a href="#last-words">Last words</a></li></ul></details>
     <div class="prose"><p>For many DevOps and platform teams, CI/CD costs have started to feel a lot like cloud bills: vital to operations but often opaque and frustrating when they come in higher than expected. When finance leadership asks <em>“<a class="tl" href="blog-devops-to-finance-explaining-ci-costs-to-your-cfo.html">why is our CI spend increasing</a>?”,</em> engineers need to be ready with answers grounded in data, strategy, and efficiency.</p>
 <p>This guide is your actionable checklist for minimizing CI/CD spend while maintaining (and hopefully accelerating) delivery velocity. It’s built from lessons learned auditing pipelines, right-sizing compute, and scaling developer productivity without runaway costs.</p>
-<h2 id="speed-up-your-builds-and-tests">Speed up your builds and tests<a class="ha" href="#speed-up-your-builds-and-tests" aria-label="Link to this section">#</a></h2><h3 id="use-smaller-base-images">Use smaller base images<a class="ha" href="#use-smaller-base-images" aria-label="Link to this section">#</a></h3><p>Most DevOps shops use containerized environments, and those base images set the tone for speed and cost. Large images (like full Ubuntu or Node distributions) significantly increase startup time, bandwidth usage, and local caching requirements. A good best practice is to opt for minimal base images like alpine or stripped-down <a class="tl" href="https://depot.dev/docs/container-builds/optimal-dockerfiles">language-specific containers</a> (e.g., python:3-slim). Only add what you need. Over time, this reduces pull times, shortens job spin-up, and cuts network costs, especially if you’re running hundreds or thousands of jobs per week.</p>
+<h2 id="speed-up-your-builds-and-tests">Speed up your builds and tests<a class="ha" href="#speed-up-your-builds-and-tests" aria-label="Link to this section">#</a></h2><h3 id="use-smaller-base-images">Use smaller base images<a class="ha" href="#use-smaller-base-images" aria-label="Link to this section">#</a></h3><p>Most DevOps shops use containerized environments, and those base images set the tone for speed and cost. Large images (like full Ubuntu or Node distributions) significantly increase startup time, bandwidth usage, and local caching requirements. A good best practice is to opt for minimal base images like alpine or stripped-down <a class="tl" href="docs.html">language-specific containers</a> (e.g., python:3-slim). Only add what you need. Over time, this reduces pull times, shortens job spin-up, and cuts network costs, especially if you’re running hundreds or thousands of jobs per week.</p>
 <h3 id="standardize-environments">Standardize environments<a class="ha" href="#standardize-environments" aria-label="Link to this section">#</a></h3><p>Custom environments create variance, which in turn introduces friction and flakiness. Each unique config adds time to debug and demands more caching and memory. Instead, try to use shared base Docker images with predictable tooling and define consistent runner types in order to limit environmental drift across teams. This enables better caching, more efficient provisioning, and faster onboarding.</p>
 <h3 id="cache-dependencies">Cache dependencies<a class="ha" href="#cache-dependencies" aria-label="Link to this section">#</a></h3><p>Downloading dependencies for every job run is one of the most unnecessary drains on both time and money. Whether you&#39;re using npm, Maven, or pip, these libraries don’t change often. To avoid this, set up proper dependency caching in your CI system (e.g., using restore_cache and save_cache in CircleCI, or GitHub Actions&#39; cache action). This can <a class="tl" href="blog-depot-magic-explained.html">reduce build times by 50–90%</a> depending on the project and eliminate redundant spend.</p>
 <h3 id="cache-intermediate-build-results">Cache intermediate build results<a class="ha" href="#cache-intermediate-build-results" aria-label="Link to this section">#</a></h3><p>For languages like Go, Rust, and Java, intermediate build files (object files, compiled classes) can be reused between job runs. Recompiling the same code every time wastes compute and developer time, so set up intermediate artifact caching to allow for faster rebuilds, especially in monorepos or large projects with multiple build stages.</p>
@@ -397,6 +407,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
     const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
     const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    if(getComputedStyle(ul).display==='grid'){ g.classList.toggle('now',jump); g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px'; if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1; return }   /* a row of tabs: the light slides sideways */
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
   bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
@@ -436,6 +447,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 
 
 <script>
@@ -600,7 +612,6 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
-<script src="phone-menu.js"></script>
 <script src="blog-post.js?v=d83def89"></script>
 </body>
 </html>

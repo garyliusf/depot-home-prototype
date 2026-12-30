@@ -17,7 +17,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Depot · Home page redesign (prototype)</title>
-<meta name="claude:search" content="A home page design prototype for Depot, a software delivery platform. The dark hero shows a violet beam of light landing on a floor and fanning out into many fine strands, one of which carries five hover stops: Write, Commit, Review, CI, Deploy. Below are customer logos, product sections and quotes. Also called a landing page mockup or marketing site concept.">
+<!-- page details -->
+<meta name="description" content="Depot provides fast source control, builds, CI runners, sandboxes, caches, and registries to ship reliable software at machine scale.">
+<meta property="og:title" content="Depot">
+<meta property="og:description" content="Depot provides fast source control, builds, CI runners, sandboxes, caches, and registries to ship reliable software at machine scale.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="Depot provides fast source control, builds, CI runners, sandboxes, caches, and registries to ship reliable software at machine scale.">
 <style>
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -624,6 +635,8 @@ footer{border-image:none}
 .fmark i{position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 @media(prefers-reduced-motion:reduce){.fmark i{animation:none}}
 footer .fh{color:var(--ink);margin-bottom:20px}
+main{overflow-x:clip}   /* drawings that run past their column stop at the screen edge */
+@media (min-width:981px) and (max-width:1040px){body>nav .wrap{gap:28px}body>nav ul{gap:22px}}   /* the full menu bar fits its narrowest width */
 footer nav{position:static;z-index:auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
 footer nav ul{list-style:none;display:grid;gap:13px;margin:0}
 footer nav li a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);transition:color .2s}
@@ -1199,9 +1212,9 @@ body.hero-exp .whyturn .wmw{filter:none!important}
 .ptraffic .pt-mir.on i{background:var(--violet);box-shadow:0 0 8px rgba(160,51,255,.6)}
 .ptraffic .pt-ms{opacity:0;transition:opacity .35s ease}
 .ptraffic .pt-ms:not(:empty){margin-left:4px}
-.ptraffic .pt-mir.on .pt-ms{opacity:1}   /* the mirror only reports when 4f2a91 lands, then goes quiet */
+.ptraffic .pt-mir.on .pt-ms{opacity:1}   /* the mirror only reports when 4f2a91e lands, then goes quiet */
 
-/* Review: rule agents scanning the 4f2a91 diff in parallel, instead of a boxed report */
+/* Review: rule agents scanning the 4f2a91e diff in parallel, instead of a boxed report */
 .rscan .rs-cv{display:block;width:100%;height:clamp(250px,22vw,290px);margin:14px 0 6px}
 .rscan .pt-stats{justify-content:flex-end}
 .rscan .rs-sum b{color:var(--ink);font-weight:400;margin-left:0;min-width:0}
@@ -1462,7 +1475,7 @@ body.hero-exp .flogo i{background-color:#6f8bff!important;background-image:var(-
           <div><p class="rep"><span class="mono">Replaces</span><span>Laptops and hand-rolled agent VMs</span></p></div>
         </div>
         <div class="ptraffic slog" role="img" aria-label="A live log of four coding agents, Claude Code, Devin, OpenAI and Amp, each working in its own Depot sandbox: reading files, running tests, editing and drafting changes, sample data">
-          <div class="pt-top mono"><span>Depot Sandboxes / acme/api</span><span>Change 4f2a91 · <b class="sl-st">Running</b></span></div>
+          <div class="pt-top mono"><span>Depot Sandboxes / acme/api</span><span>Change 4f2a91e · <b class="sl-st">Running</b></span></div>
           <div class="sl-win"><div class="sl-rows"></div></div>
           <div class="pt-stats mono"><span>Sandboxes<b>4 running</b></span><span>Changes drafted<b class="sl-n">128</b></span></div>
         </div>
@@ -1473,8 +1486,8 @@ body.hero-exp .flogo i{background-color:#6f8bff!important;background-image:var(-
           <div class="hd"><h3>Git-backed source control <span class="grey">so agents never wait.</span></h3><p class="body sub">Built for thousands of agents pushing at once. Depot Code runs Git on servers that scale out under load. Push to it directly, or mirror your GitHub repositories.</p></div>
           <div><p class="rep"><span class="mono">Replaces</span><span>A Git host that pins repositories to file servers</span></p></div>
         </div>
-        <div class="ptraffic" role="img" aria-label="Pushes from many agents streaming into Depot Code, with Git servers added as load rises and no push queue, sample data">
-          <div class="pt-top mono"><span>Depot Code / acme/api</span><span>Change 4f2a91 · <b>Committed</b></span></div>
+        <div class="ptraffic" role="img" aria-label="Pushes from many agents streaming into Depot Code, with Git servers added as load rises, sample data">
+          <div class="pt-top mono"><span>Depot Code / acme/api</span><span>Change 4f2a91e · <b>Committed</b></span></div>
           <canvas class="pt-cv" aria-hidden="true"></canvas>
           <div class="pt-stats mono"><span class="pt-mir"><i></i>Mirror · github.com/acme/api<b class="pt-ms"></b></span></div>
         </div>
@@ -1485,8 +1498,8 @@ body.hero-exp .flogo i{background-color:#6f8bff!important;background-image:var(-
           <div class="hd"><h3>Review every change <span class="grey">against rules you write.</span></h3><p class="body sub">Your rules become review agents that read the diff, confirm issues with real builds and tests, and flag what blocks a merge.</p></div>
           <div><p class="rep"><span class="mono">Replaces</span><span>The wait for a first review</span></p></div>
         </div>
-        <div class="ptraffic rscan" role="img" aria-label="Four review agents, one per rule, scan the 4f2a91 diff in parallel; one flags a line, a test run confirms it is fine, and the change is reviewed with nothing blocking, sample data">
-          <div class="pt-top mono"><span>Review Agents / acme/api</span><span>Change 4f2a91 · <b class="rs-st">Reviewing</b></span></div>
+        <div class="ptraffic rscan" role="img" aria-label="Four review agents, one per rule, scan the 4f2a91e diff in parallel; one flags a line, a test run confirms it is fine, and the change is reviewed with nothing blocking, sample data">
+          <div class="pt-top mono"><span>Review Agents / acme/api</span><span>Change 4f2a91e · <b class="rs-st">Reviewing</b></span></div>
           <canvas class="rs-cv" aria-hidden="true"></canvas>
           <div class="pt-stats mono"><span class="rs-sum">4 rules · <b class="rs-blk">scanning</b></span></div>
         </div>
@@ -1497,8 +1510,8 @@ body.hero-exp .flogo i{background-color:#6f8bff!important;background-image:var(-
           <div class="hd"><h3>A 10<svg class="x" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1L9 9M9 1L1 9"/></svg><span class="sr">×</span> faster, <span class="grey">programmable CI engine.</span></h3><p class="body sub">One engine for your GitHub Actions workflows, with Depot Cache in every job and an API your agents can drive.</p></div>
           <div><p class="rep"><span class="mono">Replaces</span><span>Slow hosted CI you can only drive through YAML</span></p></div>
         </div>
-        <div class="ptraffic cirun" role="img" aria-label="One push of change 4f2a91 fans out into lint, unit tests, integration tests, a container image build and a Gradle build, all running in parallel on Depot CI; the image and Gradle build hit the cache, sample data">
-          <div class="pt-top mono"><span>Depot CI / acme/api</span><span>Change 4f2a91 · <b class="cr-st">Running</b></span></div>
+        <div class="ptraffic cirun" role="img" aria-label="One push of change 4f2a91e fans out into lint, unit tests, integration tests, a container image build and a Gradle build, all running in parallel on Depot CI; the image and Gradle build hit the cache, sample data">
+          <div class="pt-top mono"><span>Depot CI / acme/api</span><span>Change 4f2a91e · <b class="cr-st">Running</b></span></div>
           <canvas class="cr-cv" aria-hidden="true"></canvas>
           <div class="pt-stats mono"><span>Jobs<b class="cr-jobs">5 in parallel</b></span><span>Cached<b class="cr-hit">0</b></span><span>Run<b class="cr-tot">0s</b></span></div>
         </div>
@@ -1509,8 +1522,8 @@ body.hero-exp .flogo i{background-color:#6f8bff!important;background-image:var(-
           <div class="hd"><h3>Images and packages <span class="grey">from one registry.</span></h3><p class="body sub">Save the image straight from the build with one flag, and deploys pull it from a global CDN. Private packages and cached dependencies live alongside it.</p></div>
           <div><p class="rep"><span class="mono">Replaces</span><span>A separate registry, a push step and a package proxy</span></p></div>
         </div>
-        <div class="ptraffic dfan" role="img" aria-label="Change 4f2a91 is saved to Depot Registry and pulled by three deploys, while Depot Packages serves npm and PyPI dependencies to CI from its cache, sample data">
-            <div class="pt-top mono"><span>Depot Registry · Depot Packages / acme</span><span>Change 4f2a91 · <b class="df-st">Publishing</b></span></div>
+        <div class="ptraffic dfan" role="img" aria-label="Change 4f2a91e is saved to Depot Registry and pulled by three deploys, while Depot Packages serves npm and PyPI dependencies to CI from its cache, sample data">
+            <div class="pt-top mono"><span>Depot Registry · Depot Packages / acme</span><span>Change 4f2a91e · <b class="df-st">Publishing</b></span></div>
             <canvas class="df-cv" aria-hidden="true"></canvas>
             <div class="pt-stats mono"><span>Deploys<b class="df-dep">0/3 pulled</b></span><span>Package cache<b class="df-hit">1,240 hits</b></span></div>
           </div>
@@ -1539,7 +1552,7 @@ body.hero-exp .flogo i{background-color:#6f8bff!important;background-image:var(-
   <div class="wrap">
     <div class="thead mid"><h2>Don&rsquo;t take our word for it.</h2></div>
     <div class="cstabs" role="tablist" aria-label="Case studies"><button type="button" role="tab" class="cstab on" aria-selected="true" aria-controls="cs-planetscale" id="cst-planetscale" data-logo="PlanetScale"><span class="sr">PlanetScale</span></button><button type="button" role="tab" class="cstab" aria-selected="false" aria-controls="cs-posthog" id="cst-posthog" data-logo="PostHog"><span class="sr">PostHog</span></button><button type="button" role="tab" class="cstab" aria-selected="false" aria-controls="cs-astral" id="cst-astral" data-logo="Astral"><span class="sr">Astral</span></button><button type="button" role="tab" class="cstab" aria-selected="false" aria-controls="cs-inference" id="cst-inference" data-logo="Inference"><span class="sr">Inference</span></button><button type="button" role="tab" class="cstab" aria-selected="false" aria-controls="cs-bastion" id="cst-bastion" data-logo="Bastion"><span class="sr">Bastion</span></button><button type="button" role="tab" class="cstab" aria-selected="false" aria-controls="cs-jane-app" id="cst-jane-app" data-logo="Jane"><span class="sr">Jane</span></button></div>
-    <div class="csstage"><article class="cspan on" id="cs-planetscale" role="tabpanel" aria-labelledby="cst-planetscale"><div class="csl"><h3>PlanetScale scrapped Buildkite for Depot <span>and stopped worrying about CI.</span></h3><blockquote><p>“I'm already seeing run times cut in half or even better on some of our CI jobs, just by moving to runners.”</p><footer class="mono">Joe Miller, Infrastructure Engineer</footer></blockquote><a class="link csl" href="https://depot.dev/customers/planetscale" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>~2<span class="u">x</span></dt><dd class="mono">faster on many jobs moved off self-hosted runners</dd></div><div><dt>4<span class="u mn">min</span></dt><dd class="mono">dev-tooling builds, down from 10–12 min</dd></div><div><dt>50<span class="u pc">%</span></dt><dd class="mono">less runtime on a medium-sized Terraform job</dd></div></dl></article><article class="cspan" id="cs-posthog" role="tabpanel" aria-labelledby="cst-posthog"><div class="csl"><h3>PostHog cut Docker builds by 55x <span>and keeps shipping “weirdly fast.”</span></h3><blockquote><p>“The most expensive mistake we can make as an engineering-driven company is slowing engineers down.”</p><footer class="mono">Paul D'Ambra, Technical Lead</footer></blockquote><a class="link csl" href="https://depot.dev/customers/posthog" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>55<span class="u">x</span></dt><dd class="mono">faster Docker builds, 193 min to 3 min 26 s</dd></div><div><dt>~44<span class="u mn">days</span></dt><dd class="mono">of build time saved every two weeks</dd></div><div><dt>12–13<span class="u pc">%</span></dt><dd class="mono">average time saved on GitHub Actions jobs</dd></div></dl></article><article class="cspan" id="cs-astral" role="tabpanel" aria-labelledby="cst-astral"><div class="csl"><h3>Astral made CI runs up to 4.7x faster <span>and cut the cost of its test jobs.</span></h3><blockquote><p>“We care a lot about the speed of our CI and Depot is consistently faster.”</p><footer class="mono">Zanie Blue, Software Engineer</footer></blockquote><a class="link csl" href="https://depot.dev/customers/astral" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>4.7<span class="u k7">x</span></dt><dd class="mono">faster Ruff ecosystem tests, 14 min to 3 min</dd></div><div><dt>43<span class="u pc">%</span></dt><dd class="mono">faster Linux test runs in uv</dd></div><div><dt>~20<span class="u pc">%</span></dt><dd class="mono">lower cost on uv's Unix test jobs</dd></div></dl></article><article class="cspan" id="cs-inference" role="tabpanel" aria-labelledby="cst-inference"><div class="csl"><h3>Inference ships 4x faster <span>with zero CI infrastructure failures.</span></h3><blockquote><p>“We can now rely on the fact that when we push code our Actions will always run.”</p><footer class="mono">Harry Bairstow, Senior Engineer</footer></blockquote><a class="link csl" href="https://depot.dev/customers/inference" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>12<span class="u">x</span></dt><dd class="mono">faster end-to-end deployments, best case</dd></div><div><dt>4<span class="u">x</span></dt><dd class="mono">faster cached builds</dd></div><div><dt>0</dt><dd class="mono">CI infrastructure failures since migrating</dd></div></dl></article><article class="cspan" id="cs-bastion" role="tabpanel" aria-labelledby="cst-bastion"><div class="csl"><h3>Bastion cut build times by 6x <span>and halved its GitHub Actions spend.</span></h3><blockquote><p>“Do you wanna save money and go faster? Use Depot.”</p><footer class="mono">Jameel Al-Aziz, CTO</footer></blockquote><a class="link csl" href="https://depot.dev/customers/bastion" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>6<span class="u">x</span></dt><dd class="mono">faster Rust Docker image builds</dd></div><div><dt>2<span class="u">x</span></dt><dd class="mono">increase in PR throughput</dd></div><div><dt>50<span class="u pc">%</span></dt><dd class="mono">reduction in GitHub Actions spend</dd></div></dl></article><article class="cspan" id="cs-jane-app" role="tabpanel" aria-labelledby="cst-jane-app"><div class="csl"><h3>Jane cut GitHub Actions costs in half <span>and increased throughput by 25%.</span></h3><blockquote><p>“Last year, the most impactful project we did for Engineering at Jane was migrating to Depot.”</p><footer class="mono">Alonso Suarez, Staff DevOps Engineer</footer></blockquote><a class="link csl" href="https://depot.dev/customers/jane-app" target="_blank" rel="noreferrer">Read the case study</a></div><dl class="csstats"><div><dt>55<span class="u pc">%</span></dt><dd class="mono">reduction in GitHub Actions spend</dd></div><div><dt>2.4<span class="u">x</span></dt><dd class="mono">faster key end-to-end test jobs</dd></div><div><dt>25<span class="u pc">%</span></dt><dd class="mono">increase in build throughput</dd></div></dl></article></div>
+    <div class="csstage"><article class="cspan on" id="cs-planetscale" role="tabpanel" aria-labelledby="cst-planetscale"><div class="csl"><h3>PlanetScale scrapped Buildkite for Depot <span>and stopped worrying about CI.</span></h3><blockquote><p>“I'm already seeing run times cut in half or even better on some of our CI jobs, just by moving to runners.”</p><footer class="mono">Joe Miller, Infrastructure Engineer</footer></blockquote><a class="link csl" href="customer-planetscale.html">Read the case study</a></div><dl class="csstats"><div><dt>~2<span class="u">x</span></dt><dd class="mono">faster on many jobs moved off self-hosted runners</dd></div><div><dt>4<span class="u mn">min</span></dt><dd class="mono">dev-tooling builds, down from 10–12 min</dd></div><div><dt>50<span class="u pc">%</span></dt><dd class="mono">less runtime on a medium-sized Terraform job</dd></div></dl></article><article class="cspan" id="cs-posthog" role="tabpanel" aria-labelledby="cst-posthog"><div class="csl"><h3>PostHog cut Docker builds by 55x <span>and keeps shipping “weirdly fast.”</span></h3><blockquote><p>“The most expensive mistake we can make as an engineering-driven company is slowing engineers down.”</p><footer class="mono">Paul D'Ambra, Technical Lead</footer></blockquote><a class="link csl" href="customer-posthog.html">Read the case study</a></div><dl class="csstats"><div><dt>55<span class="u">x</span></dt><dd class="mono">faster Docker builds, 193 min to 3 min 26 s</dd></div><div><dt>~44<span class="u mn">days</span></dt><dd class="mono">of build time saved every two weeks</dd></div><div><dt>12–13<span class="u pc">%</span></dt><dd class="mono">average time saved on GitHub Actions jobs</dd></div></dl></article><article class="cspan" id="cs-astral" role="tabpanel" aria-labelledby="cst-astral"><div class="csl"><h3>Astral made CI runs up to 4.7x faster <span>and cut the cost of its test jobs.</span></h3><blockquote><p>“We care a lot about the speed of our CI and Depot is consistently faster.”</p><footer class="mono">Zanie Blue, Software Engineer</footer></blockquote><a class="link csl" href="customer-astral.html">Read the case study</a></div><dl class="csstats"><div><dt>4.7<span class="u k7">x</span></dt><dd class="mono">faster Ruff ecosystem tests, 14 min to 3 min</dd></div><div><dt>43<span class="u pc">%</span></dt><dd class="mono">faster Linux test runs in uv</dd></div><div><dt>~20<span class="u pc">%</span></dt><dd class="mono">lower cost on uv's Unix test jobs</dd></div></dl></article><article class="cspan" id="cs-inference" role="tabpanel" aria-labelledby="cst-inference"><div class="csl"><h3>Inference ships 4x faster <span>with zero CI infrastructure failures.</span></h3><blockquote><p>“We can now rely on the fact that when we push code our Actions will always run.”</p><footer class="mono">Harry Bairstow, Senior Engineer</footer></blockquote><a class="link csl" href="customer-inference.html">Read the case study</a></div><dl class="csstats"><div><dt>12<span class="u">x</span></dt><dd class="mono">faster end-to-end deployments, best case</dd></div><div><dt>4<span class="u">x</span></dt><dd class="mono">faster cached builds</dd></div><div><dt>0</dt><dd class="mono">CI infrastructure failures since migrating</dd></div></dl></article><article class="cspan" id="cs-bastion" role="tabpanel" aria-labelledby="cst-bastion"><div class="csl"><h3>Bastion cut build times by 6x <span>and halved its GitHub Actions spend.</span></h3><blockquote><p>“Do you wanna save money and go faster? Use Depot.”</p><footer class="mono">Jameel Al-Aziz, CTO</footer></blockquote><a class="link csl" href="customer-bastion.html">Read the case study</a></div><dl class="csstats"><div><dt>6<span class="u">x</span></dt><dd class="mono">faster Rust Docker image builds</dd></div><div><dt>2<span class="u">x</span></dt><dd class="mono">increase in PR throughput</dd></div><div><dt>50<span class="u pc">%</span></dt><dd class="mono">reduction in GitHub Actions spend</dd></div></dl></article><article class="cspan" id="cs-jane-app" role="tabpanel" aria-labelledby="cst-jane-app"><div class="csl"><h3>Jane cut GitHub Actions costs in half <span>and increased throughput by 25%.</span></h3><blockquote><p>“Last year, the most impactful project we did for Engineering at Jane was migrating to Depot.”</p><footer class="mono">Alonso Suarez, Staff DevOps Engineer</footer></blockquote><a class="link csl" href="customer-jane-app.html">Read the case study</a></div><dl class="csstats"><div><dt>55<span class="u pc">%</span></dt><dd class="mono">reduction in GitHub Actions spend</dd></div><div><dt>2.4<span class="u">x</span></dt><dd class="mono">faster key end-to-end test jobs</dd></div><div><dt>25<span class="u pc">%</span></dt><dd class="mono">increase in build throughput</dd></div></dl></article></div>
   </div>
 </section>
 
@@ -1558,7 +1571,7 @@ body.hero-exp .flogo i{background-color:#6f8bff!important;background-image:var(-
   <div class="wrap">
     <div class="head mid">
       <h2>Agent speed. <span class="grey">Engineering discipline.</span></h2>
-      <p class="body">Every build, cache write and runner is isolated, logged and queryable.</p>
+      <p class="body">Every build, cache write and runner is logged and queryable.</p>
     </div>
     <div class="deck">
       <section class="card on" data-icon="log">
@@ -1594,24 +1607,24 @@ body.hero-exp .flogo i{background-color:#6f8bff!important;background-image:var(-
         </div>
       </section>
       <section class="card" data-icon="shield">
-        <button class="tab" type="button" aria-expanded="false" aria-label="Show SOC 2 Type II"><span class="nm">SOC&nbsp;2 Type&nbsp;II</span><i></i></button>
+        <button class="tab" type="button" aria-expanded="false" aria-label="Show SOC 2 Type 2"><span class="nm">SOC&nbsp;2 Type&nbsp;2</span><i></i></button>
         <div class="open">
           <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
-          <div class="top"><div><h3>SOC 2 Type II</h3><p class="lede">The same security bar as the companies that run on Depot.</p></div><canvas aria-hidden="true"></canvas></div>
-          <div class="cols"><div><p class="lab">Covers</p><ul class="chk"><li>SOC 2</li><li>Type II</li></ul></div></div>
+          <div class="top"><div><h3>SOC 2 Type 2</h3><p class="lede">The same security bar as the companies that run on Depot.</p></div><canvas aria-hidden="true"></canvas></div>
+          <div class="cols"><div><p class="lab">Covers</p><ul class="chk"><li>SOC 2</li><li>Type 2</li></ul></div></div>
         </div>
       </section>
       <section class="card" data-icon="racks">
         <button class="tab" type="button" aria-expanded="false" aria-label="Show Private registries"><span class="nm">Private registries</span><i></i></button>
         <div class="open">
           <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
-          <div class="top"><div><h3>Private registries</h3><p class="lede">Images stay in your network. Access is authenticated and auditable.</p></div><canvas aria-hidden="true"></canvas></div>
-          <div class="cols"><div><p class="lab">Covers</p><ul class="chk"><li>Images stay in your network</li><li>Access is authenticated</li><li>Access is auditable</li></ul></div></div>
+          <div class="top"><div><h3>Private registries</h3><p class="lede">A private registry for your organization. Access is authenticated and auditable.</p></div><canvas aria-hidden="true"></canvas></div>
+          <div class="cols"><div><p class="lab">Covers</p><ul class="chk"><li>One registry per organization</li><li>Access is authenticated</li><li>Access is auditable</li></ul></div></div>
         </div>
       </section>
     </div>
     <div class="after">
-      <a class="link" href="https://depot.dev/security" data-lk>Explore security controls</a>
+      <a class="link" href="security.html" data-lk>Explore security controls</a>
       <a class="link" href="docs-managed-overview.html" data-lk>Learn about Depot Managed</a>
     </div>
   </div>
@@ -1622,10 +1635,10 @@ body.hero-exp .flogo i{background-color:#6f8bff!important;background-image:var(-
   <div class="wrap">
     <h2>Start building<br><span class="grey">in minutes.</span></h2>
     <div class="cta">
-      <a class="btn btn-primary" href="https://depot.dev/sign-up" data-lk>Start building for free</a>
+      <a class="btn btn-primary" href="https://depot.dev/sign-up" data-lk>Get started for free</a>
       <a class="btn btn-ghost" href="docs.html" data-lk>Read the docs</a>
     </div>
-    <p class="endnote mono">No credit card required</p>
+    <p class="endnote mono">No credit card required · 7-day free trial</p>
   </div>
 </section>
 
@@ -3027,12 +3040,12 @@ document.querySelectorAll('.advi').forEach(b=>{ const t=document.createElement('
 </script>
 <script>
 /* Commit panel: push traffic. Lanes come in from agents on the left and are balanced across the Git servers on the right.
-   Load rises and falls; servers are added and removed to match, so the queue stays at zero. 4f2a91 is the one bright lane. */
+   Load rises and falls; servers are added and removed to match, so the queue stays at zero. 4f2a91e is the one bright lane. */
 (function(){
   const cv=document.querySelector('.ptraffic .pt-cv'), box=cv&&cv.closest('.ptraffic'); if(!cv) return;
   const ctx=cv.getContext('2d'), still=matchMedia('(prefers-reduced-motion: reduce)').matches, rateEl=box.querySelector('.pt-rate'), nodeEl=box.querySelector('.pt-nodes'), mir=box.querySelector('.pt-mir'), ms=box.querySelector('.pt-ms');
-  let mt=[]; const mirror=()=>{ if(!mir) return; mt.forEach(clearTimeout); ms.textContent='· syncing 4f2a91…'; mir.classList.add('on');
-    mt=[setTimeout(()=>{ ms.textContent='· 4f2a91 mirrored' },900), setTimeout(()=>mir.classList.remove('on'),3400)] };
+  let mt=[]; const mirror=()=>{ if(!mir) return; mt.forEach(clearTimeout); ms.textContent='· syncing 4f2a91e…'; mir.classList.add('on');
+    mt=[setTimeout(()=>{ ms.textContent='· 4f2a91e mirrored' },900), setTimeout(()=>mir.classList.remove('on'),3400)] };
   let W=0,H=0,DPR=1,vis=false,last=0,T0=0;
   let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647, cl=v=>Math.max(0,Math.min(1,v)), sm=v=>v*v*(3-2*v);
   const NL=16, MAXN=8, HERO=6;
@@ -3102,7 +3115,7 @@ document.querySelectorAll('.advi').forEach(b=>{ const t=document.createElement('
     const on=mir&&mir.classList.contains('on'), lx=Math.round(W-14)+.5; ctx.strokeStyle=on?'rgba(160,51,255,.85)':'rgba(44,44,49,1)'; ctx.setLineDash([2,3]); ctx.beginPath(); ctx.moveTo(lx,rb); ctx.lineTo(lx,H); ctx.stroke(); ctx.setLineDash([]);
   }
   size(); addEventListener('resize',()=>{ size(); if(still) requestAnimationFrame(frame) });
-  if(still){ if(mir){ ms.textContent='· 4f2a91 mirrored'; mir.classList.add('on') } vis=true; requestAnimationFrame(frame); return }
+  if(still){ if(mir){ ms.textContent='· 4f2a91e mirrored'; mir.classList.add('on') } vis=true; requestAnimationFrame(frame); return }
   new IntersectionObserver(es=>{ const v=es[0].isIntersecting; if(v&&!vis){ vis=true; requestAnimationFrame(frame) } vis=v }).observe(cv);
 })();
 </script>
@@ -3184,7 +3197,7 @@ document.querySelectorAll('.advi').forEach(b=>{ const t=document.createElement('
 })();
 </script>
 <script>
-/* Deploy panel: change 4f2a91 is saved to Depot Registry and fans out to three deploys that pull it,
+/* Deploy panel: change 4f2a91e is saved to Depot Registry and fans out to three deploys that pull it,
    while Depot Packages takes the occasional fetch from npm/PyPI upstream and serves CI installs from cache. Loops while on screen. */
 (function(){
   const box=document.querySelector('.dfan'), cv=box&&box.querySelector('.df-cv'); if(!cv) return;
@@ -3262,7 +3275,7 @@ document.querySelectorAll('.advi').forEach(b=>{ const t=document.createElement('
 })();
 </script>
 <script>
-/* CI panel: push 4f2a91 travels in, then fans out to five jobs that run at the same time. Each job is a track as long as its run;
+/* CI panel: push 4f2a91e travels in, then fans out to five jobs that run at the same time. Each job is a track as long as its run;
    a tapered streak draws it in violet static, cached jobs finish early in blue. Holds on Passed, then plays again. Only runs on screen */
 (function(){
   const box=document.querySelector('.cirun'), cv=box&&box.querySelector('.cr-cv'); if(!cv) return;
@@ -3336,12 +3349,12 @@ document.querySelectorAll('.advi').forEach(b=>{ const t=document.createElement('
 </script>
 <script>
 /* Write panel live log: Claude Code, Devin, OpenAI and Amp each work through their own task in a sandbox.
-   Every ~1.3s one of them reports a step; it slides in at the top and older steps fade out at the bottom. Claude Code's run is change 4f2a91 */
+   Every ~1.3s one of them reports a step; it slides in at the top and older steps fade out at the bottom. Claude Code's run is change 4f2a91e */
 (function(){
   const box=document.querySelector('.slog'), rows=box&&box.querySelector('.sl-rows'); if(!rows) return;
   const st=box.querySelector('.sl-st'), nEl=box.querySelector('.sl-n'), still=matchMedia('(prefers-reduced-motion: reduce)').matches, RH=44, MAX=9;
   const AG=[
-    {n:'Claude Code',me:1,id:'4f2a91',S:[['›','Read src/retry.ts',''],['$','npm test -- retry','1 failed','bad'],['›','Edit src/retry.ts','+12 −3'],['$','npm test -- retry','14 passed','ok'],['›','Drafted change 4f2a91','Drafted','dr']]},
+    {n:'Claude Code',me:1,id:'4f2a91e',S:[['›','Read src/retry.ts',''],['$','npm test -- retry','1 failed','bad'],['›','Edit src/retry.ts','+12 −3'],['$','npm test -- retry','14 passed','ok'],['›','Drafted change 4f2a91e','Drafted','dr']]},
     {n:'Devin',id:'9c31e0',S:[['›','Read billing/invoice.go',''],['$','go test ./billing','2 failed','bad'],['›','Edit billing/invoice.go','+31 −8'],['$','go test ./billing','41 passed','ok'],['›','Drafted change 9c31e0','Drafted','dr']]},
     {n:'OpenAI',id:'b72d14',S:[['›','Read web/Login.tsx',''],['$','pnpm test login','1 failed','bad'],['›','Edit web/Login.tsx','+9 −4'],['$','pnpm test login','22 passed','ok'],['›','Drafted change b72d14','Drafted','dr']]},
     {n:'Amp',id:'e05a7c',S:[['›','Read jobs/queue.py',''],['$','pytest jobs/test_queue.py','3 failed','bad'],['›','Edit jobs/queue.py','+18 −11'],['$','pytest jobs/test_queue.py','37 passed','ok'],['›','Drafted change e05a7c','Drafted','dr']]}];

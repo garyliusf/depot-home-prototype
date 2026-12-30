@@ -5,7 +5,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Depot Cache · Product page (prototype)</title>
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
+<!-- page details -->
+<meta name="description" content="Remote caching for Bazel, Go, Gradle, Turborepo, Nx, sccache, Pants, moonrepo, and Maven. Save hours of wasted time by reusing build results from your entire organization.">
+<meta property="og:title" content="Depot Cache">
+<meta property="og:description" content="Remote caching for Bazel, Go, Gradle, Turborepo, Nx, sccache, Pants, moonrepo, and Maven. Save hours of wasted time by reusing build results from your entire organization.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="Remote caching for Bazel, Go, Gradle, Turborepo, Nx, sccache, Pants, moonrepo, and Maven. Save hours of wasted time by reusing build results from your entire organization.">
 <style>
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -156,6 +167,8 @@ footer{border-image:none}
 .fmark i{position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 @media(prefers-reduced-motion:reduce){.fmark i{animation:none}}
 footer .fh{color:var(--ink);margin-bottom:20px}
+main{overflow-x:clip}   /* drawings that run past their column stop at the screen edge */
+@media (min-width:981px) and (max-width:1040px){body>nav .wrap{gap:28px}body>nav ul{gap:22px}}   /* the full menu bar fits its narrowest width */
 footer nav{position:static;z-index:auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
 footer nav ul{list-style:none;display:grid;gap:13px;margin:0}
 footer nav li a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);transition:color .2s}
@@ -979,7 +992,7 @@ a.tl i.tlx{font-size:11px}
 <span class="o">    steps:</span>
 <span class="o">      - uses: actions/checkout@v4</span>
 <span class="o">      - run: turbo run build</span>
-<span class="cm"># Every supported tool comes pre-configured</span>
+<span class="cm"># Supported tools come pre-configured</span>
 <span class="cm"># for Depot Cache on this runner</span>
 <span class="o"> </span>
 <span class="o">$ turbo run build</span>
@@ -1004,7 +1017,7 @@ a.tl i.tlx{font-size:11px}
       </div>
       <ul class="slist" role="tablist" aria-label="Setup steps">
         <li><button type="button" role="tab" aria-selected="true"><b>Effortless setup</b><p>Set an endpoint and a token, and your builds get faster. Configure Depot Cache on your laptop and in any CI provider to share results across your organization.</p><i class="sbar"></i></button></li>
-        <li><button type="button" role="tab" aria-selected="false"><b>Automatic integration</b><p>Already on Depot's GitHub Actions runners? Supported build tools connect to the cache automatically, with no extra configuration.</p><i class="sbar"></i></button></li>
+        <li><button type="button" role="tab" aria-selected="false"><b>Automatic integration</b><p>Already on Depot's GitHub Actions runners? Supported build tools connect to the cache automatically. Most need no extra configuration.</p><i class="sbar"></i></button></li>
         <li><button type="button" role="tab" aria-selected="false"><b>Stay in control</b><p>Browse your cache, set retention by age and total size, and see what's stored from the Depot dashboard.</p><i class="sbar"></i></button></li>
       </ul>
     </div>
@@ -1016,7 +1029,7 @@ a.tl i.tlx{font-size:11px}
   <div class="wrap">
     <div class="sh2">
       <h2>One endpoint. <span class="grey">One token.</span></h2>
-      <p class="body">Point your build tool at cache.depot.dev with a Depot token. On Depot runners, every supported tool is set up for you.</p>
+      <p class="body">Point your build tool at cache.depot.dev with a Depot token. Depot runners come pre-configured. Gradle, Maven and sccache need one more setting.</p>
     </div>
     <div class="cli">
       <ul class="cmds" role="tablist" aria-label="Build tools">
@@ -1063,7 +1076,7 @@ a.tl i.tlx{font-size:11px}
     <div class="res">
       <a class="rc edge" href="docs-cache-overview.html" data-lk><p class="mono">Quickstart</p><code class="rcmd"><i>+</i> build --remote_cache=https://cache.depot.dev</code><b>Connect your first build</b><p>Create a token, set the endpoint, and run your next build against the cache.</p><span class="link">Read the guide</span></a>
       <a class="rc edge" href="docs-cache-overview.html" data-lk><p class="mono">Retention</p><code class="rcmd"><i>#</i> 7 · 14 · 30 days</code><b>Set retention policies</b><p>Choose how long entries are kept and cap the total size for your organization.</p><span class="link">Read the guide</span></a>
-      <a class="rc edge" href="actions.html"><p class="mono">GitHub Actions runners</p><code class="rcmd"><i>+</i> runs-on: depot-ubuntu-24.04</code><b>Get the cache automatically</b><p>Depot runners connect every supported tool to Depot Cache for you.</p><span class="link">Explore runners</span></a>
+      <a class="rc edge" href="actions.html"><p class="mono">GitHub Actions runners</p><code class="rcmd"><i>+</i> runs-on: depot-ubuntu-24.04</code><b>Get the cache automatically</b><p>Depot runners come with the Depot Cache connection already set up.</p><span class="link">Explore runners</span></a>
     </div>
   </div>
 </section>
@@ -1469,6 +1482,7 @@ const F={bazel:'.bazelrc',turbo:'~/acme/web',nx:'~/acme/web',go:'~/acme/api',gra
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 <script>
 /* Hero: the same Bazel build, run twice (illustrative timings). Run 1 builds all eight targets in dependency waves;
    run 2, on another machine with one file changed, pulls seven from the cache in a quick cascade and rebuilds only //web:app */
@@ -1537,6 +1551,5 @@ const F={bazel:'.bazelrc',turbo:'~/acme/web',nx:'~/acme/web',go:'~/acme/api',gra
   g.querySelectorAll('.tl').forEach(c=>{ c.addEventListener('pointerenter',()=>to(c)); c.addEventListener('focus',()=>to(c)); c.addEventListener('blur',()=>to(null)) });
   g.addEventListener('pointerleave',()=>to(null)) })();
 </script>
-<script src="phone-menu.js"></script>
 </body>
 </html>

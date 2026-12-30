@@ -5,9 +5,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deploy to Fly using a Depot builder · Depot (prototype)</title>
+<!-- page details -->
 <meta name="description" content="Using Fly.io's new Depot builder, we'll walk you through how to deploy a TypeScript service globally with speed.">
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
-<link rel="stylesheet" href="blog-post.css?v=a2b94939">
+<meta property="og:title" content="Deploy to Fly using a Depot builder · Depot">
+<meta property="og:description" content="Using Fly.io's new Depot builder, we'll walk you through how to deploy a TypeScript service globally with speed.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="Using Fly.io's new Depot builder, we'll walk you through how to deploy a TypeScript service globally with speed.">
+<link rel="stylesheet" href="blog-post.css?v=f11a99f7">
 </head>
 <body>
 <div class="notice mono"><a href="blog-now-available-review-agents.html">Depot Review Agents are now available &nbsp;→</a></div>
@@ -87,7 +97,7 @@
     <div class="prose"><h1 id="deploy-to-fly-using-a-depot-builder">Deploy to Fly using a Depot builder<a class="ha" href="#deploy-to-fly-using-a-depot-builder" aria-label="Link to this section">#</a></h1><p>Have you ever been playing Rock, Paper, Scissors against an API endpoint and thought to yourself, wow, I wish this would load faster in Australia? No, of course not, but you have more interesting services and apps than Rock, Paper, Scissors.</p>
 <p>Yet, that is what we are going to do today, and we are going to do it fast, from quick builds to low latency deployments.</p>
 <p>You may already know, <a class="tl" href="https://fly.io">Fly.io</a> is a cloud platform that makes it easy to deploy globally distributed applications with zero config load balancing. Fly runs your code close to the user for minimal latency. Supply your code, optionally provide a Dockerfile, and Fly will take care of the rest.</p>
-<p>Part of deploying an application fast, is building it fast. We <a class="tl" href="blog-fly-builds-powered-by-depot.html">recently announced our partnership with Fly.io</a>🎉, and now Fly users can immediately take advantage of <a class="tl" href="https://depot.dev/products/container-builds">Depot&#39;s accelerated Docker builders</a> to build and deploy their applications faster than ever, no Depot account required.</p>
+<p>Part of deploying an application fast, is building it fast. We <a class="tl" href="blog-fly-builds-powered-by-depot.html">recently announced our partnership with Fly.io</a>🎉, and now Fly users can immediately take advantage of <a class="tl" href="container-builds.html">Depot&#39;s accelerated Docker builders</a> to build and deploy their applications faster than ever, no Depot account required.</p>
 <p>In this quick walkthrough, I&#39;ll show you how to build and deploy a TypeScript service to Fly.io using the new Depot builder.</p>
 <figure class="vid"><iframe src="https://www.youtube-nocookie.com/embed/i0r3styzOc4?si=pybjDIvQkKVetzMB" title="YouTube video player" allow="encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" allowfullscreen></iframe></figure>
 
@@ -440,6 +450,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
     const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
     const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    if(getComputedStyle(ul).display==='grid'){ g.classList.toggle('now',jump); g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px'; if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1; return }   /* a row of tabs: the light slides sideways */
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
   bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
@@ -479,6 +490,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 
 
 <script>
@@ -643,7 +655,6 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
-<script src="phone-menu.js"></script>
 <script src="blog-post.js?v=d83def89"></script>
 </body>
 </html>

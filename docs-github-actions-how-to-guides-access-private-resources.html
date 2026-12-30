@@ -5,9 +5,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Access private resources from Depot runners · Depot Docs (prototype)</title>
+<!-- page details -->
 <meta name="description" content="Learn how to securely connect Depot runners to your private resources.">
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
-<link rel="stylesheet" href="docs.css?v=15bb6500">
+<meta property="og:title" content="Access private resources from Depot runners · Depot Docs">
+<meta property="og:description" content="Learn how to securely connect Depot runners to your private resources.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="Learn how to securely connect Depot runners to your private resources.">
+<link rel="stylesheet" href="docs.css?v=5c9278d9">
 </head>
 <body>
 <div class="notice mono"><a href="blog-now-available-review-agents.html">Depot Review Agents are now available &nbsp;→</a></div>
@@ -100,13 +110,13 @@
 <span class="line"><span style="color:#B9B9C1">  - </span><span style="color:#ECECEF">run</span><span style="color:#B9B9C1">: </span><span style="color:#B9B9C1">curl https://internal-service.example.com</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><h3 id="vpc-peering-with-aws">VPC peering with AWS<a class="ha" href="#vpc-peering-with-aws" aria-label="Link to this section">#</a></h3><p>For AWS-based infrastructure, Depot can establish direct VPC peering between your AWS account and the VPC where your runners operate. Depot configures a peering connection between VPCs, allowing runners to access resources in your private subnets and ensuring that traffic stays within the AWS network.</p>
 <p>When to use this approach:</p>
 <ul><li><div>Your private resources are in AWS.</div></li><li><div>You need low-latency access to AWS resources.</div></li><li><div>You prefer AWS-native networking solutions.</div></li></ul><p>Requirements:</p>
-<ul><li><div>Depot <a class="tl" href="https://depot.dev/pricing">Business plan</a></div></li><li><div>Existing AWS infrastructure</div></li></ul><p>Deployment options:</p>
+<ul><li><div>Depot <a class="tl" href="pricing.html">Business plan</a></div></li><li><div>Existing AWS infrastructure</div></li></ul><p>Deployment options:</p>
 <ul><li><div>Custom deployment with dedicated infrastructure in our cloud.</div></li><li><div>Depot Managed deployment in your AWS organization.</div></li></ul><h2 id="static-ip-addresses">Static IP addresses<a class="ha" href="#static-ip-addresses" aria-label="Link to this section">#</a></h2><p>If you have an absolute requirement for static IP addresses, you can consider upgrading to our Business plan for a custom deployment.</p>
 <p>Depot provisions dedicated infrastructure with dedicated VPCs for your runners. All runners either peer with your AWS account or are configured to use a NAT gateway for static outbound IP addresses. These IPs can then be allowlisted in your firewall or security policies.</p>
 <p>When to use this approach:</p>
 <ul><li><div>None of the VPN-based options (Tailscale, Cloudflare Warp) work for your security policies.</div></li><li><div>VPC peering isn&#39;t applicable (non-AWS infrastructure).</div></li></ul><p>Tradeoffs compared to our default IP addressing model:</p>
 <ul><li><div>Traffic is limited by the NAT gateway&#39;s bandwidth.</div></li><li><div>Since all builds share the same IP addresses, third-party services like Docker Hub are more likely to rate-limit your requests.</div></li><li><div>Requires dedicated infrastructure and NAT gateway resources.</div></li></ul><p>Requirements:</p>
-<ul><li><div>Depot <a class="tl" href="https://depot.dev/pricing">Business plan</a></div></li></ul><p>Deployment options:</p>
+<ul><li><div>Depot <a class="tl" href="pricing.html">Business plan</a></div></li></ul><p>Deployment options:</p>
 <ul><li><div>Custom deployment with dedicated infrastructure in our cloud.</div></li><li><div>Depot Managed deployment in your AWS organization.</div></li></ul><h2 id="get-help">Get help<a class="ha" href="#get-help" aria-label="Link to this section">#</a></h2><p>Reach out if you&#39;re not sure which option is right for your use case.</p>
 <ul><li><div>Join our <a class="tl" href="https://discord.gg/depot">Discord community</a> to ask questions and see what other developers are doing with Depot.</div></li><li><div><a class="tl" href="mailto:help@depot.dev">Contact us</a> for help or to learn more about plans and options.</div></li></ul></div>
     <div class="steps"><a class="pv" href="docs-github-actions-observability-github-actions-test-results.html"><span class="mono">Previous</span><b>GitHub Actions test results</b><svg class="arr" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a><a class="nx" href="docs-github-actions-integrations-dependabot.html"><span class="mono">Next</span><b>Dependabot</b><svg class="arr" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div>
@@ -508,6 +518,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
     const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
     const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    if(getComputedStyle(ul).display==='grid'){ g.classList.toggle('now',jump); g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px'; if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1; return }   /* a row of tabs: the light slides sideways */
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
   bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
@@ -547,6 +558,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 
 
 <script>
@@ -711,7 +723,6 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
-<script src="phone-menu.js"></script>
 <script src="docs.js?v=0620b173"></script>
 </body>
 </html>

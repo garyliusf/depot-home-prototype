@@ -5,9 +5,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buildx bake deep dive: Bake all your images with one command · Depot (prototype)</title>
+<!-- page details -->
 <meta name="description" content="Building multiple Docker images sequentially wastes time and duplicates work. docker buildx bake lets you define all your builds in one file and run them in parallel, with BuildKit automatically deduplicating shared dependencies.">
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
-<link rel="stylesheet" href="blog-post.css?v=a2b94939">
+<meta property="og:title" content="Buildx bake deep dive: Bake all your images with one command · Depot">
+<meta property="og:description" content="Building multiple Docker images sequentially wastes time and duplicates work. docker buildx bake lets you define all your builds in one file and run them in parallel, with BuildKit automatically deduplicating shared dependencies.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="Building multiple Docker images sequentially wastes time and duplicates work. docker buildx bake lets you define all your builds in one file and run them in parallel, with BuildKit automatically deduplicating shared dependencies.">
+<link rel="stylesheet" href="blog-post.css?v=f11a99f7">
 </head>
 <body>
 <div class="notice mono"><a href="blog-now-available-review-agents.html">Depot Review Agents are now available &nbsp;→</a></div>
@@ -328,7 +338,7 @@ It&#39;s the equivalent of <code class="nb">--cache-to</code>. Here is an exampl
 <span class="line"><span style="color:#ECECEF">        with</span><span style="color:#B9B9C1">:</span></span>
 <span class="line"><span style="color:#ECECEF">          push</span><span style="color:#B9B9C1">: </span><span style="color:#A89BFF">true</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>This will run <code class="nb">docker buildx bake</code> on every push to the <code class="nb">main</code> branch and push the images to the registry.</p>
 <h2 id="even-faster-bake-with-depot">Even faster bake with Depot<a class="ha" href="#even-faster-bake-with-depot" aria-label="Link to this section">#</a></h2><p>Depot is a remote container build service running an optimized version of BuildKit on fast cloud VMs for Intel &amp; Arm with automatic persistent caching across builds. We&#39;ve optimized the build process to be even faster than running <code class="nb">docker buildx bake</code> on your local machine.</p>
-<p>Our CLI, <a class="tl" href="https://depot.dev/docs/cli/reference"><code class="nb">depot</code></a>, is a drop-in replacement for the build options available in Docker. Including build and bake. You can use Depot by switching <code class="nb">docker</code> for <code class="nb">depot</code> in your commands.</p>
+<p>Our CLI, <a class="tl" href="docs-cli-reference-overview.html"><code class="nb">depot</code></a>, is a drop-in replacement for the build options available in Docker. Including build and bake. You can use Depot by switching <code class="nb">docker</code> for <code class="nb">depot</code> in your commands.</p>
 <div class="code dif"><pre tabindex="0"><code><span class="line del"><span style="color:#B9B9C1">- docker buildx bake</span></span>
 <span class="line add"><span style="color:#B9B9C1">+ depot bake</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>Behind the scenes, Depot builds your images on 16 CPU core machines with 32 GB of memory. We also persist your cache to fast NVMe storage that is instantly available across builds. We also run native Intel &amp; Arm BuildKit builders so that you can build images on native CPUs instead of relying on emulation.</p>
 <p><strong>Depot builds your Docker images up to 40x faster with a single line code change.</strong></p>
@@ -672,6 +682,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
     const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
     const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    if(getComputedStyle(ul).display==='grid'){ g.classList.toggle('now',jump); g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px'; if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1; return }   /* a row of tabs: the light slides sideways */
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
   bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
@@ -711,6 +722,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 
 
 <script>
@@ -875,7 +887,6 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
-<script src="phone-menu.js"></script>
 <script src="blog-post.js?v=d83def89"></script>
 </body>
 </html>

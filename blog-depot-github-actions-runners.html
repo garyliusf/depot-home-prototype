@@ -5,9 +5,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Introducing Depot managed GitHub Actions Runners · Depot (prototype)</title>
+<!-- page details -->
 <meta name="description" content="We're excited to introduce our third product, GitHub Actions Runners accelerated by Depot. All of the speed and performance from Depot-backed Docker image builds, now for your GitHub Actions jobs.">
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
-<link rel="stylesheet" href="blog-post.css?v=a2b94939">
+<meta property="og:title" content="Introducing Depot managed GitHub Actions Runners · Depot">
+<meta property="og:description" content="We're excited to introduce our third product, GitHub Actions Runners accelerated by Depot. All of the speed and performance from Depot-backed Docker image builds, now for your GitHub Actions jobs.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="We're excited to introduce our third product, GitHub Actions Runners accelerated by Depot. All of the speed and performance from Depot-backed Docker image builds, now for your GitHub Actions jobs.">
+<link rel="stylesheet" href="blog-post.css?v=f11a99f7">
 </head>
 <body>
 <div class="notice mono"><a href="blog-now-available-review-agents.html">Depot Review Agents are now available &nbsp;→</a></div>
@@ -92,7 +102,7 @@
 <h2 id="introducing-depot-managed-github-actions-runners-in-aws">Introducing Depot managed GitHub Actions Runners in AWS<a class="ha" href="#introducing-depot-managed-github-actions-runners-in-aws" aria-label="Link to this section">#</a></h2><p>Since launch, we&#39;ve been building the key components to make Docker image builds fast, and we&#39;re now applying that same platform to the GitHub Actions service.</p>
 <p>Our GitHub runners are fully managed and deploy in our cloud or in your AWS account, and they provide the same benefits as our Docker image builds for GitHub Actions jobs:</p>
 <ul><li><div><strong>Faster compute:</strong> We are launching with GitHub Actions Runners running on <strong>4th Gen AMD EPYC Genoa</strong> CPUs that are <strong>30% faster</strong> than GitHub&#39;s native runners.</div></li><li><div><strong>Faster cache:</strong> Depot runners automatically integrate with our existing distributed cache for cache upload and download speeds up to <strong>1000 MiB/s</strong>, resulting in <strong>10x faster cache</strong> with no additional configuration or actions needed in your workflows — no 10GB cache limit either.</div></li><li><div><strong>Faster network:</strong> Our GitHub Actions runners are running in AWS <code class="nb">us-east-1</code> region for close data locality to your repositories and the GitHub API with <strong>12.5 Gbps</strong> of throughput.</div></li><li><div><strong>Faster runner start time:</strong> We&#39;ve optimized our runner start time to be <strong>sub 5 seconds</strong> for most runners, and <strong>sub 10 seconds</strong> for the rest.</div></li><li><div><strong>Single tenant:</strong> Our GitHub Actions runners are single tenant, meaning you don&#39;t have to worry about noisy neighbors or runners being reused across builds.</div></li><li><div><strong>Fully managed:</strong> No concurrency limits, no cache size limits, no network limits, and no maintenance overhead. Run your GitHub Actions jobs in our cloud or your AWS account, fully managed by Depot&#39;s control plane.</div></li><li><div><strong>Half the cost:</strong> Our runners are half the cost per minute of GitHub-hosted runners. Minutes included with your plan can be used with any size runner you choose, larger runners included</div></li><li><div><strong>Billing by the second:</strong> We bill by the second, so you only pay for what you use. No rounding up to the nearest minute or one minute minimums.</div></li></ul><p>Depot-powered GitHub Actions Runners are faster, come without limitations on concurrency or cache, are more reliable, more cost-effective, and are fully managed in our cloud or your AWS account.</p>
-<h2 id="how-to-get-started">How to get started<a class="ha" href="#how-to-get-started" aria-label="Link to this section">#</a></h2><p>To get started with our GitHub Actions Runners, you can <a class="tl" href="https://depot.dev">sign up for Depot</a> and connect your GitHub account to install our GitHub app. Once connected, you can add a Depot label in your <code class="nb">runs-on</code> to use Depot runners in your workflow file.</p>
+<h2 id="how-to-get-started">How to get started<a class="ha" href="#how-to-get-started" aria-label="Link to this section">#</a></h2><p>To get started with our GitHub Actions Runners, you can <a class="tl" href="./">sign up for Depot</a> and connect your GitHub account to install our GitHub app. Once connected, you can add a Depot label in your <code class="nb">runs-on</code> to use Depot runners in your workflow file.</p>
 <div class="code dif"><pre tabindex="0"><code><span class="line"><span style="color:#B9B9C1">name: Build</span></span>
 <span class="line del"><span style="color:#B9B9C1">-runs-on: ubuntu-22.04</span></span>
 <span class="line add"><span style="color:#B9B9C1">+runs-on: depot-ubuntu-22.04</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>Check out our <a class="tl" href="docs-github-actions-overview.html">GitHub Actions documentation</a> for a step-by-step guide to configuring Depot runners in your GitHub Actions workflows.</p>
@@ -390,6 +400,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
     const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
     const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    if(getComputedStyle(ul).display==='grid'){ g.classList.toggle('now',jump); g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px'; if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1; return }   /* a row of tabs: the light slides sideways */
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
   bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
@@ -429,6 +440,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 
 
 <script>
@@ -593,7 +605,6 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
-<script src="phone-menu.js"></script>
 <script src="blog-post.js?v=d83def89"></script>
 </body>
 </html>

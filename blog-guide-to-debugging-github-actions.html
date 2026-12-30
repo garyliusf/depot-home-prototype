@@ -5,9 +5,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A practical guide to debugging GitHub Actions · Depot (prototype)</title>
+<!-- page details -->
 <meta name="description" content="GitHub Actions are great when they just work, but a single failing job can bring everything to a halt. Sometimes the error is obvious, other times it feels like the runner is failing for reasons that have nothing to do with your code. This guide walks through practical ways to debug those failures so you can get builds running smoothly again.">
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
-<link rel="stylesheet" href="blog-post.css?v=a2b94939">
+<meta property="og:title" content="A practical guide to debugging GitHub Actions · Depot">
+<meta property="og:description" content="GitHub Actions are great when they just work, but a single failing job can bring everything to a halt. Sometimes the error is obvious, other times it feels like the runner is failing for reasons that have nothing to do with your code. This guide walks through practical ways to debug those failures so you can get builds running smoothly again.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="GitHub Actions are great when they just work, but a single failing job can bring everything to a halt. Sometimes the error is obvious, other times it feels like the runner is failing for reasons that have nothing to do with your code. This guide walks through practical ways to debug those failures so you can get builds running smoothly again.">
+<link rel="stylesheet" href="blog-post.css?v=f11a99f7">
 </head>
 <body>
 <div class="notice mono"><a href="blog-now-available-review-agents.html">Depot Review Agents are now available &nbsp;→</a></div>
@@ -146,7 +156,7 @@
 <span class="line"><span style="color:#B9B9C1">          "github_run_id:${{ github.run_id }}"</span></span>
 <span class="line"><span style="color:#B9B9C1">        ]</span></span>
 <span class="line"><span style="color:#B9B9C1">      }'</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>This is going to provide a lot of data that can be used to help identify your issues but is likely a more heavy handed approach than many would take. This requires you both to manage your own self-hosted runners as well as utilize an external observability tool. If you’re not already managing self hosted runners or utilizing an observability tool, this is likely a far too heavy and expensive approach for debugging this.</p>
-<h2 id="our-approach-built-in-observability">Our approach: built-in observability<a class="ha" href="#our-approach-built-in-observability" aria-label="Link to this section">#</a></h2><p>Similarly to the last option, we use an agent for collecting job data. Our setup involves deploying an OpenTelemetry (OTEL) collector directly on <a class="tl" href="https://depot.dev/products/github-actions">Depot action runners</a> that continuously captures observability data while the job executes. We store the following to be graphed and viewed in the Depot app:</p>
+<h2 id="our-approach-built-in-observability">Our approach: built-in observability<a class="ha" href="#our-approach-built-in-observability" aria-label="Link to this section">#</a></h2><p>Similarly to the last option, we use an agent for collecting job data. Our setup involves deploying an OpenTelemetry (OTEL) collector directly on <a class="tl" href="actions.html">Depot action runners</a> that continuously captures observability data while the job executes. We store the following to be graphed and viewed in the Depot app:</p>
 <ul><li><div>Memory utilization metrics with sub-second granularity throughout the job lifecycle</div></li><li><div>CPU utilization metrics with detailed timing information</div></li><li><div>Complete job logs with step associations</div></li><li><div>Process-level resource utilization for granular visibility</div></li><li><div>Out of memory (OOM) events with detailed timing information</div></li></ul><p>The goal of this approach is to collect the information that commonly provides insights around what the problem was without requiring users to make changes to their workflows or to adopt an observability or data visualization tool to access this data which is sometimes prohibitively expensive. Out of memory indicators provide very clear feedback that the problem is memory constraints. The peak resource utilization for CPU and memory values provide insights into whether or not one of these is a constraint on the system, ultimately being the culprit for the job failure or slowdown. Process level metrics for a particular step allow you to more deeply identify which process may be hogging resources and causing problems. Your job logs and their timings can be used to further identify where other slow downs occurred while also providing an easier interface for searching through and identifying relevant events.</p>
 <h2 id="taking-action">Taking action<a class="ha" href="#taking-action" aria-label="Link to this section">#</a></h2><p>Now that you have more data to be able to identify what is actually causing the failures or slow downs, you can take targeted actions to alleviate the issue.</p>
 <h3 id="high-memory-usage">High memory usage<a class="ha" href="#high-memory-usage" aria-label="Link to this section">#</a></h3><h4 id="immediate-solutions">Immediate solutions<a class="ha" href="#immediate-solutions" aria-label="Link to this section">#</a></h4><ul><li><div>Upgrade runner types: Use a larger runner with more memory. This has the tradeoff of being more expensive.</div></li><li><div>Implement build caching: Cache dependencies and build artifacts to reduce memory overhead during subsequent runs.</div></li><li><div>Set memory limits: Prevent memory runaway by only allowing a limited amount of memory for a particular process.</div></li></ul><h4 id="optimize-resource-heavy-operations">Optimize resource-heavy operations<a class="ha" href="#optimize-resource-heavy-operations" aria-label="Link to this section">#</a></h4><ul><li><div>Docker builds: Use multi-stage builds and layer caching to reduce memory requirements.</div></li><li><div>Large jobs: Break monolithic jobs into smaller sequential jobs that consume less memory.</div></li></ul><h4 id="identify-memory-leaks">Identify memory leaks<a class="ha" href="#identify-memory-leaks" aria-label="Link to this section">#</a></h4><p>If you see sudden memory spikes between &quot;before&quot; and &quot;after&quot; measurements, investigate:</p>
@@ -517,6 +527,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
     const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
     const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    if(getComputedStyle(ul).display==='grid'){ g.classList.toggle('now',jump); g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px'; if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1; return }   /* a row of tabs: the light slides sideways */
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
   bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
@@ -556,6 +567,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 
 
 <script>
@@ -720,7 +732,6 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
-<script src="phone-menu.js"></script>
 <script src="blog-post.js?v=d83def89"></script>
 </body>
 </html>

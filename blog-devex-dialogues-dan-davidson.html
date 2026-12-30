@@ -5,9 +5,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dialogues in DevEx: A Conversation with Dan Davidson · Depot (prototype)</title>
+<!-- page details -->
 <meta name="description" content="Senior Software Engineer Dan Davidson reflects on breaking the programmer mold, embracing iterative workflows and DevEx frameworks, and navigating productivity, collaboration, and efficiency.">
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
-<link rel="stylesheet" href="blog-post.css?v=a2b94939">
+<meta property="og:title" content="Dialogues in DevEx: A Conversation with Dan Davidson · Depot">
+<meta property="og:description" content="Senior Software Engineer Dan Davidson reflects on breaking the programmer mold, embracing iterative workflows and DevEx frameworks, and navigating productivity, collaboration, and efficiency.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="Senior Software Engineer Dan Davidson reflects on breaking the programmer mold, embracing iterative workflows and DevEx frameworks, and navigating productivity, collaboration, and efficiency.">
+<link rel="stylesheet" href="blog-post.css?v=f11a99f7">
 </head>
 <body>
 <div class="notice mono"><a href="blog-now-available-review-agents.html">Depot Review Agents are now available &nbsp;→</a></div>
@@ -124,12 +134,12 @@
 <p><strong>Kristen</strong>: I’d love to push back on this idea that “If efficiency is the goal, then perhaps we should skip the tools altogether.”</p>
 <p>A couple weeks ago, I had the opportunity to jump into my team’s web application and do some refactoring to make a component label dynamic to the component’s context. This was after holding roles for over two years that had my hands largely <em>out</em> of the code, and I was feeling a bit rusty.</p>
 <p>Some of the developer tools I used were:</p>
-<ul><li><div>TypeScript (which I’d never used in an enterprise development environment before)</div></li><li><div>Visual Studio Code (the TypeScript plugin)</div></li><li><div>ChatGPT (to get quick suggestions for syntax)</div></li><li><div>a TypeScript linter</div></li><li><div>GitHub actions for CI/CD</div></li><li><div><a class="tl" href="https://depot.dev">Depot</a> (the product I support – to <a class="tl" href="https://depot.dev/products/github-actions">make the GitHub Actions run much faster</a> than they would have otherwise)</div></li></ul><p>I couldn’t believe how much <em>easier</em> development felt than it had two-and-a-half years ago, and it felt easier because of these developer tools. They each enabled me to more quickly – to more <em>efficiently</em> – complete the coding task. I mentioned this to my team during standup the next day, asking, “Has developer tooling really gotten that much better in the last two years?” which garnered furious head nodding and a great discussion on the tools we now have available to us that make our jobs a little easier. One of my teammates even mentioned how great these advances are for folks just getting into programming careers, arguing that they can help remove barriers to entry.</p>
+<ul><li><div>TypeScript (which I’d never used in an enterprise development environment before)</div></li><li><div>Visual Studio Code (the TypeScript plugin)</div></li><li><div>ChatGPT (to get quick suggestions for syntax)</div></li><li><div>a TypeScript linter</div></li><li><div>GitHub actions for CI/CD</div></li><li><div><a class="tl" href="./">Depot</a> (the product I support – to <a class="tl" href="actions.html">make the GitHub Actions run much faster</a> than they would have otherwise)</div></li></ul><p>I couldn’t believe how much <em>easier</em> development felt than it had two-and-a-half years ago, and it felt easier because of these developer tools. They each enabled me to more quickly – to more <em>efficiently</em> – complete the coding task. I mentioned this to my team during standup the next day, asking, “Has developer tooling really gotten that much better in the last two years?” which garnered furious head nodding and a great discussion on the tools we now have available to us that make our jobs a little easier. One of my teammates even mentioned how great these advances are for folks just getting into programming careers, arguing that they can help remove barriers to entry.</p>
 <p>So, I actually wonder if we’re talking about slightly different things when we’re talking about <strong>developer tools</strong>. Perhaps you’re talking more about <strong>project management</strong> tools when you say, “Every tool I’ve used tends to hinder efficient workflows under the guise of improving them”?</p>
 <p><strong>Dan</strong>: In my broad generalization, I definitely wasn’t referring to developer tools or AI code assistants. Those tools play a huge role in improving workflows and boosting developer productivity. What feels clunky to me is the context switching between &#39;dev mode&#39; and &#39;progress reporting mode.&#39;</p>
 <p>I should have clarified this earlier, because anything designed to keep you focused on building significantly enhances the developer experience.</p>
 <p><strong>Kristen</strong>: Ah, yes – “progress reporting mode” always takes some amount of time, doesn’t it? It ain’t coding, that’s for sure. Thank goodness we have some tooling to make that reporting automatic in some cases, like project management platforms that integrate with GitHub so that issue statuses get automagically updated when a PR is opened or merged to production.</p>
-<p>I love your sentiment that “anything designed to keep you focused on building significantly enhances the developer experience” – I couldn’t agree more, and this is what I mean when I say that the <em>efficiency and flow</em> dimension of the <a class="tl" href="https://dl.acm.org/doi/10.1145/3454122.3454124">SPACE</a> framework is so inextricably tied up with great DevEx. It’s one of the reasons I can so wholeheartedly get behind a product like <a class="tl" href="https://depot.dev/home">Depot</a> – for me, few things tank my efficiency and interrupt flow more than having to wait 45 minutes for a build to complete. Especially when that build fails at minute 37, and I have to troubleshoot the issue and then run the whole thing all over again.</p>
+<p>I love your sentiment that “anything designed to keep you focused on building significantly enhances the developer experience” – I couldn’t agree more, and this is what I mean when I say that the <em>efficiency and flow</em> dimension of the <a class="tl" href="https://dl.acm.org/doi/10.1145/3454122.3454124">SPACE</a> framework is so inextricably tied up with great DevEx. It’s one of the reasons I can so wholeheartedly get behind a product like <a class="tl" href="./">Depot</a> – for me, few things tank my efficiency and interrupt flow more than having to wait 45 minutes for a build to complete. Especially when that build fails at minute 37, and I have to troubleshoot the issue and then run the whole thing all over again.</p>
 <p>I still want to know: What developer tools most help you <em>get shit done</em>?</p>
 <p><strong>Dan</strong>: I prefer to keep my development toolset lightweight, so having robust linting and typeahead features seamlessly integrated into my IDE is essential. Simple shortcuts like &quot;CTRL+SPACE&quot; for automatically importing the necessary dependencies save significant time. Well-configured ESLint rules aligned with the team&#39;s development practices eliminate much of the back-and-forth and nitpicking during code reviews. We are using TypeScript on my team, which has helped us catch so many coding issues early on. This, I’m certain, has saved us from accumulating an unquantifiable amount of tech debt. Our developer documentation is an area where we are working to improve. Better documentation will be helpful in knowledge-sharing and onboarding new developers.</p>
 <p><strong>Kristen</strong>: I&#39;ve recently fallen head-over-heels in love with TypeScript. Takes so much manual checking and guesswork out of development!</p>
@@ -421,6 +431,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
     const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
     const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    if(getComputedStyle(ul).display==='grid'){ g.classList.toggle('now',jump); g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px'; if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1; return }   /* a row of tabs: the light slides sideways */
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
   bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
@@ -460,6 +471,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 
 
 <script>
@@ -624,7 +636,6 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
-<script src="phone-menu.js"></script>
 <script src="blog-post.js?v=d83def89"></script>
 </body>
 </html>

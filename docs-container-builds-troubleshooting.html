@@ -5,9 +5,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Troubleshooting container builds · Depot Docs (prototype)</title>
+<!-- page details -->
 <meta name="description" content="Common errors and how to resolve them when building container images with Depot.">
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
-<link rel="stylesheet" href="docs.css?v=15bb6500">
+<meta property="og:title" content="Troubleshooting container builds · Depot Docs">
+<meta property="og:description" content="Common errors and how to resolve them when building container images with Depot.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="Common errors and how to resolve them when building container images with Depot.">
+<link rel="stylesheet" href="docs.css?v=5c9278d9">
 </head>
 <body>
 <div class="notice mono"><a href="blog-now-available-review-agents.html">Depot Review Agents are now available &nbsp;→</a></div>
@@ -124,7 +134,7 @@
 <div class="code"><pre tabindex="0"><code><span class="line"><span>Error: failed to mount /tmp/buildkit-mountXXXXXXX: [{Type:overlay Source:overlay Target: Options:[lowerdir=/b/runc-stargz/snapshots/snapshotter/snapshots/XXXXX/fs</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>This indicates that BuildKit&#39;s snapshot manager cannot properly mount an overlay filesystem layer.</p>
 <p>This error commonly occurs when:</p>
 <ul><li><div>Cache layers become corrupted or inconsistent</div></li><li><div>Snapshot metadata is out of sync with the actual filesystem state</div></li><li><div>Previous builds left the cache in an inconsistent state</div></li><li><div>Storage backend issues affect the overlay filesystem</div></li></ul><h3 id="how-to-resolve-3">How to resolve<a class="ha" href="#how-to-resolve-3" aria-label="Link to this section">#</a></h3><p>Reset your project&#39;s build cache to clear the corrupted layers:</p>
-<ol><li><div>Navigate to your <a class="tl" href="https://depot.dev">Depot Dashboard</a></div></li><li><div>Go to your project settings</div></li><li><div>Locate the <strong>Cache Management</strong> section</div></li><li><div>Click <strong>Reset Cache</strong> or <strong>Clear Build Cache</strong></div></li><li><div>Confirm the cache reset operation</div></li><li><div>Retry your container build</div></li></ol><p>After resetting the cache, your build should complete successfully. The first build after a cache reset may take slightly longer as the cache rebuilds.</p>
+<ol><li><div>Navigate to your <a class="tl" href="./">Depot Dashboard</a></div></li><li><div>Go to your project settings</div></li><li><div>Locate the <strong>Cache Management</strong> section</div></li><li><div>Click <strong>Reset Cache</strong> or <strong>Clear Build Cache</strong></div></li><li><div>Confirm the cache reset operation</div></li><li><div>Retry your container build</div></li></ol><p>After resetting the cache, your build should complete successfully. The first build after a cache reset may take slightly longer as the cache rebuilds.</p>
 <p>If the error persists after resetting the cache, <a class="tl" href="help.html">reach out to support</a> with:</p>
 <ul><li><div>Your project ID</div></li><li><div>The full error message from your build logs</div></li><li><div>Whether this happens consistently or intermittently</div></li></ul><div class="fbk"><span>Did this solve your problem?</span><button type="button" data-v="1" aria-label="Helpful"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.500 7v6.500h-3V7ZM5.500 7l3-5c1.200 0 1.800.8 1.500 2l-.5 2.500h4l-1 7h-7"/></svg></button><button type="button" data-v="0" aria-label="Not helpful"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.500 9V2.500h-3V9ZM5.500 9l3 5c1.200 0 1.800-.8 1.500-2l-.5-2.500h4l-1-7h-7"/></svg></button></div>
 
@@ -152,7 +162,7 @@
 <h2 id="error-failed-to-load-ref">Error: <code class="nb">failed to load ref</code><a class="ha" href="#error-failed-to-load-ref" aria-label="Link to this section">#</a></h2><p>If you encounter a warning during container builds similar to:</p>
 <div class="code"><pre tabindex="0"><code><span class="line"><span>ERROR: failed to load ref: 05e0j9uordhz0b72g9h3e32an: not found</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>This error indicates that BuildKit couldn&#39;t find a cached layer that it expected to exist. While this appears as an error in the logs, BuildKit typically recovers by rebuilding the missing layer, so your build should still complete successfully.</p>
 <h3 id="how-to-resolve-5">How to resolve<a class="ha" href="#how-to-resolve-5" aria-label="Link to this section">#</a></h3><p>If you observe this warning frequently, increase the cache storage allocation:</p>
-<ol><li><div>Log in to your <a class="tl" href="https://depot.dev">Depot Dashboard</a>.</div></li><li><div>Select the project and click <strong>Settings</strong>.</div></li><li><div>Increase one or both of <strong>Cache Storage Policy</strong> and <strong>Cache Retention Policy</strong> values within the <a class="tl" href="docs-container-builds-overview.html#configurable-cache-policies-per-project">supported cache policy limits</a>.</div></li><li><div>Monitor your builds to verify if the fix worked.</div></li></ol><p>If you continue to see this warning after adjusting your cache settings, <a class="tl" href="help.html">reach out to support</a> with your project ID and build details.</p>
+<ol><li><div>Log in to your <a class="tl" href="./">Depot Dashboard</a>.</div></li><li><div>Select the project and click <strong>Settings</strong>.</div></li><li><div>Increase one or both of <strong>Cache Storage Policy</strong> and <strong>Cache Retention Policy</strong> values within the <a class="tl" href="docs-container-builds-overview.html#configurable-cache-policies-per-project">supported cache policy limits</a>.</div></li><li><div>Monitor your builds to verify if the fix worked.</div></li></ol><p>If you continue to see this warning after adjusting your cache settings, <a class="tl" href="help.html">reach out to support</a> with your project ID and build details.</p>
 <div class="fbk"><span>Did this solve your problem?</span><button type="button" data-v="1" aria-label="Helpful"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.500 7v6.500h-3V7ZM5.500 7l3-5c1.200 0 1.800.8 1.500 2l-.5 2.500h4l-1 7h-7"/></svg></button><button type="button" data-v="0" aria-label="Not helpful"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.500 9V2.500h-3V9ZM5.500 9l3 5c1.200 0 1.800-.8 1.500-2l-.5-2.500h4l-1-7h-7"/></svg></button></div>
 
 
@@ -932,6 +942,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
     const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
     const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    if(getComputedStyle(ul).display==='grid'){ g.classList.toggle('now',jump); g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px'; if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1; return }   /* a row of tabs: the light slides sideways */
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
   bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
@@ -971,6 +982,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 
 
 <script>
@@ -1135,7 +1147,6 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
-<script src="phone-menu.js"></script>
 <script src="docs.js?v=0620b173"></script>
 </body>
 </html>

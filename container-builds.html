@@ -5,7 +5,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Depot Container Builds · Product page (prototype)</title>
-<meta name="claude:search" content="A product page design prototype for Depot Container Builds: remote Docker builds on native Intel and Arm builders with a persistent layer cache. Dark page with an animated multi-platform build, CLI tabs, an engine diagram, a Build API section, FAQ and resource cards.">
+<!-- page details -->
+<meta name="description" content="The fastest way to build Docker images, from the CLI or the API.">
+<meta property="og:title" content="Depot Container Builds">
+<meta property="og:description" content="The fastest way to build Docker images, from the CLI or the API.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="The fastest way to build Docker images, from the CLI or the API.">
 <style>
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -156,6 +167,8 @@ footer{border-image:none}
 .fmark i{position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 @media(prefers-reduced-motion:reduce){.fmark i{animation:none}}
 footer .fh{color:var(--ink);margin-bottom:20px}
+main{overflow-x:clip}   /* drawings that run past their column stop at the screen edge */
+@media (min-width:981px) and (max-width:1040px){body>nav .wrap{gap:28px}body>nav ul{gap:22px}}   /* the full menu bar fits its narrowest width */
 footer nav{position:static;z-index:auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
 footer nav ul{list-style:none;display:grid;gap:13px;margin:0}
 footer nav li a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);transition:color .2s}
@@ -865,7 +878,7 @@ a.tl i.tlx{font-size:11px}
       <div class="cta">
         <a class="btn btn-primary" href="https://depot.dev/start" data-lk>Get started</a>
       </div>
-      <p class="mono fine">7-day free trial — No CC required</p>
+      <p class="mono fine">No credit card required · 7-day free trial</p>
     </div>
     <div id="portal" class="cicube portal" aria-hidden="true"><div class="pstage"><canvas></canvas></div></div>
   </div>
@@ -1008,7 +1021,7 @@ a.tl i.tlx{font-size:11px}
       <a class="btn btn-primary" href="https://depot.dev/sign-up" data-lk>Get started for free</a>
       <a class="btn btn-ghost" href="docs.html" data-lk>Read the docs</a>
     </div>
-    <p class="endnote mono">7-day free trial — No CC required</p>
+    <p class="endnote mono">No credit card required · 7-day free trial</p>
   </div>
 </section>
 
@@ -1577,7 +1590,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
     build:[['cm','# the same flags you pass to docker build'],['c','depot build -t acme/api --platform linux/amd64,linux/arm64 --push .'],['o','[+] Building 15.9s (14/14) FINISHED'],['o',' =&gt; [depot] connecting to amd64 and arm64 builders'],['o',' =&gt; <span class="v">CACHED</span> [deps 3/3] RUN pnpm install --frozen-lockfile'],['o',' =&gt; [build 2/2] RUN pnpm build                    11.8s'],['o',' =&gt; exporting to image                              2.1s'],['ok',' =&gt; pushed acme/api:latest (linux/amd64, linux/arm64)']],
     bake:[['cm','# build the targets in docker-bake.hcl, in parallel'],['c','depot bake'],['o','[+] Building 21.4s (31/31) FINISHED'],['o',' =&gt; [api] <span class="v">CACHED</span> RUN go mod download'],['o',' =&gt; [web] RUN pnpm build                         12.0s'],['o',' =&gt; [worker] RUN go build ./cmd/worker            8.7s'],['ok',' =&gt; built 3 targets: api, web, worker'],['cm','# or point it at Compose: depot bake -f docker-compose.yml']],
     docker:[['cm','# keep typing docker build: Depot becomes its builder'],['c','depot configure-docker'],['ok','Successfully installed Depot as a Docker CLI plugin'],['c','docker build -t acme/api .'],['o','[+] Building 4.2s (12/12) FINISHED'],['o',' =&gt; [depot] connecting to amd64 builder'],['o',' =&gt; <span class="v">CACHED</span> [build 2/2] RUN pnpm build'],['ok',' =&gt; naming to docker.io/acme/api:latest']],
-    gha:[['cm','# .github/workflows/build.yml'],['o','<span class="bad">-     - uses: docker/build-push-action@v6</span>'],['o','<span class="ok">+     - uses: depot/setup-action@v1</span>'],['o','<span class="ok">+     - uses: depot/build-push-action@v1</span>'],['o','        with:'],['o','          project: &lt;project-id&gt;'],['o','          platforms: linux/amd64,linux/arm64'],['o','          tags: acme/api:latest'],['o','          push: true'],['cm','# signs in with GitHub OIDC: give the job id-token: write']]};
+    gha:[['cm','# .github/workflows/build.yml'],['o','<span class="bad">-     - uses: docker/build-push-action@v6</span>'],['o','<span class="ok">+     - uses: depot/setup-action@v1</span>'],['o','<span class="ok">+     - uses: depot/build-push-action@v1</span>'],['o','        with:'],['o','          project: &lt;project-id&gt;'],['o','          platforms: linux/amd64,linux/arm64'],['o','          tags: acme/api:latest'],['o','          push: true'],['cm','# signs in with GitHub OIDC: give the job contents: read and id-token: write']]};
   let tm=[];
   const lines=k=>S[k].map(([t,x])=>t==='c'?'<span class="p">$ </span><span class="c">'+x+'</span>':t==='cm'?'<span class="cm">'+x+'</span>':t==='ok'?'<span class="ok">'+x+'</span>':x);
   /* the terminal is held at the height of its longest session, so the box never grows while a session types out */

@@ -5,7 +5,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jane · Customer story (prototype)</title>
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
+<!-- page details -->
+<meta name="description" content="How Jane cut GitHub Actions costs in half and increased throughput by 25% with Depot">
+<meta property="og:title" content="Jane · Customer story">
+<meta property="og:description" content="How Jane cut GitHub Actions costs in half and increased throughput by 25% with Depot">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="How Jane cut GitHub Actions costs in half and increased throughput by 25% with Depot">
 <style>
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -156,6 +167,8 @@ footer{border-image:none}
 .fmark i{position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 @media(prefers-reduced-motion:reduce){.fmark i{animation:none}}
 footer .fh{color:var(--ink);margin-bottom:20px}
+main{overflow-x:clip}   /* drawings that run past their column stop at the screen edge */
+@media (min-width:981px) and (max-width:1040px){body>nav .wrap{gap:28px}body>nav ul{gap:22px}}   /* the full menu bar fits its narrowest width */
 footer nav{position:static;z-index:auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
 footer nav ul{list-style:none;display:grid;gap:13px;margin:0}
 footer nav li a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);transition:color .2s}
@@ -1082,7 +1095,7 @@ a.tl i.tlx{font-size:11px}
       <p>To address the random failure problem, Jane's leadership launched a company-wide quality quarter, shifting priorities across all engineering teams to fix flaky tests and stabilize their pipelines. This effort brought their build pipeline success rates up to 90%, but they still needed a faster and more cost-effective CI/CD solution, which highlighted another problem: an over-abundance of vendor solutions.</p>
       <p>The delivery team was managing three different CI systems — AWS CodeBuild, CircleCI, and GitHub Actions — until they made the decision to consolidate onto GitHub Actions. The migration was a massive effort spanning four months, and in the end, came with some sticker shock: Even though they could now run fewer jobs, the cost of GitHub Actions ended up being even higher than what they'd been paying before.</p>
       <h2 id="s2">The solution</h2>
-      <p>After learning about Depot, Alonso's team recognized it as a potential solution for Jane's core problems around build speed and infrastructure cost. They initially tested Depot's <a class="tl" href="https://depot.dev/products/github-actions">GitHub Actions runners</a> and build acceleration tools, evaluating both cost and performance, and a few key benefits became clear:</p>
+      <p>After learning about Depot, Alonso's team recognized it as a potential solution for Jane's core problems around build speed and infrastructure cost. They initially tested Depot's <a class="tl" href="actions.html">GitHub Actions runners</a> and build acceleration tools, evaluating both cost and performance, and a few key benefits became clear:</p>
       <ul><li><strong>Faster builds</strong>: Depot UltraRunners provided a massive performance boost with a simple configuration change.</li><li><strong>Eliminating redundant rebuilds</strong>: Jane had 80 parallel runners, each of which previously rebuilt the app from scratch. Depot optimized their process to build images just once, and then reuse that image across builds.</li><li><strong>Proactive support</strong>: Depot's team worked closely with Jane, even writing custom GitHub Actions to further optimize Docker image downloads.</li></ul>
       <p>Alonso highlighted both the ease of implementing Depot, and the immediacy of results. "We observed a 20% decrease in build time just by changing one line," he said. "That's massive."</p>
       <p>Alonso also highlighted Depot's hands-on technical support. He noted that at one point in their implementation, Jacob – Depot co-founder and CTO – "created an action to use a snapshotter to download the Docker image in parallel," further increasing their build speed gains.</p>
@@ -1391,6 +1404,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
     const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
     const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    if(getComputedStyle(ul).display==='grid'){ g.classList.toggle('now',jump); g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px'; if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1; return }   /* a row of tabs: the light slides sideways */
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
   bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
@@ -1561,6 +1575,10 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 #publish .cmds .cglow.gr::before,#publish .cmds .cglow.gr::after{background-color:#8a8a92;filter:grayscale(1)}
 #publish .cmds.lit button::after{display:none}
 #publish .cmds button{z-index:1}
+/* same light as the other tab rows: thin line, and only the lit tab is bright */
+#publish .cmds .cglow::before{opacity:.2}
+#publish .cmds .cglow::after{height:2px}
+#publish .cmds:has(button:hover) button[aria-selected=true]:not(:hover) code{color:var(--grey)}
 
 /* type scale for small blocks: label 11px mono uppercase .14em; title 17px medium; description 15px/1.5 */
 .cmds button span,#policy ul[role=tablist] button p{font-size:15px!important;line-height:1.5!important}
@@ -1807,6 +1825,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 
 
 <script>
@@ -1971,11 +1990,10 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
-<script src="phone-menu.js"></script>
 <script>
 /* contents: one light glides along the rail to the hovered item, and settles on the section you're reading */
 (()=>{ const ul=document.querySelector('.story .toc ul'); if(!ul) return; const L=[...ul.querySelectorAll('a')];
-  const H=L.map(a=>document.querySelector(a.getAttribute('href'))), m=document.createElement('i'); m.className='tmark'; m.setAttribute('aria-hidden','true'); ul.prepend(m);
+  const H=L.map(a=>document.getElementById(a.getAttribute('href').slice(1))), m=document.createElement('i'); m.className='tmark'; m.setAttribute('aria-hidden','true'); ul.prepend(m);
   let cur=0, hov=null;
   const place=a=>{ m.style.transform='translateY('+a.offsetTop+'px)'; m.style.height=a.offsetHeight+'px' };
   const show=()=>place(L[hov==null?cur:hov]);

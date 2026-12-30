@@ -5,9 +5,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Accelerating builds: Improving EC2 boot time from 4s to 2.8s · Depot (prototype)</title>
+<!-- page details -->
 <meta name="description" content="We at Depot like making shit fast, whether that's Docker image builds, GitHub Actions runners, Bazel caching, Turborepo, or even our own infrastructure. Recently, we've been working to make EC2 instances boot faster.">
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
-<link rel="stylesheet" href="blog-post.css?v=a2b94939">
+<meta property="og:title" content="Accelerating builds: Improving EC2 boot time from 4s to 2.8s · Depot">
+<meta property="og:description" content="We at Depot like making shit fast, whether that's Docker image builds, GitHub Actions runners, Bazel caching, Turborepo, or even our own infrastructure. Recently, we've been working to make EC2 instances boot faster.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="We at Depot like making shit fast, whether that's Docker image builds, GitHub Actions runners, Bazel caching, Turborepo, or even our own infrastructure. Recently, we've been working to make EC2 instances boot faster.">
+<link rel="stylesheet" href="blog-post.css?v=f11a99f7">
 </head>
 <body>
 <div class="notice mono"><a href="blog-now-available-review-agents.html">Depot Review Agents are now available &nbsp;→</a></div>
@@ -264,7 +274,7 @@
 <p>If you know which modules you can do without, compiling them out isn&#39;t too tedious of a task.</p>
 <h3 id="mo-initramfs-mo-problems">Mo initramfs, mo problems<a class="ha" href="#mo-initramfs-mo-problems" aria-label="Link to this section">#</a></h3><p>We took our first pass at optimizing initramfs, but we only scratched the surface there with our basic rule disabling. The reality is that initramfs does quite a bit of work during boot, including setting up devices, loading modules, etc. We think there are additional opportunities to optimize this further, maybe even booting the kernel <a class="tl" href="https://firasuke.github.io/DOTSLASHLINUX/post/booting-the-linux-kernel-without-an-initrd-initramfs/">without <code class="nb">initramfs</code> at all</a>.</p>
 <h2 id="fin">FIN<a class="ha" href="#fin" aria-label="Link to this section">#</a></h2><p>We&#39;ve managed to improve boot times by focusing heavily on the OS side of things, implementing common advice like setting <code class="nb">noatime</code>, all the way up to entirely removing snap and cleaning up udev rules. This is just a fraction of the work we&#39;ve been doing at Depot to help get your builds running even faster.</p>
-<p>If you want to see how smoothly Depot fits into your workflow, check out our <a class="tl" href="https://depot.dev/integrations">integrations</a>. Or if you’re ready to try it yourself, <a class="tl" href="https://depot.dev/sign-up">get started here</a>.</p>
+<p>If you want to see how smoothly Depot fits into your workflow, check out our <a class="tl" href="integrations.html">integrations</a>. Or if you’re ready to try it yourself, <a class="tl" href="https://depot.dev/sign-up">get started here</a>.</p>
 </div>
     <div class="pby"><span class="wr"><span class="av lit"><img src="blog-images/authors/billy.webp" width="36" height="36" alt=""><img src="blog-images/authors/billy-v.webp" width="36" height="36" alt=""></span><span>Billy Batista<i>Software Engineer at Depot</i></span></span></div>
   </article>
@@ -552,6 +562,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
     const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
     const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    if(getComputedStyle(ul).display==='grid'){ g.classList.toggle('now',jump); g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px'; if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1; return }   /* a row of tabs: the light slides sideways */
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
   bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
@@ -591,6 +602,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 
 
 <script>
@@ -755,7 +767,6 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
-<script src="phone-menu.js"></script>
 <script src="blog-post.js?v=d83def89"></script>
 </body>
 </html>

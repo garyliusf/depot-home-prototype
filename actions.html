@@ -5,7 +5,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Depot GitHub Actions runners · Product page (prototype)</title>
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
+<!-- page details -->
+<meta name="description" content="A drop-in replacement for GitHub-hosted runners. Single-tenant runners for Linux, Windows, and macOS with unlimited concurrency and accelerated caching.">
+<meta property="og:title" content="Depot GitHub Actions runners">
+<meta property="og:description" content="A drop-in replacement for GitHub-hosted runners. Single-tenant runners for Linux, Windows, and macOS with unlimited concurrency and accelerated caching.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="A drop-in replacement for GitHub-hosted runners. Single-tenant runners for Linux, Windows, and macOS with unlimited concurrency and accelerated caching.">
 <style>
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -156,6 +167,8 @@ footer{border-image:none}
 .fmark i{position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 @media(prefers-reduced-motion:reduce){.fmark i{animation:none}}
 footer .fh{color:var(--ink);margin-bottom:20px}
+main{overflow-x:clip}   /* drawings that run past their column stop at the screen edge */
+@media (min-width:981px) and (max-width:1040px){body>nav .wrap{gap:28px}body>nav ul{gap:22px}}   /* the full menu bar fits its narrowest width */
 footer nav{position:static;z-index:auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
 footer nav ul{list-style:none;display:grid;gap:13px;margin:0}
 footer nav li a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);transition:color .2s}
@@ -976,14 +989,14 @@ a.tl i.tlx{font-size:11px}
         <div class="mhead mono"><span>Six 1m10s jobs on 2 CPUs</span><span class="mtime"><svg class="mtimer" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="9.2" r="5.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 9.2V6.3M6.2 1.6h3.6M12.4 4.2l1 -1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><b class="mclock">00:00</b></span></div>
         <div class="mrow"><div class="mlab mono"><span>Depot runners · tracked per second</span><b class="mcost">$0.000</b></div><div class="mbar"><i class="mrun"></i></div></div>
         <div class="mrow gh"><div class="mlab mono"><span>GitHub-hosted · each job rounded up to the minute</span><b class="mcostg">$0.000</b></div><div class="mbar"><i class="mgh"></i></div></div>
-        <div class="mfoot mono"><span>Same price per minute, different billing</span><span class="midlel">7 min billed vs 12 min</span></div>
+        <div class="mfoot mono"><span>Same price per minute on Linux x86, different billing</span><span class="midlel">7 min billed vs 12 min</span></div>
       </div>
       <div class="price">
       <div><b>$0.006</b><p class="mono">Per minute, 2-CPU Linux runner</p></div>
       <div><b>$0.042</b><p class="mono">Those six jobs on Depot</p></div>
       <div><b>0</b><p class="mono">Cache limits</p></div>
     </div>
-    <p class="aftl"><a class="link" href="https://depot.dev/pricing" data-lk>View full pricing</a></p>
+    <p class="aftl"><a class="link" href="pricing.html" data-lk>View full pricing</a></p>
   </div>
 </section>
 
@@ -992,7 +1005,7 @@ a.tl i.tlx{font-size:11px}
   <div class="wrap">
     <div class="sh2">
       <h2>Same workflow. <span class="grey">A fraction of the time.</span></h2>
-      <p class="body">Open-source projects, the same commit, run on GitHub-hosted runners and on Depot runners.</p>
+      <p class="body">Open-source projects, run on GitHub-hosted runners and on Depot runners.</p>
     </div>
     <div class="bench">
       <ul class="blist" role="tablist" aria-label="Benchmarks"><li><button type="button" role="tab" aria-selected="true" data-g="1371" data-d="284"><b>grpc/grpc</b><em class="mono">4.8x faster</em></button></li><li><button type="button" role="tab" aria-selected="false" data-g="643" data-d="235"><b>apache/kafka</b><em class="mono">2.7x faster</em></button></li><li><button type="button" role="tab" aria-selected="false" data-g="2548" data-d="1110"><b>zed-industries/zed</b><em class="mono">2.3x faster</em></button></li></ul>
@@ -1017,7 +1030,7 @@ a.tl i.tlx{font-size:11px}
       <details name="faq"><summary><span class="qn">02</span><span class="qt">Do you round up to the closest minute?</span><i aria-hidden="true"></i></summary><div class="ans"><p>No. That's an annoying pricing trick from GitHub-hosted runners and others. We track by the second and bill by the minute: a 15-second job counts as a full minute on GitHub, but on Depot you'd run four of them before you're charged for one minute.</p></div></details>
       <details name="faq"><summary><span class="qn">03</span><span class="qt">Is it hard to get started?</span><i aria-hidden="true"></i></summary><div class="ans"><p>No. An organization owner connects GitHub in the Depot dashboard and installs the Depot GitHub App. Then change the runs-on label in your workflow, for example to depot-ubuntu-24.04. Runners work with repositories owned by GitHub organizations.</p></div></details>
       <details name="faq"><summary><span class="qn">04</span><span class="qt">What are the concurrency limits?</span><i aria-hidden="true"></i></summary><div class="ans"><p>There aren't any on Linux or Windows: run as many jobs in parallel as you need. macOS capacity is limited by Apple licensing, so macOS jobs can queue at busy times.</p></div></details>
-      <details name="faq"><summary><span class="qn">05</span><span class="qt">Are there cache limits like GitHub&#39;s 10 GB limit?</span><i aria-hidden="true"></i></summary><div class="ans"><p>No, there's no size limit. Your plan includes 25 GB on Developer or 250 GB on Startup, and storage beyond that is $0.20 per GB per month. Transfers run at up to 1000 MiB/s, and each entry is scoped to its repository.</p></div></details>
+      <details name="faq"><summary><span class="qn">05</span><span class="qt">Are there cache limits like GitHub&#39;s 10 GB limit?</span><i aria-hidden="true"></i></summary><div class="ans"><p>No, there's no size limit. Your plan includes 25 GB of storage on Developer or 250 GB on Startup, shared with your other Depot storage. Storage beyond that is $0.20 per GB per month. Transfers run at up to 1000 MiB/s, and each entry is scoped to its repository.</p></div></details>
       <details name="faq"><summary><span class="qn">06</span><span class="qt">What runner types are supported?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Linux on Intel and Arm, on Ubuntu 22.04 and 24.04, from 2 to 64 CPUs. macOS on Apple silicon, and Windows Server 2022 and 2025. Windows runners have no Hyper-V, so steps that need Docker won't run there. The runner types page lists every label and its price.</p></div></details>
       <details name="faq"><summary><span class="qn">07</span><span class="qt">What tools come in the runner images?</span><i aria-hidden="true"></i></summary><div class="ans"><p>The same tools as GitHub's hosted runner images, which Depot keeps in sync with a short delay. Custom runner images are available on the Business plan.</p></div></details>
       <details name="faq"><summary><span class="qn">08</span><span class="qt">Can I deploy into my own AWS account?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Yes, with Depot Managed on the Business plan. Depot deploys into a dedicated sub-account of your AWS organization and still operates it, so your workflows and runner labels stay the same.</p></div></details>
@@ -1501,6 +1514,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 <script>
 /* Pricing meter: six 1m10s jobs on 2 vCPUs. Depot tracks each second ($0.00005 per vCPU-second); GitHub-hosted runners bill the same
    per-minute rate ($0.006 for a 2-core runner) but rounds every job up to the next minute, so its bar jumps in whole minutes */
@@ -1763,6 +1777,5 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   ul.classList.add('lit'); to(null); addEventListener('load',()=>to(hov)); addEventListener('resize',()=>to(hov)) })();
 </script>
 <script src="actions-hero.js"></script>
-<script src="phone-menu.js"></script>
 </body>
 </html>

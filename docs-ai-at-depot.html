@@ -5,9 +5,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI and agent resources · Depot Docs (prototype)</title>
+<!-- page details -->
 <meta name="description" content="Learn about AI-based features in Depot and resources available for agents and LLMs.">
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
-<link rel="stylesheet" href="docs.css?v=15bb6500">
+<meta property="og:title" content="AI and agent resources · Depot Docs">
+<meta property="og:description" content="Learn about AI-based features in Depot and resources available for agents and LLMs.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="Learn about AI-based features in Depot and resources available for agents and LLMs.">
+<link rel="stylesheet" href="docs.css?v=5c9278d9">
 </head>
 <body>
 <div class="notice mono"><a href="blog-now-available-review-agents.html">Depot Review Agents are now available &nbsp;→</a></div>
@@ -104,7 +114,7 @@
 <ul><li><div>See <a class="tl" href="docs-ci-how-to-guides-coding-agents.html">Use Depot CI in coding agent loops</a> for an example.</div></li><li><div>See the <a class="tl" href="docs-cli-reference-depot-ci.html">Depot CI CLI reference</a> for the full set of <code class="nb">depot ci</code> commands your agent can run.</div></li><li><div>For agents that integrate over HTTP instead of a shell, the <a class="tl" href="docs-api-ci-reference.html">Depot CI API</a> exposes the same operations: dispatching workflows, checking run status, fetching logs and metrics, and retrying jobs.</div></li></ul><h3 id="markdown">Markdown<a class="ha" href="#markdown" aria-label="Link to this section">#</a></h3><p>Every documentation, blog, changelog, and customer page is also available as raw Markdown. There are three ways to get it:</p>
 <ul><li><div><strong>Add <code class="nb">.md</code> to the URL.</strong> For example, <a class="tl" href="https://depot.dev/docs/ci/quickstart.md"><code>https://depot.dev/docs/ci/quickstart.md</code></a> returns the Markdown source of the Depot CI quickstart.</div></li><li><div><strong>Use the Copy markdown button.</strong> Every docs page has a <strong>Copy markdown</strong> control next to <strong>Edit on GitHub</strong> that copies the page&#39;s Markdown source to your clipboard, ready to paste into an AI tool.</div></li><li><div><strong>Negotiate for it.</strong> A request to any <code class="nb">/docs/...</code> page with an <code class="nb">Accept: text/markdown</code> header returns Markdown instead of HTML.</div></li></ul><h3 id="llmstxt"><code class="nb">llms.txt</code><a class="ha" href="#llmstxt" aria-label="Link to this section">#</a></h3><p>Depot publishes two LLM-oriented text resources:</p>
 <ul><li><div><a class="tl" href="https://depot.dev/llms.txt"><code class="nb">/llms.txt</code></a>: an index of products, pricing, guides, documentation, blog posts, changelog entries, and customer pages. Entries include titles and URLs, with descriptions where available.</div></li><li><div><a class="tl" href="https://depot.dev/llms-all.txt"><code class="nb">/llms-all.txt</code></a>: a concatenated Markdown export of all documentation pages.</div></li></ul><p>Use <code class="nb">/llms.txt</code> when an agent needs to discover the right page first. Use <code class="nb">/llms-all.txt</code> when an agent needs the full documentation corpus in one text file.</p>
-<h2 id="getting-help">Getting help<a class="ha" href="#getting-help" aria-label="Link to this section">#</a></h2><p>If you can&#39;t find what you need, reach out to <a class="tl" href="https://depot.dev/help">Support</a> or join our <a class="tl" href="https://discord.gg/depot">Discord</a> community.</p>
+<h2 id="getting-help">Getting help<a class="ha" href="#getting-help" aria-label="Link to this section">#</a></h2><p>If you can&#39;t find what you need, reach out to <a class="tl" href="help.html">Support</a> or join our <a class="tl" href="https://discord.gg/depot">Discord</a> community.</p>
 </div>
     <div class="steps"><a class="pv" href="docs-environment-variables.html"><span class="mono">Previous</span><b>Environment variables</b><svg class="arr" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a><a class="nx" href="docs-mcp.html"><span class="mono">Next</span><b>Depot MCP</b><svg class="arr" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div>
   </article>
@@ -494,6 +504,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
     const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
     const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    if(getComputedStyle(ul).display==='grid'){ g.classList.toggle('now',jump); g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px'; if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1; return }   /* a row of tabs: the light slides sideways */
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
   bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
@@ -533,6 +544,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 
 
 <script>
@@ -697,7 +709,6 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
-<script src="phone-menu.js"></script>
 <script src="docs.js?v=0620b173"></script>
 </body>
 </html>

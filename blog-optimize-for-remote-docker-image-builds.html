@@ -5,9 +5,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to optimize Docker image builds for Depot · Depot (prototype)</title>
+<!-- page details -->
 <meta name="description" content="Optimizing for building Docker images in the cloud can help reduce image and build context size so that your builds can leverage the full power of Depot builders.">
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
-<link rel="stylesheet" href="blog-post.css?v=a2b94939">
+<meta property="og:title" content="How to optimize Docker image builds for Depot · Depot">
+<meta property="og:description" content="Optimizing for building Docker images in the cloud can help reduce image and build context size so that your builds can leverage the full power of Depot builders.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="Optimizing for building Docker images in the cloud can help reduce image and build context size so that your builds can leverage the full power of Depot builders.">
+<link rel="stylesheet" href="blog-post.css?v=f11a99f7">
 </head>
 <body>
 <div class="notice mono"><a href="blog-now-available-review-agents.html">Depot Review Agents are now available &nbsp;→</a></div>
@@ -93,7 +103,7 @@
 <h2 id="use-smaller-base-images">Use smaller base images<a class="ha" href="#use-smaller-base-images" aria-label="Link to this section">#</a></h2><p>Smaller base images directly impact the final image size. <a class="tl" href="blog-how-to-reduce-your-docker-image-size.html#shave-lots-of-bytes-with-smaller-base-images">Shaving down your base images</a> via things like <code class="nb">-alpine</code> images can help reduce the amount of data that needs to be transferred over the network when using <code class="nb">--load</code> or <code class="nb">--push</code>.</p>
 <h2 id="use-multi-stage-builds">Use multi-stage builds<a class="ha" href="#use-multi-stage-builds" aria-label="Link to this section">#</a></h2><p>A multi-stage Docker image build not only helps your <a class="tl" href="blog-how-to-reduce-your-docker-image-size.html#leverage-multi-stage-builds">final image size</a>, but it can also make your builds faster. Each stage in a multi-stage build can be built in parallel. Artifacts constructed in different stages can be copied into your final minimal image with <code class="nb">COPY --from</code> statements.</p>
 <h2 id="use-remote-files-during-your-build">Use remote files during your build<a class="ha" href="#use-remote-files-during-your-build" aria-label="Link to this section">#</a></h2><p>Rather than using a local file that gets uploaded to your Depot builder as part of the build context, it&#39;s better to fetch remote files during the build. If you have a file that may exist locally, it&#39;s typically better to fetch it during your build rather than uploading it as part of the build context. This will decrease the amount of data that needs to be transferred over the network and allow you to download the remote file faster via the fast networks attached to builders.</p>
-<h2 id="use-multi-threaded-tools">Use multi-threaded tools<a class="ha" href="#use-multi-threaded-tools" aria-label="Link to this section">#</a></h2><p>Each Depot builder runs an optimized version of <a class="tl" href="https://depot.dev/docs#how-does-it-work">BuildKit</a> on cloud VMs for Intel &amp; Arm that have 16 CPUs and 32 GB of memory available to them. If you can use tools that can leverage multiple cores, you can take advantage of the additional CPU resources available.</p>
+<h2 id="use-multi-threaded-tools">Use multi-threaded tools<a class="ha" href="#use-multi-threaded-tools" aria-label="Link to this section">#</a></h2><p>Each Depot builder runs an optimized version of <a class="tl" href="docs.html">BuildKit</a> on cloud VMs for Intel &amp; Arm that have 16 CPUs and 32 GB of memory available to them. If you can use tools that can leverage multiple cores, you can take advantage of the additional CPU resources available.</p>
 <h2 id="conclusion">Conclusion<a class="ha" href="#conclusion" aria-label="Link to this section">#</a></h2><p>Optimizing your Docker image builds for building in the cloud is about keeping your build context and image size as small as possible. This helps reduce network transfer, making your builds faster. Additionally, a remote Depot builder has more resources available dedicated to your build than your local machine in most cases. So, using tools that can use those resources will further speed up your builds.</p>
 <p>We&#39;re also working on additional features to alert you and get visibility into your build context so that we can surface suggestions about how to further optimize your build.</p>
 <p>If you&#39;re interested in trying out Depot, <a class="tl" href="https://depot.dev/start">sign up for our 7-day free trial</a> with no credit card required.</p>
@@ -384,6 +394,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
     const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
     const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    if(getComputedStyle(ul).display==='grid'){ g.classList.toggle('now',jump); g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px'; if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1; return }   /* a row of tabs: the light slides sideways */
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
   bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
@@ -423,6 +434,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 
 
 <script>
@@ -587,7 +599,6 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
-<script src="phone-menu.js"></script>
 <script src="blog-post.js?v=d83def89"></script>
 </body>
 </html>

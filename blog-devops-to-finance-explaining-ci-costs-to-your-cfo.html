@@ -5,9 +5,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DevOps to finance: Explaining CI costs to your CFO · Depot (prototype)</title>
+<!-- page details -->
 <meta name="description" content="Why did our CI costs spike 40% this quarter?&quot; It's the dreaded question that makes every DevOps engineer's heart sink. This post will help you translate technical realities into financial terms, positioning yourself as a strategic partner instead of just another cost center asking for more budget.">
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
-<link rel="stylesheet" href="blog-post.css?v=a2b94939">
+<meta property="og:title" content="DevOps to finance: Explaining CI costs to your CFO · Depot">
+<meta property="og:description" content="Why did our CI costs spike 40% this quarter?&quot; It's the dreaded question that makes every DevOps engineer's heart sink. This post will help you translate technical realities into financial terms, positioning yourself as a strategic partner instead of just another cost center asking for more budget.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="Why did our CI costs spike 40% this quarter?&quot; It's the dreaded question that makes every DevOps engineer's heart sink. This post will help you translate technical realities into financial terms, positioning yourself as a strategic partner instead of just another cost center asking for more budget.">
+<link rel="stylesheet" href="blog-post.css?v=f11a99f7">
 </head>
 <body>
 <div class="notice mono"><a href="blog-now-available-review-agents.html">Depot Review Agents are now available &nbsp;→</a></div>
@@ -114,7 +124,7 @@
 <p><strong>Reply:</strong> Our CI system is designed to scale with our team. While we&#39;ve invested upfront in automation and tooling, that investment reduces manual work and prevents performance bottlenecks. We regularly review usage patterns to ensure we&#39;re not over-provisioning, and we&#39;ve set clear thresholds for scaling resources up or down.</p>
 </div></li></ol><h2 id="final-thoughts">Final thoughts<a class="ha" href="#final-thoughts" aria-label="Link to this section">#</a></h2><p>CI isn&#39;t just a technical necessity, it&#39;s a vital lever to iterate faster and unlock productivity. Framing your CI spend within the broader goals of innovation, efficiency, and time-to-market helps translate your team&#39;s engineering work into business value.</p>
 <p>When you clearly explain why tools were chosen, what outcomes you&#39;re driving, how your costs compare to targets, and what you&#39;re doing to optimize, you shift the conversation from cost center to value creation. It&#39;s vital to talk your CFO&#39;s language when reviewing your CI performance so you can clearly communicate your wins and highlight what your team is doing to improve engineer velocity more efficiently.</p>
-<h2 id="where-depot-fits-in">Where Depot fits in<a class="ha" href="#where-depot-fits-in" aria-label="Link to this section">#</a></h2><p>When it&#39;s time to prove ROI to your CFO, <a class="tl" href="https://depot.dev">Depot</a> makes the math simple. <a class="tl" href="https://depot.dev/customers">Our customers</a> typically see 2-40x faster builds and cut their CI spend in half, the kind of concrete numbers that finance teams love to see.</p>
+<h2 id="where-depot-fits-in">Where Depot fits in<a class="ha" href="#where-depot-fits-in" aria-label="Link to this section">#</a></h2><p>When it&#39;s time to prove ROI to your CFO, <a class="tl" href="./">Depot</a> makes the math simple. <a class="tl" href="customers.html">Our customers</a> typically see 2-40x faster builds and cut their CI spend in half, the kind of concrete numbers that finance teams love to see.</p>
 <p>Whether you&#39;re optimizing Docker builds or GitHub Actions workflows, you can show measurable improvements: faster deployments, lower costs per build, and engineers who aren&#39;t waiting around. <a class="tl" href="https://depot.dev/sign-up">Start a free trial</a> and bring real data to your next CFO meeting.</p>
 </div>
     <div class="pby"><span class="wr"><span class="av lit"><img src="blog-images/authors/john.webp" width="36" height="36" alt=""><img src="blog-images/authors/john-v.webp" width="36" height="36" alt=""></span><span>John Stocks<i>Head of Solution Engineering at Depot</i></span></span></div>
@@ -403,6 +413,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
     const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
     const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    if(getComputedStyle(ul).display==='grid'){ g.classList.toggle('now',jump); g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px'; if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1; return }   /* a row of tabs: the light slides sideways */
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
   bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
@@ -442,6 +453,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 
 
 <script>
@@ -606,7 +618,6 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
-<script src="phone-menu.js"></script>
 <script src="blog-post.js?v=d83def89"></script>
 </body>
 </html>

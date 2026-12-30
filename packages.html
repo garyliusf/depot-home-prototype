@@ -5,7 +5,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Depot Packages · Product page (prototype)</title>
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
+<!-- page details -->
+<meta name="description" content="Publish private packages, cache upstream registries, and control which dependencies reach your builds. One endpoint per ecosystem for npm, PyPI, Maven, Cargo, and 9 more formats.">
+<meta property="og:title" content="Depot Packages">
+<meta property="og:description" content="Publish private packages, cache upstream registries, and control which dependencies reach your builds. One endpoint per ecosystem for npm, PyPI, Maven, Cargo, and 9 more formats.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="Publish private packages, cache upstream registries, and control which dependencies reach your builds. One endpoint per ecosystem for npm, PyPI, Maven, Cargo, and 9 more formats.">
 <style>
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -156,6 +167,8 @@ footer{border-image:none}
 .fmark i{position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 @media(prefers-reduced-motion:reduce){.fmark i{animation:none}}
 footer .fh{color:var(--ink);margin-bottom:20px}
+main{overflow-x:clip}   /* drawings that run past their column stop at the screen edge */
+@media (min-width:981px) and (max-width:1040px){body>nav .wrap{gap:28px}body>nav ul{gap:22px}}   /* the full menu bar fits its narrowest width */
 footer nav{position:static;z-index:auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
 footer nav ul{list-style:none;display:grid;gap:13px;margin:0}
 footer nav li a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);transition:color .2s}
@@ -1247,7 +1260,7 @@ a.tl i.tlx{font-size:11px}
       <div><p class="mono">Additional storage</p><b class="pn">$0.20<span class="u">/ GB / month</span></b><p>Beyond the storage your plan includes: 25 GB on Developer, 250 GB on Startup.</p></div>
       <div><p class="mono">Cache retention</p><b class="pn">30<span class="u">days</span></b><p>The default. Set a retention window per cache repository, or turn eviction off.</p></div>
     </div>
-    <p class="aftl"><a class="link" href="https://depot.dev/pricing" data-lk>Compare plans</a></p>
+    <p class="aftl"><a class="link" href="pricing.html" data-lk>Compare plans</a></p>
   </div>
 </section>
 
@@ -1882,7 +1895,7 @@ function pkgTerm(id,S,F,first,onShow){ const sec=document.getElementById(id); if
     new MutationObserver(draw).observe(flow,{subtree:true,attributes:true,attributeFilter:['class']}); addEventListener('resize',draw) }
   pkgTerm('publish',{
     depot:[['cm','# .depot/workflows/release.yml'],['y','jobs:'],['y','  publish:'],['y','    runs-on: depot-ubuntu-latest'],['y','    steps:'],['y','      - uses: actions/checkout@v5'],['y','      - run: |'],['hl','          echo \'//packages.depot.dev/'+O+'/npm/internal/:_authToken=${DEPOT_TOKEN}\' &gt;&gt; ~/.npmrc'],['cm','      # package.json: set publishConfig.registry to the same URL'],['y','      - run: npm publish'],['cm','# no secret to store: Depot CI supplies DEPOT_TOKEN']],
-    gha:[['cm','# .github/workflows/release.yml'],['y','jobs:'],['y','  publish:'],['y','    runs-on: ubuntu-latest'],['y','    permissions:'],['y','      contents: read'],['hl','      id-token: write'],['y','    steps:'],['cm','      # checkout, setup-node (Node 24)'],['y','      - run: npm publish'],['cm','# npm 11.5.1+ exchanges the job’s ID token for you']],
+    gha:[['cm','# .npmrc: registry=https://packages.depot.dev/&lt;org-id&gt;/npm/internal/'],['cm','# .github/workflows/release.yml'],['y','jobs:'],['y','  publish:'],['y','    runs-on: ubuntu-latest'],['y','    permissions:'],['y','      contents: read'],['hl','      id-token: write'],['y','    steps:'],['cm','      # checkout, setup-node (Node 24)'],['y','      - run: npm publish'],['cm','# npm 11.5.1+ exchanges the job’s ID token for you']],
     gitlab:[['cm','# .gitlab-ci.yml'],['y','publish:'],['hl','  id_tokens:'],['hl','    PACKAGES_DEPOT_DEV_ID_TOKEN:'],['hl','      aud: packages.depot.dev'],['y','  rules:'],['y','    - if: $CI_COMMIT_REF_PROTECTED == "true"'],['y','  script:'],['y','    - uv build'],['y','    - uv publish --trusted-publishing always'],['y','        --publish-url '+P+'/pypi/internal/legacy/'],['cm','# uv 0.8.18+ on GitLab CI/CD']]
   },{depot:'.depot/workflows/release.yml',gha:'.github/workflows/release.yml',gitlab:'.gitlab-ci.yml'},'gha',k=>{ if(!flow) return; flow.classList.toggle('direct',k==='depot'); flow.dispatchEvent(new Event('pf:reset')) });
 })();

@@ -5,9 +5,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Now available: CircleCI OIDC for Depot builds · Depot (prototype)</title>
+<!-- page details -->
 <meta name="description" content="In addition to our existing GitHub Actions and Buildkite OIDC integrations via trust relationships, we now support CircleCI OIDC for Depot builds as well.">
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
-<link rel="stylesheet" href="blog-post.css?v=a2b94939">
+<meta property="og:title" content="Now available: CircleCI OIDC for Depot builds · Depot">
+<meta property="og:description" content="In addition to our existing GitHub Actions and Buildkite OIDC integrations via trust relationships, we now support CircleCI OIDC for Depot builds as well.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="In addition to our existing GitHub Actions and Buildkite OIDC integrations via trust relationships, we now support CircleCI OIDC for Depot builds as well.">
+<link rel="stylesheet" href="blog-post.css?v=f11a99f7">
 </head>
 <body>
 <div class="notice mono"><a href="blog-now-available-review-agents.html">Depot Review Agents are now available &nbsp;→</a></div>
@@ -90,7 +100,7 @@
 <ol><li><div>Open your Project Details page by clicking on a project from your projects list</div></li><li><div>Click the Settings button next to your project ID</div></li><li><div>Click the Add trust relationship button</div></li><li><div>Select CircleCI as the provider</div></li><li><div>Enter your CircleCI organization UUID (this is found in your CircleCI organization settings)</div></li><li><div>Enter your CircleCI project UUID (this is found in your CircleCI project settings)</div></li><li><div>Click Add trust relationship</div></li></ol><p><strong>Note:</strong> CircleCI requires entering your organization and project UUID, not your organization&#39;s or project&#39;s friendly name.</p>
 <p>Once the trust relationship is configured, you can use the <code class="nb">depot</code> CLI inside of your CircleCI jobs without any additional configuration in your job. See our <a class="tl" href="docs-container-builds-integrations-circleci.html">CircleCI integration guide</a> for common examples of <a class="tl" href="docs-cli-reference-container-builds.html#depot-build"><code class="nb">depot build</code></a> in your CircleCI jobs.</p>
 <h2 id="conclusion">Conclusion<a class="ha" href="#conclusion" aria-label="Link to this section">#</a></h2><p>We&#39;re excited to continue making it easier and more secure to integrate Depot into your existing CI/CD workflows. The OIDC exchange eliminates the need to store static access tokens inside your CI provider. Instead, Depot can identify the CI job or workflow via a trust relationship tied to the project and issue short lived one-time build tokens.</p>
-<p>Today, you can connect to your Depot projects via OIDC token exchanges from <a class="tl" href="docs-container-builds-integrations-github-actions.html">GitHub Actions</a>, <a class="tl" href="docs-container-builds-integrations-buildkite.html">Buildkite</a>, and now <a class="tl" href="https://depot.dev/docs/integrations/circleci">CircleCI</a>.</p>
+<p>Today, you can connect to your Depot projects via OIDC token exchanges from <a class="tl" href="docs-container-builds-integrations-github-actions.html">GitHub Actions</a>, <a class="tl" href="docs-container-builds-integrations-buildkite.html">Buildkite</a>, and now <a class="tl" href="docs-container-builds-integrations-circleci.html">CircleCI</a>.</p>
 <p>Pop into our <a class="tl" href="https://discord.gg/depot">Community Discord</a> and let us know what you think!</p>
 </div>
     <div class="pby"><span class="wr"><span class="av lit"><img src="blog-images/authors/kyle.webp" width="36" height="36" alt=""><img src="blog-images/authors/kyle-v.webp" width="36" height="36" alt=""></span><span>Kyle Galbraith<i>CEO &amp; Co-founder of Depot</i><em>Platform Engineer who despises slow builds turned founder. Expat living in 🇫🇷</em></span></span></div>
@@ -379,6 +389,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
     const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
     const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    if(getComputedStyle(ul).display==='grid'){ g.classList.toggle('now',jump); g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px'; if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1; return }   /* a row of tabs: the light slides sideways */
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
   bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
@@ -418,6 +429,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 
 
 <script>
@@ -582,7 +594,6 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
-<script src="phone-menu.js"></script>
 <script src="blog-post.js?v=d83def89"></script>
 </body>
 </html>

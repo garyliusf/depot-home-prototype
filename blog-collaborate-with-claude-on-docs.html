@@ -5,9 +5,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Collaborating with Claude on docs · Depot (prototype)</title>
+<!-- page details -->
 <meta name="description" content="Experiments with using Claude in Depot remote sandboxes to identify documentation gaps, generate drafts, and collaborate with your team on keeping docs up to date.">
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
-<link rel="stylesheet" href="blog-post.css?v=a2b94939">
+<meta property="og:title" content="Collaborating with Claude on docs · Depot">
+<meta property="og:description" content="Experiments with using Claude in Depot remote sandboxes to identify documentation gaps, generate drafts, and collaborate with your team on keeping docs up to date.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="Experiments with using Claude in Depot remote sandboxes to identify documentation gaps, generate drafts, and collaborate with your team on keeping docs up to date.">
+<link rel="stylesheet" href="blog-post.css?v=f11a99f7">
 </head>
 <body>
 <div class="notice mono"><a href="blog-now-available-review-agents.html">Depot Review Agents are now available &nbsp;→</a></div>
@@ -86,7 +96,7 @@
     <details class="otpm"><summary>Contents<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><ul><li><a href="#the-workflow">The workflow</a></li><li><a href="#a-more-complex-experiment">A more complex experiment</a></li><li><a href="#when-this-workflow-shines">When this workflow shines</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#final-thoughts">Final thoughts</a></li><li><a href="#faq">FAQ</a></li></ul></details>
     <div class="prose"><p>You&#39;ve built a new feature, tested it, and are ready to finally ship it. You check in with the team to make sure everything is good to go before launching it for customers and then someone asks “Do we have docs for this?”</p>
 <p>Documentation often becomes an afterthought in software development, so I want to explore using a Claude agent to help me identify documentation gaps and generate initial drafts for the missing documentation.</p>
-<p>I’m using the Depot Claude remote sandboxes, because I think being able to return to my session and share it with the team will be useful. For more information on these, check out this <a class="tl" href="https://depot.dev/docs/agents/claude-code/quickstart">quickstart guide</a>.</p>
+<p>I’m using the Depot Claude remote sandboxes, because I think being able to return to my session and share it with the team will be useful. For more information on these, check out this <a class="tl" href="docs-managed-agents-claude-code-self-hosted.html">quickstart guide</a>.</p>
 <h2 id="the-workflow">The workflow<a class="ha" href="#the-workflow" aria-label="Link to this section">#</a></h2><h3 id="understanding-the-change">Understanding the change<a class="ha" href="#understanding-the-change" aria-label="Link to this section">#</a></h3><p>I want to start by making sure that Claude understands the change being made. For the simplicity of this example, I’ll choose a small change represented by a single commit to try out the workflow. I’m going to start a Depot Claude session and provide my own session id so it’s easy to reference again when I next resume it.</p>
 <div class="code"><pre tabindex="0"><code><span class="line"><span style="color:#ECECEF">depot</span><span style="color:#B9B9C1"> claude</span><span style="color:#B9B9C1"> \</span></span>
 <span class="line"><span style="color:#A89BFF">  --org</span><span style="color:#B9B9C1"> ORG_ID</span><span style="color:#B9B9C1"> \</span></span>
@@ -170,7 +180,7 @@
 <p>It’s a great starting off point but at this stage, you likely still need human intervention to make sure the docs created are in the right place and capture the right context for what you want documented. These models do a great job but it’s still a good idea to double check everything and push back if something seems incorrect.</p>
 <h2 id="final-thoughts">Final thoughts<a class="ha" href="#final-thoughts" aria-label="Link to this section">#</a></h2><p>This is my first time experimenting with this workflow and I wanted to see how I could use these sandboxes to improve my process of adding docs after I’ve finished with a feature. I could see this being especially useful with not-so-tiny changes or when you have different people working on the features than writing the documentation.</p>
 <p>There are a lot more iterations of this workflow that can be explored. Some interesting possibilities:</p>
-<ul><li><div>make this a part of PR process that gets kicked off by a code change</div></li><li><div>add context to a particular session over time during development</div></li><li><div>point the agent to an existing style guide to ensure consistent documentation</div></li></ul><p>Want to try this yourself? Pick a small feature that needs docs, <a class="tl" href="https://depot.dev/docs/agents/claude-code/quickstart">set up a Claude session with <code class="nb">depot claude</code></a>, and walk through the workflow.</p>
+<ul><li><div>make this a part of PR process that gets kicked off by a code change</div></li><li><div>add context to a particular session over time during development</div></li><li><div>point the agent to an existing style guide to ensure consistent documentation</div></li></ul><p>Want to try this yourself? Pick a small feature that needs docs, <a class="tl" href="docs-managed-agents-claude-code-self-hosted.html">set up a Claude session with <code class="nb">depot claude</code></a>, and walk through the workflow.</p>
 <h2 id="faq">FAQ<a class="ha" href="#faq" aria-label="Link to this section">#</a></h2><div class="faqs">
 
 
@@ -498,6 +508,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
     const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
     const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    if(getComputedStyle(ul).display==='grid'){ g.classList.toggle('now',jump); g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px'; if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1; return }   /* a row of tabs: the light slides sideways */
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
   bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
@@ -537,6 +548,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 
 
 <script>
@@ -701,7 +713,6 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
-<script src="phone-menu.js"></script>
 <script src="blog-post.js?v=d83def89"></script>
 </body>
 </html>

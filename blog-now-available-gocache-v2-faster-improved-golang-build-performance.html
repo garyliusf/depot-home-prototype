@@ -5,9 +5,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Now available: Gocache v2 for improved Golang build performance · Depot (prototype)</title>
+<!-- page details -->
 <meta name="description" content="We’re excited to announce Gocache v2, a major step forward in build caching for Go developers. Gocache v2 dramatically reduces build times by efficiently bundling and caching compile and test artifacts, and it’s now available in Depot Cache.">
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
-<link rel="stylesheet" href="blog-post.css?v=a2b94939">
+<meta property="og:title" content="Now available: Gocache v2 for improved Golang build performance · Depot">
+<meta property="og:description" content="We’re excited to announce Gocache v2, a major step forward in build caching for Go developers. Gocache v2 dramatically reduces build times by efficiently bundling and caching compile and test artifacts, and it’s now available in Depot Cache.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="We’re excited to announce Gocache v2, a major step forward in build caching for Go developers. Gocache v2 dramatically reduces build times by efficiently bundling and caching compile and test artifacts, and it’s now available in Depot Cache.">
+<link rel="stylesheet" href="blog-post.css?v=f11a99f7">
 </head>
 <body>
 <div class="notice mono"><a href="blog-now-available-review-agents.html">Depot Review Agents are now available &nbsp;→</a></div>
@@ -85,7 +95,7 @@
   <article class="pbody">
     <details class="otpm"><summary>Contents<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5"/></svg></summary><ul><li><a href="#how-gocache-works-initial-implementation-of-golang-build-caching">How Gocache works: Initial implementation of Golang build caching</a></li><li><a href="#real-world-impact-analyzing-golang-build-cache-performance">Real-World impact: Analyzing Golang build cache performance</a></li><li><a href="#next-iteration-bundled-golang-build-cache-for-faster-builds">Next iteration: Bundled Golang build cache for faster builds</a></li><li><a href="#boost-your-ci-speed-try-depot-runners-with-gocache-v2">Boost your CI speed: Try Depot runners with Gocache v2</a></li></ul></details>
     <div class="prose"><p>Earlier this year, we introduced Gocache support in Depot Cache, allowing Golang builds to automatically reuse previously generated artifacts via <code class="nb">GOCACHEPROG</code>. This delivered a modest boost to build performance. However, we knew there was room to push things even further.</p>
-<p>Today, we’re excited to share Gocache v2, which significantly reduces network traffic and unlocks even faster builds. With this update, Golang build times in CI can improve by up to 4x, and you can expect even bigger gains when paired with <a class="tl" href="https://depot.dev/products/github-actions">Depot Runners</a>.</p>
+<p>Today, we’re excited to share Gocache v2, which significantly reduces network traffic and unlocks even faster builds. With this update, Golang build times in CI can improve by up to 4x, and you can expect even bigger gains when paired with <a class="tl" href="actions.html">Depot Runners</a>.</p>
 <p><a class="dcta" href="docs-cache-integrations-gocache.html"><span>Want to dig deeper into how Gocache V2 works and learn how to get started?</span><b class="btn btn-primary">Read the Gocache docs</b></a></p>
 <h2 id="how-gocache-works-initial-implementation-of-golang-build-caching">How Gocache works: Initial implementation of Golang build caching<a class="ha" href="#how-gocache-works-initial-implementation-of-golang-build-caching" aria-label="Link to this section">#</a></h2><p>We implemented the <code class="nb">cacheprog</code> protocol inside our cli with a <code class="nb">depot gocache</code> subcommand, which allows golang to spawn it as a subprocess and issue simple gets and puts. Our cli then translates those requests into traffic to Depot Cache, where artifacts will be durably stored and made globally available. Those artifacts can be reused to save time in any future build, run by you, your teammates, or CI. You can read more about the <code class="nb">cacheprog</code> protocol and our implementation in our <a class="tl" href="blog-introducing-depot-cache.html">initial launch post</a>.</p>
 <h2 id="real-world-impact-analyzing-golang-build-cache-performance">Real-World impact: Analyzing Golang build cache performance<a class="ha" href="#real-world-impact-analyzing-golang-build-cache-performance" aria-label="Link to this section">#</a></h2><p>The vast majority of traffic post-launch came from jobs running on our ephemeral GitHub Actions runners. And boy, was it a lot of traffic. We knew the cacheprog protocol was granular and expected it to be chatty, but we didn&#39;t anticipate just how chatty it could be.</p>
@@ -387,6 +397,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
     const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
     const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    if(getComputedStyle(ul).display==='grid'){ g.classList.toggle('now',jump); g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px'; if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1; return }   /* a row of tabs: the light slides sideways */
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
   bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
@@ -426,6 +437,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 
 
 <script>
@@ -590,7 +602,6 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
-<script src="phone-menu.js"></script>
 <script src="blog-post.js?v=d83def89"></script>
 </body>
 </html>

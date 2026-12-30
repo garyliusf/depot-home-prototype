@@ -5,9 +5,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Now available: Review Agents · Depot (prototype)</title>
+<!-- page details -->
 <meta name="description" content="Depot Review Agents review code changes using instructions you define. Run automated reviews without building and maintaining your own review infrastructure.">
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
-<link rel="stylesheet" href="blog-post.css?v=a2b94939">
+<meta property="og:title" content="Now available: Review Agents · Depot">
+<meta property="og:description" content="Depot Review Agents review code changes using instructions you define. Run automated reviews without building and maintaining your own review infrastructure.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="Depot Review Agents review code changes using instructions you define. Run automated reviews without building and maintaining your own review infrastructure.">
+<link rel="stylesheet" href="blog-post.css?v=f11a99f7">
 </head>
 <body>
 <div class="notice mono"><a href="blog-now-available-review-agents.html">Depot Review Agents are now available &nbsp;→</a></div>
@@ -161,8 +171,8 @@
 <span class="line"><span style="color:#A89BFF">  --head</span><span style="color:#B9B9C1"> feature/api-change</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><p>The run command queues the review without waiting for completion. Use <code>depot checks get &lt;check-id&gt;</code> to inspect the result. See the <a class="tl" href="docs-cli-reference-agent-checks.html">Review Agents CLI reference</a> for authentication, more commands, and options.</p>
 <h2 id="pricing">Pricing<a class="ha" href="#pricing" aria-label="Link to this section">#</a></h2><p>Review agents use model tokens and sandbox compute, billed separately. <strong>We charge no markup on tokens.</strong> Token costs depend on the model, input, output, reasoning effort, and caching.</p>
 <p>Sandbox compute draws from one pool of included minutes shared with Depot CI, Depot Sandboxes, and Managed Agents. Included minutes are measured at 2 vCPUs. Compute is billed by the second, with no one-minute minimum per run. After the shared allowance, compute costs <strong>$0.00005 per vCPU-second</strong> on Developer and Startup plans.</p>
-<p>See <a class="tl" href="docs-review-agents-models-and-pricing.html">model rates</a>, including cached input and long-context pricing, and <a class="tl" href="https://depot.dev/pricing">sandbox pricing</a>.</p>
-<h2 id="let-us-know-what-you-think">Let us know what you think<a class="ha" href="#let-us-know-what-you-think" aria-label="Link to this section">#</a></h2><p>Try <a class="tl" href="https://depot.dev/orgs/_/agents/checks">Review Agents</a> with your team’s review criteria. We’d love to hear what works and what needs improving. Send us your feedback through <a class="tl" href="https://depot.dev/help">support</a> or <a class="tl" href="https://discord.gg/depot">Discord</a>.</p>
+<p>See <a class="tl" href="docs-review-agents-models-and-pricing.html">model rates</a>, including cached input and long-context pricing, and <a class="tl" href="pricing.html">sandbox pricing</a>.</p>
+<h2 id="let-us-know-what-you-think">Let us know what you think<a class="ha" href="#let-us-know-what-you-think" aria-label="Link to this section">#</a></h2><p>Try <a class="tl" href="https://depot.dev/orgs/_/agents/checks">Review Agents</a> with your team’s review criteria. We’d love to hear what works and what needs improving. Send us your feedback through <a class="tl" href="help.html">support</a> or <a class="tl" href="https://discord.gg/depot">Discord</a>.</p>
 </div>
     <div class="pby"><span class="wr"><span class="av lit"><img src="blog-images/authors/igor.webp" width="36" height="36" alt=""><img src="blog-images/authors/igor-v.webp" width="36" height="36" alt=""></span><span>Igor Bedesqui<i>Senior Software Engineer at Depot</i></span></span></div>
   </article>
@@ -450,6 +460,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
     const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
     const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    if(getComputedStyle(ul).display==='grid'){ g.classList.toggle('now',jump); g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px'; if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1; return }   /* a row of tabs: the light slides sideways */
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
   bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
@@ -489,6 +500,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 
 
 <script>
@@ -653,7 +665,6 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
-<script src="phone-menu.js"></script>
 <script src="blog-post.js?v=d83def89"></script>
 </body>
 </html>

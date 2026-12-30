@@ -5,9 +5,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GitHub Actions Runner architecture: The listener · Depot (prototype)</title>
+<!-- page details -->
 <meta name="description" content="GitHub Actions Runners power every job you run, whether on GitHub-hosted machines or your own hardware. But the way they work and the APIs they talk to have been changing. In this first part of our deep dive, we unpack the Listener process, how it's evolved from Azure DevOps roots, and what those changes mean for anyone running or accelerating Actions with Depot.">
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
-<link rel="stylesheet" href="blog-post.css?v=a2b94939">
+<meta property="og:title" content="GitHub Actions Runner architecture: The listener · Depot">
+<meta property="og:description" content="GitHub Actions Runners power every job you run, whether on GitHub-hosted machines or your own hardware. But the way they work and the APIs they talk to have been changing. In this first part of our deep dive, we unpack the Listener process, how it's evolved from Azure DevOps roots, and what those changes mean for anyone running or accelerating Actions with Depot.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="GitHub Actions Runners power every job you run, whether on GitHub-hosted machines or your own hardware. But the way they work and the APIs they talk to have been changing. In this first part of our deep dive, we unpack the Listener process, how it's evolved from Azure DevOps roots, and what those changes mean for anyone running or accelerating Actions with Depot.">
+<link rel="stylesheet" href="blog-post.css?v=f11a99f7">
 </head>
 <body>
 <div class="notice mono"><a href="blog-now-available-review-agents.html">Depot Review Agents are now available &nbsp;→</a></div>
@@ -198,7 +208,7 @@ If a runner does not start the job within that time, the job will be cancelled b
 The Listener sends the job response to the Worker and the worker starts executing the job commands.</p>
 <p>We&#39;ll cover the Worker process in Part 2.</p>
 <h2 id="conclusion">Conclusion<a class="ha" href="#conclusion" aria-label="Link to this section">#</a></h2><p>With the migration to the new GitHub Actions Broker API, the listener’s job hasn’t changed much in principle but the plumbing underneath it is entirely different. For anyone self-hosting runners or trying to squeeze more performance out of CI, understanding this architecture is key.</p>
-<p>At Depot, we’ve built our own highly tuned, ephemeral GitHub Actions runners on top of this architecture to make GitHub Actions runs exponentially faster. If you’re looking to accelerate your GitHub Actions jobs, and save costs, you can check out more on how we accelerate GitHub Actions on our <a class="tl" href="https://depot.dev/products/github-actions">product page</a>.</p>
+<p>At Depot, we’ve built our own highly tuned, ephemeral GitHub Actions runners on top of this architecture to make GitHub Actions runs exponentially faster. If you’re looking to accelerate your GitHub Actions jobs, and save costs, you can check out more on how we accelerate GitHub Actions on our <a class="tl" href="actions.html">product page</a>.</p>
 <p>In Part 2, we&#39;ll dig into the Worker process, how it executes job commands, what&#39;s changed there, and where the new architecture might be headed next.</p>
 <h2 id="faq">FAQ<a class="ha" href="#faq" aria-label="Link to this section">#</a></h2><div class="faqs">
 
@@ -536,6 +546,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
     const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
     const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    if(getComputedStyle(ul).display==='grid'){ g.classList.toggle('now',jump); g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px'; if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1; return }   /* a row of tabs: the light slides sideways */
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
   bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
@@ -575,6 +586,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 
 
 <script>
@@ -739,7 +751,6 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
-<script src="phone-menu.js"></script>
 <script src="blog-post.js?v=d83def89"></script>
 </body>
 </html>

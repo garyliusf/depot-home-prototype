@@ -5,7 +5,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Depot Managed Agents · Product page (prototype)</title>
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
+<!-- page details -->
+<meta name="description" content="Run Claude Code, Claude Managed Agents, OpenAI Agents API, Devin, and Amp sessions in Depot sandboxes. No workers to operate, warm Depot Cache, host-bound secrets, and every run in one place.">
+<meta property="og:title" content="Depot Managed Agents">
+<meta property="og:description" content="Run Claude Code, Claude Managed Agents, OpenAI Agents API, Devin, and Amp sessions in Depot sandboxes. No workers to operate, warm Depot Cache, host-bound secrets, and every run in one place.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="Run Claude Code, Claude Managed Agents, OpenAI Agents API, Devin, and Amp sessions in Depot sandboxes. No workers to operate, warm Depot Cache, host-bound secrets, and every run in one place.">
 <style>
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -156,6 +167,8 @@ footer{border-image:none}
 .fmark i{position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 @media(prefers-reduced-motion:reduce){.fmark i{animation:none}}
 footer .fh{color:var(--ink);margin-bottom:20px}
+main{overflow-x:clip}   /* drawings that run past their column stop at the screen edge */
+@media (min-width:981px) and (max-width:1040px){body>nav .wrap{gap:28px}body>nav ul{gap:22px}}   /* the full menu bar fits its narrowest width */
 footer nav{position:static;z-index:auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
 footer nav ul{list-style:none;display:grid;gap:13px;margin:0}
 footer nav li a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);transition:color .2s}
@@ -1174,7 +1187,7 @@ a.tl i.tlx{font-size:11px}
       <ul class="bm-r">
         <li data-k="net"><span class="vk mono">Network · out</span><b>Private services</b><p>The sandbox joins your Tailscale tailnet, so agents reach internal databases and APIs.</p></li>
         <li data-k="sec"><span class="vk mono">Secrets · outside</span><b>Secrets stay out</b><p>Host-bound secrets go only to the hosts you list. They never enter the sandbox.</p></li>
-        <li data-k="size"><span class="vk mono">Size</span><b>Sandbox size</b><p>2, 4, 8 or 16 vCPUs per connection, each with 4 GB of memory. The default is 4.</p></li>
+        <li data-k="size"><span class="vk mono">Size</span><b>Sandbox size</b><p>2, 4, 8 or 16 vCPUs per connection, with 4 GB of memory per vCPU. The default is 4 vCPUs.</p></li>
       </ul>
       <canvas class="bm-cv" aria-hidden="true"></canvas>
     </div>
@@ -1206,7 +1219,7 @@ a.tl i.tlx{font-size:11px}
   <div class="wrap">
     <div class="sh2">
       <h2>$0.36 for a <span class="grey">30-minute session.</span></h2>
-      <div class="subl"><p class="body">The default 4 vCPU, 16 GB sandbox, billed <br>per second at the same rate as Depot CI.</p><a class="link" href="https://depot.dev/pricing">See pricing</a></div>
+      <div class="subl"><p class="body">The default 4 vCPU, 16 GB sandbox, billed <br>per second at the same rate as Depot CI.</p><a class="link" href="pricing.html">See pricing</a></div>
     </div>
     <div class="meter mono" aria-label="A 30-minute session, billed per second">
       <div class="mt-row"><span>Session time</span><b class="mt-t">00:00</b></div>
@@ -1229,7 +1242,7 @@ a.tl i.tlx{font-size:11px}
     <div class="qa"><span class="qglow" aria-hidden="true"></span>
       <details name="faq" open><summary><span class="qn">01</span><span class="qt">Which agents can I run on Depot?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Claude Code, Claude Managed Agents, OpenAI, Devin and Amp. Connect one or all of them, each with its own run settings.</p></div></details>
       <details name="faq"><summary><span class="qn">02</span><span class="qt">Do I have to change how I use my agent?</span><i aria-hidden="true"></i></summary><div class="ans"><p>No. You start sessions and talk to your agent through your provider, as you do today. Depot supplies the compute its commands and tools run on.</p></div></details>
-      <details name="faq"><summary><span class="qn">03</span><span class="qt">Where does the agent loop run?</span><i aria-hidden="true"></i></summary><div class="ans"><p>It depends on the provider. With Claude Code, the agent loop and its tools run inside the Depot sandbox. With Claude Managed Agents, Anthropic runs the loop and Depot runs its commands and file operations.</p></div></details>
+      <details name="faq"><summary><span class="qn">03</span><span class="qt">Where does the agent loop run?</span><i aria-hidden="true"></i></summary><div class="ans"><p>It depends on the provider. With Claude Code, the agent loop and its tools run inside the Depot sandbox. With Claude Managed Agents, OpenAI and Amp, the provider runs the loop and Depot runs its commands and file operations.</p></div></details>
       <details name="faq"><summary><span class="qn">04</span><span class="qt">Can agents reach our private services?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Yes. With Tailscale, sandboxes join your tailnet and its access rules decide what they can reach. Network policies set the hostnames they can call.</p></div></details>
       <details name="faq"><summary><span class="qn">05</span><span class="qt">What happens when I come back to a session?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Send another message through your provider. If the session needs a new sandbox, Depot restores the latest workspace snapshot, so the agent’s files are where it left them. Snapshots keep files, not running processes. Except on Amp, dependency folders such as <code>node_modules</code> are left out, so reinstall them in the new sandbox.</p></div></details>
       <details name="faq"><summary><span class="qn">06</span><span class="qt">Does Depot see my conversation with the agent?</span><i aria-hidden="true"></i></summary><div class="ans"><p>The conversation stays with your provider. Depot runs the sandbox the agent’s commands and tools use, and model usage and subscriptions stay on your provider account.</p></div></details>
@@ -1480,6 +1493,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
     const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
     const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    if(getComputedStyle(ul).display==='grid'){ g.classList.toggle('now',jump); g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px'; if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1; return }   /* a row of tabs: the light slides sideways */
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
   bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
@@ -1650,6 +1664,10 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 #publish .cmds .cglow.gr::before,#publish .cmds .cglow.gr::after{background-color:#8a8a92;filter:grayscale(1)}
 #publish .cmds.lit button::after{display:none}
 #publish .cmds button{z-index:1}
+/* same light as the other tab rows: thin line, and only the lit tab is bright */
+#publish .cmds .cglow::before{opacity:.2}
+#publish .cmds .cglow::after{height:2px}
+#publish .cmds:has(button:hover) button[aria-selected=true]:not(:hover) code{color:var(--grey)}
 
 /* type scale for small blocks: label 11px mono uppercase .14em; title 17px medium; description 15px/1.5 */
 .cmds button span,#policy ul[role=tablist] button p{font-size:15px!important;line-height:1.5!important}
@@ -2238,6 +2256,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 
 
 <script>
@@ -2258,7 +2277,6 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 </script>
 
 
-<script src="phone-menu.js"></script>
 <script>
 /* Bottleneck cards: each gets a small scan-line icon (same method as the home page security deck):
    the shape is rasterised into horizontal lines, bright edges, a violet face and a dim side face swept below */

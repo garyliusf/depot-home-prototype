@@ -5,9 +5,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Docker buildx explained · Depot (prototype)</title>
+<!-- page details -->
 <meta name="description" content="In this article, we explain what Docker buildx is, how it's different from docker build, the extra functionality it offers, and when you should use it.">
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
-<link rel="stylesheet" href="blog-post.css?v=a2b94939">
+<meta property="og:title" content="Docker buildx explained · Depot">
+<meta property="og:description" content="In this article, we explain what Docker buildx is, how it's different from docker build, the extra functionality it offers, and when you should use it.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="In this article, we explain what Docker buildx is, how it's different from docker build, the extra functionality it offers, and when you should use it.">
+<link rel="stylesheet" href="blog-post.css?v=f11a99f7">
 </head>
 <body>
 <div class="notice mono"><a href="blog-now-available-review-agents.html">Depot Review Agents are now available &nbsp;→</a></div>
@@ -107,8 +117,8 @@
 <h2 id="in-summary">In summary<a class="ha" href="#in-summary" aria-label="Link to this section">#</a></h2><p><code class="nb">buildx</code> is the Docker extension that provides additional build capabilities with BuildKit. It’s behind the <code class="nb">docker build</code> command, but you can use it for extra functionality using other <code class="nb">docker buildx</code> commands such as <code class="nb">docker buildx bake</code>.</p>
 <p>The key point of using <code class="nb">docker buildx</code> is the builders — consider if you can take advantage of multiple builders to more efficiently perform Docker builds.</p>
 <p>You can use <code class="nb">docker build</code> for most build operations unless you want to create builders or route builds to specific builders. In that case, use the other<code class="nb"> docker buildx</code> commands.</p>
-<p><a class="tl" href="https://depot.dev/products/container-builds">Depot</a> is a remote Docker image building service that uses “remote” BuildKit builders to help you build images faster without needing to manage the BuildKit builders required for it. Depot takes care of orchestrating your Docker image builds with various platforms, and also implements many optimizations, including:</p>
-<ul><li><div>instant shared layer cache that is persisted across builds to fast SSDs</div></li><li><div>optimized build context transfer</div></li><li><div>optimized registry pushing with parallel pushing functionality</div></li><li><div>optimized load image functionality for bringing images back down and importing into a Docker Engine</div></li><li><div>support for native multi-platform builds out of the box</div></li><li><div>instant shared build caching across a team</div></li></ul><p><a class="tl" href="https://depot.dev/products/container-builds">Try Depot for faster Docker builds today.</a></p>
+<p><a class="tl" href="container-builds.html">Depot</a> is a remote Docker image building service that uses “remote” BuildKit builders to help you build images faster without needing to manage the BuildKit builders required for it. Depot takes care of orchestrating your Docker image builds with various platforms, and also implements many optimizations, including:</p>
+<ul><li><div>instant shared layer cache that is persisted across builds to fast SSDs</div></li><li><div>optimized build context transfer</div></li><li><div>optimized registry pushing with parallel pushing functionality</div></li><li><div>optimized load image functionality for bringing images back down and importing into a Docker Engine</div></li><li><div>support for native multi-platform builds out of the box</div></li><li><div>instant shared build caching across a team</div></li></ul><p><a class="tl" href="container-builds.html">Try Depot for faster Docker builds today.</a></p>
 <h2 id="faq">FAQ<a class="ha" href="#faq" aria-label="Link to this section">#</a></h2><div class="faqs">
 
 
@@ -448,6 +458,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
     const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
     const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    if(getComputedStyle(ul).display==='grid'){ g.classList.toggle('now',jump); g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px'; if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1; return }   /* a row of tabs: the light slides sideways */
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
   bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
@@ -487,6 +498,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 
 
 <script>
@@ -651,7 +663,6 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
-<script src="phone-menu.js"></script>
 <script src="blog-post.js?v=d83def89"></script>
 </body>
 </html>

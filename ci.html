@@ -18,7 +18,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Depot CI · Product page (prototype)</title>
-<meta name="claude:search" content="A product page design prototype for Depot CI, a programmable CI engine. Dark page with a side-by-side race of the same workflow on GitHub Actions and Depot CI, an engine diagram, features, CLI commands with a terminal, pricing and resources. Also called a product landing page mockup.">
+<!-- page details -->
+<meta name="description" content="The programmable CI engine for engineers and agents. CI that starts in seconds, is fully debuggable, and bills per second.">
+<meta property="og:title" content="Depot CI">
+<meta property="og:description" content="The programmable CI engine for engineers and agents. CI that starts in seconds, is fully debuggable, and bills per second.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="The programmable CI engine for engineers and agents. CI that starts in seconds, is fully debuggable, and bills per second.">
 <style>
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -169,6 +180,8 @@ footer{border-image:none}
 .fmark i{position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 @media(prefers-reduced-motion:reduce){.fmark i{animation:none}}
 footer .fh{color:var(--ink);margin-bottom:20px}
+main{overflow-x:clip}   /* drawings that run past their column stop at the screen edge */
+@media (min-width:981px) and (max-width:1040px){body>nav .wrap{gap:28px}body>nav ul{gap:22px}}   /* the full menu bar fits its narrowest width */
 footer nav{position:static;z-index:auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
 footer nav ul{list-style:none;display:grid;gap:13px;margin:0}
 footer nav li a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);transition:color .2s}
@@ -678,7 +691,7 @@ a.tl i.tlx{font-size:11px}
       <div class="cta">
         <a class="btn btn-primary" href="https://depot.dev/start" data-lk>Get started</a>
       </div>
-      <p class="mono fine">7-day free trial — No CC required</p>
+      <p class="mono fine">No credit card required · 7-day free trial</p>
     </div>
 
     <div id="advantages" class="cicube" aria-hidden="true" data-zoom="1.85" data-cx=".5" data-cy=".5">
@@ -824,7 +837,7 @@ a.tl i.tlx{font-size:11px}
       <div><b>$0.042</b><p class="mono">Those six jobs on Depot CI</p></div>
       <div><b>$0</b><p class="mono">For idle time</p></div>
     </div>
-    <p class="aftl"><a class="link" href="https://depot.dev/pricing" data-lk>View full pricing</a></p>
+    <p class="aftl"><a class="link" href="pricing.html" data-lk>View full pricing</a></p>
   </div>
 </section>
 
@@ -1330,8 +1343,8 @@ a.tl i.tlx{font-size:11px}
   const $='<span class="p">$</span> ', A='<span class="v">agent</span>  ';
   const G=[
     [A+'Added retry with backoff to src/api/client.ts'],
-    [$+'<span class="c">depot ci run --workflow .depot/workflows/ci.yml</span>','Patch uploaded to Depot Cache','Run: 8f3c21',$+'<span class="c">depot ci status 8f3c21 --wait</span>','Run: 8f3c21 (running)','Run: 8f3c21 (<span class="bad">failed</span>)'],
-    [$+'<span class="c">depot ci diagnose --run 8f3c21</span>','Failure groups: 1','Group 1: expected 3 retries, received 2','  Possible fix:','    Start the attempt counter at 0.'],
+    [$+'<span class="c">depot ci run --workflow .depot/workflows/ci.yml</span>','Patch uploaded to Depot Cache','Run: 5b0e7d',$+'<span class="c">depot ci status 5b0e7d --wait</span>','Run: 5b0e7d (running)','Run: 5b0e7d (<span class="bad">failed</span>)'],
+    [$+'<span class="c">depot ci diagnose --run 5b0e7d</span>','Failure groups: 1','Group 1: expected 3 retries, received 2','  Possible fix:','    Start the attempt counter at 0.'],
     [A+'Fixed the off-by-one in src/api/client.ts:42'],
     [$+'<span class="c">depot ci run --workflow .depot/workflows/ci.yml</span>','Patch uploaded to Depot Cache','Run: 9a41d7',$+'<span class="c">depot ci status 9a41d7 --wait</span>','Run: 9a41d7 (<span class="ok">finished</span>)'],
     [$+'<span class="c">git commit -am "Add retry with backoff"</span>','[main 7c2e5f1] Add retry with backoff',' 1 file changed, 24 insertions(+), 3 deletions(-)']];

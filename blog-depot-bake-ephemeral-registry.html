@@ -5,9 +5,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Now available: Depot ephemeral registry for bake · Depot (prototype)</title>
+<!-- page details -->
 <meta name="description" content="We're excited to announce that we've now made Depot ephemeral registries available to depot bake commands so that you can save built images for multiple targets for later use in your CI workflows, to share with your team, or to push to remote registries.">
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
-<link rel="stylesheet" href="blog-post.css?v=a2b94939">
+<meta property="og:title" content="Now available: Depot ephemeral registry for bake · Depot">
+<meta property="og:description" content="We're excited to announce that we've now made Depot ephemeral registries available to depot bake commands so that you can save built images for multiple targets for later use in your CI workflows, to share with your team, or to push to remote registries.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="We're excited to announce that we've now made Depot ephemeral registries available to depot bake commands so that you can save built images for multiple targets for later use in your CI workflows, to share with your team, or to push to remote registries.">
+<link rel="stylesheet" href="blog-post.css?v=f11a99f7">
 </head>
 <body>
 <div class="notice mono"><a href="blog-now-available-review-agents.html">Depot Review Agents are now available &nbsp;→</a></div>
@@ -169,7 +179,7 @@
 <span class="line"><span style="color:#ECECEF">      build-id</span><span style="color:#B9B9C1">: </span><span style="color:#B9B9C1">${{ steps.image-build.outputs.build-id }}</span></span>
 <span class="line"><span style="color:#ECECEF">      project</span><span style="color:#B9B9C1">: </span><span style="color:#B9B9C1">&#x3C;your-depot-project-id></span></span>
 <span class="line"><span style="color:#ECECEF">      targets</span><span style="color:#B9B9C1">: </span><span style="color:#B9B9C1">app,db</span></span></code></pre><button type="button" class="cp" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="c1" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/><path class="c2" d="m3 8.5 3.2 3.2L13 5"/></svg></button></div><h2 id="conclusion">Conclusion<a class="ha" href="#conclusion" aria-label="Link to this section">#</a></h2><p>Bringing the Depot ephemeral registry to <code class="nb">depot bake</code> is a great way to save built images for later use in your CI workflows, to share with your team, or to push to remote registries. It saves you time by giving you the option to build your targets <em>once</em> and then pull them down or push them to your own registry as needed.</p>
-<p>For more information on how to use the ephemeral registry with <code class="nb">depot bake</code>, check out the <a class="tl" href="https://depot.dev/docs/container-builds/how-to-guides/ephemeral-registry">Ephemeral Registry documentation</a>.</p>
+<p>For more information on how to use the ephemeral registry with <code class="nb">depot bake</code>, check out the <a class="tl" href="docs-registry-overview.html">Ephemeral Registry documentation</a>.</p>
 <p>If you want to get started with Depot, <a class="tl" href="https://depot.dev/start">sign up today and try it out for free</a>.</p>
 </div>
     <div class="pby"><span class="wr"><span class="av lit"><img src="blog-images/authors/kyle.webp" width="36" height="36" alt=""><img src="blog-images/authors/kyle-v.webp" width="36" height="36" alt=""></span><span>Kyle Galbraith<i>CEO &amp; Co-founder of Depot</i><em>Platform Engineer who despises slow builds turned founder. Expat living in 🇫🇷</em></span></span></div>
@@ -458,6 +468,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
     const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
     const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    if(getComputedStyle(ul).display==='grid'){ g.classList.toggle('now',jump); g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px'; if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1; return }   /* a row of tabs: the light slides sideways */
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
   bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
@@ -497,6 +508,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 
 
 <script>
@@ -661,7 +673,6 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
-<script src="phone-menu.js"></script>
 <script src="blog-post.js?v=d83def89"></script>
 </body>
 </html>

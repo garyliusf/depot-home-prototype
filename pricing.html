@@ -5,7 +5,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pricing · Depot (prototype)</title>
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
+<!-- page details -->
+<meta name="description" content="Get started for free. Faster source control, CI runners, sandboxes, caches, and registries. Only pay for what you use.">
+<meta property="og:title" content="Pricing · Depot">
+<meta property="og:description" content="Get started for free. Faster source control, CI runners, sandboxes, caches, and registries. Only pay for what you use.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="Get started for free. Faster source control, CI runners, sandboxes, caches, and registries. Only pay for what you use.">
 <style>
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -156,6 +167,8 @@ footer{border-image:none}
 .fmark i{position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 @media(prefers-reduced-motion:reduce){.fmark i{animation:none}}
 footer .fh{color:var(--ink);margin-bottom:20px}
+main{overflow-x:clip}   /* drawings that run past their column stop at the screen edge */
+@media (min-width:981px) and (max-width:1040px){body>nav .wrap{gap:28px}body>nav ul{gap:22px}}   /* the full menu bar fits its narrowest width */
 footer nav{position:static;z-index:auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
 footer nav ul{list-style:none;display:grid;gap:13px;margin:0}
 footer nav li a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);transition:color .2s}
@@ -1058,7 +1071,7 @@ a.tl i.tlx{font-size:11px}
 <section class="prhero">
   <div class="wrap">
     <h1>Simple pricing<br><span class="grey">for any team.</span></h1>
-    <p class="body">Start for free, scale to any size, and pay per second for what you use.</p>
+    <p class="body">Start for free, scale to any size, and only pay for what you use.</p>
     <div class="plansw collapsed" id="plansw"><div class="plans lgrid"><div class="plan">
         <p class="mono ptag">Developer</p>
         <p class="pprice"><b class=""><span class="cur">$</span>20</b><span>per month</span></p>
@@ -1096,7 +1109,7 @@ a.tl i.tlx{font-size:11px}
 <section id="usage">
   <div class="wrap">
     <div class="sh2">
-      <h2>Usage included,<br><span class="grey">then per second.</span></h2>
+      <h2>Usage included,<br><span class="grey">then pay as you go.</span></h2>
       <p class="body">Business plan includes custom allowances, additional features, and potential volume discounts.</p>
     </div>
     <div class="utable" role="table" aria-label="Included and additional usage">
@@ -1143,7 +1156,7 @@ a.tl i.tlx{font-size:11px}
       <details name="faq"><summary><span class="qn">04</span><span class="qt">How are Depot CI, Depot Sandboxes, Depot Managed Agents, and Depot Review Agents billed?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Linux compute for Depot CI, Depot Sandboxes, Depot Managed Agents, and Depot Review Agents costs $0.00005 per second per vCPU. macOS on Depot CI costs ≈ $0.00133 per second ($0.08 per minute).</p><p>Your plan's included sandbox minutes are a single pool shared by all four products, with no separate allowance per product. Included minutes are measured at 2 vCPUs, so larger sizes draw down the pool proportionally faster. Usage beyond the pool is billed at the per-second rate.</p></div></details>
       <details name="faq"><summary><span class="qn">05</span><span class="qt">Do you have macOS runners?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Yes. Depot CI supports macOS sandboxes, and Depot GitHub Actions runners support macOS runners.</p></div></details>
       <details name="faq"><summary><span class="qn">06</span><span class="qt">Can I self-host Depot? What is bring-your-own-compute?</span><i aria-hidden="true"></i></summary><div class="ans"><p>You can connect an AWS account to your Depot account and Depot will use that account for build compute and cache storage. This ensures that your build data is entirely under your control and allows you to access any private services in your account during the build. Additionally you can customize the types of machines used for your builds.</p><p>Bring your own compute is available on the Business plan.</p><p>Read more in our <a class="tl" href="docs-managed-overview.html">Depot Managed documentation</a></p></div></details>
-      <details name="faq"><summary><span class="qn">07</span><span class="qt">Am I charged for build usage and storage?</span><i aria-hidden="true"></i></summary><div class="ans"><p>You are charged monthly for build usage and storage. See usage granularity above for how build time is measured.</p><p>Storage is a single combined total that covers your container build cache, Depot Cache, and Depot Registry. All three draw from your plan's included storage, and anything above that amount is billed at $0.20 per GB per month. Storage is billed as the average storage used over the month, sampled hourly.</p><p>Data transfer into and out of Depot Registry is free on the default Standard CDN speed. If you switch your organization to Fast CDN speed, data served out of the registry is billed at $0.10 per GB, from the first GB. Read more in our <a class="tl" href="docs-registry-overview.html#cdn-speed">registry documentation</a>.</p></div></details>
+      <details name="faq"><summary><span class="qn">07</span><span class="qt">Am I charged for build usage and storage?</span><i aria-hidden="true"></i></summary><div class="ans"><p>You are charged monthly for build usage and storage. See usage granularity above for how build time is measured.</p><p>Storage is a single combined total that covers your container build cache, Depot Cache, Depot Registry, and Depot Packages. All four draw from your plan's included storage, and anything above that amount is billed at $0.20 per GB per month. Storage is billed as the average storage used over the month, sampled hourly.</p><p>Data transfer into and out of Depot Registry is free on the default Standard CDN speed. If you switch your organization to Fast CDN speed, data served out of the registry is billed at $0.10 per GB, from the first GB. Read more in our <a class="tl" href="docs-registry-overview.html#cdn-speed">registry documentation</a>.</p></div></details>
       <details name="faq"><summary><span class="qn">08</span><span class="qt">When will I be billed?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Depot bills monthly on the 1st. If you sign up partway through a month, your first charge is prorated for the remaining days. Usage-based charges accrue through the month and appear on your next invoice on the 1st along with your plan charge for that month.</p></div></details>
       <details name="faq"><summary><span class="qn">09</span><span class="qt">How are test results billed?</span><i aria-hidden="true"></i></summary><div class="ans"><p>The Developer and Startup plans each include 1,000,000 passing test results per month at no charge. After that, it's $0.000001 per passing test, or $1 per 1 million tests. Failed, errored, and skipped tests are free.</p><p>Read more in our <a class="tl" href="docs-ci-observability-depot-ci-test-results.html#pricing">test results documentation</a></p></div></details>
       <details name="faq"><summary><span class="qn">10</span><span class="qt">How are Depot Review Agents billed?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Depot Review Agents uses sandbox compute and model tokens. Compute shares your plan’s sandbox allowance with Depot CI, Depot Sandboxes, and Depot Managed Agents. After the allowance, compute costs $0.00005 per vCPU-second on Developer and Startup plans. Model inference is billed at cost: you pay the Amazon Bedrock on-demand token rate for the model you choose, with no markup. The cost of each review depends on the model, input and output tokens, caching, and reasoning effort. See <a class="tl" href="docs-review-agents-models-and-pricing.html">model rates</a> for input, output, cached input, and long-context pricing.</p></div></details>
@@ -1439,6 +1452,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
     const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
     const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    if(getComputedStyle(ul).display==='grid'){ g.classList.toggle('now',jump); g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px'; if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1; return }   /* a row of tabs: the light slides sideways */
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
   bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
@@ -1609,6 +1623,10 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 #publish .cmds .cglow.gr::before,#publish .cmds .cglow.gr::after{background-color:#8a8a92;filter:grayscale(1)}
 #publish .cmds.lit button::after{display:none}
 #publish .cmds button{z-index:1}
+/* same light as the other tab rows: thin line, and only the lit tab is bright */
+#publish .cmds .cglow::before{opacity:.2}
+#publish .cmds .cglow::after{height:2px}
+#publish .cmds:has(button:hover) button[aria-selected=true]:not(:hover) code{color:var(--grey)}
 
 /* type scale for small blocks: label 11px mono uppercase .14em; title 17px medium; description 15px/1.5 */
 .cmds button span,#policy ul[role=tablist] button p{font-size:15px!important;line-height:1.5!important}
@@ -2042,6 +2060,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 
 
 <script>
@@ -2206,7 +2225,6 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
-<script src="phone-menu.js"></script>
 <script>
 /* travelling light on the plan cards */
 document.querySelectorAll('.lgrid').forEach(g=>{

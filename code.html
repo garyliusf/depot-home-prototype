@@ -5,7 +5,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Depot Code · Product page (prototype)</title>
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
+<!-- page details -->
+<meta name="description" content="Git hosting for teams and agents. Depot Code uses a diskless Git server backed by blob storage, supports GitHub mirrors, and connects to Depot CI. Available in public beta.">
+<meta property="og:title" content="Depot Code">
+<meta property="og:description" content="Git hosting for teams and agents. Depot Code uses a diskless Git server backed by blob storage, supports GitHub mirrors, and connects to Depot CI. Available in public beta.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="Git hosting for teams and agents. Depot Code uses a diskless Git server backed by blob storage, supports GitHub mirrors, and connects to Depot CI. Available in public beta.">
 <style>
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Neue Montreal";src:url(fonts/NeueMontreal-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -156,6 +167,8 @@ footer{border-image:none}
 .fmark i{position:absolute;inset:0;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 @media(prefers-reduced-motion:reduce){.fmark i{animation:none}}
 footer .fh{color:var(--ink);margin-bottom:20px}
+main{overflow-x:clip}   /* drawings that run past their column stop at the screen edge */
+@media (min-width:981px) and (max-width:1040px){body>nav .wrap{gap:28px}body>nav ul{gap:22px}}   /* the full menu bar fits its narrowest width */
 footer nav{position:static;z-index:auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
 footer nav ul{list-style:none;display:grid;gap:13px;margin:0}
 footer nav li a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);transition:color .2s}
@@ -830,8 +843,8 @@ a.tl i.tlx{font-size:11px}
       <p class="mono fine">Public beta — Free while in beta</p>
     </div>
     <div id="codehero" class="cicube portal" aria-hidden="true"><div class="pstage"><canvas></canvas></div></div>
-    <div class="ptraffic" role="img" aria-label="Pushes from many agents streaming into Depot Code, with Git servers added as load rises and no push queue, sample data">
-      <div class="pt-top mono"><span>Depot Code / acme/api</span><span>Change 4f2a91 · <b>Committed</b></span></div>
+    <div class="ptraffic" role="img" aria-label="Pushes from many agents streaming into Depot Code, with Git servers added as load rises, sample data">
+      <div class="pt-top mono"><span>Depot Code / acme/api</span><span>Change 4f2a91e · <b>Committed</b></span></div>
       <canvas class="pt-cv" aria-hidden="true"></canvas>
       <div class="pt-stats mono"><span class="pt-mir"><i></i>Mirror · github.com/acme/api<b class="pt-ms"></b></span></div>
     </div>
@@ -921,7 +934,7 @@ a.tl i.tlx{font-size:11px}
       - <span class="k">run:</span> npm test</pre>
       <div class="oprun mono" aria-label="A push to Depot Code starting this workflow, sample timings">
         <p class="opcmd"><span class="p">$ </span><span class="c"></span><span class="cur"></span></p>
-        <div class="ophead"><span>CI · test · on push · 4f2a91</span><b class="opst"></b></div>
+        <div class="ophead"><span>CI · test · on push · 4f2a91e</span><b class="opst"></b></div>
         <ul class="opsteps">
           <li><i></i><span>actions/checkout@v4</span><b></b></li>
           <li><i></i><span>npm ci</span><b></b></li>
@@ -1202,12 +1215,12 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 
 <script>
 /* Commit panel: push traffic. Lanes come in from agents on the left and are balanced across the Git servers on the right.
-   Load rises and falls; servers are added and removed to match, so the queue stays at zero. 4f2a91 is the one bright lane. */
+   Load rises and falls; servers are added and removed to match, so the queue stays at zero. 4f2a91e is the one bright lane. */
 (function(){
   const box=document.querySelector('.ptraffic'), cv=box&&box.querySelector('.pt-cv'); if(!cv) return;
   const ctx=cv.getContext('2d'), still=matchMedia('(prefers-reduced-motion: reduce)').matches, rateEl=box.querySelector('.pt-rate'), nodeEl=box.querySelector('.pt-nodes'), mir=box.querySelector('.pt-mir'), ms=box.querySelector('.pt-ms');
-  let mt=[]; const mirror=()=>{ if(!mir) return; mt.forEach(clearTimeout); ms.textContent='· syncing 4f2a91…'; mir.classList.add('on');
-    mt=[setTimeout(()=>{ ms.textContent='· 4f2a91 mirrored' },900), setTimeout(()=>mir.classList.remove('on'),3400)] };
+  let mt=[]; const mirror=()=>{ if(!mir) return; mt.forEach(clearTimeout); ms.textContent='· syncing 4f2a91e…'; mir.classList.add('on');
+    mt=[setTimeout(()=>{ ms.textContent='· 4f2a91e mirrored' },900), setTimeout(()=>mir.classList.remove('on'),3400)] };
   let W=0,H=0,DPR=1,vis=false,last=0,T0=0;
   let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647, cl=v=>Math.max(0,Math.min(1,v)), sm=v=>v*v*(3-2*v);
   const NL=16, MAXN=8, HERO=6;
@@ -1277,7 +1290,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
     const on=mir&&mir.classList.contains('on'), lx=Math.round(W-14)+.5; ctx.strokeStyle=on?'rgba(160,51,255,.85)':'rgba(44,44,49,1)'; ctx.setLineDash([2,3]); ctx.beginPath(); ctx.moveTo(lx,rb); ctx.lineTo(lx,H); ctx.stroke(); ctx.setLineDash([]);
   }
   size(); addEventListener('resize',()=>{ size(); if(still) requestAnimationFrame(frame) });
-  if(still){ if(mir){ ms.textContent='· 4f2a91 mirrored'; mir.classList.add('on') } vis=true; requestAnimationFrame(frame); return }
+  if(still){ if(mir){ ms.textContent='· 4f2a91e mirrored'; mir.classList.add('on') } vis=true; requestAnimationFrame(frame); return }
   new IntersectionObserver(es=>{ const v=es[0].isIntersecting; if(v&&!vis){ vis=true; requestAnimationFrame(frame) } vis=v }).observe(cv);
 })();
 </script>

@@ -5,9 +5,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A marketer's hour of hell: What I finally get about slow builds · Depot (prototype)</title>
+<!-- page details -->
 <meta name="description" content="I thought I understood slow builds until I broke our docs and spent an hour fixing what should've taken 10 minutes. That's when I finally got it.">
-<meta name="claude:search" content="A product page design prototype for Depot Code, Git hosting on a diskless Git server. Dark page with live push traffic, mirror and standalone repository terminals, an architecture diagram, Depot CI triggers, FAQ and resources.">
-<link rel="stylesheet" href="blog-post.css?v=a2b94939">
+<meta property="og:title" content="A marketer&#x27;s hour of hell: What I finally get about slow builds · Depot">
+<meta property="og:description" content="I thought I understood slow builds until I broke our docs and spent an hour fixing what should've taken 10 minutes. That's when I finally got it.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://depot.dev/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- /page details -->
+<meta name="claude:search" content="I thought I understood slow builds until I broke our docs and spent an hour fixing what should've taken 10 minutes. That's when I finally got it.">
+<link rel="stylesheet" href="blog-post.css?v=f11a99f7">
 </head>
 <body>
 <div class="notice mono"><a href="blog-now-available-review-agents.html">Depot Review Agents are now available &nbsp;→</a></div>
@@ -90,14 +100,14 @@
 <h2 id="life-with-fast-builds">Life with fast builds<a class="ha" href="#life-with-fast-builds" aria-label="Link to this section">#</a></h2><p>As the head of developer marketing here at Depot, I&#39;m spoiled. If a change needs to be made to the website:</p>
 <ul><li><div>I create a branch</div></li><li><div>make my changes and test locally</div></li><li><div>create the PR</div></li><li><div>merge and deploy to preview</div></li></ul><p>I see my changes in preview within 2 minutes, and then deploy to live within another 2 minutes. There&#39;s no &quot;don&#39;t deploy&quot; engineering culture here at Depot because, well... if something goes wrong, you can fix it within minutes instead of hours.</p>
 <p>That was my exact workflow until this week.</p>
-<h2 id="when-everything-slowed-down">When everything slowed down<a class="ha" href="#when-everything-slowed-down" aria-label="Link to this section">#</a></h2><p>When AWS US-East-1 went down, like much of the internet, we felt it too. I went to make a simple adjustment for tracking a link in <a class="tl" href="https://depot.dev/customers/posthog">PostHog</a>. Made my changes, created my PR, and bam... lint failure. This happens all the time because I forget to run &#39;fmt&#39;, so I quickly ran it and pushed without stopping to check locally, because the last 99 times I&#39;ve run &#39;fmt&#39; it hasn&#39;t made a damn bit of difference. (Lesson learned, btw).</p>
+<h2 id="when-everything-slowed-down">When everything slowed down<a class="ha" href="#when-everything-slowed-down" aria-label="Link to this section">#</a></h2><p>When AWS US-East-1 went down, like much of the internet, we felt it too. I went to make a simple adjustment for tracking a link in <a class="tl" href="customer-posthog.html">PostHog</a>. Made my changes, created my PR, and bam... lint failure. This happens all the time because I forget to run &#39;fmt&#39;, so I quickly ran it and pushed without stopping to check locally, because the last 99 times I&#39;ve run &#39;fmt&#39; it hasn&#39;t made a damn bit of difference. (Lesson learned, btw).</p>
 <p>Waited for checks, merged, and deployed.</p>
 <p>That push broke the docs pages. An essential piece to ANY devtool website.</p>
 <p>I panicked. Broke out in a cold sweat. Fixed the very small error and pushed the fix, but this time the build took almost 6x longer than usual to fail. Made one more small adjustment, pushed again, another 6x longer build that finally succeeded. Then a long slog to get the fix out to production.</p>
 <p>Overall, the docs page was down for close to an hour. With Depot, in my everyday workflow, with AWS-US-East-1 running on all cylinders, this fix would have taken me 10 minutes tops.</p>
 <p>That&#39;s 50 minutes our docs weren&#39;t serving our customers. 50 minutes of wasted time.</p>
 <p>Now imagine if that were your entire product going down for that long.</p>
-<h2 id="the-realization">The realization<a class="ha" href="#the-realization" aria-label="Link to this section">#</a></h2><p><a class="tl" href="https://depot.dev">Depot</a> makes our builds so fast that even a temporary slowdown felt painful. Our usual 2-minute builds stretched to 12+ minutes, and suddenly I understood the frustration engineering teams face daily when their builds crawl. If this brief taste of slow builds was this excruciating, I can&#39;t imagine dealing with it as your baseline.</p>
+<h2 id="the-realization">The realization<a class="ha" href="#the-realization" aria-label="Link to this section">#</a></h2><p><a class="tl" href="./">Depot</a> makes our builds so fast that even a temporary slowdown felt painful. Our usual 2-minute builds stretched to 12+ minutes, and suddenly I understood the frustration engineering teams face daily when their builds crawl. If this brief taste of slow builds was this excruciating, I can&#39;t imagine dealing with it as your baseline.</p>
 <p>Those engineers who seem overly cautious about deploys? They&#39;re not making excuses. They&#39;re managing risk in an environment where a simple fix can take an hour instead of minutes. This week, I finally felt that pain myself and it gave me a whole new appreciation for why speed matters.</p>
 </div>
     <div class="pby"><span class="wr"><span class="av lit"><img src="blog-images/authors/tori.webp" width="36" height="36" alt=""><img src="blog-images/authors/tori-v.webp" width="36" height="36" alt=""></span><span>Tori Elstrom<i>Head of Developer Marketing at Depot</i></span></span></div>
@@ -386,6 +396,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   const to=(b)=>{ b=b||sel(); if(!b){ g.style.opacity=0; return }
     const r=b.parentElement.getBoundingClientRect(), u=ul.getBoundingClientRect(), jump=g.style.opacity!=='1';
     const bt=parseFloat(getComputedStyle(b.parentElement).borderTopWidth)||0;   /* start below the row's top hairline, so the line never moves with the light */
+    if(getComputedStyle(ul).display==='grid'){ g.classList.toggle('now',jump); g.style.transform='translateX('+(r.left-u.left)+'px)'; g.style.width=r.width+'px'; g.style.height=r.height+'px'; if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1; return }   /* a row of tabs: the light slides sideways */
     g.classList.toggle('now',jump); g.style.transform='translateY('+(r.top-u.top+bt)+'px)'; g.style.height=(r.height-bt)+'px';
     if(jump) g.offsetHeight; g.classList.remove('now'); g.style.opacity=1 };
   bs.forEach(b=>{ b.addEventListener('mouseenter',()=>{ hov=b; to(b) }); b.addEventListener('focus',()=>to(b)); b.addEventListener('click',()=>setTimeout(()=>to(hov),0)) });
@@ -425,6 +436,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 <script src="subnav.js" defer></script>
 <script src="cta-waves.js"></script>
 <script src="cta-tool.js"></script>
+<script src="phone-menu.js"></script>
 
 
 <script>
@@ -589,7 +601,6 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
-<script src="phone-menu.js"></script>
 <script src="blog-post.js?v=d83def89"></script>
 </body>
 </html>
