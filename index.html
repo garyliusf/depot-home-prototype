@@ -820,10 +820,12 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 /* stacked and centred: heading, the stage across the full width, then the three reasons side by side along the bottom */
 #advantages .head.solo{text-align:center}#advantages .head.solo h2{margin-inline:auto}
 .adv{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,3vw,44px)}
-.advlist{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3vw,48px)}
-.advlist li{border-top:1px solid var(--line)}
+.advlist{position:relative;isolation:isolate;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line)}   /* one joined row of tabs, on the panel grid */
+.advlist li{position:relative;z-index:1}.advlist li+li{border-left:1px solid var(--line)}
 /* the active row's top edge fills as its turn runs */
-.advfill{position:absolute;left:0;top:0;width:0;height:4px;margin-top:-1px;pointer-events:none;background-color:var(--blue);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
+.advlight{position:absolute;z-index:0;left:0;top:0;width:0;height:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1),height .45s cubic-bezier(.2,.7,.2,1)}   /* the travelling light: follows the hovered tab, settles on the chosen one */
+.advlight::before{content:"";position:absolute;inset:0;background:var(--violet);opacity:.2;-webkit-mask:linear-gradient(0deg,#000 0,rgba(0,0,0,.4) 30%,rgba(0,0,0,.06) 75%,transparent 100%);mask:linear-gradient(0deg,#000 0,rgba(0,0,0,.4) 30%,rgba(0,0,0,.06) 75%,transparent 100%)}
+.advlight::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background-color:var(--violet);background-image:var(--grain),var(--streak);background-size:180px 180px,320px 320px;animation:vstatic .5s steps(1,end) infinite}
 .advi{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:baseline;width:100%;padding:clamp(22px,2.2vw,30px) 0;background:none;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
 /* the row marker: the same small square as the stage list, grey at rest and live blue when active */
 .advi .mono{width:8px;height:8px;font-size:0;line-height:0;color:transparent;background-color:#34343a;align-self:start;margin-top:calc(clamp(22px,2vw,30px)*.56 - 4px);transition:background-color .3s}
@@ -839,12 +841,13 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 .advi.on .d{opacity:1}
 .advstage{order:-1;position:relative;aspect-ratio:2.7/1;border:0;background:none;overflow:hidden}   /* open: no box around the object */
 .advstage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-@media(max-width:980px){.advlist{grid-template-columns:minmax(0,1fr)}.advstage{aspect-ratio:16/10}}
-@media(prefers-reduced-motion:reduce){.advfill{animation:none}.advi .d,.advi.on .d{transition:none}}
+@media(max-width:980px){.advlist{grid-template-columns:minmax(0,1fr)}.advlist li+li{border-left:0;border-top:1px solid var(--line)}.advstage{aspect-ratio:16/10}}
+@media(prefers-reduced-motion:reduce){.advlight{transition:none}.advlight::after{animation:none}.advi .d,.advi.on .d{transition:none}}
 /* Pillars: heading and text scale as one block from the top left, so no word re-wraps or moves; the active one grows to full size */
 .advi .tx{display:flex;flex-direction:column;align-items:flex-start}
-@media(min-width:981px){.advi .tx{transform:scale(.8);transform-origin:0 0;transition:transform .65s cubic-bezier(.22,.8,.2,1)} .advi.on .tx{transform:none}}
-@media(prefers-reduced-motion:reduce){.advi .tx{transition:none}}
+/* every tab is the same size; only colour and the light mark the chosen one */
+.advi{padding:30px 28px 34px}.advi b{font-size:clamp(26px,2.55vw,38px);line-height:1.02}.advi .d{margin-top:20px;font-size:16px;color:var(--grey);opacity:1;transition:color .3s}
+.advi.on .d,.advi:hover .d{color:var(--body)}.advi:hover b{color:var(--ink)}.advi:focus-visible{outline:1px solid var(--grey);outline-offset:-1px}
 /* Testimonials */
 #voices{border-top:1px solid var(--line);overflow:hidden}
 .thead.mid{justify-content:center}
@@ -936,7 +939,7 @@ body:not(.hero-line) .rails,body:not(.hero-line) .railcv,body:not(.hero-line) .r
 .csstats div{grid-column:2/-1;grid-template-columns:subgrid!important;column-gap:0!important;row-gap:0!important;align-items:last baseline!important}
 .csstats dt{grid-column:1} .csstats dd{grid-column:2;margin-left:24px!important} .csstats dd{max-width:17em}   /* the number column is exactly as wide as the widest number, so labels sit as close as they can while staying aligned */
 /* Inactive pillars sit a touch further back */
-.advi:not(.on) b{color:var(--dim)} .advi:not(.on):hover b{color:var(--body)} .advi:not(.on) .d{opacity:.34}
+
 /* Case study link: same underlined mono link as "Learn about Depot Managed" */
 .link.csl{justify-self:start;align-self:start;margin-top:clamp(28px,3vw,40px)}
 /* ...with the Products menu's underline: a thin violet scan line fading to the right */
@@ -1114,7 +1117,7 @@ body.hero-exp.acc-strand.fib-ready .oneline .f::after,body.hero-exp.acc-strand.f
 .cig-row.hit .tr i::after{opacity:1}
 
 /* Built for it: the progress bar is violet, matching the Script shapes above it */
-.advfill{background-color:var(--violet)!important}
+
 
 /* Strands concept: the logos tune in through strands, not TV static. Fine horizontal threads run through the letters, violet with a few sky ones,
    and a soft band of light slides along them; the colour split goes violet and sky instead of red and cyan */
@@ -1516,7 +1519,7 @@ body.hero-exp .flogo i{background-color:#6f8bff!important;background-image:var(-
       <h2>Fast. API-first.<br><span class="grey">Built to run alongside your tools.</span></h2>
     </div>
     <div class="adv">
-      <ol class="advlist"><span class="advfill" aria-hidden="true"></span><li><button type="button" class="advi on" aria-pressed="true"><span class="mono">01</span><b>Infrastructure built for performance</b><span class="d">Every Depot service is designed for the high-throughput performance and reliability agent-scale workflows demand.</span></button></li><li><button type="button" class="advi" aria-pressed="false"><span class="mono">02</span><b>API-first<br>by design</b><span class="d">API-first for every primitive. The same tools engineers use are the ones agents call directly, with no separate agent interface.</span></button></li><li><button type="button" class="advi" aria-pressed="false"><span class="mono">03</span><b>Integrates with<br>your tools</b><span class="d">Depot works with the CI providers, developer tools, and compute platforms you already use. Drop it in and build faster everywhere.</span></button></li></ol>
+      <ol class="advlist"><span class="advlight" aria-hidden="true"></span><li><button type="button" class="advi on" aria-pressed="true"><span class="mono">01</span><b>Infrastructure built for performance</b><span class="d">Every Depot service is designed for the high-throughput performance and reliability agent-scale workflows demand.</span></button></li><li><button type="button" class="advi" aria-pressed="false"><span class="mono">02</span><b>API-first<br>by design</b><span class="d">API-first for every primitive. The same tools engineers use are the ones agents call directly, with no separate agent interface.</span></button></li><li><button type="button" class="advi" aria-pressed="false"><span class="mono">03</span><b>Integrates with<br>your tools</b><span class="d">Depot works with the CI providers, developer tools, and compute platforms you already use. Drop it in and build faster everywhere.</span></button></li></ol>
       <div class="advstage"><canvas aria-hidden="true"></canvas></div>
     </div>
   </div>
@@ -2430,8 +2433,8 @@ window.StrandFibres=(function(){
    03 an engineer and an agent call the very same primitives. */
 (function(){
   const sec=document.querySelector('#advantages'); if(!sec) return;
-  const items=[...sec.querySelectorAll('.advi')], list=sec.querySelector('.advlist'), fill=sec.querySelector('.advfill'), cv=sec.querySelector('canvas'), ctx=cv.getContext('2d');
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches, STEP=7000, SKY=[0,170,255], INK=[234,236,240], P2=[130,87,255], KX=-.3, KY=.8;
+  const items=[...sec.querySelectorAll('.advi')], list=sec.querySelector('.advlist'), light=sec.querySelector('.advlight'), cv=sec.querySelector('canvas'), ctx=cv.getContext('2d');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches, SKY=[0,170,255], INK=[234,236,240], P2=[130,87,255], KX=-.3, KY=.8;
   const MARK=new Path2D('M102.049 87.748H72.8916C69.3494 87.7482 66.2008 89.4396 64.2012 92.0596C64.1963 92.0717 64.1884 92.0821 64.1787 92.0918C64.1448 92.1356 64.1106 92.1798 64.0791 92.2236L64.0674 92.2305C60.1458 97.4149 54.3046 101.059 47.5986 102.08C46.3401 102.273 45.0498 102.373 43.7354 102.373H0V87.9922H36.4463C37.7729 87.9922 39.0752 87.8907 40.3457 87.6963L40.6631 87.6465C47.2837 86.553 53.0453 82.9224 56.9414 77.792L56.957 77.7832L56.9873 77.7412C57.0144 77.7035 57.0443 77.6652 57.0762 77.624C57.089 77.6096 57.1024 77.5912 57.1152 77.5693C59.0715 75.0149 62.1456 73.3673 65.6025 73.3672H102.049V87.748ZM34.3057 58.7422C39.5613 58.7422 44.1555 61.5809 46.6504 65.8115C44.1554 70.0418 39.5611 72.8799 34.3057 72.8799H0V58.7422H34.3057ZM43.7354 29.4932C45.0375 29.4932 46.316 29.5925 47.5625 29.7832L47.873 29.832C54.3838 30.9074 60.0491 34.4838 63.873 39.5391L63.9033 39.5781L63.915 39.585C63.9386 39.6166 63.9625 39.6483 63.9854 39.6777L63.9883 39.6836L64.0078 39.71C66.0513 42.3877 69.2702 44.118 72.8916 44.1182H102.049V58.2549H65.6025C62.1455 58.2548 59.0715 56.6072 57.1152 54.0527C57.1024 54.0308 57.089 54.0124 57.0762 53.998C57.0443 53.9569 57.0144 53.9185 56.9873 53.8809L56.957 53.8389L56.9414 53.8291C53.0453 48.6989 47.2836 45.0691 40.6631 43.9756L40.3457 43.9258C39.0752 43.7314 37.7729 43.6299 36.4463 43.6299H0V29.4932H43.7354ZM58.3135 0C59.6279 0 60.9182 0.100423 62.1768 0.292969C68.8828 1.31428 74.7239 4.95816 78.6455 10.1426L78.6582 10.1494C78.6897 10.1932 78.7229 10.2375 78.7568 10.2812C78.7665 10.2909 78.7744 10.3004 78.7793 10.3125C80.779 12.9328 83.9282 14.625 87.4707 14.625H102.049V29.0059H80.1816C76.7246 29.0059 73.6506 27.3581 71.6943 24.8037C71.6814 24.7817 71.6672 24.7635 71.6543 24.749C71.6224 24.7078 71.5926 24.6686 71.5654 24.6309L71.5352 24.5889L71.5195 24.5801C67.6234 19.4498 61.8618 15.82 55.2412 14.7266L54.9238 14.6768C53.6533 14.4824 52.351 14.3809 51.0244 14.3809H0V0H58.3135Z');
   let step=0, t0=performance.now(), seen=false, w=0, h=0, V=[160,51,255], MONO='monospace';
   const rgba=(c,a)=>'rgba('+c[0]+','+c[1]+','+c[2]+','+Math.max(0,Math.min(1,a))+')';
@@ -2661,14 +2664,15 @@ window.StrandFibres=(function(){
     const d=img.data;
     for(let y=0;y<RH;y++) for(let x=0;x<RW;x++){ const i=y*RW+x, q=qb[i], on=(y>0&&q!==qb[i-RW])||(x>0&&q!==qb[i-1]), j=i*4; d[j]=INK[0]; d[j+1]=INK[1]; d[j+2]=INK[2]; d[j+3]=on?238:0 }
     octx.putImageData(img,0,0); ctx.clearRect(0,0,w,h); ctx.imageSmoothingEnabled=sc<1; ctx.drawImage(off,0,0,w,h) }
-  function rail(p){const li=items[step].parentNode; fill.style.left=li.offsetLeft+'px'; fill.style.top=li.offsetTop+'px'; fill.style.width=(p*li.offsetWidth)+'px'}
+  const glide=i=>{ const li=items[i].parentNode; light.style.width=li.offsetWidth+'px'; light.style.height=li.offsetHeight+'px'; light.style.transform='translate('+li.offsetLeft+'px,'+li.offsetTop+'px)' }, settle=()=>glide(step);   // no timer: a reason stays until another is chosen
   function show(i){ prev=step;
-    step=i; t0=performance.now(); items.forEach((b,j)=>{b.classList.toggle('on',j===i); b.setAttribute('aria-pressed',j===i)}); rail(still?1:0)}
-  items.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
-  function tick(now){ if(seen&&!document.hidden){ const p=(now-t0)/STEP; if(!still&&p>=1) show((step+1)%items.length); else {if(!still) rail(Math.min(1,p)); draw(now)} } if(!still) requestAnimationFrame(tick) }
+    step=i; t0=performance.now(); items.forEach((b,j)=>{b.classList.toggle('on',j===i); b.setAttribute('aria-pressed',j===i)}); settle()}
+  items.forEach((b,i)=>{ b.addEventListener('click',()=>show(i)); b.addEventListener('mouseenter',()=>glide(i)); b.addEventListener('focus',()=>glide(i)) });
+  list.addEventListener('mouseleave',settle); list.addEventListener('focusout',e=>{ if(!list.contains(e.relatedTarget)) settle() });
+  function tick(now){ if(seen&&!document.hidden)draw(now); if(!still) requestAnimationFrame(tick) }
   if('IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(e=>{const v=e.isIntersecting; if(v&&!seen) t0=performance.now(); seen=v; if(still&&v) draw(performance.now())}),{threshold:.15}).observe(sec); else seen=true;
-  addEventListener('resize',()=>{rail(still?1:Math.min(1,(performance.now()-t0)/STEP)); if(still) draw(performance.now())});
-  show(0); if(still){items.forEach((b,i)=>b.addEventListener('click',()=>draw(performance.now())))} else requestAnimationFrame(tick);
+  addEventListener('resize',()=>{settle(); if(still) draw(performance.now())});
+  show(0); addEventListener('load',settle); if(document.fonts) document.fonts.ready.then(settle); if(still){items.forEach((b,i)=>b.addEventListener('click',()=>draw(performance.now())))} else requestAnimationFrame(tick);
 })();
 </script>
 <script>
