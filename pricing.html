@@ -1958,6 +1958,18 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 .cg>summary .cs.all::before{margin-bottom:1px}
 .cg>summary .cgn,.cg>summary .cs{min-height:100%}
 .cg>summary{align-items:center}
+/* hero text centred over the plans */
+.prhero .wrap>:is(.pname,h1,.body){text-align:center;margin-left:auto;margin-right:auto}
+/* comparison heading on one line; phones still wrap it */
+#compare .sh2.csh h2 .grey{display:inline!important}
+@media (max-width:620px){#compare .sh2.csh h2 .grey{display:block!important}.cg>summary .cs.span .mono{display:none}}   /* phones: the count would run into the plus sign */
+/* phones: the plan names use the same columns as the rows below them */
+@media (max-width:620px){
+  .chead,.cr,.cg>summary{grid-template-columns:minmax(0,1.15fr) repeat(3,minmax(0,1fr))}
+  .chead>div,.cr>*,.cg>summary .cgn,.cg>summary .cs{padding-left:8px;padding-right:8px;min-width:0}
+  .chead b{font-size:13px;letter-spacing:-.01em}.chead>.mono{letter-spacing:.06em;font-size:11px}
+}
+#compare .sh2.csh{grid-template-columns:minmax(0,1fr)}   /* no second column here, so the heading gets the full width */
 </style>
 <script>
 /* Command tabs rotate on their own, so every tab's terminal gets played: a thin line along the tab's bottom edge fills while the terminal types, then for a short read,
@@ -2156,6 +2168,7 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
   new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis&&!running) run() },{threshold:.35}).observe(rx);
 })();
 </script>
+<script src="phone-menu.js"></script>
 <script>
 /* travelling light on the plan cards */
 document.querySelectorAll('.lgrid').forEach(g=>{
@@ -2192,6 +2205,5 @@ document.querySelectorAll('.lgrid').forEach(g=>{
       const r=w.getBoundingClientRect(); if(r.top<0) scrollBy({top:r.top-120,behavior:'smooth'}) }
   }); })();
 </script>
-<script src="phone-menu.js"></script>
 </body>
 </html>
