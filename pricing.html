@@ -2026,6 +2026,9 @@ window.logoTravel=function(host,done){ const w=host.offsetWidth, h=host.offsetHe
 /* centred over the button (same width as it); narrower windows, where the button is much shorter than the label, keep the right edge */
 @media (min-width:1101px){.chead .chm{display:flex;justify-content:center;width:76px;margin:0;text-indent:.12em}}
 @media (min-width:1361px){.chead .chm{width:96px}}
+/* hero subtitle on one line, sized with the heading so it always stays narrower; smaller windows get two even lines */
+@media (min-width:1240px){.prhero .wrap>.body{max-width:none;white-space:nowrap;font-size:min(18px,calc(clamp(40px,6.05vw,84px)*.2143))}}
+@media (max-width:1239px){.prhero .wrap>.body{text-wrap:balance}}
 </style>
 <script>
 /* Command tabs rotate on their own, so every tab's terminal gets played: a thin line along the tab's bottom edge fills while the terminal types, then for a short read,
